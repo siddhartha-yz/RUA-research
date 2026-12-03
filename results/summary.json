@@ -1,0 +1,314 @@
+{
+  "hardware": {
+    "host": "compute-node",
+    "gpus_used": "6x NVIDIA GeForce RTX 4090 48GB (GPUs 0-5; GPU 6 idle, GPU 7 untouched)",
+    "cpu": "128 threads (2x Intel Xeon Gold 6530)",
+    "ram_gib": 251,
+    "driver": "580.159.03",
+    "cuda": "13.0",
+    "software": {
+      "python": "3.12.14",
+      "torch": "2.13.0+cu130",
+      "transformers": "5.12.1",
+      "sglang": "0.5.21",
+      "mcp": "2.3.0",
+      "codex_cli": "0.160.0",
+      "robosuite": "1.4.1",
+      "mujoco": "3.8.1",
+      "libero": "upstream Lifelong-Robot-Learning/LIBERO"
+    }
+  },
+  "protocol": {
+    "benchmark": "LIBERO-Spatial (all 10 tasks x fixed init_states 0..9 = 100 paired episodes)",
+    "model": "molinx-ai/Neso-4B (Qwen3_5ForConditionalGeneration, bf16)",
+    "decoding": {
+      "context_length": 65536,
+      "temperature": 1.0,
+      "max_new_tokens": 16384,
+      "reasoning_effort": "medium",
+      "pipeline": "raw",
+      "attention_backend": "triton"
+    },
+    "runner": {
+      "concurrency_per_gpu": 3,
+      "total_concurrency": 18,
+      "timeout_s": 600,
+      "tool_timeout_s": 300
+    }
+  },
+  "runA_vanilla": {
+    "episodes": 100,
+    "completed": 69,
+    "errors": 31,
+    "error_breakdown": {
+      "timeout_600s": 27,
+      "max_output_tokens_16384": 4
+    },
+    "final_success": 65,
+    "final_sr": 0.65,
+    "ever_success_with_outcome_json": "65/73",
+    "completed_breakdown": {
+      "true_success": 65,
+      "overrun_everT_finalF": 0,
+      "premature_stop_everF_finalF": 4
+    },
+    "mcp_audit": {
+      "total_mcp_calls": 3319,
+      "total_action_calls": 3197,
+      "mcp_status_completed": 3257,
+      "mcp_status_failed": 62,
+      "post_success_blocked_errs": 57,
+      "duplicate_init_errs": 5,
+      "schema_errs": 0,
+      "saw_ts_in_resp": 3140
+    },
+    "avg_action_calls": {
+      "all100": 31.97,
+      "completed": 21.14,
+      "succeeded": 18.28
+    },
+    "avg_num_moves": {
+      "completed": 20.32,
+      "succeeded": 17.4
+    },
+    "avg_moves_after_first_success_on_succeeded": 0.0,
+    "succeeded_with_extra_moves": "0/65",
+    "avg_tokens_completed": {
+      "input": 446220.7,
+      "output": 4711.4,
+      "total": 450932.1
+    },
+    "avg_tokens_succeeded": {
+      "input": 350381.2,
+      "output": 3636.5,
+      "total": 354017.7
+    },
+    "wall_clock_sec": 2001,
+    "gpu_telemetry": {
+      "peak_vram_mib": 42385,
+      "mean_util_pct": 72.9,
+      "max_temp_c": 69,
+      "max_power_w": 439.1
+    }
+  },
+  "runB_masked": {
+    "episodes": 100,
+    "completed": 83,
+    "errors": 17,
+    "error_breakdown": {
+      "timeout_600s": 14,
+      "max_output_tokens_16384": 3
+    },
+    "final_success": 45,
+    "final_sr": 0.45,
+    "ever_success_with_outcome_json": "49/86",
+    "completed_breakdown": {
+      "true_success": 45,
+      "overrun_everT_finalF": 3,
+      "premature_stop_everF_finalF": 35
+    },
+    "non_completed_overrun_everT_finalF": 1,
+    "mcp_audit": {
+      "total_mcp_calls": 2872,
+      "total_action_calls": 2762,
+      "mcp_status_completed": 2869,
+      "mcp_status_failed": 3,
+      "post_success_blocked_errs": 0,
+      "duplicate_init_errs": 3,
+      "schema_errs": 0,
+      "saw_ts_in_resp": 0
+    },
+    "avg_action_calls": {
+      "all100": 27.62,
+      "completed": 22.25,
+      "succeeded": 20.58
+    },
+    "avg_num_moves": {
+      "completed": 22.25,
+      "succeeded": 20.58
+    },
+    "avg_moves_after_first_success_on_succeeded": 5.47,
+    "succeeded_with_extra_moves": "45/45",
+    "max_moves_after_first_success_on_succeeded": 29,
+    "avg_tokens_completed": {
+      "input": 431149.7,
+      "output": 3892.8,
+      "total": 435042.5
+    },
+    "avg_tokens_succeeded": {
+      "input": 376238.3,
+      "output": 3307.1,
+      "total": 379545.4
+    },
+    "wall_clock_sec": 1661,
+    "gpu_telemetry": {
+      "peak_vram_mib": 42330,
+      "mean_util_pct": 65.7,
+      "max_temp_c": 69,
+      "max_power_w": 445.1
+    }
+  },
+  "paired_comparison": {
+    "both_pass": 34,
+    "a_only": 31,
+    "b_only": 11,
+    "both_fail": 24,
+    "mcnemar_p": 0.002887247974285856
+  },
+  "per_task": [
+    {
+      "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "short": "between_the_plate_and_the_ramekin",
+      "sr_a": 8,
+      "sr_b": 8,
+      "diff": 0,
+      "b_ever": 8,
+      "b_premature": 2,
+      "b_overrun": 0,
+      "a_err": 1,
+      "b_err": 0,
+      "a_avg_act": 21.2,
+      "b_avg_act": 17
+    },
+    {
+      "task": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "short": "from_table_center",
+      "sr_a": 10,
+      "sr_b": 9,
+      "diff": -1,
+      "b_ever": 9,
+      "b_premature": 1,
+      "b_overrun": 0,
+      "a_err": 0,
+      "b_err": 0,
+      "a_avg_act": 9.5,
+      "b_avg_act": 12.5
+    },
+    {
+      "task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+      "short": "in_the_top_drawer_of_the_wooden_cabinet",
+      "sr_a": 3,
+      "sr_b": 2,
+      "diff": -1,
+      "b_ever": 2,
+      "b_premature": 4,
+      "b_overrun": 0,
+      "a_err": 7,
+      "b_err": 4,
+      "a_avg_act": 37.9,
+      "b_avg_act": 33.1
+    },
+    {
+      "task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "short": "next_to_the_cookie_box",
+      "sr_a": 7,
+      "sr_b": 2,
+      "diff": -5,
+      "b_ever": 3,
+      "b_premature": 5,
+      "b_overrun": 1,
+      "a_err": 3,
+      "b_err": 2,
+      "a_avg_act": 32,
+      "b_avg_act": 36.3
+    },
+    {
+      "task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+      "short": "next_to_the_plate",
+      "sr_a": 7,
+      "sr_b": 2,
+      "diff": -5,
+      "b_ever": 3,
+      "b_premature": 5,
+      "b_overrun": 1,
+      "a_err": 3,
+      "b_err": 2,
+      "a_avg_act": 30.6,
+      "b_avg_act": 31.2
+    },
+    {
+      "task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+      "short": "next_to_the_ramekin",
+      "sr_a": 9,
+      "sr_b": 8,
+      "diff": -1,
+      "b_ever": 9,
+      "b_premature": 0,
+      "b_overrun": 1,
+      "a_err": 1,
+      "b_err": 1,
+      "a_avg_act": 20.6,
+      "b_avg_act": 22.9
+    },
+    {
+      "task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+      "short": "on_the_cookie_box",
+      "sr_a": 8,
+      "sr_b": 4,
+      "diff": -4,
+      "b_ever": 5,
+      "b_premature": 4,
+      "b_overrun": 0,
+      "a_err": 2,
+      "b_err": 2,
+      "a_avg_act": 31.4,
+      "b_avg_act": 26
+    },
+    {
+      "task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+      "short": "on_the_ramekin",
+      "sr_a": 2,
+      "sr_b": 1,
+      "diff": -1,
+      "b_ever": 1,
+      "b_premature": 9,
+      "b_overrun": 0,
+      "a_err": 7,
+      "b_err": 0,
+      "a_avg_act": 51.6,
+      "b_avg_act": 29.6
+    },
+    {
+      "task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+      "short": "on_the_stove",
+      "sr_a": 8,
+      "sr_b": 8,
+      "diff": 0,
+      "b_ever": 8,
+      "b_premature": 1,
+      "b_overrun": 0,
+      "a_err": 2,
+      "b_err": 1,
+      "a_avg_act": 27,
+      "b_avg_act": 27.9
+    },
+    {
+      "task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+      "short": "on_the_wooden_cabinet",
+      "sr_a": 3,
+      "sr_b": 1,
+      "diff": -2,
+      "b_ever": 1,
+      "b_premature": 4,
+      "b_overrun": 0,
+      "a_err": 5,
+      "b_err": 5,
+      "a_avg_act": 57.9,
+      "b_avg_act": 39.7
+    }
+  ],
+  "paths_on_compute_node": {
+    "workspace": "~/data/neso-verify",
+    "datasets": "~/data/neso-verify/datasets/libero-spatial-100.jsonl",
+    "shards": "~/data/neso-verify/datasets/shards-100/shard-{0..5}.jsonl",
+    "runA_logs": "~/data/neso-verify/runs/runA-vanilla-100",
+    "runB_logs": "~/data/neso-verify/runs/runB-masked-100",
+    "analysis_json": "~/data/neso-verify/analysis/paired-100-report.json",
+    "summary_json": "~/data/neso-verify/analysis/summary.json",
+    "excerpts": "~/data/neso-verify/analysis/paired-excerpts.txt",
+    "vram_logs": [
+      "~/data/neso-verify/logs/runA-vram.csv",
+      "~/data/neso-verify/logs/runB-vram.csv"
+    ]
+  }
+}
