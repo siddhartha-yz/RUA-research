@@ -1,0 +1,106 @@
+diff --git a/neso/environments/mcp/control.py b/neso/environments/mcp/control.py
+index 9bcd83b..e265405 100644
+--- a/neso/environments/mcp/control.py
++++ b/neso/environments/mcp/control.py
+@@ -571,7 +571,6 @@ def capture_observation(env, control, info):
+ 
+ def action_observation(result, env, control, info):
+     """Return the final observation, surfacing execution/capture failures as tool errors."""
+-    task_success = result["task_success"]
+     if result.get("error") is not None:
+         raise RuntimeError(
+             f"Action execution failed: {result['error']}. Motion may have been partially applied; "
+@@ -579,12 +578,12 @@ def action_observation(result, env, control, info):
+         )
+     try:
+         observation = capture_observation(env, control, info)
+-        return {"task_success": task_success, "observation": observation,
++        return {"observation": observation,
+                 **({"feedback": result["feedback"]} if "feedback" in result else {})}
+     except Exception as exc:
+         raise RuntimeError(
+-            "Final observation failed after action execution ("
+-            f"task_success={task_success}): {type(exc).__name__}: {exc}. "
++            "Final observation failed after action execution: "
++            f"{type(exc).__name__}: {exc}. "
+             "The movement has already executed; use get_observation to retry feedback, "
+             "do not repeat the movement."
+         ) from exc
+diff --git a/neso/environments/mcp/schemas.py b/neso/environments/mcp/schemas.py
+index e34589f..46d505f 100644
+--- a/neso/environments/mcp/schemas.py
++++ b/neso/environments/mcp/schemas.py
+@@ -26,8 +26,8 @@ _SERVER_INSTRUCTIONS = (
+     "get_environment_info and robot://environment expose environment metadata; "
+     "get_observation returns measured state and camera images. "
+     "init.observation and action.observation have the same {state, images} shape as get_observation. "
+-    "Actions return task_success to report whether task success conditions hold at the end of the operation; "
+-    "execution failures and subsequent action requests after task completion return MCP tool errors (isError=true). "
++    "Actions return the final observation; verify task completion visually from the returned observation and stop calling tools when finished. "
++    "Execution failures return MCP tool errors (isError=true). "
+     "EEF poses use %s, metres and fixed-axis XYZ Euler degrees. "
+     "Tool schemas define parameters, coordinate frames and units."
+ )
+@@ -63,12 +63,11 @@ TASK_SUCCESS = {
+     ),
+ }
+ ACTION_ERROR_DESCRIPTION = (
+-    "Execution failures, observation failures and action requests after task completion "
+-    "return an MCP tool error (isError=true)."
++    "Execution failures and observation failures return an MCP tool error (isError=true)."
+ )
+ ACTION_RESULT_DESCRIPTION = (
+-    "Returns {task_success, observation}; observation has the same {state, images} shape as get_observation. "
+-    "task_success: " + TASK_SUCCESS_DESCRIPTION + " " + ACTION_ERROR_DESCRIPTION
++    "Returns {observation}; observation has the same {state, images} shape as get_observation. "
++    + ACTION_ERROR_DESCRIPTION
+     + " An error may follow partial motion."
+ )
+ MOVE_DEFAULTS = {
+@@ -338,13 +337,12 @@ def action_outcome_schema(observation, *, feedback=False):
+     return {
+         **object_schema(
+             {
+-                "task_success": TASK_SUCCESS,
+                 "observation": observation,
+                 **({"feedback": MOTION_FEEDBACK} if feedback else {}),
+             },
+-            ("task_success", "observation", "feedback") if feedback else ("task_success", "observation"),
++            ("observation", "feedback") if feedback else ("observation",),
+         ),
+-        "description": "Task completion and a nested final observation matching get_observation. "
++        "description": "Nested final observation matching get_observation. "
+                        "RGB is returned as MCP image content; "
+                        "text includes image/depth metadata without raw arrays or Base64. "
+                        + ACTION_ERROR_DESCRIPTION + " Errors have no structured output.",
+@@ -458,7 +456,7 @@ def tool_definitions(info=None, *, for_validation=False):
+         **{name: action_descriptions[name] + " " + ACTION_RESULT_DESCRIPTION for name in POSE_TOOLS},
+         "set_gripper": (
+             action_descriptions["set_gripper"]
+-            + " Returns {task_success, observation}. task_success reports whether the task is complete after the action. "
++            + " Returns {observation}. "
+             + ACTION_ERROR_DESCRIPTION
+         ),
+         "get_environment_info": (
+@@ -468,7 +466,7 @@ def tool_definitions(info=None, *, for_validation=False):
+     }
+     if feedback:
+         for name in POSE_TOOLS:
+-            descriptions[name] = (action_descriptions[name] + " Returns {task_success, observation, feedback}. "
++            descriptions[name] = (action_descriptions[name] + " Returns {observation, feedback}. "
+                 "Check feedback.pose_reached, stop_reason and per-arm errors. Limits are 24 waypoints, "
+                 "1 cm per waypoint, 5 mm position tolerance and 0.05 rad orientation tolerance. "
+                 "Tracking can stop on stalls, divergence, unsafe motion or rejected IK. " + ACTION_ERROR_DESCRIPTION)
+diff --git a/neso/environments/worker.py b/neso/environments/worker.py
+index 9bbfc23..8001916 100644
+--- a/neso/environments/worker.py
++++ b/neso/environments/worker.py
+@@ -584,8 +584,6 @@ def episode_session(config, env=None):
+                         jsonschema.validate(arguments, object_schema())
+                         result = capture_observation(wire_env, control, info)
+                     else:
+-                        if outcome.value["task_success"]:
+-                            raise RuntimeError("Task objective is already complete")
+                         # Reject invalid requests before any execution or camera read.
+                         json.dumps(arguments, allow_nan=False)
+                         jsonschema.validate(arguments, control.input_schemas.get(operation, object_schema()))

@@ -1,0 +1,73 @@
+# Model weights, checkpoints & large binary artifacts
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.gguf
+*.h5
+*.hdf5
+*.parquet
+*.arrow
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.zst
+*.whl
+*.so
+
+# Large media & raw rollout frames/videos
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.npy
+*.npz
+
+# Python virtualenvs, conda & caches
+.venv/
+venv/
+env/
+conda/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.huggingface/
+
+# Raw unredacted rollout dumps & scratch dirs
+runs/
+raw_logs/
+scratch/
+tmp/
+*.tmp
+*.bak
+*.log
+
+# Secrets, auth & environment files
+.env
+.env.*
+*.pem
+*.key
+auth.json
+config.toml
+credentials.json
+*secret*
+*token*
+
+# OS / IDE clutter
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
