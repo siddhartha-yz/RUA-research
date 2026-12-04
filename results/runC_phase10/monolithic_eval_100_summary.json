@@ -1,0 +1,14 @@
+{
+  "model": "~/data/neso-verify/runC/phase10_monolithic_rl/round_4_merged_bf16",
+  "episodes": 100,
+  "completed": 80,
+  "errors": 20,
+  "successes": 40,
+  "sr": 0.4,
+  "released_successes": 40,
+  "released_sr": 0.4,
+  "premature_stops": 39,
+  "overruns": 1,
+  "prf_completed": 2,
+  "completed_precision": 0.5
+}

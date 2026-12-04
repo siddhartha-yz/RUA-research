@@ -1,0 +1,16 @@
+{
+  "cal_n": 15,
+  "cal_pos": 3,
+  "cal_neg": 12,
+  "best_T": 12.0,
+  "best_tau_stop": 0.1,
+  "cal_auroc": 0.861111,
+  "cal_nll_before": 2.14908,
+  "cal_nll_after": 0.35551,
+  "cal_ece_before": 0.133333,
+  "cal_ece_after": 0.140871,
+  "cal_brier_before": 0.133333,
+  "cal_brier_after": 0.108819,
+  "split_mode": "ood",
+  "model_dir": "~/data/neso-verify/runC/vdv_models/vdv_ood/merged_bf16"
+}

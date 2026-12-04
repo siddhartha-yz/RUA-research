@@ -109,7 +109,37 @@ Evaluated via `scripts/visual_verifier.py eval --backend openai --use-logprob-ca
 | Terminal — OOD Holdout (2 tasks) | 16 | **0.5208** | 0.2528 | 0.4444 | 0.6667 | **0.4883** | 4/10 (40.0%) | 0/4 (0.0%) | 0/2 (0.0%) |
 | **Step Benchmark (All Steps)** | **802** | **0.6875** | 0.3610 | — | — | — | **Spearman `ρ = 0.5134`** | — | **3/4 (75%) mono / 1/4 (25%) cross** |
 
-**Key Diagnostic Verdict:** Zero-shot `Qwen3.5-4B` confirms genuine non-privileged visual progress perception (**`step_progress_spearman_rho = 0.5134`**, **`step_done_auroc = 0.6875`**, **`3/4 = 75%` monotonic over-run drop**), **but fails as a zero-shot terminal gate** because raw `yes/no` logprobs are severely bimodal (`~0.002 / 0.985`, **`ECE = 0.375–0.488`**), yielding weak terminal discrimination (`val AUROC = 0.5127`, `OOD AUROC = 0.5208`, `24.4%` false-reject rate, `0/3` completed over-run catch). This directly justifies **Phase 10 Hard-Negative Contrastive 4B VDV fine-tuning** (`Qwen3.5-4B` LoRA on harvested Run B + Run C Stage-1 `175` completed eps incl. `59` PRF negatives + `118` premature stops + `4` over-runs, strictly preserving disjoint `init_states 0..5`/`6..9` and leave-2-tasks-out OOD holdouts) + validation temperature scaling.
+**Key Diagnostic Verdict:** Zero-shot `Qwen3.5-4B` confirms genuine non-privileged visual progress perception (**`step_progress_spearman_rho = 0.5134`**, **`step_done_auroc = 0.6875`**, **`3/4 = 75%` monotonic over-run drop**), **but fails as a zero-shot terminal gate** because raw `yes/no` logprobs are severely bimodal (`~0.002 / 0.985`, **`ECE = 0.375–0.488`**), yielding weak terminal discrimination (`val AUROC = 0.5127`, `OOD AUROC = 0.5208`, `24.4%` false-reject rate, `0/3` completed over-run catch).
+
+### 4.2 Phase 10 Forensic Verification: Dedicated 4B VDV (`vdv_id` / `vdv_ood`) vs. 4-Round Monolithic RL vs. Decoupled Gate
+
+Full audited Phase 10 summaries are archived in [`results/runC_phase10/`](../results/runC_phase10/).
+
+#### (a) Dedicated 4B VDV (`scripts/train_vdv_4b.py`) — Strictly Unseen Held-Out Splits vs. Zero-Shot
+Training `Qwen3.5-4B` LoRA (`r=16, α=32`, `neg_weight=2.5`) on the 175-episode Run B + Run C corpus achieved high training fit (`train AUROC = 0.938–0.962`, `best_T = 12.0` hitting ceiling). Reporting **strictly unseen held-out splits only** (no mixed-split inflation):
+
+| Model | Strictly Unseen Split (Run B) | AUROC | AUPRC | ECE | F1@0.5 | Premature Catch | True-Succ FRR | Over-Run Catch |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Zero-Shot `Qwen3.5-4B` | Unseen `val` (`init 6..9`, `n=35`) | 0.5127 | 0.6680 | 0.4183 | — | 4/12 (33.3%) | 7/23 (30.4%) | — |
+| **`vdv_id` (4B LoRA)** | **Unseen `val` (`init 6..9`, `n=35`)** | **0.6793 (+16.7 pp)** | **0.8742** | **0.2929 (−0.125)** | **0.7000** | **9/12 (75.0%)** | **9/23 (39.1% ⚠)** | — |
+| Zero-Shot `Qwen3.5-4B` | Unseen `ood_test` (2 tasks, `n=16`) | 0.5208 | 0.2528 | 0.4883 | 0.4444 | 4/10 (40.0%) | 0/4 (0.0%) | 0/2 (0.0%) |
+| **`vdv_ood` (4B LoRA)** | **Unseen `ood_test` (2 tasks, `n=16`)** | **0.5833 (+6.3 pp)** | **0.5631** | **0.4500 (−0.038)** | 0.4286 | 4/10 (40.0%) | 1/4 (25.0%) | **1/2 (50.0%)** |
+
+- **Step PRM (`n = 802`, mixed seeds):** Spearman $\rho$ rose `0.5134 → 0.7251` (`vdv_id`) / `0.7757` (`vdv_ood`); step AUROC `0.6875 → 0.8066` / `0.9150`.
+- **Honest Diagnosis:** Genuine in-task generalization (`+16.7 pp` AUROC, `+41.7 pp` catch), **but** small-data overfitting (`train 0.94` vs `val 0.68` / `ood 0.58`) + `neg_weight=2.5` pushed held-out FRR to **`39.1%`**.
+
+#### (b) Eval 1 — 4-Round Monolithic Oracle-Free RL (`round_4_merged_bf16`, `640` Rollouts, `8` GRPO Steps)
+- Trained from `Neso-4B` on strictly disjoint `init_states 10..17` (`leak_count = 0` across all 4 rounds; train SR: R1 `39.4%` → R2 `45.0%` → R3 `46.3%` → R4 `38.8%`; `kl = 2.6e-4..6.4e-4`).
+- **Held-out `100` eps (`init 0..9`, Neso-masked):** **`40/100 (40.0%)`** (`released_sr = 40%`, `overruns 4 → 1`, `premature_stops 35 → 39`, `errors 17 → 20`, `completed_precision 54.2% → 50.0%`).
+- **Exact Two-Sided McNemar:** vs. Run B (`45/100`): **`p = 0.5224`** (`−5.0 pp`, statistically indistinguishable); vs. Run A (`65/100`): **`p = 4.13e-5`** (`−25.0 pp`). Confirms short-budget monolithic oracle-free RL (`640` rollouts, `8` GRPO steps) fails to reduce premature stops (`35 → 39`).
+
+#### (c) Eval 2 — Forensic Root Cause of `errors = 45` & `35/100 → 35/100` in Decoupled Gate (`run_vdv_gate_eval.py`)
+- **`codex exec resume` succeeded cleanly (`resume_errors = 0/100`)**; `17/45` errors occurred pre-gate (matching Run B's `17`), while **`28/45` (`100%` of the jump) were `600s` `TimeoutError`s AFTER gate rejection** (`28/39 = 71.8%` of gate-triggered episodes timed out!).
+- **Three Concrete, Fixable Root Causes Identified for Phase 11:**
+  1. **Unapplied Runtime Logprob Calibration (`101/101` calls):** Every live gate call fell back to `calibration_source: "structured_json"` emitting only discrete `0.95` or `0.05` (`best_T = 12.0` was never applied because overconfident binary logits pushed the runner-up token outside `top_logprobs=10`).
+  2. **Unlogged Pre-Gate Initial Success on Timeouts (`0/28` post-gate timeouts had `outcome.json`):** Silently scored ~10 falsely rejected true initial successes as `False` (`29` no-retry succ + `6` completed false-rejects = `35`, explaining the apparent `45 → 35` drop in `initial_stop_sr`).
+  3. **Unbounded Retry Horizon + `39.1%` FRR:** Retries executed `20–40` extra moves into the `600s` timeout cliff; among the `11` completed retries, `6` false-rejects (`4` `T→T`, `2` `T→F`) cancelled the `2` true rescues (`5` true catches: `2` `F→T`, `3` `F→F`).
+- **Phase 11 Fix Plan:** (1) Fix logprob extraction + retrain `vdv_id` with `neg_weight=1.0`, stronger regularization, and the **640 new Round 1–4 `init 10..17` trajectories** (making ALL 100 `init 0..9` eps 100% held-out!), tuning `tau_stop` for `FRR ≤ 5–10%`; (2) snapshot pre-retry `initial_stop_task_success` and cap each retry to `max_retry_moves = 8–10` (with retry grace budget).
 
 ---
 

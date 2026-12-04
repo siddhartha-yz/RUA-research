@@ -1,0 +1,70 @@
+{
+  "roots": [
+    "~/data/neso-verify/runC/phase10_monolithic_rl/final_eval_vdv_gate_id_100"
+  ],
+  "privileged_leak_count": 0,
+  "full_init_0_9": {
+    "episodes": 100,
+    "completed": 55,
+    "errors": 45,
+    "initial_stop_successes": 35,
+    "initial_stop_sr": 0.35,
+    "final_successes": 35,
+    "final_sr": 0.35,
+    "delta_sr_pp": 0.0,
+    "gate_triggered_episodes": 39,
+    "total_retries": 46,
+    "gate_rescues": 2,
+    "gate_false_reject_damages": 2,
+    "net_gate_gain": 0,
+    "final_pre_release_freeze_completed": 0
+  },
+  "heldout_init_6_9": {
+    "episodes": 40,
+    "completed": 23,
+    "errors": 17,
+    "initial_stop_successes": 15,
+    "initial_stop_sr": 0.375,
+    "final_successes": 14,
+    "final_sr": 0.35,
+    "delta_sr_pp": -2.5,
+    "gate_triggered_episodes": 19,
+    "total_retries": 21,
+    "gate_rescues": 1,
+    "gate_false_reject_damages": 2,
+    "net_gate_gain": -1,
+    "final_pre_release_freeze_completed": 0
+  },
+  "heldout_ood_2tasks": {
+    "episodes": 20,
+    "completed": 12,
+    "errors": 8,
+    "initial_stop_successes": 8,
+    "initial_stop_sr": 0.4,
+    "final_successes": 8,
+    "final_sr": 0.4,
+    "delta_sr_pp": 0.0,
+    "gate_triggered_episodes": 8,
+    "total_retries": 8,
+    "gate_rescues": 0,
+    "gate_false_reject_damages": 0,
+    "net_gate_gain": 0,
+    "final_pre_release_freeze_completed": 0
+  },
+  "in_task_train_cal_0_5": {
+    "episodes": 60,
+    "completed": 32,
+    "errors": 28,
+    "initial_stop_successes": 20,
+    "initial_stop_sr": 0.3333,
+    "final_successes": 21,
+    "final_sr": 0.35,
+    "delta_sr_pp": 1.67,
+    "gate_triggered_episodes": 20,
+    "total_retries": 25,
+    "gate_rescues": 1,
+    "gate_false_reject_damages": 0,
+    "net_gate_gain": 1,
+    "final_pre_release_freeze_completed": 0
+  }
+}

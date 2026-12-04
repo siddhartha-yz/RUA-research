@@ -221,14 +221,15 @@ def _parse_verdict_json(raw_text: str) -> dict[str, Any]:
     }
 
 
-def _extract_yes_no_logprob_prob(choice: dict[str, Any]) -> float | None:
-    """Compute calibrated P(yes) = exp(lp_yes)/(exp(lp_yes)+exp(lp_no)) from OpenAI logprobs."""
+def _extract_yes_no_logprob_prob(choice: dict[str, Any], logit_temperature: float = 1.0) -> float | None:
+    """Compute temperature-scaled P(yes) = sigmoid((lp_yes - lp_no) / T) from OpenAI logprobs."""
     lp_obj = choice.get("logprobs")
     if not isinstance(lp_obj, dict):
         return None
     content = lp_obj.get("content")
     if not isinstance(content, list):
         return None
+    temp = max(1e-4, float(logit_temperature))
     for tok_info in content:
         top = tok_info.get("top_logprobs") or []
         lp_yes: float | None = None
@@ -243,10 +244,13 @@ def _extract_yes_no_logprob_prob(choice: dict[str, Any]) -> float | None:
             elif tok in ("no", "false"):
                 lp_no = lp if lp_no is None else max(lp_no, float(lp))
         if lp_yes is not None and lp_no is not None:
-            m = max(lp_yes, lp_no)
-            py = math.exp(lp_yes - m)
-            pn = math.exp(lp_no - m)
-            return round(_clamp01(py / (py + pn)), 6)
+            z = (lp_yes - lp_no) / temp
+            if z >= 0:
+                p = 1.0 / (1.0 + math.exp(-z))
+            else:
+                ez = math.exp(z)
+                p = ez / (1.0 + ez)
+            return round(_clamp01(p), 6)
     return None
 
 
@@ -349,6 +353,7 @@ class OpenAIVDVBackend:
         max_tokens: int = 512,
         timeout: float = 120.0,
         use_logprob_calibration: bool = False,
+        logit_temperature: float = 1.0,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.model = model
@@ -357,6 +362,7 @@ class OpenAIVDVBackend:
         self.max_tokens = max_tokens
         self.timeout = timeout
         self.use_logprob_calibration = use_logprob_calibration
+        self.logit_temperature = max(1e-4, float(logit_temperature))
 
     def _post_chat(self, payload: dict[str, Any]) -> dict[str, Any]:
         url = f"{self.base_url}/chat/completions" if self.base_url.endswith("/v1") else f"{self.base_url}/v1/chat/completions"
@@ -410,10 +416,11 @@ class OpenAIVDVBackend:
                 "chat_template_kwargs": {"enable_thinking": False},
             })
             cal_choice = (cal_resp.get("choices") or [{}])[0]
-            p_yes = _extract_yes_no_logprob_prob(cal_choice)
+            p_yes = _extract_yes_no_logprob_prob(cal_choice, logit_temperature=self.logit_temperature)
             if p_yes is not None:
                 verdict["done_prob_json"] = verdict["done_prob"]
                 verdict["done_prob"] = round(p_yes, 4)
+                verdict["logit_temperature"] = self.logit_temperature
                 verdict["calibration_source"] = "yes_no_logprob"
 
         return verdict
@@ -424,6 +431,11 @@ def make_backend(args: argparse.Namespace) -> MockVDVBackend | OpenAIVDVBackend:
         return MockVDVBackend()
     if not getattr(args, "base_url", None) or not getattr(args, "model", None):
         raise SystemExit("--base-url and --model are required for --backend openai")
+    logit_temp = getattr(args, "logit_temperature", None)
+    cal_path = getattr(args, "calibration_json", None)
+    if logit_temp is None and cal_path is not None and Path(cal_path).is_file():
+        cal = json.loads(Path(cal_path).read_text(encoding="utf-8"))
+        logit_temp = float(cal.get("best_T", 1.0))
     return OpenAIVDVBackend(
         base_url=args.base_url,
         model=args.model,
@@ -432,6 +444,7 @@ def make_backend(args: argparse.Namespace) -> MockVDVBackend | OpenAIVDVBackend:
         max_tokens=getattr(args, "max_tokens", 512),
         timeout=getattr(args, "timeout", 120.0),
         use_logprob_calibration=getattr(args, "use_logprob_calibration", False),
+        logit_temperature=1.0 if logit_temp is None else float(logit_temp),
     )
 
 
@@ -1212,6 +1225,8 @@ def _add_backend_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--timeout", type=float, default=120.0)
     p.add_argument("--concurrency", type=int, default=4)
     p.add_argument("--use-logprob-calibration", action="store_true", help="Query yes/no top_logprobs for calibrated done_prob")
+    p.add_argument("--logit-temperature", type=float, default=None, help="Post-hoc temperature scaling T on yes/no logits")
+    p.add_argument("--calibration-json", type=Path, default=None, help="Optional calibration.json from train_vdv_4b.py (reads best_T)")
 
 
 def main() -> int:

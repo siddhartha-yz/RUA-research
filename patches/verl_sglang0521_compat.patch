@@ -1,3 +1,19 @@
+diff --git a/verl/workers/rollout/sglang_rollout/async_sglang_server.py b/verl/workers/rollout/sglang_rollout/async_sglang_server.py
+index 6c26f05..5562752 100644
+--- a/verl/workers/rollout/sglang_rollout/async_sglang_server.py
++++ b/verl/workers/rollout/sglang_rollout/async_sglang_server.py
+@@ -355,6 +355,11 @@ class SGLangHttpServer:
+                 else f"{self._master_address}:{self._master_port}"
+             )
+             args["dist_init_addr"] = dist_init_addr
++        else:
++            # Give each single-node replica a disjoint port block to prevent parallel SGLang nccl_port races.
++            rep = int(getattr(self, "replica_rank", 0))
++            args.setdefault("port", 33000 + rep * 200)
++            args.setdefault("nccl_port", 33050 + rep * 200)
+ 
+         if self.config.prometheus.enable or RLInsightLogger.enabled():
+             if self.config.prometheus.served_model_name:
 diff --git a/verl/workers/rollout/sglang_rollout/http_server_engine.py b/verl/workers/rollout/sglang_rollout/http_server_engine.py
 index 3508c73..e081a52 100644
 --- a/verl/workers/rollout/sglang_rollout/http_server_engine.py

@@ -75,6 +75,26 @@ def _assert_zero_leak(blob: str, *, context: str) -> None:
         raise ValueError(f"ZERO-LEAK VIOLATION in {context}: matched {m.group(0)!r}")
 
 
+def _assert_zero_env_leak_request(req_payload: dict[str, Any], *, context: str) -> None:
+    """Hard zero-leak guard on ALL environment/input fields (system, user, tool, tools schema).
+
+    Model-generated prior `role == "assistant"` messages in history are NOT environment inputs
+    and are audited via `_count_response_self_oracle_mentions` instead of crashing RL rollouts.
+    """
+    _assert_zero_leak(json.dumps(req_payload.get("tools") or [], ensure_ascii=False), context=f"{context} tools")
+    for m_idx, msg in enumerate(req_payload.get("messages") or []):
+        role = str((msg or {}).get("role") or "").lower()
+        if role == "assistant":
+            continue
+        _assert_zero_leak(json.dumps(msg, ensure_ascii=False), context=f"{context} msg[{m_idx}]({role})")
+
+
+def _count_response_self_oracle_mentions(blob: str) -> int:
+    """Count oracle phrases hallucinated/uttered by the policy itself in `raw_out` (non-fatal)."""
+    stripped = _B64_IMG_RE.sub("data:image/png;base64,...", blob or "")
+    return len(FORBIDDEN_PATTERNS.findall(stripped))
+
+
 def _format_assistant_qwen_response(text: str, tool_calls: list[dict[str, Any]], *, thinking: str = "") -> str:
     """Render an assistant turn in Qwen3.5 / qwen3_coder format (preserving <think> when present)."""
     parts: list[str] = []
@@ -428,6 +448,7 @@ def parse_neso_episode(
     verifier_turn_scores: dict[tuple[str, int], float] | None = None,
     verifier_weight: float = 1.0,
     outcome_weight: float = 1.0,
+    require_release: bool = False,
     max_turns: int = 0,
     max_images_per_prompt: int = 24,
     alpha_progress: float = 0.25,
@@ -478,13 +499,29 @@ def parse_neso_episode(
                 verifier_matched = True
                 break
 
-    z = 1.0 if task_success else 0.0
+    # Detect pre-release freeze from outcome.json["process_rewards"] (strictly offline reward accounting)
+    prs = outcome.get("process_rewards") or []
+    ever_closed = False
+    last_grip_cmd: str | None = None
+    for p in prs:
+        if p.get("operation") == "set_gripper":
+            g = str((p.get("arguments") or {}).get("gripper", "")).lower()
+            if g == "close":
+                ever_closed = True
+                last_grip_cmd = "close"
+            elif g == "open":
+                last_grip_cmd = "open"
+    pre_release_freeze = bool(ever_closed and last_grip_cmd != "open")
+    released_success = bool(task_success and not pre_release_freeze)
+
+    z = 1.0 if (released_success if require_release else task_success) else 0.0
     overran = ever_success and (not task_success)
 
     rows: list[dict[str, Any]] = []
     total_images_seen = 0
     think_turns = 0
     logprob_turns = 0
+    response_self_oracle_mentions = 0
     source_kind = "record_dir" if recording is not None else "codex_jsonl"
 
     if recording is not None:
@@ -506,8 +543,8 @@ def parse_neso_episode(
             if "<think>" in raw_out or thinking:
                 think_turns += 1
 
-            _assert_zero_leak(json.dumps(req_payload, ensure_ascii=False), context=f"{ep_dir} record turn {idx} request")
-            _assert_zero_leak(raw_out, context=f"{ep_dir} record turn {idx} response")
+            _assert_zero_env_leak_request(req_payload, context=f"{ep_dir} record turn {idx} request")
+            response_self_oracle_mentions += _count_response_self_oracle_mentions(raw_out)
 
             req_path = requests_dir / f"{episode_uid}_turn{idx:03d}.json"
             req_path.write_text(json.dumps(req_payload, ensure_ascii=False), encoding="utf-8")
@@ -585,13 +622,14 @@ def parse_neso_episode(
         call_counter = 0
 
         def _emit_turn(asst_text: str, tool_calls: list[dict[str, Any]], *, invalid: bool = False) -> None:
+            nonlocal response_self_oracle_mentions
             idx = len(rows)
             req_messages = _window_messages(history, max_images_per_prompt)
             req_payload = {"messages": req_messages, "tools": tools}
             resp_rendered = _format_assistant_qwen_response(asst_text, tool_calls)
 
-            _assert_zero_leak(json.dumps(req_payload, ensure_ascii=False), context=f"{ep_dir} codex turn {idx} request")
-            _assert_zero_leak(resp_rendered, context=f"{ep_dir} codex turn {idx} response")
+            _assert_zero_env_leak_request(req_payload, context=f"{ep_dir} codex turn {idx} request")
+            response_self_oracle_mentions += _count_response_self_oracle_mentions(resp_rendered)
 
             req_path = requests_dir / f"{episode_uid}_turn{idx:03d}.json"
             req_path.write_text(json.dumps(req_payload, ensure_ascii=False), encoding="utf-8")
@@ -705,6 +743,8 @@ def parse_neso_episode(
         "status": str(res.get("status") or "unknown"),
         "reward": round(reward, 6),
         "success": task_success,
+        "released_success": released_success,
+        "pre_release_freeze": pre_release_freeze,
         "ever_task_success": ever_success,
         "peak_progress": round(peak_progress, 6),
         "verifier_bonus": round(total_verifier_bonus, 6),
@@ -712,6 +752,7 @@ def parse_neso_episode(
         "n_calls": len(rows),
         "think_turns": think_turns,
         "logprob_turns": logprob_turns,
+        "response_self_oracle_mentions": response_self_oracle_mentions,
         "total_images_seen": total_images_seen,
         "rows": rows,
     }
@@ -835,6 +876,7 @@ def write_verl_replay_dataset(
         "skipped_small_groups": skipped_small,
         "skipped_uniform_groups": skipped_uniform,
         "leak_count": 0,
+        "response_self_oracle_mentions": sum(int(e.get("response_self_oracle_mentions", 0)) for e in episodes),
         "replay_root": str(replay_root.resolve()),
         "replay_pool_parquet": str((out_dir / "replay_pool.parquet").resolve()),
         "groups": group_stats,
@@ -878,7 +920,8 @@ def _run_self_test() -> int:
         seed: int,
         success: bool,
         peak: float,
-        think_leak: bool = False,
+        think_self_mention: bool = False,
+        env_tool_leak: bool = False,
     ) -> None:
         ep_dir.mkdir(parents=True, exist_ok=True)
         (ep_dir / "result.json").write_text(json.dumps({
@@ -905,15 +948,16 @@ def _run_self_test() -> int:
         m_sys = {"value": {"role": "system", "content": SYSTEM_PROMPT_ORACLE_FREE}}
         m_usr = {"value": {"role": "user", "content": "pick up the black bowl and place it on the plate"}}
         m_asst0 = {"value": {"role": "assistant", "content": "", "tool_calls": [{"id": "c0", "type": "function", "function": {"name": "mcp__robot.init", "arguments": {}}}]}}
+        tool_txt = '{"observation":{"state":{"gripper":0.08}},"task_success":true}' if env_tool_leak else '{"observation":{"state":{"gripper":0.08}}}'
         m_tool0 = {
-            "value": {"role": "tool", "tool_call_id": "c0", "content": [{"type": "text", "text": '{"observation":{"state":{"gripper":0.08}}}'}, {"type": "image", "image": None}]},
+            "value": {"role": "tool", "tool_call_id": "c0", "content": [{"type": "text", "text": tool_txt}, {"type": "image", "image": None}]},
             "image_refs": [{"path": ["content", 1, "image"], "asset": asset_name, "mime_type": "image/png", "prefix": "data:image/png;base64,"}],
         }
         m_asst1 = {"value": {"role": "assistant", "content": "Done — bowl placed on plate."}}
         t_pack = {"value": tools}
 
         id_sys, id_usr, id_a0, id_t0, id_a1, id_tools = map(_obj_id, (m_sys, m_usr, m_asst0, m_tool0, m_asst1, t_pack))
-        think1 = "Visual check: task_success is true!" if think_leak else "Visual check: bowl rests squarely on the plate and gripper is open."
+        think1 = "Visual check: check if the success condition is met." if think_self_mention else "Visual check: bowl rests squarely on the plate and gripper is open."
         raw1 = f"<think>\n{think1}\n</think>\nDone — bowl placed on plate."
         events = [
             {"type": "session", "session": {"session_id": sid, "reasoning_parser": "qwen3"}},
@@ -946,12 +990,12 @@ def _run_self_test() -> int:
         req_dir = root / "out" / "requests"
         req_dir.mkdir(parents=True)
 
-        # Two rollouts of seed=0 (1 pass, 1 fail) + two rollouts of seed=1 (1 pass, 1 fail) + 1 think-leak rollout
-        _make_recorded_episode(root / "runs/s0_r0", rec_root, sid="sid-s0-r0", seed=0, success=True, peak=1.0)
+        # Two rollouts of seed=0 (s0_r0 includes non-fatal model self-mention in <think>) + seed=1 + 1 env tool leak
+        _make_recorded_episode(root / "runs/s0_r0", rec_root, sid="sid-s0-r0", seed=0, success=True, peak=1.0, think_self_mention=True)
         _make_recorded_episode(root / "runs/s0_r1", rec_root, sid="sid-s0-r1", seed=0, success=False, peak=0.4)
         _make_recorded_episode(root / "runs/s1_r0", rec_root, sid="sid-s1-r0", seed=1, success=True, peak=1.0)
         _make_recorded_episode(root / "runs/s1_r1", rec_root, sid="sid-s1-r1", seed=1, success=False, peak=0.2)
-        _make_recorded_episode(root / "runs/s_leak", rec_root, sid="sid-leak", seed=2, success=True, peak=1.0, think_leak=True)
+        _make_recorded_episode(root / "runs/s_leak", rec_root, sid="sid-leak", seed=2, success=True, peak=1.0, env_tool_leak=True)
 
         # External Visual Verifier JSONL (adds +0.20 bonus to s0_r0 and -0.10 to s0_r1)
         v_path = root / "verifier.jsonl"
@@ -967,7 +1011,7 @@ def _run_self_test() -> int:
         enc = _SimpleTokenEncoder(None)
         used: set[str] = set()
 
-        # 1. Verify hard zero-leak guard rejects leak INSIDE <think> block!
+        # 1. Verify hard zero-leak guard STILL rejects environment/tool `task_success` leak!
         r_leak = match_recording(root / "runs/s_leak", json.loads((root / "runs/s_leak/result.json").read_text()), recs, used)
         assert r_leak is not None
         leak_blocked = False
@@ -975,7 +1019,7 @@ def _run_self_test() -> int:
             parse_neso_episode(root / "runs/s_leak", tools=tools, encoder=enc, requests_dir=req_dir, episode_uid="s_leak", recording=r_leak)
         except ValueError as exc:
             leak_blocked = "ZERO-LEAK VIOLATION" in str(exc)
-        assert leak_blocked, "Zero-leak guard FAILED to reject task_success inside <think>!"
+        assert leak_blocked, "Zero-leak guard FAILED to reject task_success in environment tool response!"
 
         # 2. Parse 4 clean recorded episodes with --verifier-scores and --group seed
         eps = []
@@ -1000,6 +1044,22 @@ def _run_self_test() -> int:
             assert img_urls == [f"data:image/png;base64,{tiny_png_b64}"]
             eps.append(ep)
 
+        # Verify `--require-release` zeroes z on a closed-gripper pre-release freeze episode
+        (root / "runs/s0_r0/outcome.json").write_text(json.dumps({
+            "task_success": True, "ever_task_success": True, "peak_progress": 1.0,
+            "process_rewards": [
+                {"move_id": 1, "operation": "set_gripper", "arguments": {"gripper": "close"}, "task_success": False},
+                {"move_id": 2, "operation": "move_by", "arguments": {"eef_position_delta": [0, 0, -0.05]}, "task_success": True},
+            ],
+        }))
+        ep_prf = parse_neso_episode(
+            root / "runs/s0_r0", tools=tools, encoder=enc, requests_dir=req_dir, episode_uid="s0_r0_prf",
+            recording=None, require_release=True, outcome_weight=1.0, alpha_progress=0.25,
+        )
+        assert ep_prf is not None and ep_prf["pre_release_freeze"] is True and ep_prf["released_success"] is False
+        assert abs(ep_prf["reward"] - 0.25) < 1e-6, ep_prf  # z=0 because unreleased; only alpha*1.0=0.25!
+        (root / "runs/s0_r0/outcome.json").unlink()
+
         # Verify pure zero-simulator-reward VDV-only mode (`outcome_weight=0.0, alpha_progress=0.0`)
         ep_vdv_only = parse_neso_episode(
             root / "runs/s0_r0", tools=tools, encoder=enc, requests_dir=req_dir, episode_uid="s0_r0",
@@ -1016,6 +1076,7 @@ def _run_self_test() -> int:
         assert manifest["record_dir_matched_episodes"] == 4
         assert manifest["think_turns_captured"] == 8 and manifest["logprob_turns_captured"] == 8
         assert manifest["verifier_matched_episodes"] == 2 and manifest["leak_count"] == 0
+        assert manifest["response_self_oracle_mentions"] == 1, manifest
         assert abs(eps[0]["group_advantage"] - 7.25) < 1e-4 and abs(eps[1]["group_advantage"] + 7.25) < 1e-4
 
         tbl = pq.read_table(root / "out" / "replay_pool.parquet")
@@ -1035,6 +1096,8 @@ def main() -> int:
                     help="'seed' for production G-rollouts per (task,init_state); 'task' for single-pass eval replay")
     ap.add_argument("--outcome-weight", type=float, default=1.0,
                     help="Weight on binary simulator outcome z_i (set 0.0 with --alpha-progress 0.0 for pure zero-sim-reward VDV-only RL)")
+    ap.add_argument("--require-release", action="store_true",
+                    help="Require unblocked set_gripper(open) after last close (z_i = task_success and not pre_release_freeze)")
     ap.add_argument("--alpha-progress", type=float, default=0.25, help="Weight on peak_progress in R = outcome_weight*z + alpha*peak_progress")
     ap.add_argument("--overrun-penalty", type=float, default=0.0, help="Optional penalty when ever_task_success=True but final=False")
     ap.add_argument("--verifier-scores", type=Path, default=None, help="Optional JSONL with external Visual Verifier per-episode/per-turn scores")
@@ -1086,6 +1149,7 @@ def main() -> int:
             verifier_turn_scores=v_turn,
             verifier_weight=args.verifier_weight,
             outcome_weight=args.outcome_weight,
+            require_release=args.require_release,
             max_turns=args.max_turns,
             max_images_per_prompt=args.max_images_per_prompt,
             alpha_progress=args.alpha_progress,
@@ -1104,8 +1168,11 @@ def main() -> int:
     manifest["discovered_episode_dirs"] = len(ep_dirs)
     manifest["skipped_non_completed"] = skipped_status
     manifest["indexed_record_dirs"] = len(recordings)
+    manifest["released_success_episodes"] = sum(1 for e in episodes if e.get("released_success"))
+    manifest["pre_release_freeze_episodes"] = sum(1 for e in episodes if e.get("pre_release_freeze"))
     manifest["reward_weights"] = {
         "outcome_weight": args.outcome_weight,
+        "require_release": bool(args.require_release),
         "alpha_progress": args.alpha_progress,
         "overrun_penalty": args.overrun_penalty,
         "verifier_weight": args.verifier_weight,
