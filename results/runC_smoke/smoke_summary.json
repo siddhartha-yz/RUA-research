@@ -1,0 +1,55 @@
+{
+  "host": "compute-node",
+  "gpu_used": "GPU 6 (1x NVIDIA GeForce RTX 4090 48GB; GPUs 0-5 occupied by lifuwen, GPU 7 occupied)",
+  "gpu_status_after": "GPU 6 returned idle (23 MiB / 0% util)",
+  "software": {
+    "python": "3.12.14",
+    "torch": "2.13.0+cu130",
+    "transformers": "5.12.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "deepspeed": "0.20.2",
+    "fla": "0.6.1"
+  },
+  "dataset_shard0": {
+    "input_rows": 96,
+    "sanitized_kept": 56,
+    "filtered_le_32k": 53,
+    "leak_count": 0
+  },
+  "smoke1_lora_10step": {
+    "mode": "lora", "lora_r": 32, "lora_alpha": 64, "gc_offload": false,
+    "trainable_params": 64929792, "total_params": 4604195328, "trainable_pct": 1.4102,
+    "max_length": 32768, "grad_accum": 4, "lr": 1e-4, "steps": 10,
+    "losses": [0.8594, 0.8812, 0.6587, 0.7712, 0.7118, 0.5804, 0.6769, 0.6977, 0.5916, 0.5649],
+    "grad_norms": [1.243, 1.059, 0.6115, 0.818, 0.6983, 0.6782, 0.5882, 0.5116, 0.4805, 0.5239],
+    "elapsed_sec": 365.22, "step1_jit_sec": 166.34, "steady_state_sec_per_step": 24.22,
+    "sec_per_traj_1gpu": 6.05, "peak_vram_alloc_gib": 43.44, "peak_vram_smi_mib": 47611,
+    "max_temp_c": 68, "max_power_w": 418.8
+  },
+  "smoke2_lora_gcoff_5step": {
+    "mode": "lora", "lora_r": 32, "lora_alpha": 64, "gc_offload": true, "expandable_segments": true,
+    "max_length": 32768, "grad_accum": 4, "lr": 1e-4, "steps": 5,
+    "losses": [0.8594, 0.8812, 0.6592, 0.7726, 0.7106],
+    "grad_norms": [1.231, 1.051, 0.61, 0.7781, 0.6751],
+    "elapsed_sec": 114.99, "steady_state_sec_per_step": 22.91,
+    "sec_per_traj_1gpu": 5.73, "peak_vram_alloc_gib": 43.31, "peak_vram_smi_mib": 45363,
+    "max_temp_c": 69, "max_power_w": 400.7
+  },
+  "smoke3_full_zero3_5step": {
+    "mode": "full", "deepspeed": "ds_zero3_offload1gpu.json (ZeRO-3 + CPU AdamW offload)", "gc_offload": true,
+    "max_length": 32768, "grad_accum": 4, "lr": 1e-5, "steps": 5,
+    "losses": [0.8594, 0.8812, 0.6366, 0.7312, 0.727],
+    "grad_norms": [11.58, 9.85, 5.484, 6.741, 6.082],
+    "train_runtime_sec": 133.8, "total_elapsed_sec_incl_init": 238.08, "steady_state_sec_per_step": 26.75,
+    "sec_per_traj_1gpu": 6.69, "peak_vram_alloc_gib": 42.54, "peak_vram_smi_mib": 47727,
+    "max_temp_c": 67, "max_power_w": 440.3
+  },
+  "diagnosed_vram_bottleneck": "Unchunked out.logits[0].float() on N_sup=10,373 assistant tokens x 248,320 vocab x 4B = 10.30 GB fwd + 10.30 GB bwd (~25.8 GB peak); chunking lm_head+CE over 2,048-token slices (or liger-kernel fused linear CE) will drop 32K LoRA peak VRAM from ~43.3 GiB to ~20-24 GiB.",
+  "eta_projections": {
+    "stage1_sft_10080_trajs_1ep_lora": {"1gpu_hr": 16.0, "4gpu_hr": 4.5, "6gpu_hr": 3.0},
+    "stage1_sft_10080_trajs_2ep_lora": {"1gpu_hr": 32.1, "4gpu_hr": 9.0, "6gpu_hr": 6.0},
+    "stage1_sft_10080_trajs_1ep_full_zero3": {"4gpu_hr": 6.2, "6gpu_hr": 4.5},
+    "stage2_rl_decoupled_grpo_320ep_per_round": {"6gpu_hr_per_round": 1.7, "4gpu_hr_per_round": 2.5, "15_to_20_rounds_6gpu_hr": "26-34h"}
+  }
+}

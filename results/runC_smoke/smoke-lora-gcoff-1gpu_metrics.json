@@ -1,0 +1,9 @@
+{
+  "mode": "lora",
+  "max_length": 32768,
+  "steps": 5,
+  "train_loss": 0.7765867710113525,
+  "elapsed_sec": 114.99,
+  "sec_per_step": 23.0,
+  "peak_vram_gib_rank0": 43.31
+}

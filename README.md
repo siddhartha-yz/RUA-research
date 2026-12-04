@@ -99,11 +99,23 @@ Full curated excerpts are archived in [`results/paired-excerpts.txt`](results/pa
 
 ---
 
-## Next Steps Toward a CCF-A Paper
+## Phase 4: `Neso-18K` Forensic Contamination Audit & Run C Smoke Test Readiness
 
-1. **Run C (Decoupling Distribution Shift from Visual Self-Verification):** Strip `task_success` and oracle-conditioned reasoning from `molinx-ai/Neso-18K`, SFT + RL-train `Qwen3.5-4B` in the oracle-free harness, and measure how much of the −20.0 pp gap persists after eliminating distribution shift.
-2. **Visual Post-Condition Verification & Post-Release Stability ("Done-is-Done"):** Train a lightweight visual verifier / process reward model (or explicit verification step penalty) to eliminate both premature hallucinated stops and destructive over-runs, scaling evaluation to full 500 LIBERO-Spatial episodes plus RoboDojo / RoboWild.
-3. **Harness Instrumentation Improvement:** Log incremental `ever_task_success` even on timed-out episodes (where unmodified `evaluate.py` skips `worker.finalize()`).
+To prepare **Run C** (decoupling test-time distribution shift from visual self-verification), we audited a **10.0% stratified sample (`N = 1,833` across 20/191 Parquet shards; 45.23 GB total)** of [`molinx-ai/Neso-18K`](https://huggingface.co/datasets/molinx-ai/Neso-18K), built a zero-leak sanitizer ([`scripts/sanitize_neso18k.py`](scripts/sanitize_neso18k.py)), and validated live `Qwen/Qwen3.5-4B` SFT training on `compute-node` ([`docs/02_neso18k_audit_and_runC_plan.md`](docs/02_neso18k_audit_and_runC_plan.md)).
+
+### 1. `Neso-18K` Oracle Contamination Findings (`N = 1,833` Stratified)
+- **100.00% (`1,833/1,833`)** of trajectories contain `"task_success"` in tool outputs AND explicitly mention oracle signals (`task_success` / `success condition` / `already complete`) in assistant reasoning/text (`99.95%` in `reasoning_content`, `99.51%` in the final turn, `39.50%` mid-episode before first `task_success=true`).
+- **90.16% (`1,512/1,677`)** of full-task trajectories end in a **pre-release touchdown freeze** (`37.81%` blocked by `RuntimeError: Task objective is already complete` on `set_gripper(open)`; only `7.27%` execute an unblocked final `set_gripper(open)`).
+- **`--mode strict-filter` yield = `0 / 1,833` (0.00%):** Naive filtering cannot produce an oracle-free dataset. Using `--mode rewrite-clean --drop-mid-oracle` yields **`1,108 / 1,833` (`60.45%`, ~10.1k–10.6k trajectories `≤32K` tokens)** with **0** regex leaks verified across all emitted rows.
+
+### 2. Live Run C SFT Smoke Tests (`Qwen/Qwen3.5-4B`, 1× 48GB RTX 4090, `max_length=32768`)
+- **Smoke 1 (LoRA `r=32, α=64`, 10 steps):** Loss **`0.8594 → 0.5649`** (−34.3%), steady-state **`6.05 s/traj`** (`fla 0.6.1` Triton DeltaNet works out of the box).
+- **Smoke 2 (LoRA + `--gc-offload`, 5 steps):** Loss `0.8594 → 0.7106`, steady-state **`5.73 s/traj`**, peak `45.4 GiB`.
+- **Smoke 3 (Full-FT BF16 ZeRO-3 + CPU AdamW offload, 5 steps):** Loss `0.8594 → 0.7270`, steady-state **`6.69 s/traj`**.
+- **Pre-Full-Run OOM Fix Applied:** Smoke testing caught a `25.8 GB` FP32 logit spike (`10,373` supervised tokens × `248,320` vocab) that would OOM at `Neso-18K`'s `p95 = 20,560` supervised tokens. [`scripts/train_sft_runC.py`](scripts/train_sft_runC.py) now chunks `lm_head` + `cross_entropy` over `--logit-chunk-size 2048` slices with checkpointing (exact FP32 equivalence verified to `max_grad_diff = 2.98e-08`).
+- **Projected Full Run C ETAs** *(multi-GPU scaling extrapolated from 1-GPU measurements; verify 5-step multi-GPU scaling before full launch)*:
+  - **Stage-1 Oracle-Free LoRA SFT (`~10.1k–10.6k` rows `≤32K`):** `~4.5h/ep` (`~9.0h` for 2 ep) on 4 GPUs / `~3.0h/ep` (`~6.0h` for 2 ep) on 6 GPUs.
+  - **Stage-2 Oracle-Free Multi-Turn RL (`aim-uofa/RoboHarness-RL` decoupled replay FSDP2 LoRA GRPO + 6-GPU Neso rollout @ `3.61 ep/min`):** `~1.7h/round` (`320` rollouts + GRPO update) → `~25–34h` for 15–20 rounds on 6 GPUs (after 1-round smoke test of the replay-row bridge).
 
 ---
 
@@ -111,21 +123,27 @@ Full curated excerpts are archived in [`results/paired-excerpts.txt`](results/pa
 
 ```text
 .
-├── README.md                              # Executive summary, verified Run A vs Run B tables & roadmap
+├── README.md                              # Executive summary, verified Run A/B tables & Phase 4 Run C status
 ├── docs/
-│   └── 01_survey_and_forensic_audit.md    # Phase 1–2 survey, CCF-A 7th-ed taxonomy & Neso forensic audit
+│   ├── 01_survey_and_forensic_audit.md    # Phase 1–2 survey, CCF-A 7th-ed taxonomy & Neso forensic audit
+│   └── 02_neso18k_audit_and_runC_plan.md  # Phase 4 Neso-18K contamination audit, smoke tests & Run C plan
 ├── patches/
 │   └── mask_task_success.patch            # Verified 3-file schema-safe masking patch (git apply --check clean)
 ├── datasets/
 │   └── libero-spatial-100.jsonl           # Exact 100 paired LIBERO-Spatial (task, init_state) episodes
 ├── results/
-│   ├── summary.json                       # Audited summary metrics, McNemar stats & per-task table
+│   ├── summary.json                       # Audited Run A vs B metrics, McNemar stats & per-task table
 │   ├── paired-100-report.json             # Full 100-episode paired per-episode metrics JSON
 │   ├── paired-excerpts.txt                # Curated Run A vs Run B trajectory excerpts
 │   ├── runA-vram.csv                      # 6-GPU nvidia-smi telemetry during Run A (Vanilla)
-│   └── runB-vram.csv                      # 6-GPU nvidia-smi telemetry during Run B (Oracle-Masked)
+│   ├── runB-vram.csv                      # 6-GPU nvidia-smi telemetry during Run B (Oracle-Masked)
+│   └── runC_smoke/                        # Phase 4 live Qwen3.5-4B SFT smoke test metrics & VRAM CSVs
 └── scripts/
     ├── analyze_paired.py                  # Paired metric aggregation, MCP audit & McNemar test script
     ├── extract_excerpts.py                # Trajectory excerpt extractor comparing Run A vs Run B
-    └── libero-python                      # Isolated LIBERO + OSMesa Python wrapper used on compute-node
+    ├── libero-python                      # Isolated LIBERO + OSMesa Python wrapper used on compute-node
+    ├── sanitize_neso18k.py                # Zero-leak Neso-18K oracle sanitizer (strict-filter & rewrite-clean)
+    ├── train_sft_runC.py                  # Qwen3.5-4B chunked-loss SFT trainer (LoRA/ZeRO-2 & Full-FT/ZeRO-3)
+    ├── ds_zero2.json                      # DeepSpeed ZeRO-2 config for LoRA SFT
+    └── ds_zero3.json                      # DeepSpeed ZeRO-3 config for Full-Param BF16 SFT
 ```
