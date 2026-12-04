@@ -139,8 +139,23 @@ All 191 Parquet shards (`45.23 GB`) were streamed via [`scripts/stage_and_saniti
 - **Two Real Integration Bugs Caught & Patched (`patches/`):**
   1. [`patches/verl_sglang0521_compat.patch`](../patches/verl_sglang0521_compat.patch): adds `begin_weight_update`/`end_weight_update` compatibility for `sglang 0.5.21` in `veRL@8718ca30`.
   2. [`patches/roboharness_init_lora_zero_mtp.patch`](../patches/roboharness_init_lora_zero_mtp.patch): excludes `mtp.layers.0.*` alongside `visual.*` in `init_lora_zero.py` (`496` vs `510` tensors), enabling clean `lora_step1` export (`124 MB`, `496` tensors, `248/248` non-zero `lora_B`) and verified `roboharness_rl.rl.merge_lora` into standalone `8.5 GB` BF16 HF shards.
-- **Two Mandatory Pre-Full-RL Upgrades (Before Launching Multi-Round Stage-2 RL):**
-  1. Enable Neso adapter `--record-dir` during live RL rollouts and extend `scripts/build_verl_replay.py` to ingest exact `prompt_token_ids` + `response_token_ids` (including `<think>...</think>` reasoning tokens) + rollout logprobs (instead of `codex.jsonl` alone).
+- **Two Mandatory Pre-Full-RL Upgrades (Completed in Phase 6 below):**
+  1. Enable Neso adapter `--record-dir` + `patches/neso_recorder_save_tokens.patch` during live RL rollouts so `scripts/build_verl_replay.py` ingests exact `prompt_ids` + `output_ids` (including `<think>...</think>` reasoning tokens) + SGLang `output_log_probs`.
   2. Switch from smoke-test `--group task` to true `--group seed` (`G = 8` rollouts per identical `(task, init_state)`) and monitor gradient clipping (`grad_clip = 1.0`).
+
+---
+
+## 7. Phase 6 Verification: Full Stage-2 `--record-dir` (`<think>` + Logprobs) & Stage-1 Launch Readiness
+
+Verified Phase 6 manifest is archived in [`results/runC_phase6/replay_manifest.json`](../results/runC_phase6/replay_manifest.json).
+
+1. **4-Row `<|im_end|>` Cleanup on `compute-node` (`train_clean_le32k.jsonl`):** Stripped all `20` stray literal `<|im_end|>` occurrences across the `4` malformed-JSON rows (`10` in `role=tool` echoes + `10` in `assistant.tool_calls.arguments`); verified **`10,782` rows intact**, **`grep -c '<|im_end|>' == 0`**, **`oracle_leaks == 0`**. [`scripts/sanitize_neso18k.py`](../scripts/sanitize_neso18k.py) now strips `<|im_end|>` across `content`, `role=tool`, and `tool_calls.arguments` (`SELF_TEST_OK`).
+2. **Token-Faithful `--record-dir` Capture (`patches/neso_recorder_save_tokens.patch` + upgraded `scripts/build_verl_replay.py`):**
+   - Verified `slime/agent/adapters/common.py:586` already requests `"return_logprob": True` from SGLang; [`patches/neso_recorder_save_tokens.patch`](../patches/neso_recorder_save_tokens.patch) persists `prompt_ids`, `output_ids`, and `output_log_probs` into `turns.jsonl`.
+   - Upgraded [`scripts/build_verl_replay.py`](../scripts/build_verl_replay.py) with standalone `EpisodeRecorder` unpacking (`turns.jsonl` + `context_patch` + `assets/*.png`), `--group seed`, and pluggable `--verifier-scores <jsonl>` hook (for Phase 7's Visual Done-is-Done Verifier). Verified remote CPU `--self-test` (`BUILD_VERL_REPLAY_PHASE6_SELF_TEST_OK`).
+   - **Live 2-episode `Neso-masked` rollout on `compute-node` GPU 6** (`on_the_cookie_box`, `init_state=0`, `--repeat 2`) converted with `--record-dir --group seed`: **`record_dir_matched_episodes = 2` (`0` fallback)**, **`79 / 79` `<think>` turns captured**, **`79 / 79` `output_log_probs` turns captured**, exact per-seed GRPO advantages (`r000: R=0.0, A=-0.5`; `r001: R=0.1, A=+0.5`, `spread=0.1`), and independent `Qwen3.5-4B` decode confirmed **`0` oracle leaks**.
+   - *Scope note (0/8 GPUs free at handoff):* Another user occupied GPU 6 immediately after the 2-ep rollout released it to `23 MiB` (0/8 GPUs free on `compute-node`), so the 3-min 1-step `veRL` update specifically on `rl_smoke_rec/replay/` was deferred rather than interrupting occupied GPUs. Since Phase 5 already verified live `veRL` FSDP2 LoRA GRPO + export + `merge_lora` on GPU 6, run a quick 1-step check on `rl_smoke_rec/replay/` as Step 0 once a GPU frees up to confirm `ReplayAgentLoop` ingests non-null `response_logprobs` cleanly.
+3. **Production Stage-1 SFT Launcher Ready (`scripts/launch_runC_sft.sh` + upgraded `scripts/train_sft_runC.py`):** Added `--num-epochs`, `--warmup-ratio` (`0.03`), `--save-strategy`, `--save-steps`, `--save-total-limit`, and `--resume-from-checkpoint`; verified `bash -n` and `CHUNKED_LOSS_SELF_TEST_OK` (`max_grad_diff = 2.98e-08`). Ready to launch full 2-epoch Oracle-Free LoRA SFT immediately when ≥4 GPUs become idle on `compute-node`.
+
 
 

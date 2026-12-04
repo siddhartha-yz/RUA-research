@@ -64,6 +64,7 @@ config.toml
 credentials.json
 *secret*
 *token*
+!patches/*.patch
 
 # OS / IDE clutter
 .DS_Store

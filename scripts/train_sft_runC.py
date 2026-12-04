@@ -313,11 +313,18 @@ def main() -> None:
     ap.add_argument("--max-length", type=int, default=32768)
     ap.add_argument("--logit-chunk-size", type=int, default=2048,
                     help="Chunk lm_head+CE over supervised tokens (default 2048; 0 disables chunking)")
-    ap.add_argument("--epochs", type=float, default=1.0)
+    ap.add_argument("--epochs", "--num-epochs", dest="epochs", type=float, default=1.0)
     ap.add_argument("--max-steps", type=int, default=-1, help="Set e.g. 5 or 10 for smoke test")
     ap.add_argument("--lr", type=float, default=1e-4, help="Default 1e-4 for LoRA, 1e-5 for full FT")
     ap.add_argument("--grad-accum", type=int, default=4)
     ap.add_argument("--warmup-steps", type=int, default=2)
+    ap.add_argument("--warmup-ratio", type=float, default=0.0, help="If >0, overrides --warmup-steps (e.g. 0.03)")
+    ap.add_argument("--save-strategy", choices=("epoch", "steps", "no"), default=None,
+                    help="Default: 'no' when --max-steps>0 else 'epoch'")
+    ap.add_argument("--save-steps", type=int, default=200)
+    ap.add_argument("--save-total-limit", type=int, default=3)
+    ap.add_argument("--resume-from-checkpoint", type=str, default=None,
+                    help="Path to checkpoint dir, or 'latest' to auto-resume from output_dir")
     ap.add_argument("--deepspeed", type=str, default=None)
     ap.add_argument("--gc-offload", action="store_true", help="Offload checkpointed activations to pinned CPU RAM")
     ap.add_argument("--attn-impl", default="sdpa", choices=("sdpa", "flash_attention_2"))
@@ -392,6 +399,13 @@ def main() -> None:
     if args.gc_offload:
         gc_kwargs["offload"] = True
 
+    save_strategy = args.save_strategy or ("no" if args.max_steps > 0 else "epoch")
+    warmup_kwargs = (
+        {"warmup_ratio": args.warmup_ratio}
+        if args.warmup_ratio > 0
+        else {"warmup_steps": args.warmup_steps}
+    )
+
     targs = TrainingArguments(
         output_dir=str(args.output_dir),
         num_train_epochs=args.epochs,
@@ -403,9 +417,11 @@ def main() -> None:
         gradient_checkpointing=True,
         gradient_checkpointing_kwargs=gc_kwargs,
         logging_steps=1,
-        save_strategy="no" if args.max_steps > 0 else "epoch",
+        save_strategy=save_strategy,
+        save_steps=args.save_steps,
+        save_total_limit=args.save_total_limit,
         lr_scheduler_type="cosine",
-        warmup_steps=args.warmup_steps,
+        **warmup_kwargs,
         weight_decay=0.0,
         max_grad_norm=1.0,
         average_tokens_across_devices=True,
@@ -417,8 +433,11 @@ def main() -> None:
     )
 
     trainer = SelectiveLossTrainer(model=model, args=targs, train_dataset=ds, data_collator=collator)
+    resume_arg: bool | str | None = None
+    if args.resume_from_checkpoint:
+        resume_arg = True if args.resume_from_checkpoint == "latest" else args.resume_from_checkpoint
     t0 = time.monotonic()
-    train_result = trainer.train()
+    train_result = trainer.train(resume_from_checkpoint=resume_arg)
     elapsed = time.monotonic() - t0
     if rank == 0:
         peak_gb = torch.cuda.max_memory_allocated() / (1024**3) if torch.cuda.is_available() else 0.0

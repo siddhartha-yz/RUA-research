@@ -99,18 +99,20 @@ Full curated excerpts are archived in [`results/paired-excerpts.txt`](results/pa
 
 ---
 
-## Phase 4–5: Full `Neso-18K` (`N = 18,249`) Audit, Chunked-Loss Fix & Stage-2 RL Smoke Test
+## Phase 4–6: Full `Neso-18K` (`N = 18,249`) Audit, Chunked-Loss Fix, Token-Faithful RL Bridge & Launch Readiness
 
-To prepare **Run C** (decoupling test-time distribution shift from visual self-verification), we streamed and audited **all 191 Parquet shards (`45.23 GB`, `N = 18,249`)** of [`molinx-ai/Neso-18K`](https://huggingface.co/datasets/molinx-ai/Neso-18K), verified our chunked-loss OOM fix live, and validated end-to-end **Stage-2 FSDP2 LoRA GRPO + LoRA export + BF16 merge** on `compute-node` ([`docs/02_neso18k_audit_and_runC_plan.md`](docs/02_neso18k_audit_and_runC_plan.md)).
+To prepare **Run C** (decoupling test-time distribution shift from visual self-verification), we streamed and audited **all 191 Parquet shards (`45.23 GB`, `N = 18,249`)** of [`molinx-ai/Neso-18K`](https://huggingface.co/datasets/molinx-ai/Neso-18K), verified our chunked-loss OOM fix live, validated end-to-end **Stage-2 FSDP2 LoRA GRPO + LoRA export + BF16 merge**, and upgraded the RL bridge to full `--record-dir` `<think>` + `output_log_probs` + `--group seed` + `--verifier-scores` support ([`docs/02_neso18k_audit_and_runC_plan.md`](docs/02_neso18k_audit_and_runC_plan.md)).
 
 ### 1. Exact Full-Dataset `Neso-18K` Contamination Audit (`N = 18,249`, 191/191 Shards)
 - **100.00% (`18,249/18,249`)** of trajectories contain `"task_success"` in tool outputs; **99.99% (`18,248/18,249`)** mention oracle signals in assistant reasoning/text; **38.97% (`7,112/18,249`)** explicitly cite `task_success=false` mid-episode before first success.
 - **90.21% (`15,913/17,640`)** of full/placing trajectories end in a **pre-release touchdown freeze** (`38.63%` = `7,050` blocked by `RuntimeError: Task objective is already complete`).
-- **Ready-to-train Stage-1 SFT set (`--mode rewrite-clean --drop-mid-oracle --max-length 32768`):** **`10,782` oracle-free trajectories** (`59.08%` of full dataset, `288,854` images, mean `14,005` tok, p95 `28,284` tok; **`0` oracle leaks** verified via independent grep across all `503 MB`).
+- **Ready-to-train Stage-1 SFT set (`--mode rewrite-clean --drop-mid-oracle --max-length 32768`):** **`10,782` oracle-free trajectories** (`59.08%` of full dataset, `288,854` images, mean `14,005` tok, p95 `28,284` tok; **`0` oracle leaks** AND **`0` stray `<|im_end|>` tokens** verified across all `503 MB`).
 
-### 2. Live Stage-1 SFT & Stage-2 RL Smoke Tests (`Qwen/Qwen3.5-4B`, 1× 48GB RTX 4090)
-- **Stage-1 Chunked-Loss OOM Fix Verified Live ([`scripts/train_sft_runC.py`](scripts/train_sft_runC.py), `--logit-chunk-size 2048`):** Peak VRAM dropped from **`47,611 MiB → 26,489 MiB` (−21.1 GiB, >22 GiB headroom)** with **`0` OOM warnings**, identical loss (`0.7765` vs `0.7766`), and `6.71 s/traj` (`fla 0.6.1` Triton DeltaNet). Updated Stage-1 LoRA SFT ETA (`10,782` rows): **`~5.6h/ep` on 4 GPUs / `~3.8h/ep` on 6 GPUs**.
-- **Stage-2 FSDP2 LoRA GRPO Verified End-to-End ([`scripts/build_verl_replay.py`](scripts/build_verl_replay.py) + [`scripts/run_rl_stage2_smoke.sh`](scripts/run_rl_stage2_smoke.sh)):** Converted `runB-masked-100` (`10/10` task groups, `83` eps, `0` leaks) and ran a live mixed-outcome 2-step FSDP2 LoRA GRPO update via `RoboHarness-RL` + `veRL@8718ca30` + `sglang 0.5.21` (with [`patches/verl_sglang0521_compat.patch`](patches/verl_sglang0521_compat.patch) & [`patches/roboharness_init_lora_zero_mtp.patch`](patches/roboharness_init_lora_zero_mtp.patch)): finite non-zero gradients (`adv_abs_mean = 4.512 / 0.583`, `pg_loss = 0.330 / 0.019`), peak **`35,622 MiB` (>12 GiB headroom)**, clean `lora_step1` export (`496` tensors, `248/248` non-zero `lora_B`), and verified `merge_lora` into standalone `8.5 GB` BF16 HF weights. *(Before multi-round full RL: enable adapter `--record-dir` to capture `<think>` tokens + logprobs and switch to `--group seed` with `G=8` rollouts/seed.)*
+### 2. Live Stage-1 SFT & Stage-2 RL Readiness (`Qwen/Qwen3.5-4B`, 48GB RTX 4090)
+- **Stage-1 Chunked-Loss OOM Fix & Production Launcher ([`scripts/train_sft_runC.py`](scripts/train_sft_runC.py) + [`scripts/launch_runC_sft.sh`](scripts/launch_runC_sft.sh)):** Peak VRAM dropped from **`47,611 MiB → 26,489 MiB` (−21.1 GiB, >22 GiB headroom)** with **`0` OOM warnings**, identical loss (`0.7765` vs `0.7766`), and `6.71 s/traj` (`fla 0.6.1` Triton DeltaNet). Production launcher supports 2-epoch cosine LoRA (`r=32, α=64`, `lr=1e-4`, `3%` warmup, epoch checkpoints, resume, auto `merge_lora`); projected Stage-1 ETA on `10,782` rows: **`~5.6h/ep` on 4 GPUs / `~3.8h/ep` on 6 GPUs** (ready to launch once ≥4 GPUs free on `compute-node`).
+- **Stage-2 FSDP2 LoRA GRPO & Token-Faithful `--record-dir` Replay ([`scripts/build_verl_replay.py`](scripts/build_verl_replay.py) + [`scripts/run_rl_stage2_smoke.sh`](scripts/run_rl_stage2_smoke.sh)):**
+  - Live mixed-outcome 2-step FSDP2 LoRA GRPO verified on GPU 6 (`RoboHarness-RL` + `veRL@8718ca30` + `sglang 0.5.21` + [`patches/verl_sglang0521_compat.patch`](patches/verl_sglang0521_compat.patch) & [`patches/roboharness_init_lora_zero_mtp.patch`](patches/roboharness_init_lora_zero_mtp.patch)): finite non-zero gradients (`adv_abs_mean = 4.512 / 0.583`, `pg_loss = 0.330 / 0.019`), peak **`35,622 MiB` (>12 GiB headroom)**, clean `lora_step1` export (`496` tensors, `248/248` non-zero `lora_B`), and verified `merge_lora` into standalone `8.5 GB` BF16 HF weights.
+  - Upgraded [`scripts/build_verl_replay.py`](scripts/build_verl_replay.py) + [`patches/neso_recorder_save_tokens.patch`](patches/neso_recorder_save_tokens.patch) live-verified on a 2-episode `Neso-masked` `--record-dir` rollout: **`79/79` `<think>` turns + `79/79` SGLang `output_log_probs` turns captured**, exact `--group seed` normalization (`spread=0.1`, `A = ±0.5`), pluggable `--verifier-scores` hook ready for Phase 7, and **`0` oracle leaks** confirmed by independent `Qwen3.5-4B` decode. *(Note: the 3-min 1-step `veRL` check on `rl_smoke_rec/replay/` was deferred because `0/8` GPUs were free on `compute-node` after the rollout completed; run it as Step 0 once a GPU frees up to confirm non-null `response_logprobs` ingestion.)*
 
 ---
 
@@ -118,33 +120,36 @@ To prepare **Run C** (decoupling test-time distribution shift from visual self-v
 
 ```text
 .
-├── README.md                              # Executive summary, Run A/B results & Phase 4–5 Run C readiness
+├── README.md                                # Executive summary, Run A/B results & Phase 4–6 Run C readiness
 ├── docs/
-│   ├── 01_survey_and_forensic_audit.md    # Phase 1–2 survey, CCF-A 7th-ed taxonomy & Neso forensic audit
-│   └── 02_neso18k_audit_and_runC_plan.md  # Full N=18,249 audit, SFT/RL smoke verifications & Run C plan
+│   ├── 01_survey_and_forensic_audit.md      # Phase 1–2 survey, CCF-A 7th-ed taxonomy & Neso forensic audit
+│   └── 02_neso18k_audit_and_runC_plan.md    # Full N=18,249 audit, SFT/RL smoke verifications & Run C plan
 ├── patches/
-│   ├── mask_task_success.patch            # 3-file schema-safe oracle-masking patch for molinx-ai/Neso
-│   ├── verl_sglang0521_compat.patch       # veRL@8718ca30 weight-update compat patch for sglang 0.5.21
+│   ├── mask_task_success.patch              # 3-file schema-safe oracle-masking patch for molinx-ai/Neso
+│   ├── neso_recorder_save_tokens.patch      # Persist prompt_ids, output_ids & output_log_probs in EpisodeRecorder
+│   ├── verl_sglang0521_compat.patch         # veRL@8718ca30 weight-update compat patch for sglang 0.5.21
 │   └── roboharness_init_lora_zero_mtp.patch # Exclude Qwen3.5 mtp.layers.0.* in RoboHarness-RL init_lora_zero
 ├── datasets/
-│   └── libero-spatial-100.jsonl           # Exact 100 paired LIBERO-Spatial (task, init_state) episodes
+│   └── libero-spatial-100.jsonl             # Exact 100 paired LIBERO-Spatial (task, init_state) episodes
 ├── results/
-│   ├── summary.json                       # Audited Run A vs B metrics, McNemar stats & per-task table
-│   ├── paired-100-report.json             # Full 100-episode paired per-episode metrics JSON
-│   ├── paired-excerpts.txt                # Curated Run A vs Run B trajectory excerpts
-│   ├── runA-vram.csv                      # 6-GPU nvidia-smi telemetry during Run A (Vanilla)
-│   ├── runB-vram.csv                      # 6-GPU nvidia-smi telemetry during Run B (Oracle-Masked)
-│   ├── runC_smoke/                        # Stage-1 SFT smoke metrics & VRAM CSVs (incl. chunked-loss −21.1 GiB)
-│   └── runC_phase5/                       # Full N=18,249 audit JSON, replay manifest & Phase 5 summary JSON
+│   ├── summary.json                         # Audited Run A vs B metrics, McNemar stats & per-task table
+│   ├── paired-100-report.json               # Full 100-episode paired per-episode metrics JSON
+│   ├── paired-excerpts.txt                  # Curated Run A vs Run B trajectory excerpts
+│   ├── runA-vram.csv                        # 6-GPU nvidia-smi telemetry during Run A (Vanilla)
+│   ├── runB-vram.csv                        # 6-GPU nvidia-smi telemetry during Run B (Oracle-Masked)
+│   ├── runC_smoke/                          # Stage-1 SFT smoke metrics & VRAM CSVs (incl. chunked-loss −21.1 GiB)
+│   ├── runC_phase5/                         # Full N=18,249 audit JSON, replay manifest & Phase 5 summary JSON
+│   └── runC_phase6/                         # Live --record-dir (79/79 <think>+logprobs, --group seed) manifest
 └── scripts/
-    ├── analyze_paired.py                  # Paired metric aggregation, MCP audit & McNemar test script
-    ├── extract_excerpts.py                # Trajectory excerpt extractor comparing Run A vs Run B
-    ├── libero-python                      # Isolated LIBERO + OSMesa Python wrapper used on compute-node
-    ├── sanitize_neso18k.py                # Zero-leak multi-process Neso-18K sanitizer (strict-filter & rewrite-clean)
-    ├── stage_and_sanitize_neso18k.py      # Bounded-scratch 191-shard HF stream + remote 32-CPU sanitization
-    ├── train_sft_runC.py                  # Qwen3.5-4B chunked-loss SFT trainer (LoRA/ZeRO-2 & Full-FT/ZeRO-3)
-    ├── build_verl_replay.py               # Zero-leak Neso-to-RoboHarness-RL (veRL) replay Parquet/JSON bridge
-    ├── run_rl_stage2_smoke.sh             # Verified Stage-2 FSDP2 LoRA GRPO + merge launcher for 48GB 4090s
-    ├── ds_zero2.json                      # DeepSpeed ZeRO-2 config for LoRA SFT
-    └── ds_zero3.json                      # DeepSpeed ZeRO-3 config for Full-Param BF16 SFT
+    ├── analyze_paired.py                    # Paired metric aggregation, MCP audit & McNemar test script
+    ├── extract_excerpts.py                  # Trajectory excerpt extractor comparing Run A vs Run B
+    ├── libero-python                        # Isolated LIBERO + OSMesa Python wrapper used on compute-node
+    ├── sanitize_neso18k.py                  # Zero-leak multi-process Neso-18K sanitizer (strict-filter & rewrite-clean)
+    ├── stage_and_sanitize_neso18k.py        # Bounded-scratch 191-shard HF stream + remote 32-CPU sanitization
+    ├── train_sft_runC.py                    # Qwen3.5-4B chunked-loss SFT trainer (LoRA/ZeRO-2 & Full-FT/ZeRO-3)
+    ├── launch_runC_sft.sh                   # Full Stage-1 2-epoch Oracle-Free LoRA SFT + merge_lora launcher
+    ├── build_verl_replay.py                 # Zero-leak Neso-to-veRL bridge (--record-dir <think>/logprobs, --group seed, --verifier-scores)
+    ├── run_rl_stage2_smoke.sh               # Verified Stage-2 FSDP2 LoRA GRPO + merge launcher for 48GB 4090s
+    ├── ds_zero2.json                        # DeepSpeed ZeRO-2 config for LoRA SFT
+    └── ds_zero3.json                        # DeepSpeed ZeRO-3 config for Full-Param BF16 SFT
 ```

@@ -1,0 +1,13 @@
+diff --git a/neso/agent/recorder.py b/neso/agent/recorder.py
+index a40dd93..453ef3a 100644
+--- a/neso/agent/recorder.py
++++ b/neso/agent/recorder.py
+@@ -669,6 +669,8 @@ class EpisodeRecorder:
+             "tool_results": tool_results,
+             "system_prompts": list(getattr(turn, "recorded_system_prompts", ()) or ()),
+             "prompt_tokens": len(turn.prompt_ids), "output_tokens": len(turn.output_ids),
++            "prompt_ids": list(turn.prompt_ids), "output_ids": list(turn.output_ids),
++            "output_log_probs": list(getattr(turn, "output_log_probs", ()) or ()),
+             "finish_reason": turn.finish_reason,
+             "progress_after": copy.deepcopy(progress_after),
+             "thinking": None,

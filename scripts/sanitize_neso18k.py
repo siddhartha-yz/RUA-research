@@ -437,9 +437,18 @@ def analyze_and_sanitize_trajectory(
                         b["text"] = t.replace("<|im_end|>", "") if strip_literal_im_end else t
         elif role == "assistant":
             is_final = (i == last_asst_idx)
-            # Strip literal <|im_end|> from content (Neso-18K artifact)
-            if strip_literal_im_end and isinstance(m.get("content"), str):
-                m["content"] = m["content"].replace("<|im_end|>", "").rstrip()
+            # Strip literal <|im_end|> from content and tool_calls arguments (Neso-18K artifact)
+            if strip_literal_im_end:
+                if isinstance(m.get("content"), str):
+                    m["content"] = m["content"].replace("<|im_end|>", "").rstrip()
+                for tc in m.get("tool_calls") or []:
+                    fn = tc.get("function") or {}
+                    if isinstance(fn.get("arguments"), str):
+                        fn["arguments"] = fn["arguments"].replace("<|im_end|>", "")
+                    elif isinstance(fn.get("arguments"), dict):
+                        for k, v in list(fn["arguments"].items()):
+                            if isinstance(v, str) and "<|im_end|>" in v:
+                                fn["arguments"][k] = v.replace("<|im_end|>", "")
             if mode == "rewrite-clean":
                 if isinstance(m.get("reasoning_content"), str) and m["reasoning_content"]:
                     fb_rc = (

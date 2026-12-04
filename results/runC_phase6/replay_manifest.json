@@ -1,0 +1,31 @@
+{
+  "group_by": "seed",
+  "eligible_groups": 1,
+  "episodes_written": 2,
+  "turns_written": 8,
+  "record_dir_matched_episodes": 2,
+  "codex_fallback_episodes": 0,
+  "think_turns_captured": 79,
+  "logprob_turns_captured": 79,
+  "verifier_matched_episodes": 0,
+  "min_episodes_per_eligible_group": 2,
+  "skipped_small_groups": 0,
+  "skipped_uniform_groups": 0,
+  "leak_count": 0,
+  "replay_root": "~/data/neso-verify/runC/rl_smoke_rec/replay/replay_root",
+  "replay_pool_parquet": "~/data/neso-verify/runC/rl_smoke_rec/replay/replay_pool.parquet",
+  "groups": {
+    "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate__s0": {
+      "task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+      "seed": 0,
+      "n_episodes": 2,
+      "n_success": 0,
+      "mean_reward": 0.05,
+      "reward_spread": 0.1,
+      "mean_advantage": 0.0
+    }
+  },
+  "discovered_episode_dirs": 2,
+  "skipped_non_completed": 0,
+  "indexed_record_dirs": 2
+}
