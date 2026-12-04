@@ -185,7 +185,30 @@ def _parse_verdict_json(raw_text: str) -> dict[str, Any]:
         m_brace = re.search(r"\{.*\}", text, flags=re.S)
         if m_brace:
             text = m_brace.group(0)
-    obj = json.loads(text)
+    try:
+        obj = json.loads(text)
+    except json.JSONDecodeError:
+        cleaned = re.sub(r",\s*([}\]])", r"\1", text)
+        try:
+            obj = json.loads(cleaned)
+        except json.JSONDecodeError:
+            def _b(k: str, d: bool) -> bool:
+                m = re.search(rf'"{k}"\s*:\s*(true|false)', text, re.I)
+                return m.group(1).lower() == "true" if m else d
+
+            def _f(k: str, d: float) -> float:
+                m = re.search(rf'"{k}"\s*:\s*([-+]?\d*\.?\d+)', text, re.I)
+                return float(m.group(1)) if m else d
+
+            m_c = re.search(r'"critique"\s*:\s*"([^"]*)', text, re.I)
+            obj = {
+                "on_target": _b("on_target", False),
+                "gripper_released": _b("gripper_released", False),
+                "no_collateral": _b("no_collateral", True),
+                "progress_score": _f("progress_score", 0.0),
+                "done_prob": _f("done_prob", 0.0),
+                "critique": m_c.group(1) if m_c else "fallback_regex_parsed",
+            }
     if not isinstance(obj, dict):
         raise ValueError(f"Expected JSON object from VDV, got {type(obj).__name__}")
     return {
@@ -361,6 +384,8 @@ class OpenAIVDVBackend:
             "messages": messages,
             "temperature": self.temperature,
             "max_tokens": self.max_tokens,
+            "response_format": {"type": "json_object"},
+            "chat_template_kwargs": {"enable_thinking": False},
         })
         choice = (resp.get("choices") or [{}])[0]
         raw_content = str((choice.get("message") or {}).get("content") or "")
@@ -382,6 +407,7 @@ class OpenAIVDVBackend:
                 "max_tokens": 3,
                 "logprobs": True,
                 "top_logprobs": 10,
+                "chat_template_kwargs": {"enable_thinking": False},
             })
             cal_choice = (cal_resp.get("choices") or [{}])[0]
             p_yes = _extract_yes_no_logprob_prob(cal_choice)

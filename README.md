@@ -11,7 +11,8 @@ Independent reproduction, forensic audit, and controlled 100-episode paired orac
 3. **Two Distinct Oracle-Leak Mechanisms Exposed:**
    - **Oracle-Driven Retry vs. Self-Verification Collapse (Primary):** Completed-episode stop precision drops from **94.2% (`65/69`)** in Run A to **54.2% (`45/83`)** in Run B. Premature hallucinated stops jump **8.75×** (`4 → 35`, accounting for **63.6%** of all Run B failures), while Run B actually finishes *faster* with *fewer* timeouts (`14` vs `27`).
    - **Pre-Release Touchdown Lock-In vs. Destructive Over-Run (Secondary):** In **57 / 65 (87.7%)** of Vanilla Run A successes, `neso/environments/worker.py:587-588` hard-blocked a post-success action (frequently `set_gripper(open)`), freezing touchdown success before the robot released the bowl. Unblocked in Run B, `Neso-4B` takes an average of **+5.47 extra moves** after first reaching `task_success=True` (`45/45` succeeded episodes, max `29`), causing **4 / 49 (8.2%) destructive over-runs** where the robot undoes a completed placement while trying to visually inspect it.
-4. **Scientific Caveat (Zero Wishful Thinking):** Because `Neso-4B` was distilled from `Neso-18K` and RL-trained *with* `task_success` present in every tool response, Run B conflates (a) structural difficulty in visual post-condition verification with (b) test-time response distribution shift. **Run C** (stripping `task_success` from `Neso-18K` and retraining `Qwen3.5-4B` in the oracle-free harness) is the immediate next experiment to decouple these two factors.
+4. **Negative-Control Proof (`Run C Stage-1` = `9.0%`, McNemar `p = 4.41e-8` vs Run B):** Completing 2 full epochs (`600/600` steps, `train_loss = 0.3049`) of oracle-free LoRA SFT on `10,772` zero-leak `Neso-18K` trajectories proves that **lexical oracle scrubbing alone cannot cure `Neso-18K`'s structural `90.21%` pre-release freeze**: Run C Stage-1 exhibits **`64.1%` (`59/92`) pre-release freeze overall** and **`94.7%` (`18/19`) among `≥0.90`-progress failures** (combined with SFT-only covariate shift vs. `Neso-4B`'s SFT+RL).
+5. **First Live Zero-Shot VDV Baseline (`Qwen3.5-4B`, `N = 885`):** Pure-visual `Qwen3.5-4B` confirms real non-privileged progress perception (**`step_progress_spearman_rho = 0.5134`**, **`step_done_auroc = 0.6875`**, **`3/4 = 75%` monotonic over-run drop**, `0` leaks), but fails as a zero-shot terminal gate due to extreme bimodal logprob miscalibration (**`ECE = 0.375` overall / `0.418` val / `0.488` OOD**, `val AUROC = 0.5127`, `0/3` terminal over-run catch) — directly motivating **Phase 10 Hard-Negative Contrastive 4B VDV + Stage-2 Oracle-Free GRPO from `Neso-4B` (`45%`, `1.2%` PRF)**.
 
 ---
 
@@ -99,35 +100,40 @@ Full curated excerpts are archived in [`results/paired-excerpts.txt`](results/pa
 
 ---
 
-## Phase 4–8: Full `Neso-18K` Audit, Live Run C Stage-1 SFT & Calibrated Visual Done-is-Done Verifier (`VDV`)
+## Phase 4–9: Full `Neso-18K` Audit, Completed Run C Stage-1 3-Way Evaluation & Live Zero-Shot VDV
 
-To prepare, launch, and close the oracle-free verification loop for **Run C**, we streamed and audited **all 191 Parquet shards (`45.23 GB`, `N = 18,249`)** of [`molinx-ai/Neso-18K`](https://huggingface.co/datasets/molinx-ai/Neso-18K), verified chunked-loss OOM fixes and multi-GPU ZeRO-2 scaling live, validated end-to-end **Stage-2 FSDP2 LoRA GRPO** with `--record-dir` `<think>` + `output_log_probs`, launched full 2-epoch **Stage-1 Oracle-Free LoRA SFT** on 6 idle RTX 4090s ([`docs/02_neso18k_audit_and_runC_plan.md`](docs/02_neso18k_audit_and_runC_plan.md)), and built the **Calibrated Visual Done-is-Done Post-Condition Verifier (`VDV`)** benchmark & pipeline ([`docs/03_visual_done_verifier_design.md`](docs/03_visual_done_verifier_design.md)).
+To prepare, evaluate, and close the oracle-free verification loop, we audited **all 191 Parquet shards (`45.23 GB`, `N = 18,249`)** of [`molinx-ai/Neso-18K`](https://huggingface.co/datasets/molinx-ai/Neso-18K), completed full 2-epoch **Run C Stage-1 Oracle-Free LoRA SFT (`600/600` steps, `train_loss = 0.3049`, `7.57h` on 6× RTX 4090, `0` OOMs)**, executed the **3-way paired 100-episode LIBERO-Spatial benchmark** ([`docs/02_neso18k_audit_and_runC_plan.md`](docs/02_neso18k_audit_and_runC_plan.md)), and ran the first live **Zero-Shot `Qwen3.5-4B` Pure-Visual VDV** benchmark over all `885` records ([`docs/03_visual_done_verifier_design.md`](docs/03_visual_done_verifier_design.md)).
 
 ### 1. Exact Full-Dataset `Neso-18K` Contamination Audit (`N = 18,249`, 191/191 Shards)
 - **100.00% (`18,249/18,249`)** of trajectories contain `"task_success"` in tool outputs; **99.99% (`18,248/18,249`)** mention oracle signals in assistant reasoning/text; **38.97% (`7,112/18,249`)** explicitly cite `task_success=false` mid-episode before first success.
 - **90.21% (`15,913/17,640`)** of full/placing trajectories end in a **pre-release touchdown freeze** (`38.63%` = `7,050` blocked by `RuntimeError: Task objective is already complete`).
-- **Sanitized Stage-1 SFT dataset (`--mode rewrite-clean --drop-mid-oracle --max-length 32768`):** **`10,782` oracle-free trajectories** (`59.08%` of full dataset, `288,854` images, mean `14,005` tok, p95 `28,284` tok; **`0` oracle leaks** AND **`0` stray `<|im_end|>` tokens** across all `503 MB`; `10,772` kept after the `max_length - 128` safety margin).
+- **Sanitized Stage-1 SFT dataset (`--mode rewrite-clean --drop-mid-oracle --max-length 32768`):** **`10,782` oracle-free trajectories** (`10,772` kept after `max_length - 128` safety margin, `288,854` images, mean `14,005` tok, **`0` oracle leaks**, **`0` stray `<|im_end|>` tokens**).
 
-### 2. Verified Stage-2 `--record-dir` (`<think>` + `response_logprobs`) GRPO & Multi-GPU Scaling (`48GB RTX 4090`)
-- **Step-0 Token-Faithful `--record-dir` GRPO Verified (GPU 6):** [`scripts/build_verl_replay.py`](scripts/build_verl_replay.py) + [`patches/neso_recorder_save_tokens.patch`](patches/neso_recorder_save_tokens.patch) captured `79/79` `<think>` + `output_log_probs` turns (`--group seed`, `0` oracle leaks), and live 1-step `veRL@8718ca30` FSDP2 LoRA GRPO (`RoboHarness-RL` + `sglang 0.5.21` + [`patches/verl_sglang0521_compat.patch`](patches/verl_sglang0521_compat.patch) & [`patches/roboharness_init_lora_zero_mtp.patch`](patches/roboharness_init_lora_zero_mtp.patch)) confirmed non-null `response_logprobs` ingestion (`rollout_corr/rollout_ppl = 1.0357`, `kl = 1.1050`, `adv_abs_mean = 0.5`, `pg_loss = 0.005404`, `grad_norm = 3.2511`, peak `25.83 GiB` alloc / `35.6 GiB` smi, `lora_step1` `248/248` non-zero `lora_B` → `merge_lora` OK). Supports `--outcome-weight 0.0 --alpha-progress 0.0 --verifier-scores` for pure zero-simulator-reward VDV-only RL.
-- **Measured Multi-GPU ZeRO-2 LoRA Scaling (`--logit-chunk-size 2048`, `32K`, `r=32 α=64`, `0` OOMs):**
+### 2. Verified 3-Way Paired LIBERO-Spatial Benchmark (`N = 100`, Exact `(task, init_state)` Match)
+Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phase9/) (`stage1_sft_final_metrics.json`, `phase9_three_way_analysis.json`, `runC-stage1-eval-vram.csv`):
 
-| Config | GPUs | Global BS | `train_runtime` (`s/traj`) | Speedup vs 1-GPU (`6.71 s/traj`) | Scaling Eff. | Peak Alloc / `smi` | Peak Temp |
-| --- | --- | ---: | ---: | ---: | ---: | --- | ---: |
-| 1-GPU (Phase 5) | `6` | 4 | `6.71 s/traj` | `1.00×` | 100.0% | `24.65 GiB` / `26.5 GiB` | 66°C |
-| **4-GPU intra-NUMA** | `0,1,2,3` | 8 | `1.715 s/traj` (`0.583 samp/s`) | **`3.91×`** | **97.8%** | `19.07 GiB` / `22.7 GiB` | 55°C |
-| **6-GPU cross-NUMA** | `0,1,2,3,4,6` | 12 | `1.244 s/traj` (`0.804 samp/s`) | **`5.39×`** (`1.38×` vs 4-GPU) | **89.9%** | `19.03 GiB` / `24.3 GiB` | 63°C |
+| Metric | **Run A (Vanilla `Neso-4B` w/ Oracle)** | **Run B (Zero-Shot Masked `Neso-4B`)** | **Run C Stage-1 (Oracle-Free SFT `Qwen3.5-4B`)** |
+| --- | ---: | ---: | ---: |
+| **Overall SR** | **65 / 100 (65.0%)** | **45 / 100 (45.0%)** | **9 / 100 (9.0%)** |
+| **Completed / Errors** | 69 / 31 (`27` TO, `4` err) | 83 / 17 (`14` TO, `3` err) | **92 / 8** (`8` TO, `0` crash) |
+| **Completed-Episode Stop Precision** | 94.20% (`65/69`) | 54.22% (`45/83`) | **9.78% (`9/92`)** |
+| **Premature Stops (completed)** | 4 | 35 (`8.75×`) | **83 (`20.75×`)** |
+| **Destructive Over-Runs (all / comp)** | 0 / 0 | 4 / 3 | **0 / 0** |
+| **Avg Extra Moves After 1st Succ** (`ever=T` / `succ`) | 0.00 / 0.00 | 5.90 (`n=49`) / 5.47 (`n=45`) | 0.44 (`n=9`) / 0.44 (`n=9`) |
+| **Avg Peak Progress (completed)** | 0.958 | 0.819 | 0.570 (`28/92 ≥ 0.90`, `22 ≥ 0.95`) |
+| **Pre-Release Freeze (completed)** | 7.2% (`5/69`) | 1.2% (`1/83`) | **64.1% (`59/92`; `66.3%` of grasped)** |
+| **Failed `prog ≥ 0.90` w/ Pre-Release Freeze** | 0/1 (`0.0%`) | 1/19 (`5.3%`) | **18/19 (`94.7%`)** (`22/25 = 88.0%` at `≥0.85`) |
+| **MCP Schema Errors / `saw_ts_in_resp`** | 0 / 3,140 | 0 / 0 | **0 / 0** |
 
-### 3. Live Detached Full Run C Stage-1 Oracle-Free LoRA SFT (ACTIVE on `compute-node`)
-- **Running cleanly detached (`PID = 2707883`, `GPUs 0,1,2,3,4,6`; occupied `GPUs 5 & 7` untouched)** via [`scripts/launch_runC_sft.sh`](scripts/launch_runC_sft.sh) + [`scripts/train_sft_runC.py`](scripts/train_sft_runC.py): `Qwen/Qwen3.5-4B` (`r=32, α=64`, `64.93M` trainable params = `1.41%`), `10,772` oracle-free rows, `global_bs = 36`, `2` epochs = **`600` steps**, `lr = 1e-4`, cosine + `3%` warmup (`18` steps), `--logit-chunk-size 2048`, `--save-strategy epoch`, auto `merge_lora → merged_bf16`.
-- **Verified Live Health (`Step 47 / 600`, `epoch 0.157`):** Loss descended smoothly **`0.7972 → 0.357–0.414`** (~50% drop), `grad_norm` `0.977 → 0.177–0.205`, warmup complete (`lr = 9.94e-5`), **`0` OOMs/errors**, peak VRAM **`23.95–26.49 GiB`** (>22 GiB headroom per GPU), temps **`65–70°C`**, avg pace **`44.94 s/step`** → **`~6.9h` remaining (`~23:15 CST` tonight)** ([`results/runC_phase7/phase7_launch_summary.json`](results/runC_phase7/phase7_launch_summary.json)).
+- **Exact Two-Sided McNemar Tests (`N = 100`):** **C vs. B** (`5` vs `41`, **`p = 4.41e-8`**, `−36.0 pp`); **C vs. A** (`3` vs `59`, **`p = 1.72e-14`**, `−56.0 pp`); **B vs. A** (`11` vs `31`, **`p = 0.00289`**, `−20.0 pp`).
+- **Dual-Driver Scientific Conclusion:** Run C Stage-1's `45% → 9%` drop is a sharp negative-control finding driven by **(1) Structural (not lexical) oracle contamination** — pruning `5,832` blocked `set_gripper(open)` turns from `Neso-18K` (where `90.21%` of demos already froze pre-release) taught SFT to stop with a **closed gripper** (`64.1%` PRF overall; `94.7%` among `≥0.90`-progress failures), whereas `Neso-4B` (Run B, `1.2%` PRF) retained release attempts — plus **(2) SFT-only covariate shift** (`avg peak progress 0.570` vs `Neso-4B`'s SFT+RL `0.819`).
 
-### 4. Phase 8 — Calibrated Visual Done-is-Done Verifier (`VDV`) & Offline Run B Benchmark
-- **Method Blueprint ([`docs/03_visual_done_verifier_design.md`](docs/03_visual_done_verifier_design.md)):** Multi-view temporal contrast (`I_0`, `I_t`, `W_t` + non-privileged proprioception/actions) predicting `(on_target, gripper_released, no_collateral, progress_score, done_prob, critique)` with temperature-scaled `yes/no` logprob calibration, test-time post-completion gating (`gate-check`), oracle-free anti-over-run RL reward (`R_vdv = done_prob_final + alpha_p * peak_progress_vis - beta_overrun * max(0, peak_done_prob - done_prob_final)`), and Hard-Negative Contrastive 4B VDV fine-tuning plan.
-- **Verified Offline Run B VDV Benchmark ([`scripts/build_vdv_eval_bench.py`](scripts/build_vdv_eval_bench.py), [`results/runC_phase8/vdv_bench_summary.json`](results/runC_phase8/vdv_bench_summary.json)):** Built purely on CPU (`exact: 86/86` `codex` ↔ `process_rewards` alignment):
-  - **Terminal Split (`83` completed eps):** **`45` `true_success` + `35` `premature_stop` + `3` `destructive_overrun` = `83`**; strict disjoint `split_in_task` (`48` train / `35` val) and leave-2-tasks-out `split_ood_task` (`67` ID / `16` OOD holdout on `next_to_the_cookie_box`, `next_to_the_plate`).
-  - **Step & Over-Run Transition Split (`802` step rows):** `138` pos / `664` neg, capturing **all `4` destructive over-run transition sequences** (`3` completed + `1` `max_output_tokens` error); **`1,770 / 1,770`** decoded PNGs passed `PIL.Image.verify()` (`0` corrupt) and **`0` privileged leaks** across all `885` prompt records.
-- **Verified End-to-End RL Integration ([`scripts/visual_verifier.py`](scripts/visual_verifier.py) → [`scripts/build_verl_replay.py`](scripts/build_verl_replay.py)):** CPU-only mock `eval` + `export-rl-scores` → `build_verl_replay.py --verifier-scores` matched **`83 / 83` (100%)** Run B episodes (`10/10` groups, `332` turns, **`leak_count = 0`**; [`results/runC_phase8/mock_replay_manifest.json`](results/runC_phase8/mock_replay_manifest.json)). Ready to score zero-shot `Qwen3.5-4B/9B` & `Neso-27B` VDV baselines via `--backend openai --use-logprob-calibration` as soon as a GPU frees up.
+### 3. Live Zero-Shot Pure-Visual VDV Evaluation (`Qwen/Qwen3.5-4B`, `N = 885`, `0` Leaks) & Phase 10 Roadmap
+- **Offline Run B VDV Benchmark ([`scripts/build_vdv_eval_bench.py`](scripts/build_vdv_eval_bench.py), [`results/runC_phase8/vdv_bench_summary.json`](results/runC_phase8/vdv_bench_summary.json)):** `83` completed terminal eps (`45` `true_success` + `35` `premature_stop` + `3` `destructive_overrun`), `802` steps covering all `4` over-runs, `1,770/1,770` verified PNGs, disjoint `split_in_task` (`48`/`35`) & leave-2-tasks-out `split_ood_task` (`67`/`16`), `0` privileged leaks, and `83/83` replay integration with `scripts/build_verl_replay.py --outcome-weight 0.0 --verifier-scores`.
+- **Live Zero-Shot `Qwen/Qwen3.5-4B` VDV Metrics ([`results/runC_phase9/qwen35_4b_zeroshot_metrics.json`](results/runC_phase9/qwen35_4b_zeroshot_metrics.json), `0/885` fallbacks, `0` leaks):**
+  - **Step Benchmark (`n = 802`):** **`step_progress_spearman_rho = 0.5134`**, **`step_done_auroc = 0.6875`**, **`3/4 (75%)` monotonic over-run drop** (`1/4` strict crossing) — confirms real non-privileged visual progress perception.
+  - **Terminal Benchmark (`n = 83`):** **`AUROC = 0.6140`** (`val = 0.5127`, `OOD = 0.5208`), `F1 = 0.6800`, `BalAcc = 0.6015`, **`ECE = 0.3752`** (`val = 0.4183`, `OOD = 0.4883` due to bimodal `~0.002/0.985` zero-shot logprobs), Premature-Stop Catch `17/35 (48.6%)`, True-Success False-Reject `11/45 (24.4%)`, Completed Over-Run Catch `0/3 (0.0%)`.
+- **Phase 10 Plan:** (1) Fine-tune a **Hard-Negative Contrastive 4B VDV** (`Qwen3.5-4B` LoRA + validation temperature scaling) on harvested Run B + Run C Stage-1 trajectories (`175` completed eps incl. `59` PRF negatives + `118` premature stops + `4` over-runs, strictly preserving disjoint splits); (2) apply **Calibrated VDV Test-Time Gate + Stage-2 Oracle-Free FSDP2 LoRA GRPO** starting from `Neso-4B` (`45%`, `1.2%` PRF) to lift oracle-masked SR back toward/beyond `65%` with zero `task_success` leakage.
 
 ---
 
@@ -135,11 +141,11 @@ To prepare, launch, and close the oracle-free verification loop for **Run C**, w
 
 ```text
 .
-├── README.md                                # Executive summary, Run A/B results & Phase 4–8 Run C + VDV progress
+├── README.md                                # Executive summary, 3-way Run A/B/C results & Phase 4–9 VDV progress
 ├── docs/
 │   ├── 01_survey_and_forensic_audit.md      # Phase 1–2 survey, CCF-A 7th-ed taxonomy & Neso forensic audit
-│   ├── 02_neso18k_audit_and_runC_plan.md    # Full N=18,249 audit, SFT/RL verifications, scaling & Run C launch
-│   └── 03_visual_done_verifier_design.md    # Phase 8 CCF-A blueprint: Visual Done-is-Done Verifier (VDV) & ablations
+│   ├── 02_neso18k_audit_and_runC_plan.md    # Full N=18,249 audit, Stage-1 SFT completion & 3-way Run A/B/C analysis
+│   └── 03_visual_done_verifier_design.md    # Phase 8–9 CCF-A blueprint: VDV, zero-shot 4B baseline & Phase 10 plan
 ├── patches/
 │   ├── mask_task_success.patch              # 3-file schema-safe oracle-masking patch for molinx-ai/Neso
 │   ├── neso_recorder_save_tokens.patch      # Persist prompt_ids, output_ids & output_log_probs in EpisodeRecorder
@@ -157,7 +163,8 @@ To prepare, launch, and close the oracle-free verification loop for **Run C**, w
 │   ├── runC_phase5/                         # Full N=18,249 audit JSON, replay manifest & Phase 5 summary JSON
 │   ├── runC_phase6/                         # Live --record-dir (79/79 <think>+logprobs, --group seed) manifest
 │   ├── runC_phase7/                         # Step-0 response_logprobs GRPO, 4/6-GPU scaling CSVs & Stage-1 launch JSON
-│   └── runC_phase8/                         # Run B VDV benchmark summary, mock eval metrics & 83/83 replay manifest
+│   ├── runC_phase8/                         # Run B VDV benchmark summary, mock eval metrics & 83/83 replay manifest
+│   └── runC_phase9/                         # Stage-1 final metrics, 3-way Run A/B/C analysis, eval VRAM & zero-shot 4B VDV metrics
 └── scripts/
     ├── analyze_paired.py                    # Paired metric aggregation, MCP audit & McNemar test script
     ├── extract_excerpts.py                  # Trajectory excerpt extractor comparing Run A vs Run B
@@ -168,7 +175,7 @@ To prepare, launch, and close the oracle-free verification loop for **Run C**, w
     ├── launch_runC_sft.sh                   # Full Stage-1 2-epoch Oracle-Free LoRA SFT + merge_lora launcher
     ├── build_verl_replay.py                 # Zero-leak Neso-to-veRL bridge (--record-dir, --group seed, --outcome-weight, --verifier-scores)
     ├── build_vdv_eval_bench.py              # Pure-CPU Run B Visual Done-is-Done benchmark & over-run split builder
-    ├── visual_verifier.py                   # Unified VDV CLI (eval, export-rl-scores, gate-check; mock & SGLang OpenAI backends)
+    ├── visual_verifier.py                   # Unified VDV CLI (eval, export-rl-scores, gate-check; Qwen3.5 JSON/nothink + logprob cal)
     ├── run_rl_stage2_smoke.sh               # Verified Stage-2 FSDP2 LoRA GRPO + merge launcher for 48GB 4090s
     ├── ds_zero2.json                        # DeepSpeed ZeRO-2 config for LoRA SFT
     └── ds_zero3.json                        # DeepSpeed ZeRO-3 config for Full-Param BF16 SFT

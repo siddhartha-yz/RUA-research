@@ -97,11 +97,19 @@ Built purely on CPU from `runB-masked-100` (`shard-{0..5}`):
 - **Temporal Step & Over-Run Split (`vdv_step_bench.jsonl`, all `86` episodes with `outcome.json`):** Strided + milestone steps (`init`, `first_action`, `early`, `mid`, `pre_success`, `first_success`, `last_success`, `post_disturbance_fail`, `final`), covering **all `4` Run B destructive over-run episodes** (`3` completed + `1` error).
   - Metrics: **Step-Level Done AUROC**, **Step Progress Spearman $\rho$** (`progress_score` vs. ground-truth `task_progress`), and **Over-Run Detection Rate** (monotonic drop $p_{\text{done}}(t_{\text{last\_succ}}) > p_{\text{done}}(t_{\text{post\_fail}})$ and strict $\tau_{\text{stop}}$ crossing).
 
-### Zero-Shot VLM Verifier Baseline Plan (Run Once 1 GPU Frees Up)
-Using `scripts/visual_verifier.py eval --backend openai --use-logprob-calibration`:
-1. **`Qwen/Qwen3.5-4B` (zero-shot):** Baseline 4B VLM verifier (same backbone size as policy).
-2. **`Qwen/Qwen3.5-9B` (zero-shot):** Mid-size VLM verifier to measure scaling of visual post-condition accuracy.
-3. **`Neso-27B` / `Qwen3.5-27B` (zero-shot teacher):** Strongest zero-shot teacher upper bound for distilling/calibrating the 4B Hard-Negative VDV.
+### 4.1 Verified Live Zero-Shot `Qwen/Qwen3.5-4B` VDV Baseline (`N = 885`, GPU 5, `0` Leaks)
+
+Evaluated via `scripts/visual_verifier.py eval --backend openai --use-logprob-calibration` (with `chat_template_kwargs: {"enable_thinking": False}` and `response_format: {"type": "json_object"}`; `0/885` regex fallbacks, `privileged_leak_count = 0`; full metrics in [`results/runC_phase9/qwen35_4b_zeroshot_metrics.json`](../results/runC_phase9/qwen35_4b_zeroshot_metrics.json)):
+
+| Evaluation Split | `N` | AUROC | AUPRC | F1 (`τ=0.60`) | BalAcc | ECE | Premature-Stop Catch | True-Succ False-Reject | Over-Run Detection |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Terminal — Overall** | 83 | **0.6140** | 0.6307 | 0.6800 | 0.6015 | **0.3752** | 17/35 (48.6%) | 11/45 (24.4%) | 0/3 (0.0% comp) |
+| Terminal — In-Task `train` (`0..5`) | 48 | 0.6757 | 0.6656 | 0.6818 | 0.6494 | 0.3437 | 13/23 (56.5%) | 4/22 (18.2%) | 0/3 (0.0%) |
+| Terminal — In-Task `val` (`6..9`) | 35 | **0.5127** | 0.6680 | 0.6774 | 0.5145 | **0.4183** | 4/12 (33.3%) | 7/23 (30.4%) | — |
+| Terminal — OOD Holdout (2 tasks) | 16 | **0.5208** | 0.2528 | 0.4444 | 0.6667 | **0.4883** | 4/10 (40.0%) | 0/4 (0.0%) | 0/2 (0.0%) |
+| **Step Benchmark (All Steps)** | **802** | **0.6875** | 0.3610 | — | — | — | **Spearman `ρ = 0.5134`** | — | **3/4 (75%) mono / 1/4 (25%) cross** |
+
+**Key Diagnostic Verdict:** Zero-shot `Qwen3.5-4B` confirms genuine non-privileged visual progress perception (**`step_progress_spearman_rho = 0.5134`**, **`step_done_auroc = 0.6875`**, **`3/4 = 75%` monotonic over-run drop**), **but fails as a zero-shot terminal gate** because raw `yes/no` logprobs are severely bimodal (`~0.002 / 0.985`, **`ECE = 0.375–0.488`**), yielding weak terminal discrimination (`val AUROC = 0.5127`, `OOD AUROC = 0.5208`, `24.4%` false-reject rate, `0/3` completed over-run catch). This directly justifies **Phase 10 Hard-Negative Contrastive 4B VDV fine-tuning** (`Qwen3.5-4B` LoRA on harvested Run B + Run C Stage-1 `175` completed eps incl. `59` PRF negatives + `118` premature stops + `4` over-runs, strictly preserving disjoint `init_states 0..5`/`6..9` and leave-2-tasks-out OOD holdouts) + validation temperature scaling.
 
 ---
 
@@ -109,15 +117,15 @@ Using `scripts/visual_verifier.py eval --backend openai --use-logprob-calibratio
 
 ### 5.1 Main Policy & Verifier Ablation Matrix (Oracle-Masked Harness)
 
-| ID | Policy Training | Test-Time Gate | Stage-2 RL Reward | Primary Scientific Question Answered |
+| ID | Policy Training | Test-Time Gate | Stage-2 RL Reward | Verified / Target Scientific Finding |
 | --- | --- | --- | --- | --- |
-| **Run A** | Official `Neso-4B` (Vanilla Oracle-Exposed) | None (Oracle `task_success` + freeze) | Official Neso RL (oracle-exposed) | Upper-bound reference under leaked simulator oracle (**`65.0%`** verified on 100 eps). |
-| **Run B** | Official `Neso-4B` (Oracle-Masked) | None | Official Neso RL (oracle-exposed) | Severity of oracle removal without retraining (**`45.0%`**, `−20.0 pp`, `p = 0.00289` verified). |
-| **Run C-SFT** | **Stage-1 Oracle-Free LoRA SFT** (`10,772` clean rows, *active on 6× 4090*) | None | None | Decouples *test-time distribution shift* from *visual verification / release* gap. |
-| **Run C-SFT + VDV Gate** | Stage-1 Oracle-Free LoRA SFT | **`VDV` Gate** (`tau_stop`, `R_max=2`, `require_release`) | None | Measures pure test-time recovery gain on premature stops & unreleased grasps. |
-| **Run C-RL (Binary)** | Stage-1 SFT + Stage-2 FSDP2 LoRA GRPO (`G=8`, `--group seed`) | None | Sparse binary outcome only | Baseline oracle-free multi-turn RL without VDV shaping / over-run penalty. |
-| **Run C-RL + VDV Reward** | Stage-1 SFT + Stage-2 FSDP2 LoRA GRPO (`G=8`, `--group seed`) | None | **`R_vdv`** (`done_prob + alpha_p*prog - beta_ov*drop`) | Isolates gain from oracle-free visual PRM + anti-over-run shaping (zero simulator reward). |
-| **Full (Run C-RL + VDV Gate)** | Stage-1 SFT + Stage-2 GRPO (`R_vdv` or hybrid) | **`VDV` Gate** (4B Hard-Negative Contrastive VDV) | `R_vdv` | Full closed-loop oracle-free RUA: high SR, high stop precision, clean physical release, near-zero over-runs. |
+| **Run A** | Official `Neso-4B` (Vanilla Oracle-Exposed) | None (Oracle `task_success` + freeze) | Official Neso RL (oracle-exposed) | **Verified `65.0%`** (`65/100`), `94.2%` stop precision, `57/65` pre-release freeze. |
+| **Run B** | Official `Neso-4B` (Oracle-Masked) | None | Official Neso RL (oracle-exposed) | **Verified `45.0%`** (`−20.0 pp`, `p = 0.00289`), `35` premature stops (`8.75×`), `4` over-runs, `1.2%` PRF. |
+| **Run C-SFT** | **Stage-1 Oracle-Free LoRA SFT** (`10,772` clean rows, `600` steps) | None | None | **Verified `9.0%`** (`p = 4.41e-8` vs B): proves lexical scrubbing alone cannot cure `Neso-18K`'s structural `90.21%` PRF (`64.1%` PRF overall; `94.7%` of `≥0.90` failures) + SFT-only covariate shift. |
+| **Run B + VDV Gate** | Official `Neso-4B` (`45%`, `1.2%` PRF) | **Hard-Negative 4B `VDV` Gate** (`tau_stop`, `R_max=2`, `require_release`) | None | Isolates pure test-time recovery on premature stops & unreleased grasps without retraining policy. |
+| **Run D-RL (Binary)** | Stage-2 Oracle-Free FSDP2 LoRA GRPO from `Neso-4B` (`G=8`, `--group seed`) | None | Sparse binary outcome (release-enforced) | Baseline oracle-free multi-turn RL from `45%` starting point without VDV shaping / over-run penalty. |
+| **Run D-RL + VDV Reward** | Stage-2 Oracle-Free FSDP2 LoRA GRPO (`--outcome-weight 0.0 --alpha-progress 0.0 --verifier-scores`) | None | **`R_vdv`** (`done_prob + alpha_p*prog - beta_ov*drop`) | Isolates pure zero-simulator-reward gain from VDV visual PRM + anti-over-run shaping. |
+| **Full (Run D-RL + VDV Gate)** | Stage-2 Oracle-Free GRPO (`R_vdv` or hybrid) | **Hard-Negative 4B `VDV` Gate** | `R_vdv` | Closed-loop oracle-free RUA targeting **`≥65%`** SR, high stop precision, clean release, near-zero over-runs. |
 
 *Additional verifier ablations on `vdv_terminal_bench` + `vdv_step_bench`:* (i) single-view $I_t$ vs. dual-view $(I_t, W_t)$ vs. temporal contrast $(I_0, I_t, W_t)$; (ii) with vs. without proprioceptive gripper width $r_g$; (iii) structured JSON `done_prob` vs. `yes/no` logprob calibration (ECE & AUROC); (iv) zero-shot 4B/9B/27B vs. Hard-Negative Contrastive 4B VDV on both `val` and leave-2-tasks-out `ood_test`.
 

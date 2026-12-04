@@ -188,5 +188,42 @@ Verified Phase 7 launch telemetry is archived in [`results/runC_phase7/phase7_la
   - **Hardware Health (91 CSV samples across all 6 GPUs):** **`0` OOMs/errors**, peak VRAM **`21.02–24.25 GiB`** (>24 GiB headroom per GPU), peak temps **`65–69°C`**, peak power `418–442 W`.
   - **Verified Pace & ETA:** Overall avg **`43.92 s/step`** (`1.22 s/traj`; steps 1–12 mean `45.15 s/step`, steady steps 9–12 mean `41.65 s/step`) → **`~6.94–7.53h` total** → **Epoch 1 checkpoint `~19:20–19:35 CST`**, **Epoch 2 + `final/` + auto `merge_lora` `~22:45–23:20 CST`**.
 
+---
+
+## 9. Phase 9 Verification: Run C Stage-1 Completion & 3-Way Paired LIBERO-Spatial Evaluation (`N = 100`)
+
+Full verified Phase 9 artifacts are archived in [`results/runC_phase9/`](../results/runC_phase9/) (`stage1_sft_final_metrics.json`, `phase9_three_way_analysis.json`, `runC-stage1-eval-vram.csv`, `qwen35_4b_zeroshot_metrics.json`).
+
+### 9.1 Run C Stage-1 Final Training Completion (`600 / 600` Steps + `merge_lora`)
+- Completed cleanly on 6× RTX 4090 (`GPUs 0,1,2,3,4,6`) in **`27,262.06 s` (`7.57 h`, `45.44 s/step`)** with **`0` OOMs/errors**, final **`train_loss = 0.3049`**, `peak_vram_gib_rank0 = 22.67 GiB`, and automatic `merge_lora` to standalone `8.5 GB` BF16 weights (`merged_bf16`).
+
+### 9.2 3-Way Paired LIBERO-Spatial Benchmark (`N = 100` Exact `(task, init_state)` Match)
+Evaluated `Run C Stage-1 (merged_bf16)` under 100% identical oracle-masked harness (`src/Neso-masked`), decoding (`temperature=1.0`, `reasoning_effort=medium`), timeout (`600s`), and `shards-100` protocol (`1,687 s` = `28.1 min` across 6 GPUs, peak `41.7 GiB`, `<=65°C`, **`0` MCP schema errors**, **`saw_ts_in_resp = 0`**, `100/100` `--record-dir` sessions archived):
+
+| Metric | Run A (Vanilla `Neso-4B` w/ Oracle) | Run B (Zero-Shot Masked `Neso-4B`) | Run C Stage-1 (Oracle-Free SFT `Qwen3.5-4B`) |
+| --- | ---: | ---: | ---: |
+| **Overall SR** | **65 / 100 (65.0%)** | **45 / 100 (45.0%)** | **9 / 100 (9.0%)** |
+| **Completed / Errors** | 69 / 31 (27 TO, 4 err) | 83 / 17 (14 TO, 3 err) | **92 / 8** (8 TO, 0 crash) |
+| **Completed-Episode Stop Precision** | 94.20% (65/69) | 54.22% (45/83) | **9.78% (9/92)** |
+| **Premature Stops (completed)** | 4 | 35 (8.75×) | **83 (20.75×)** |
+| **Destructive Over-Runs (all / comp)** | 0 / 0 | 4 / 3 | **0 / 0** |
+| **Avg Extra Moves After 1st Succ (`ever=True` / `succ`)** | 0.00 / 0.00 | 5.90 (`n=49`) / 5.47 (`n=45`) | 0.44 (`n=9`) / 0.44 (`n=9`) |
+| **Avg Peak Progress (completed)** | 0.958 | 0.819 | 0.570 (`28/92 ≥ 0.90`, `22 ≥ 0.95`) |
+| **Pre-Release Freeze (completed)** | 7.2% (5/69) | 1.2% (1/83) | **64.1% (59/92; 59/89 = 66.3% of grasped)** |
+| **Failed `peak_progress ≥ 0.90` w/ Pre-Release Freeze** | 0/1 (0.0%) | 1/19 (5.3%) | **18/19 (94.7%)** (`22/25 = 88.0%` at `≥ 0.85`) |
+| **MCP Schema Errors / `saw_ts_in_resp`** | 0 / 3,140 | 0 / 0 | **0 / 0** |
+
+- **Exact Two-Sided McNemar Tests (`N = 100`):**
+  - **C vs. B:** `both_pass=4`, `both_fail=50`, `C_only=5`, `B_only=41` → **`p = 4.41e-8`** (`−36.0 pp`)
+  - **C vs. A:** `both_pass=6`, `both_fail=32`, `C_only=3`, `A_only=59` → **`p = 1.72e-14`** (`−56.0 pp`)
+  - **B vs. A:** `both_pass=34`, `both_fail=24`, `B_only=11`, `A_only=31` → **`p = 0.00289`** (`−20.0 pp`)
+
+### 9.3 Dual-Driver Scientific Analysis (Publishable Negative Result)
+Run C Stage-1's `45% → 9%` drop is a sharp, publishable diagnostic result driven by **two distinct factors**:
+1. **Structural (Not Lexical) Oracle Contamination (`Neso-18K` Pre-Release Freeze):** Even with **0** leaked `task_success` tokens, `90.21%` of full/placing `Neso-18K` trajectories ended without an unblocked `set_gripper(open)`. Pruning the `5,832` blocked `set_gripper(open)` turns during sanitization stripped the release action itself — teaching Stage-1 SFT to lower the bowl onto the plate and stop with a **closed gripper** (`64.1%` PRF overall; **`18/19 = 94.7%`** of `≥0.90`-progress failures, e.g. `between_plate_and_ramekin` `init_state=2`: `peak_progress = 0.9934`, never opens gripper, says `"Task complete."` → FAIL). Official `Neso-4B` (Run B) had only `1.2%` PRF because it still retained the habit of attempting `set_gripper(open)` after touchdown.
+2. **SFT-Only Covariate Shift vs. SFT+RL:** Run C Stage-1 is **LoRA SFT-only** (`10,772` rows, `avg peak progress = 0.570`), whereas official `Neso-4B` underwent Full-FT SFT (`18,249` rows) plus 30 steps of Stage-5 on-policy RL (`avg peak progress = 0.819`).
+
+**Direct Implication for Phase 10:** Lexical oracle scrubbing alone cannot cure `Neso-18K`'s structural pre-release freeze. Use Run C Stage-1 (`9.0%`) as the clean negative-control ablation, fine-tune a **Hard-Negative Contrastive 4B VDV** on harvested Run B + Run C Stage-1 trajectories (`175` completed eps incl. `59` PRF negatives + `118` premature stops + `4` over-runs), and apply **Calibrated VDV Test-Time Gate + Stage-2 Oracle-Free FSDP2 LoRA GRPO** starting from `Neso-4B` (`45%` SR, `1.2%` PRF) to lift oracle-masked SR back toward/beyond `65%` with zero `task_success` leakage.
+
 
 
