@@ -1,0 +1,64 @@
+diff --git a/verl/workers/rollout/sglang_rollout/http_server_engine.py b/verl/workers/rollout/sglang_rollout/http_server_engine.py
+index 3508c73..e081a52 100644
+--- a/verl/workers/rollout/sglang_rollout/http_server_engine.py
++++ b/verl/workers/rollout/sglang_rollout/http_server_engine.py
+@@ -574,6 +574,13 @@ class HttpServerAdapter(EngineBase):
+         return self._make_request("abort_request", {"rid": rid, "abort_all": abort_all})
+ 
+ 
++    def begin_weight_update(self, selector: str = "all"):
++        return self._make_request("begin_weight_update", {"selector": selector})
++
++    def end_weight_update(self):
++        return self._make_request("end_weight_update", {})
++
++
+ class AsyncHttpServerAdapter(HttpServerAdapter):
+     """Asynchronous HTTP-based adapter for SGLang engines.
+ 
+@@ -988,3 +995,10 @@ class AsyncHttpServerAdapter(HttpServerAdapter):
+             Dict[str, Any]: Server response indicating abort status
+         """
+         return await self._make_async_request("abort_request", {"rid": rid, "abort_all": abort_all})
++
++
++    async def begin_weight_update(self, selector: str = "all"):
++        return await self._make_async_request("begin_weight_update", {"selector": selector})
++
++    async def end_weight_update(self):
++        return await self._make_async_request("end_weight_update", {})
+diff --git a/verl/workers/rollout/sglang_rollout/sglang_rollout.py b/verl/workers/rollout/sglang_rollout/sglang_rollout.py
+index 4ed2a58..cd23660 100644
+--- a/verl/workers/rollout/sglang_rollout/sglang_rollout.py
++++ b/verl/workers/rollout/sglang_rollout/sglang_rollout.py
+@@ -374,15 +374,21 @@ class ServerAdapter(BaseRollout):
+                 if getattr(self.model_config.hf_config, "model_type", None) == "deepseek_v4"
+                 else ()
+             )
+-            async for params_batch in get_named_tensor_buckets(
+-                weights, update_weights_bucket_bytes, fusion_groups=fusion_groups
+-            ):
+-                await sgl_update_weights(
+-                    engine=self._engine,
+-                    params_batch=[(_strip_lora_base_layer(name), _to_ipc_device(t)) for name, t in params_batch],
+-                    device_mesh_key="infer_tp",
+-                    device_mesh=self.device_mesh,
+-                )
++            if self._engine is not None and self._is_server_tp_leader():
++                await self._engine.begin_weight_update()
++            try:
++                async for params_batch in get_named_tensor_buckets(
++                    weights, update_weights_bucket_bytes, fusion_groups=fusion_groups
++                ):
++                    await sgl_update_weights(
++                        engine=self._engine,
++                        params_batch=[(_strip_lora_base_layer(name), _to_ipc_device(t)) for name, t in params_batch],
++                        device_mesh_key="infer_tp",
++                        device_mesh=self.device_mesh,
++                    )
++            finally:
++                if self._engine is not None and self._is_server_tp_leader():
++                    await self._engine.end_weight_update()
+ 
+         if self._engine is not None and self._is_server_tp_leader():
+             await self._engine.flush_cache()

@@ -1,0 +1,334 @@
+{
+  "phase": 5,
+  "host": "compute-node",
+  "gpu_used": "GPU 6 only (RTX 4090 48GB; GPUs 0-5 and 7 occupied by other users and untouched)",
+  "step1_chunked_loss_verification": {
+    "script": "~/data/neso-verify/runC/scripts/train_sft_runC.py",
+    "logit_chunk_size": 2048,
+    "gc_offload": false,
+    "phase4_baseline_peak_alloc_gib": 43.44,
+    "phase4_baseline_peak_smi_mib": 47611,
+    "phase4_baseline_oom_warnings": 3,
+    "phase5_chunked_peak_alloc_gib": 24.65,
+    "phase5_chunked_peak_smi_mib": 26489,
+    "phase5_chunked_oom_warnings": 0,
+    "vram_alloc_reduction_gib": 18.79,
+    "vram_smi_reduction_mib": 21122,
+    "metrics": {
+      "mode": "lora",
+      "max_length": 32768,
+      "steps": 5,
+      "train_loss": 0.7764726519584656,
+      "elapsed_sec": 134.16,
+      "sec_per_step": 26.83,
+      "peak_vram_gib_rank0": 24.65
+    },
+    "logs": [
+      "~/data/neso-verify/runC/runs/smoke-lora-chunked-1gpu/smoke_metrics.json",
+      "~/data/neso-verify/runC/logs/smoke-lora-chunked-1gpu.log",
+      "~/data/neso-verify/runC/logs/smoke-lora-chunked-1gpu-vram.csv"
+    ],
+    "four_gpu_zero2_skipped_reason": "Only 1 GPU (GPU 6) was idle on shared server; GPUs 0-5 and 7 occupied by other users."
+  },
+  "step2_stage2_env_staging": {
+    "roboharness_rl_dir": "~/data/neso-verify/runC/stage2/RoboHarness-RL",
+    "verl_dir": "~/data/neso-verify/runC/stage2/verl",
+    "verl_commit": "8718ca30a3f002f93b7c4fd99b9b2506718681bc",
+    "verl_extra_site": "~/data/neso-verify/runC/verl-extra-site",
+    "compat_patches": [
+      "~/data/neso-verify/runC/logs/verl_sglang0521_compat.patch",
+      "~/data/neso-verify/runC/logs/roboharness_init_lora_zero_mtp.patch"
+    ],
+    "required_runtime_overrides": [
+      "actor_rollout_ref.rollout.name=sglang",
+      "actor_rollout_ref.rollout.calculate_log_probs=False",
+      "actor_rollout_ref.model.use_remove_padding=False",
+      "+actor_rollout_ref.model.override_config.attn_implementation=sdpa",
+      "actor_rollout_ref.actor.use_dynamic_bsz=False",
+      "actor_rollout_ref.actor.fsdp_config.param_offload=True",
+      "unset PYTORCH_CUDA_ALLOC_CONF",
+      "LD_LIBRARY_PATH includes /nvidia/cu13/lib for libcudart.so.13"
+    ]
+  },
+  "step3_full_neso18k_staging_and_sanitization": {
+    "raw_parquet_dir": "~/data/neso-verify/runC/raw_neso18k",
+    "raw_parquet_count": 191,
+    "raw_size_gb": 43,
+    "clean_dir": "~/data/neso-verify/runC/neso18k_clean",
+    "clean_jsonl": "~/data/neso-verify/runC/neso18k_clean/train_clean_le32k.jsonl",
+    "audit_json": "~/data/neso-verify/runC/neso18k_clean/neso18k_full_audit.json",
+    "extracted_images_count": 288854,
+    "transfer_and_sanitize_wall_min": 53.5,
+    "audit": {
+      "shards_processed": 191,
+      "shards_resumed": 0,
+      "workers": 32,
+      "mode": "rewrite-clean",
+      "drop_mid_oracle": true,
+      "require_release": false,
+      "max_length": 32768,
+      "total_trajectories": 18249,
+      "task_kinds": {
+        "full_task": 16954,
+        "placing_subtask": 686,
+        "picking_subtask": 609
+      },
+      "contamination": {
+        "tool_has_task_success": 18249,
+        "tool_has_task_success_pct": 100.0,
+        "assistant_any_oracle": 18248,
+        "assistant_any_oracle_pct": 99.99,
+        "assistant_mid_oracle": 7112,
+        "assistant_mid_oracle_pct": 38.97,
+        "ended_blocked_already_complete": 7050,
+        "ended_blocked_pct": 38.63,
+        "pre_release_freeze_all": 15922,
+        "pre_release_freeze_all_pct": 87.25,
+        "pre_release_freeze_place_or_full": 15913,
+        "place_or_full_total": 17640,
+        "pre_release_freeze_place_or_full_pct": 90.21
+      },
+      "sanitization": {
+        "kept_before_max_len": 11137,
+        "kept_pct": 61.03,
+        "emitted_le_max_len": 10782,
+        "dropped_over_max_len": 355,
+        "dropped_by_filter": 7112,
+        "drop_reasons": {
+          "mid_episode_oracle_mention": 7112
+        },
+        "tool_ts_stripped": 146837,
+        "blocked_turns_removed": 5832,
+        "oracle_sentences_scrubbed": 28989,
+        "leak_count": 0
+      },
+      "token_stats_all": {
+        "count": 18249,
+        "mean": 17775.2,
+        "p50": 14458,
+        "p90": 31323,
+        "p95": 38040,
+        "p99": 47826,
+        "max": 61969,
+        "le_16k": 10736,
+        "le_24k": 14808,
+        "le_32k": 16661,
+        "le_48k": 18142,
+        "le_64k": 18249
+      },
+      "token_stats_kept": {
+        "count": 11137,
+        "mean": 14004.5,
+        "p50": 11558,
+        "p90": 21562,
+        "p95": 28284,
+        "p99": 41549,
+        "max": 59451,
+        "le_16k": 8950,
+        "le_24k": 10337,
+        "le_32k": 10782,
+        "le_48k": 11120,
+        "le_64k": 11137
+      },
+      "merged_jsonl": "~/data/neso-verify/runC/neso18k_clean/train_clean_le32k.jsonl"
+    },
+    "independent_grep_audit": {
+      "oracle_pattern_hits": 0,
+      "literal_im_end_in_tool_error_rows": 4,
+      "literal_im_end_line_numbers": [
+        4267,
+        4597,
+        5415,
+        9440
+      ],
+      "note": "Zero task_success / oracle-string leaks; 4 rows echo literal <|im_end|> inside role=tool malformed-JSON error messages from original Neso-18K."
+    },
+    "local_scratch_cleaned": true
+  },
+  "step4_stage2_rl_smoke": {
+    "replay_pool_full_runB": {
+      "dir": "~/data/neso-verify/runC/rl_smoke/replay",
+      "manifest": {
+        "group_by": "task",
+        "eligible_groups": 10,
+        "episodes_written": 83,
+        "turns_written": 332,
+        "min_episodes_per_eligible_group": 5,
+        "skipped_small_groups": 0,
+        "skipped_uniform_groups": 0,
+        "leak_count": 0,
+        "replay_root": "~/data/neso-verify/runC/rl_smoke/replay/replay_root",
+        "replay_pool_parquet": "~/data/neso-verify/runC/rl_smoke/replay/replay_pool.parquet",
+        "groups": {
+          "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate__s0": {
+            "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+            "seed": 0,
+            "n_episodes": 10,
+            "n_success": 8,
+            "mean_reward": 1.0475,
+            "reward_spread": 1.0206,
+            "mean_advantage": 0.0
+          },
+          "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate__s0": {
+            "task": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+            "seed": 0,
+            "n_episodes": 10,
+            "n_success": 9,
+            "mean_reward": 1.1493,
+            "reward_spread": 1.0072,
+            "mean_advantage": 0.0
+          },
+          "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate__s3": {
+            "task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+            "seed": 3,
+            "n_episodes": 6,
+            "n_success": 2,
+            "mean_reward": 0.532,
+            "reward_spread": 1.25,
+            "mean_advantage": 0.0
+          },
+          "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate__s0": {
+            "task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+            "seed": 0,
+            "n_episodes": 8,
+            "n_success": 2,
+            "mean_reward": 0.4644,
+            "reward_spread": 1.2375,
+            "mean_advantage": 0.0
+          },
+          "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate__s0": {
+            "task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+            "seed": 0,
+            "n_episodes": 8,
+            "n_success": 2,
+            "mean_reward": 0.3921,
+            "reward_spread": 1.2157,
+            "mean_advantage": -0.0
+          },
+          "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate__s1": {
+            "task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+            "seed": 1,
+            "n_episodes": 9,
+            "n_success": 8,
+            "mean_reward": 1.1389,
+            "reward_spread": 1.0,
+            "mean_advantage": -0.0
+          },
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate__s0": {
+            "task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+            "seed": 0,
+            "n_episodes": 8,
+            "n_success": 4,
+            "mean_reward": 0.7402,
+            "reward_spread": 1.0221,
+            "mean_advantage": 0.0
+          },
+          "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate__s0": {
+            "task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+            "seed": 0,
+            "n_episodes": 10,
+            "n_success": 1,
+            "mean_reward": 0.1642,
+            "reward_spread": 1.2375,
+            "mean_advantage": -0.0
+          },
+          "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate__s0": {
+            "task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+            "seed": 0,
+            "n_episodes": 9,
+            "n_success": 8,
+            "mean_reward": 1.135,
+            "reward_spread": 1.0347,
+            "mean_advantage": -0.0
+          },
+          "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate__s0": {
+            "task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+            "seed": 0,
+            "n_episodes": 5,
+            "n_success": 1,
+            "mean_reward": 0.3892,
+            "reward_spread": 1.2359,
+            "mean_advantage": 0.0
+          }
+        },
+        "discovered_episode_dirs": 100,
+        "skipped_non_completed": 17
+      }
+    },
+    "smoke_uniform_1step": {
+      "dir": "~/data/neso-verify/runC/rl_smoke/out",
+      "groups": 2,
+      "n_rollouts": 4,
+      "steps": 1,
+      "wall_sec": 447,
+      "step_sec": 265.6,
+      "tokens": 115342,
+      "actor_entropy": 0.2041,
+      "peak_actor_alloc_gib": 25.09,
+      "peak_smi_mib": 35622,
+      "note": "8/8 successes in first 2 groups -> adv_abs_mean=0.0; prompted mixed-outcome smoke."
+    },
+    "smoke_mixed_2step": {
+      "dir": "~/data/neso-verify/runC/rl_smoke/out_mixed",
+      "replay_dir": "~/data/neso-verify/runC/rl_smoke/replay_mixed",
+      "groups": 2,
+      "n_rollouts": 6,
+      "steps": 2,
+      "wall_sec": 461,
+      "peak_actor_alloc_gib": 25.93,
+      "peak_actor_reserved_gib": 27.28,
+      "peak_smi_mib": 35622,
+      "step1": {
+        "episodes": 12,
+        "successes": 4,
+        "rows_in_loss": 48,
+        "adv_abs_mean": 4.511952,
+        "pg_loss": 0.329957,
+        "loss": 0.32953,
+        "grad_norm": 12.172695,
+        "entropy": 0.660156,
+        "tokens": 238408,
+        "step_sec": 212.87
+      },
+      "step2": {
+        "episodes": 4,
+        "successes": 2,
+        "rows_in_loss": 8,
+        "adv_abs_mean": 0.582565,
+        "pg_loss": 0.018732,
+        "loss": 0.01832,
+        "grad_norm": 1.699427,
+        "entropy": 0.412109,
+        "tokens": 33487,
+        "step_sec": 66.63
+      },
+      "ckpt_lora_B_nonzero": "248/248",
+      "ckpt_lora_B_max_norm": 0.0144813,
+      "ckpt_lora_B_mean_norm": 0.00749324,
+      "caught_bug": "init_lora_zero.py excluded visual.* but not mtp.layers.0.* (510 vs 496 tensors), causing lora_export.py layout mismatch."
+    },
+    "smoke_export_and_merge_verify_1step": {
+      "dir": "~/data/neso-verify/runC/rl_smoke/out_export_verify",
+      "init_lora_zero_tensors": 496,
+      "step1_adv_abs_mean": 4.511952,
+      "step1_pg_loss": 0.329795,
+      "step1_grad_norm": 11.873357,
+      "step1_peak_actor_alloc_gib": 25.93,
+      "exported_adapter": "~/data/neso-verify/runC/rl_smoke/out_export_verify/lora_step1",
+      "exported_adapter_size_mb": 124,
+      "exported_tensors": 496,
+      "exported_lora_B_nonzero": "248/248",
+      "exported_lora_B_max_norm": 0.0128226,
+      "exported_lora_B_mean_norm": 0.0067623,
+      "merge_lora_verified": true,
+      "merged_size_gb": 8.5,
+      "merged_temp_deleted_after_verify": true
+    }
+  },
+  "gpu6_post_run_state": {
+    "memory_used_mib": 23,
+    "utilization_pct": 0,
+    "temp_c": 26,
+    "stray_user_procs": 0
+  }
+}

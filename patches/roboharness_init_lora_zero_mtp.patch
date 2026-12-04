@@ -1,0 +1,13 @@
+diff --git a/roboharness_rl/rl/init_lora_zero.py b/roboharness_rl/rl/init_lora_zero.py
+index 845f375..27f3f2f 100644
+--- a/roboharness_rl/rl/init_lora_zero.py
++++ b/roboharness_rl/rl/init_lora_zero.py
+@@ -28,7 +28,7 @@ TARGET_MODULES = [
+     "in_proj_z",
+     "in_proj_b",
+ ]
+-EXCLUDE_PATTERN = re.compile(r".*visual.*")
++EXCLUDE_PATTERN = re.compile(r".*(?:visual|mtp).*")
+ 
+ 
+ def _read_safetensors_shapes(model_dir: Path) -> dict[str, list[int]]:

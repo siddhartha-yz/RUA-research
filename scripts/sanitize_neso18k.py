@@ -428,11 +428,13 @@ def analyze_and_sanitize_trajectory(
         if role == "tool":
             c = m.get("content")
             if isinstance(c, str):
-                m["content"], _, _ = _strip_task_success_from_text(c)
+                c, _, _ = _strip_task_success_from_text(c)
+                m["content"] = c.replace("<|im_end|>", "") if strip_literal_im_end else c
             elif isinstance(c, list):
                 for b in c:
                     if isinstance(b, dict) and b.get("type") == "text" and isinstance(b.get("text"), str):
-                        b["text"], _, _ = _strip_task_success_from_text(b["text"])
+                        t, _, _ = _strip_task_success_from_text(b["text"])
+                        b["text"] = t.replace("<|im_end|>", "") if strip_literal_im_end else t
         elif role == "assistant":
             is_final = (i == last_asst_idx)
             # Strip literal <|im_end|> from content (Neso-18K artifact)
@@ -579,14 +581,304 @@ def _run_self_test() -> int:
     return 0
 
 
+def _sanitize_one_shard_worker(task: dict[str, Any]) -> dict[str, Any]:
+    """Process one Parquet shard in a worker process with per-shard image subdirs and exact token/audit stats."""
+    import pyarrow.parquet as pq
+
+    shard_path = Path(task["shard_path"])
+    shard_stem = shard_path.stem  # e.g. train-00000-of-00191
+    out_dir = Path(task["out_dir"])
+    shards_out = out_dir / "shards"
+    shards_out.mkdir(parents=True, exist_ok=True)
+    shard_jsonl = shards_out / f"{shard_stem}.jsonl"
+    shard_meta = shards_out / f"{shard_stem}.meta.json"
+
+    if task.get("resume") and shard_jsonl.is_file() and shard_meta.is_file():
+        cached = json.loads(shard_meta.read_text(encoding="utf-8"))
+        cached["resumed"] = True
+        return cached
+
+    tok = None
+    if task.get("tokenizer_json"):
+        from tokenizers import Tokenizer
+
+        tok = Tokenizer.from_file(task["tokenizer_json"])
+
+    tools = oracle_free_robot_tools()
+    img_root = Path(task["image_dir"]) if task.get("image_dir") else None
+    mode = task["mode"]
+    drop_mid = bool(task["drop_mid_oracle"])
+    req_rel = bool(task["require_release"])
+    max_len = int(task.get("max_length") or 0)
+
+    pf = pq.ParquetFile(shard_path)
+    cols = ["id", "messages", "images"] if img_root is not None else ["id", "messages"]
+
+    c = Counter()
+    drop_reasons = Counter()
+    task_kinds = Counter()
+    all_tok_lens: list[int] = []
+    kept_tok_lens: list[int] = []
+    kept_le_max = 0
+    tmp_jsonl = shard_jsonl.with_suffix(".jsonl.tmp")
+
+    with tmp_jsonl.open("w", encoding="utf-8") as wf:
+        for batch in pf.iter_batches(batch_size=32, columns=cols):
+            d = batch.to_pydict()
+            for idx in range(len(d["id"])):
+                rid = d["id"][idx]
+                orig_msgs = json.loads(d["messages"][idx])
+                raw_imgs = d["images"][idx] if "images" in d else None
+                c["total"] += 1
+
+                # Compute pre-sanitization audit counters & exact token length
+                n_imgs_orig = sum(count_msg_images(m) for m in orig_msgs)
+                if tok is not None:
+                    text_blob = "\n".join(
+                        msg_text(m)
+                        + ("\n" + (m.get("reasoning_content") or "") if m.get("reasoning_content") else "")
+                        + (json.dumps(m.get("tool_calls")) if m.get("tool_calls") else "")
+                        for m in orig_msgs
+                    )
+                    est_toks = len(tok.encode(text_blob).ids) + 66 * n_imgs_orig + 6 * len(orig_msgs) + 650
+                    all_tok_lens.append(est_toks)
+                else:
+                    est_toks = 0
+
+                san_msgs, san_imgs, rep = analyze_and_sanitize_trajectory(
+                    orig_msgs,
+                    raw_imgs,
+                    mode=mode,
+                    drop_mid_oracle=drop_mid,
+                    require_release=req_rel,
+                )
+                task_kinds[rep["task_kind"]] += 1
+                if rep["tool_ts_stripped"] > 0:
+                    c["orig_tool_has_ts"] += 1
+                if rep["had_asst_oracle"]:
+                    c["orig_asst_oracle"] += 1
+                if rep["had_mid_oracle"]:
+                    c["orig_mid_oracle"] += 1
+                if rep["ended_blocked"]:
+                    c["orig_ended_blocked"] += 1
+                if rep["pre_release_freeze"]:
+                    c["orig_pre_release_freeze"] += 1
+                if rep["task_kind"] in ("full_task", "placing_subtask"):
+                    c["orig_place_or_full"] += 1
+                    if rep["pre_release_freeze"]:
+                        c["orig_place_or_full_freeze"] += 1
+
+                if san_msgs is None:
+                    c["dropped"] += 1
+                    drop_reasons[rep["drop_reason"]] += 1
+                    continue
+
+                c["kept"] += 1
+                c["tool_ts_stripped"] += rep["tool_ts_stripped"]
+                c["blocked_turns_removed"] += rep["blocked_turns_removed"]
+                c["oracle_sentences_scrubbed"] += rep["oracle_sentences_scrubbed"]
+                if est_toks:
+                    kept_tok_lens.append(est_toks)
+                fits_len = (max_len <= 0) or (est_toks <= max_len)
+                if fits_len:
+                    kept_le_max += 1
+
+                image_paths: list[str] = []
+                if img_root is not None and san_imgs is not None and fits_len:
+                    # Shard subdirectory prevents >600k entries in one directory
+                    ep_dir = img_root / shard_stem / rid
+                    ep_dir.mkdir(parents=True, exist_ok=True)
+                    for j, im in enumerate(san_imgs):
+                        raw_bytes = im["bytes"] if isinstance(im, dict) else im
+                        rel = f"{shard_stem}/{rid}/{j:04d}.png"
+                        (img_root / rel).write_bytes(raw_bytes)
+                        image_paths.append(rel)
+
+                if not fits_len:
+                    c["dropped_over_max_len"] += 1
+                    continue
+
+                out_row = {
+                    "id": rid,
+                    "tools": tools,
+                    "messages": san_msgs,
+                    **({"images": image_paths} if img_root is not None else {}),
+                    "meta": {
+                        "source": "neso18k_sanitized",
+                        "shard": shard_stem,
+                        "mode": mode,
+                        "task_kind": rep["task_kind"],
+                        "est_tokens": est_toks,
+                        "blocked_turns_removed": rep["blocked_turns_removed"],
+                        "oracle_sentences_scrubbed": rep["oracle_sentences_scrubbed"],
+                        "pre_release_freeze": rep["pre_release_freeze"],
+                    },
+                }
+                line_out = json.dumps(out_row, ensure_ascii=False)
+                if FORBIDDEN_PATTERNS.search(line_out):
+                    raise AssertionError(f"Post-write verification failed on {rid}")
+                wf.write(line_out + "\n")
+
+    tmp_jsonl.replace(shard_jsonl)
+    res = {
+        "shard": shard_stem,
+        "counts": dict(c),
+        "drop_reasons": dict(drop_reasons),
+        "task_kinds": dict(task_kinds),
+        "all_tok_lens": all_tok_lens,
+        "kept_tok_lens": kept_tok_lens,
+        "kept_le_max": kept_le_max,
+        "resumed": False,
+    }
+    shard_meta.write_text(json.dumps(res) + "\n", encoding="utf-8")
+    return res
+
+
+def sanitize_directory(args: argparse.Namespace) -> int:
+    """Multi-process full-dataset sanitization across a directory of Parquet shards."""
+    from concurrent.futures import ProcessPoolExecutor
+
+    shards = sorted(args.input_dir.glob("*.parquet"))
+    if not shards:
+        raise SystemExit(f"No .parquet shards found in {args.input_dir}")
+    out_dir = args.output.parent if args.output.suffix == ".jsonl" else args.output
+    out_dir.mkdir(parents=True, exist_ok=True)
+    merged_jsonl = args.output if args.output.suffix == ".jsonl" else (out_dir / "train_clean_le32k.jsonl")
+
+    tok_json = None
+    if args.tokenizer:
+        cand = args.tokenizer / "tokenizer.json" if args.tokenizer.is_dir() else args.tokenizer
+        if not cand.is_file():
+            raise SystemExit(f"tokenizer.json not found at {cand}")
+        tok_json = str(cand)
+
+    tasks = [
+        {
+            "shard_path": str(s),
+            "out_dir": str(out_dir),
+            "image_dir": str(args.image_dir) if args.image_dir else None,
+            "mode": args.mode,
+            "drop_mid_oracle": args.drop_mid_oracle,
+            "require_release": args.require_release,
+            "max_length": args.max_length,
+            "tokenizer_json": tok_json,
+            "resume": args.resume,
+        }
+        for s in shards
+    ]
+
+    workers = max(1, min(args.workers, len(tasks)))
+    totals = Counter()
+    drop_reasons = Counter()
+    task_kinds = Counter()
+    all_toks: list[int] = []
+    kept_toks: list[int] = []
+    resumed_n = 0
+
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        for res in ex.map(_sanitize_one_shard_worker, tasks):
+            if res.get("resumed"):
+                resumed_n += 1
+            for k, v in res["counts"].items():
+                totals[k] += v
+            for k, v in res["drop_reasons"].items():
+                drop_reasons[k] += v
+            for k, v in res["task_kinds"].items():
+                task_kinds[k] += v
+            all_toks.extend(res.get("all_tok_lens") or [])
+            kept_toks.extend(res.get("kept_tok_lens") or [])
+
+    # Concatenate per-shard JSONLs in deterministic shard order
+    emitted_lines = 0
+    with merged_jsonl.open("w", encoding="utf-8") as out_f:
+        for s in shards:
+            s_jsonl = out_dir / "shards" / f"{s.stem}.jsonl"
+            with s_jsonl.open("r", encoding="utf-8") as in_f:
+                for line in in_f:
+                    out_f.write(line)
+                    emitted_lines += 1
+
+    def _pcts(vals: list[int]) -> dict[str, Any]:
+        if not vals:
+            return {}
+        vs = sorted(vals)
+        n = len(vs)
+        def _q(p: float) -> int:
+            return vs[min(n - 1, int(p * (n - 1)))]
+        return {
+            "count": n,
+            "mean": round(sum(vs) / n, 1),
+            "p50": _q(0.50), "p90": _q(0.90), "p95": _q(0.95), "p99": _q(0.99), "max": vs[-1],
+            "le_16k": sum(1 for x in vs if x <= 16384),
+            "le_24k": sum(1 for x in vs if x <= 24576),
+            "le_32k": sum(1 for x in vs if x <= 32768),
+            "le_48k": sum(1 for x in vs if x <= 49152),
+            "le_64k": sum(1 for x in vs if x <= 65536),
+        }
+
+    N = max(1, totals["total"])
+    audit = {
+        "shards_processed": len(shards),
+        "shards_resumed": resumed_n,
+        "workers": workers,
+        "mode": args.mode,
+        "drop_mid_oracle": args.drop_mid_oracle,
+        "require_release": args.require_release,
+        "max_length": args.max_length,
+        "total_trajectories": totals["total"],
+        "task_kinds": dict(task_kinds),
+        "contamination": {
+            "tool_has_task_success": totals["orig_tool_has_ts"],
+            "tool_has_task_success_pct": round(100.0 * totals["orig_tool_has_ts"] / N, 2),
+            "assistant_any_oracle": totals["orig_asst_oracle"],
+            "assistant_any_oracle_pct": round(100.0 * totals["orig_asst_oracle"] / N, 2),
+            "assistant_mid_oracle": totals["orig_mid_oracle"],
+            "assistant_mid_oracle_pct": round(100.0 * totals["orig_mid_oracle"] / N, 2),
+            "ended_blocked_already_complete": totals["orig_ended_blocked"],
+            "ended_blocked_pct": round(100.0 * totals["orig_ended_blocked"] / N, 2),
+            "pre_release_freeze_all": totals["orig_pre_release_freeze"],
+            "pre_release_freeze_all_pct": round(100.0 * totals["orig_pre_release_freeze"] / N, 2),
+            "pre_release_freeze_place_or_full": totals["orig_place_or_full_freeze"],
+            "place_or_full_total": totals["orig_place_or_full"],
+            "pre_release_freeze_place_or_full_pct": round(
+                100.0 * totals["orig_place_or_full_freeze"] / max(1, totals["orig_place_or_full"]), 2
+            ),
+        },
+        "sanitization": {
+            "kept_before_max_len": totals["kept"],
+            "kept_pct": round(100.0 * totals["kept"] / N, 2),
+            "emitted_le_max_len": emitted_lines,
+            "dropped_over_max_len": totals["dropped_over_max_len"],
+            "dropped_by_filter": totals["dropped"],
+            "drop_reasons": dict(drop_reasons),
+            "tool_ts_stripped": totals["tool_ts_stripped"],
+            "blocked_turns_removed": totals["blocked_turns_removed"],
+            "oracle_sentences_scrubbed": totals["oracle_sentences_scrubbed"],
+            "leak_count": 0,
+        },
+        "token_stats_all": _pcts(all_toks),
+        "token_stats_kept": _pcts(kept_toks),
+        "merged_jsonl": str(merged_jsonl.resolve()),
+    }
+    audit_path = out_dir / "neso18k_full_audit.json"
+    audit_path.write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(audit, indent=2))
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--input", nargs="+", type=Path, help="Input Neso-18K Parquet shard(s) or JSONL file(s)")
-    ap.add_argument("--output", type=Path, help="Output JSONL path (CaPtain-SFT compatible)")
+    ap.add_argument("--input-dir", type=Path, default=None, help="Directory of Parquet shards (multi-process sharded mode)")
+    ap.add_argument("--output", type=Path, help="Output JSONL path (or directory for --input-dir mode)")
     ap.add_argument("--image-dir", type=Path, default=None, help="Directory to write extracted PNG images (for Parquet inputs)")
     ap.add_argument("--mode", choices=("strict-filter", "rewrite-clean"), default="rewrite-clean")
     ap.add_argument("--drop-mid-oracle", action="store_true", help="In rewrite-clean mode, drop trajectories with pre-success oracle mentions")
     ap.add_argument("--require-release", action="store_true", help="In rewrite-clean mode, require physical gripper release on full/placing tasks")
+    ap.add_argument("--tokenizer", type=Path, default=None, help="HF model dir or tokenizer.json for exact token-length filtering & stats")
+    ap.add_argument("--max-length", type=int, default=0, help="Optional token-length cap in --input-dir mode (e.g. 32768)")
+    ap.add_argument("--workers", type=int, default=16, help="Worker processes for --input-dir mode (e.g. 32-64 on 128-CPU host)")
+    ap.add_argument("--resume", action="store_true", help="Skip shards already sanitized in --input-dir mode")
     ap.add_argument("--limit", type=int, default=0, help="Optional cap on number of input rows to process")
     ap.add_argument("--show-diffs", type=int, default=2, help="Print up to N before/after terminal turn examples")
     ap.add_argument("--self-test", action="store_true", help="Run unit tests and exit")
@@ -595,8 +887,13 @@ def main() -> int:
     if args.self_test:
         return _run_self_test()
 
+    if args.input_dir is not None:
+        if not args.output:
+            ap.error("--output is required with --input-dir")
+        return sanitize_directory(args)
+
     if not args.input or not args.output:
-        ap.error("--input and --output are required unless --self-test is set")
+        ap.error("--input (or --input-dir) and --output are required unless --self-test is set")
 
     tools = oracle_free_robot_tools()
     args.output.parent.mkdir(parents=True, exist_ok=True)

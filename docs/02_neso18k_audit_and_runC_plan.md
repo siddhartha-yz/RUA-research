@@ -103,5 +103,44 @@ Executed on `compute-node` (`CUDA_VISIBLE_DEVICES=6`; occupied GPUs `0–5` & `7
 - **Stage-2 Oracle-Free Multi-Turn RL (`RoboHarness-RL` decoupled replay FSDP2 LoRA GRPO + 6-GPU Neso rollout @ `3.61 ep/min`):**
   - Per round (`320` rollouts + decoupled GRPO update): `~1.48h` rollout + `~12 min` update ≈ **`~1.7h/round` on 6 GPUs** (`~2.5h/round` on 4 GPUs).
   - **15–20 RL rounds (`4,800–6,400` rollouts):** **`~25–34h` on 6 GPUs** (`~38–50h` on 4 GPUs). *Prerequisite:* write & 1-round smoke-test the ~150-line Neso-to-RoboHarness replay-row bridge before launching a full multi-round RL run.
-- **Scientific caveat:** Stage-1 SFT on `--mode rewrite-clean --drop-mid-oracle` cleanly eliminates **test-time `task_success` distribution shift** (enabling an apples-to-apples Run C-SFT vs Run B comparison on oracle-masked LIBERO-Spatial), *but* because `~90%` of full-task `Neso-18K` trajectories end without `set_gripper(open)`, **Stage-2 Oracle-Free RL** (plus RoboDojo / RoboWild evaluation where release is mandatory) remains essential to cure the pre-release touchdown freeze habit.
+- **Scientific caveat:** Stage-1 SFT on `--mode rewrite-clean --drop-mid-oracle` cleanly eliminates **test-time `task_success` distribution shift** (enabling an apples-to-apples Run C-SFT vs Run B comparison on oracle-masked LIBERO-Spatial), *but* because `~90.2%` of full/placing `Neso-18K` trajectories end without `set_gripper(open)`, **Stage-2 Oracle-Free RL** (plus RoboDojo / RoboWild evaluation where release is mandatory) remains essential to cure the pre-release touchdown freeze habit.
+
+---
+
+## 6. Phase 5 Verification: Full `N = 18,249` Audit, Live Chunked-Loss VRAM Drop & End-to-End Stage-2 RL Smoke Test
+
+Full verified telemetry is archived in [`results/runC_phase5/`](../results/runC_phase5/) and [`results/runC_smoke/`](../results/runC_smoke/).
+
+### 6.1 Exact Full-Dataset `Neso-18K` Audit (`191 / 191` Shards, `N = 18,249`)
+All 191 Parquet shards (`45.23 GB`) were streamed via [`scripts/stage_and_sanitize_neso18k.py`](../scripts/stage_and_sanitize_neso18k.py) (`<1.1 GB` peak local scratch) and sanitized in parallel on `compute-node` (32 CPUs, `53.5 min` total):
+
+- **Exact task split (`N = 18,249`, 100% match to MolinX dataset card):** `16,954` full tasks, `686` placing subtasks, `609` picking subtasks.
+- **Full-dataset oracle contamination (confirms Phase 4 10% sample within `<0.6 pp`):**
+  - `tool_has_task_success`: **18,249 / 18,249 (100.00%)**
+  - `assistant_any_oracle`: **18,248 / 18,249 (99.99%)**
+  - `assistant_mid_oracle`: **7,112 / 18,249 (38.97%)**
+  - `ended_blocked_already_complete`: **7,050 / 18,249 (38.63%)**
+  - `pre_release_freeze_place_or_full`: **15,913 / 17,640 (90.21%)** (`87.25%` across all tasks)
+- **Sanitized Stage-1 SFT dataset (`--mode rewrite-clean --drop-mid-oracle --max-length 32768`):**
+  - Kept before length cap: `11,137` (`61.03%`; dropped `7,112` mid-oracle); **`train_clean_le32k.jsonl` = `10,782` trajectories** (`59.08%` of full dataset, `288,854` images, mean `14,004.5` tok, p50 `11,558`, p90 `21,562`, p95 `28,284`).
+  - Scrubbed `146,837` `task_success` tool fields, `5,832` blocked turns, `28,989` oracle sentences; **`0` oracle leaks** via independent grep across the full `503 MB` JSONL. (4 rows echoed literal `<|im_end|>` inside `role=tool` malformed-JSON errors; `scripts/sanitize_neso18k.py` now strips `<|im_end|>` inside `role=tool` text as well.)
+
+### 6.2 Live Verification of Chunked-Loss OOM Fix (`train_sft_runC.py --logit-chunk-size 2048`, GPU 6)
+- **Before (Phase 4 Smoke 1, unchunked):** `43.44 GiB` alloc / `47,611 MiB` `nvidia-smi` / `3` OOM allocator retries / `train_loss = 0.7766`.
+- **After (Phase 5, `--logit-chunk-size 2048`, no `--gc-offload`):** **`24.65 GiB` alloc (−18.79 GiB / −43.3%)** / **`26,489 MiB` `nvidia-smi` (−21.1 GiB, >22 GiB headroom)** / **`0` OOM warnings** / `train_loss = 0.7765` / `6.71 s/traj` (`66°C / 401 W`).
+- **Updated Stage-1 LoRA SFT ETA (`10,782` rows @ `6.71 s/traj`):** `20.1h/ep` (1 GPU) → projected **`~5.6h/ep` (`~11.2h` for 2 ep) on 4 GPUs**, **`~3.8h/ep` (`~7.6h` for 2 ep) on 6 GPUs** (extrapolated from 1-GPU measurements; shorter full-dataset mean length `14,005` tok may run ~10–15% faster).
+
+### 6.3 End-to-End Stage-2 Oracle-Free FSDP2 LoRA GRPO Smoke Test (`RoboHarness-RL` + `veRL@8718ca30`, GPU 6)
+- **Replay conversion (`scripts/build_verl_replay.py` on `runB-masked-100`):** `10/10` eligible task groups, `83` completed episodes / `332` turns, **`leak_count = 0`**, real reward spread (`1.00–1.25`).
+- **Mixed-outcome 2-step FSDP2 LoRA GRPO (`Qwen/Qwen3.5-4B`, `sglang 0.5.21`, `sdpa`, `param_offload=True`, `PROMPT_LEN=16384`):**
+  - Exited `0` in `461s` wall; peak **`25.93 GiB` alloc / `35,622 MiB` `nvidia-smi` (>12 GiB headroom, ≤48°C)**.
+  - **Step 1:** `12` eps (`4` succ), `48` rows, `238,408` tok, `adv_abs_mean = 4.5120`, `pg_loss = 0.3300`, `grad_norm = 12.1727`, `entropy = 0.6602` (`212.9s`).
+  - **Step 2:** `4` eps (`2` succ), `8` rows, `33,487` tok, `adv_abs_mean = 0.5826`, `pg_loss = 0.0187`, `grad_norm = 1.6994`, `entropy = 0.4121` (`66.6s`).
+- **Two Real Integration Bugs Caught & Patched (`patches/`):**
+  1. [`patches/verl_sglang0521_compat.patch`](../patches/verl_sglang0521_compat.patch): adds `begin_weight_update`/`end_weight_update` compatibility for `sglang 0.5.21` in `veRL@8718ca30`.
+  2. [`patches/roboharness_init_lora_zero_mtp.patch`](../patches/roboharness_init_lora_zero_mtp.patch): excludes `mtp.layers.0.*` alongside `visual.*` in `init_lora_zero.py` (`496` vs `510` tensors), enabling clean `lora_step1` export (`124 MB`, `496` tensors, `248/248` non-zero `lora_B`) and verified `roboharness_rl.rl.merge_lora` into standalone `8.5 GB` BF16 HF shards.
+- **Two Mandatory Pre-Full-RL Upgrades (Before Launching Multi-Round Stage-2 RL):**
+  1. Enable Neso adapter `--record-dir` during live RL rollouts and extend `scripts/build_verl_replay.py` to ingest exact `prompt_token_ids` + `response_token_ids` (including `<think>...</think>` reasoning tokens) + rollout logprobs (instead of `codex.jsonl` alone).
+  2. Switch from smoke-test `--group task` to true `--group seed` (`G = 8` rollouts per identical `(task, init_state)`) and monitor gradient clipping (`grad_clip = 1.0`).
+
 

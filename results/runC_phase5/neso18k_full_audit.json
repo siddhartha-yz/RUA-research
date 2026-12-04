@@ -1,0 +1,73 @@
+{
+  "shards_processed": 191,
+  "shards_resumed": 0,
+  "workers": 32,
+  "mode": "rewrite-clean",
+  "drop_mid_oracle": true,
+  "require_release": false,
+  "max_length": 32768,
+  "total_trajectories": 18249,
+  "task_kinds": {
+    "full_task": 16954,
+    "placing_subtask": 686,
+    "picking_subtask": 609
+  },
+  "contamination": {
+    "tool_has_task_success": 18249,
+    "tool_has_task_success_pct": 100.0,
+    "assistant_any_oracle": 18248,
+    "assistant_any_oracle_pct": 99.99,
+    "assistant_mid_oracle": 7112,
+    "assistant_mid_oracle_pct": 38.97,
+    "ended_blocked_already_complete": 7050,
+    "ended_blocked_pct": 38.63,
+    "pre_release_freeze_all": 15922,
+    "pre_release_freeze_all_pct": 87.25,
+    "pre_release_freeze_place_or_full": 15913,
+    "place_or_full_total": 17640,
+    "pre_release_freeze_place_or_full_pct": 90.21
+  },
+  "sanitization": {
+    "kept_before_max_len": 11137,
+    "kept_pct": 61.03,
+    "emitted_le_max_len": 10782,
+    "dropped_over_max_len": 355,
+    "dropped_by_filter": 7112,
+    "drop_reasons": {
+      "mid_episode_oracle_mention": 7112
+    },
+    "tool_ts_stripped": 146837,
+    "blocked_turns_removed": 5832,
+    "oracle_sentences_scrubbed": 28989,
+    "leak_count": 0
+  },
+  "token_stats_all": {
+    "count": 18249,
+    "mean": 17775.2,
+    "p50": 14458,
+    "p90": 31323,
+    "p95": 38040,
+    "p99": 47826,
+    "max": 61969,
+    "le_16k": 10736,
+    "le_24k": 14808,
+    "le_32k": 16661,
+    "le_48k": 18142,
+    "le_64k": 18249
+  },
+  "token_stats_kept": {
+    "count": 11137,
+    "mean": 14004.5,
+    "p50": 11558,
+    "p90": 21562,
+    "p95": 28284,
+    "p99": 41549,
+    "max": 59451,
+    "le_16k": 8950,
+    "le_24k": 10337,
+    "le_32k": 10782,
+    "le_48k": 11120,
+    "le_64k": 11137
+  },
+  "merged_jsonl": "~/data/neso-verify/runC/neso18k_clean/train_clean_le32k.jsonl"
+}
