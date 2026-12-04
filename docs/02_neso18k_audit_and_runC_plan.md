@@ -154,8 +154,39 @@ Verified Phase 6 manifest is archived in [`results/runC_phase6/replay_manifest.j
    - Verified `slime/agent/adapters/common.py:586` already requests `"return_logprob": True` from SGLang; [`patches/neso_recorder_save_tokens.patch`](../patches/neso_recorder_save_tokens.patch) persists `prompt_ids`, `output_ids`, and `output_log_probs` into `turns.jsonl`.
    - Upgraded [`scripts/build_verl_replay.py`](../scripts/build_verl_replay.py) with standalone `EpisodeRecorder` unpacking (`turns.jsonl` + `context_patch` + `assets/*.png`), `--group seed`, and pluggable `--verifier-scores <jsonl>` hook (for Phase 7's Visual Done-is-Done Verifier). Verified remote CPU `--self-test` (`BUILD_VERL_REPLAY_PHASE6_SELF_TEST_OK`).
    - **Live 2-episode `Neso-masked` rollout on `compute-node` GPU 6** (`on_the_cookie_box`, `init_state=0`, `--repeat 2`) converted with `--record-dir --group seed`: **`record_dir_matched_episodes = 2` (`0` fallback)**, **`79 / 79` `<think>` turns captured**, **`79 / 79` `output_log_probs` turns captured**, exact per-seed GRPO advantages (`r000: R=0.0, A=-0.5`; `r001: R=0.1, A=+0.5`, `spread=0.1`), and independent `Qwen3.5-4B` decode confirmed **`0` oracle leaks**.
-   - *Scope note (0/8 GPUs free at handoff):* Another user occupied GPU 6 immediately after the 2-ep rollout released it to `23 MiB` (0/8 GPUs free on `compute-node`), so the 3-min 1-step `veRL` update specifically on `rl_smoke_rec/replay/` was deferred rather than interrupting occupied GPUs. Since Phase 5 already verified live `veRL` FSDP2 LoRA GRPO + export + `merge_lora` on GPU 6, run a quick 1-step check on `rl_smoke_rec/replay/` as Step 0 once a GPU frees up to confirm `ReplayAgentLoop` ingests non-null `response_logprobs` cleanly.
-3. **Production Stage-1 SFT Launcher Ready (`scripts/launch_runC_sft.sh` + upgraded `scripts/train_sft_runC.py`):** Added `--num-epochs`, `--warmup-ratio` (`0.03`), `--save-strategy`, `--save-steps`, `--save-total-limit`, and `--resume-from-checkpoint`; verified `bash -n` and `CHUNKED_LOSS_SELF_TEST_OK` (`max_grad_diff = 2.98e-08`). Ready to launch full 2-epoch Oracle-Free LoRA SFT immediately when ≥4 GPUs become idle on `compute-node`.
+   - *Scope note (0/8 GPUs free at handoff):* Another user occupied GPU 6 immediately after the 2-ep rollout released it to `23 MiB` (0/8 GPUs free on `compute-node`), so the 3-min 1-step `veRL` update specifically on `rl_smoke_rec/replay/` was deferred rather than interrupting occupied GPUs. *(Update: now completed and verified in Section 8.1 below.)*
+3. **Production Stage-1 SFT Launcher Ready (`scripts/launch_runC_sft.sh` + upgraded `scripts/train_sft_runC.py`):** Added `--num-epochs`, `--warmup-ratio` (`0.03`), `--save-strategy`, `--save-steps`, `--save-total-limit`, and `--resume-from-checkpoint`; verified `bash -n` and `CHUNKED_LOSS_SELF_TEST_OK` (`max_grad_diff = 2.98e-08`).
+
+---
+
+## 8. Phase 7 Verification: Step-0 `response_logprobs` GRPO, Multi-GPU Scaling & Live Detached Stage-1 SFT
+
+Verified Phase 7 launch telemetry is archived in [`results/runC_phase7/phase7_launch_summary.json`](../results/runC_phase7/phase7_launch_summary.json) alongside 5-step multi-GPU VRAM CSVs ([`scale-4gpu-5step-vram.csv`](../results/runC_phase7/scale-4gpu-5step-vram.csv), [`scale-6gpu-5step-vram.csv`](../results/runC_phase7/scale-6gpu-5step-vram.csv)).
+
+### 8.1 Step 0 — Deferred 1-Step `veRL` FSDP2 LoRA GRPO on `--record-dir` Replay (GPU 6) — PASSED
+- Confirmed `ReplayAgentLoop` ingests `--record-dir` `<think>` tokens and non-null SGLang `output_log_probs` end-to-end on `rl_smoke_rec/replay/` (`veRL` auto-activated `rollout_corr/*` diagnostics):
+  - `episodes = 2`, `rows_in_loss = 5`, `total_num_tokens = 65,009`, `valid_call_ratio = 1.0`, **`adv_abs_mean = 0.5`**
+  - `rollout_corr/rollout_ppl = 1.0357`, `training_ppl = 3.0748`, `ppl_ratio = 2.9670`, `kl = 1.1050`, `k3_kl = 0.7853` *(elevated initial `kl` is expected because the 2-ep rollout came from `Neso-4B` while the smoke actor initialized from base `Qwen/Qwen3.5-4B`; on-policy Stage-2 RL from Stage-1 `merged_bf16` starts near `kl ~ 0`, `ppl_ratio ~ 1`)*
+  - **`actor/pg_loss = 0.005404`**, `actor/loss = 0.004641`, **`actor/grad_norm = 3.2511`**, `actor/entropy = 0.7852`, `actor/ppo_kl = -0.006157`, `pg_clipfrac = 0.0`
+  - `step_sec = 93.51s` (`286s` wall), peak **`25.83 GiB` actor alloc / `35,620 MiB` `nvidia-smi`** (≤41°C), exported `lora_step1` (`124 MB`, `496` tensors, **`248/248` non-zero `lora_B`**) → `merge_lora` verified OK → GPU 6 cleanly released to `23 MiB`.
+
+### 8.2 Step 1 — Measured Multi-GPU ZeRO-2 LoRA Scaling (`--logit-chunk-size 2048`, `32K`, `r=32 α=64`, `grad_accum=2`)
+
+| Config | GPUs | Global BS | `train_runtime` (`s/traj`) | Speedup vs 1-GPU (`6.71 s/traj`) | Scaling Eff. | Peak Alloc / `smi` | Peak Temp | OOMs |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| 1-GPU (Phase 5) | `6` | 4 | `6.71 s/traj` | `1.00×` | 100.0% | `24.65 GiB` / `26.5 GiB` | 66°C | 0 |
+| **4-GPU intra-NUMA** | `0,1,2,3` | 8 | `68.61s` (`1.715 s/traj`, `0.583 samp/s`) | **`3.91×`** | **97.8%** | `19.07 GiB` / `22.7 GiB` | 55°C | 0 |
+| **6-GPU cross-NUMA** | `0,1,2,3,4,6` | 12 | `74.66s` (`1.244 s/traj`, `0.804 samp/s`) | **`5.39×`** (`1.38×` vs 4-GPU) | **89.9%** | `19.03 GiB` / `24.3 GiB` | 63°C | 0 |
+
+- Negligible cross-NUMA PCIe overhead for LoRA (`~130 MB` BF16 adapter grads): **6 GPUs (`0,1,2,3,4,6`)** selected for full Stage-1 SFT while keeping occupied `GPUs 5 & 7` untouched.
+
+### 8.3 Step 2 — Live Detached Full Run C Stage-1 Oracle-Free LoRA SFT (ACTIVE & HEALTHY)
+- **Process & Isolation:** Detached via `setsid nohup` (`PID = 2707883`, `PPID = 1`) on 6 idle GPUs (`0,1,2,3,4,6`; `GPUs 5 & 7` untouched).
+- **Exact Hyperparams & Accounting:** `Qwen/Qwen3.5-4B` (`64,929,792` trainable LoRA params = `1.4102%`, `r=32, α=64`), **`10,772`** oracle-free trajectories kept (`10 / 10,782` filtered by `max_length - 128` safety margin), `global_bs = 6 × 6 = 36` → `300` steps/ep → **`600` steps total** (`2` epochs), `lr = 1e-4`, cosine + `3%` warmup (`18` steps), `--logit-chunk-size 2048`, `--save-strategy epoch`, `--save-final`, `MERGE_AFTER = 1` (`→ merged_bf16`).
+- **Live Steps 1 → 12 / 600 Telemetry:**
+  - **Loss:** cleanly descending **`0.7972 → 0.6512` (−18.3%, min `0.6274` = −21.3%)**; `grad_norm` smoothly decaying **`0.9767 → 0.4451`**; exact linear warmup `lr = 0 → 6.111e-5` at step 12.
+  - **Hardware Health (91 CSV samples across all 6 GPUs):** **`0` OOMs/errors**, peak VRAM **`21.02–24.25 GiB`** (>24 GiB headroom per GPU), peak temps **`65–69°C`**, peak power `418–442 W`.
+  - **Verified Pace & ETA:** Overall avg **`43.92 s/step`** (`1.22 s/traj`; steps 1–12 mean `45.15 s/step`, steady steps 9–12 mean `41.65 s/step`) → **`~6.94–7.53h` total** → **Epoch 1 checkpoint `~19:20–19:35 CST`**, **Epoch 2 + `final/` + auto `merge_lora` `~22:45–23:20 CST`**.
 
 
 

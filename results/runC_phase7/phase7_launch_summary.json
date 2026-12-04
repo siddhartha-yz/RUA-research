@@ -1,0 +1,230 @@
+{
+  "phase": 7,
+  "host": "compute-node",
+  "gpu_occupancy_at_launch": {
+    "idle_used_for_stage1_sft": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "occupied_untouched": {
+      "5": "zhangrui (ORA-fold-clothes-20261124, ~8.7 GiB)",
+      "7": "lifuwen (eval_client, ~10.4 GiB)"
+    }
+  },
+  "step0_record_dir_response_logprobs_grpo": {
+    "gpu": 6,
+    "replay_dir": "~/data/neso-verify/runC/rl_smoke_rec/replay",
+    "out_dir": "~/data/neso-verify/runC/rl_smoke_rec/verl_out",
+    "wall_sec": 286,
+    "step_sec": 93.51,
+    "episodes": 2,
+    "rows_in_loss": 5,
+    "total_num_tokens": 65009,
+    "adv_abs_mean": 0.5,
+    "rollout_corr_rollout_ppl": 1.035734,
+    "rollout_corr_training_ppl": 3.074817,
+    "rollout_corr_kl": 1.105002,
+    "rollout_corr_k3_kl": 0.78532,
+    "rollout_corr_ppl_ratio": 2.967022,
+    "actor_pg_loss": 0.005404,
+    "actor_loss": 0.004641,
+    "actor_grad_norm": 3.251065,
+    "actor_entropy": 0.785156,
+    "actor_ppo_kl": -0.006157,
+    "peak_actor_alloc_gib": 25.83,
+    "peak_smi_mib": 35620,
+    "lora_step1_tensors": 496,
+    "lora_step1_lora_B_nonzero": "248/248",
+    "lora_step1_max_norm": 0.0112059,
+    "lora_step1_mean_norm": 0.00605975,
+    "merge_lora_verified": true,
+    "gpu6_released_mib": 23
+  },
+  "step1_multi_gpu_zero2_scaling": {
+    "baseline_1gpu_sec_per_traj": 6.71,
+    "4gpu_intra_numa_0123": {
+      "gpus": "0,1,2,3",
+      "grad_accum": 2,
+      "global_bs": 8,
+      "steps": 5,
+      "train_runtime_sec": 68.61,
+      "train_samples_per_sec": 0.583,
+      "sec_per_traj_runtime": 1.715,
+      "elapsed_sec": 74.19,
+      "sec_per_step": 14.84,
+      "sec_per_traj_elapsed": 1.855,
+      "speedup_vs_1gpu_runtime": 3.91,
+      "scaling_eff_pct_runtime": 97.8,
+      "peak_vram_alloc_gib_rank0": 19.07,
+      "peak_smi_mib": 22716,
+      "peak_temp_c": 55,
+      "oom_warnings": 0
+    },
+    "6gpu_cross_numa_012346": {
+      "gpus": "0,1,2,3,4,6",
+      "grad_accum": 2,
+      "global_bs": 12,
+      "steps": 5,
+      "train_runtime_sec": 74.66,
+      "train_samples_per_sec": 0.804,
+      "sec_per_traj_runtime": 1.244,
+      "elapsed_sec": 81.45,
+      "sec_per_step": 16.29,
+      "sec_per_traj_elapsed": 1.358,
+      "speedup_vs_1gpu_runtime": 5.39,
+      "scaling_eff_pct_runtime": 89.9,
+      "speedup_vs_4gpu": 1.38,
+      "peak_vram_alloc_gib_rank0": 19.03,
+      "peak_smi_mib": 24325,
+      "peak_temp_c": 63,
+      "oom_warnings": 0
+    }
+  },
+  "step2_full_stage1_sft_live": {
+    "launcher_pid": 2707883,
+    "gpus": "0,1,2,3,4,6",
+    "nproc": 6,
+    "grad_accum": 6,
+    "global_bs": 36,
+    "dataset_rows_input": 10782,
+    "dataset_rows_kept_le32k": 10772,
+    "epochs": 2,
+    "total_steps": 600,
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "trainable_params": 64929792,
+    "lr": 0.0001,
+    "warmup_ratio": 0.03,
+    "logit_chunk_size": 2048,
+    "save_strategy": "epoch",
+    "merge_after": true,
+    "out_dir": "~/data/neso-verify/runC/runs/runC-stage1-lora-sft",
+    "train_log": "~/data/neso-verify/runC/logs/runC-stage1-lora-sft.log",
+    "launcher_log": "~/data/neso-verify/runC/logs/runC-stage1-lora-sft.launcher.log",
+    "vram_csv": "~/data/neso-verify/runC/logs/runC-stage1-lora-sft-vram.csv",
+    "pid_file": "~/data/neso-verify/runC/logs/runC-stage1-lora-sft.pid",
+    "observed_steps": 13,
+    "avg_sec_per_step": 43.92,
+    "avg_sec_per_traj": 1.22,
+    "latest_sec_per_step": 40.76,
+    "estimated_total_hours": 7.32,
+    "estimated_remaining_hours": 7.16,
+    "oom_warnings": 0,
+    "per_gpu_peak_telemetry": {
+      "0": {
+        "peak_vram_mib": 24829,
+        "peak_temp_c": 66,
+        "peak_power_w": 421.13,
+        "samples": 91
+      },
+      "1": {
+        "peak_vram_mib": 21523,
+        "peak_temp_c": 67,
+        "peak_power_w": 441.64,
+        "samples": 91
+      },
+      "2": {
+        "peak_vram_mib": 23087,
+        "peak_temp_c": 69,
+        "peak_power_w": 435.42,
+        "samples": 91
+      },
+      "3": {
+        "peak_vram_mib": 22565,
+        "peak_temp_c": 65,
+        "peak_power_w": 430.47,
+        "samples": 91
+      },
+      "4": {
+        "peak_vram_mib": 24645,
+        "peak_temp_c": 68,
+        "peak_power_w": 418.37,
+        "samples": 91
+      },
+      "6": {
+        "peak_vram_mib": 23345,
+        "peak_temp_c": 68,
+        "peak_power_w": 431.9,
+        "samples": 91
+      }
+    },
+    "initial_steps": [
+      {
+        "loss": 0.7972,
+        "grad_norm": 0.9767,
+        "learning_rate": 0.0,
+        "epoch": 0.003341
+      },
+      {
+        "loss": 0.7913,
+        "grad_norm": 0.9484,
+        "learning_rate": 5.556e-06,
+        "epoch": 0.006682
+      },
+      {
+        "loss": 0.7823,
+        "grad_norm": 0.9413,
+        "learning_rate": 1.111e-05,
+        "epoch": 0.01002
+      },
+      {
+        "loss": 0.835,
+        "grad_norm": 0.9023,
+        "learning_rate": 1.667e-05,
+        "epoch": 0.01336
+      },
+      {
+        "loss": 0.7729,
+        "grad_norm": 0.7084,
+        "learning_rate": 2.222e-05,
+        "epoch": 0.0167
+      },
+      {
+        "loss": 0.7526,
+        "grad_norm": 0.5102,
+        "learning_rate": 2.778e-05,
+        "epoch": 0.02004
+      },
+      {
+        "loss": 0.7002,
+        "grad_norm": 0.4944,
+        "learning_rate": 3.333e-05,
+        "epoch": 0.02339
+      },
+      {
+        "loss": 0.6893,
+        "grad_norm": 0.5645,
+        "learning_rate": 3.889e-05,
+        "epoch": 0.02673
+      },
+      {
+        "loss": 0.6713,
+        "grad_norm": 0.6034,
+        "learning_rate": 4.444e-05,
+        "epoch": 0.03007
+      },
+      {
+        "loss": 0.6664,
+        "grad_norm": 0.5499,
+        "learning_rate": 5e-05,
+        "epoch": 0.03341
+      },
+      {
+        "loss": 0.6274,
+        "grad_norm": 0.5165,
+        "learning_rate": 5.556e-05,
+        "epoch": 0.03675
+      },
+      {
+        "loss": 0.6512,
+        "grad_norm": 0.4451,
+        "learning_rate": 6.111e-05,
+        "epoch": 0.04009
+      }
+    ]
+  }
+}

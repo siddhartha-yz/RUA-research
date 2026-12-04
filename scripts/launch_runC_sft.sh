@@ -26,7 +26,13 @@ set -euo pipefail
 : "${GPUS:?Set GPUS to comma-separated idle GPU IDs, e.g. GPUS=1,2,3,4}"
 RUN_ROOT=${RUN_ROOT:-${HOME}/data/neso-verify/runC}
 PYTHON_BIN=${PYTHON_BIN:-${HOME}/data/neso-verify/envs/neso312/bin/python}
-SFT_SITE=${SFT_SITE:-$RUN_ROOT/sft-site}
+if [ -z "${SFT_SITE:-}" ]; then
+  if [ -d "$RUN_ROOT/extra-site" ]; then
+    SFT_SITE="$RUN_ROOT/extra-site"
+  else
+    SFT_SITE="$RUN_ROOT/sft-site"
+  fi
+fi
 SCRIPTS_DIR=${SCRIPTS_DIR:-$RUN_ROOT/scripts}
 MODEL_DIR=${MODEL_DIR:-$RUN_ROOT/models/Qwen3.5-4B}
 DATA_JSONL=${DATA_JSONL:-$RUN_ROOT/neso18k_clean/train_clean_le32k.jsonl}
@@ -70,6 +76,14 @@ TRAIN_LOG="$LOG_DIR/${RUN_TAG}.log"
 VRAM_CSV="$LOG_DIR/${RUN_TAG}-vram.csv"
 
 export CUDA_VISIBLE_DEVICES="$GPUS"
+if [ -z "${CUDA_HOME:-}" ]; then
+  if [ -d /usr/local/cuda ]; then
+    export CUDA_HOME=/usr/local/cuda
+  elif compgen -G "/usr/local/cuda-*" >/dev/null 2>&1; then
+    export CUDA_HOME="$(ls -d /usr/local/cuda-* | sort -V | tail -n 1)"
+  fi
+fi
+export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-1}"
 export PYTHONPATH="$SFT_SITE:${PYTHONPATH:-}"
 export OMP_NUM_THREADS=8
 export TOKENIZERS_PARALLELISM=false
