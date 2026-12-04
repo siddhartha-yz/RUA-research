@@ -1,0 +1,112 @@
+{
+  "group_by": "task",
+  "eligible_groups": 10,
+  "episodes_written": 83,
+  "turns_written": 332,
+  "record_dir_matched_episodes": 0,
+  "codex_fallback_episodes": 83,
+  "think_turns_captured": 0,
+  "logprob_turns_captured": 0,
+  "verifier_matched_episodes": 83,
+  "min_episodes_per_eligible_group": 5,
+  "skipped_small_groups": 0,
+  "skipped_uniform_groups": 0,
+  "leak_count": 0,
+  "replay_root": "~/data/neso-verify/runC/vdv_bench/mock_replay_check/replay_root",
+  "replay_pool_parquet": "~/data/neso-verify/runC/vdv_bench/mock_replay_check/replay_pool.parquet",
+  "groups": {
+    "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate__s0": {
+      "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "seed": 0,
+      "n_episodes": 10,
+      "n_success": 8,
+      "mean_reward": 1.9318,
+      "reward_spread": 1.2473,
+      "mean_advantage": 0.0
+    },
+    "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate__s0": {
+      "task": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "seed": 0,
+      "n_episodes": 10,
+      "n_success": 9,
+      "mean_reward": 2.0408,
+      "reward_spread": 1.0993,
+      "mean_advantage": -0.0
+    },
+    "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate__s3": {
+      "task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+      "seed": 3,
+      "n_episodes": 6,
+      "n_success": 2,
+      "mean_reward": 1.4787,
+      "reward_spread": 1.3815,
+      "mean_advantage": -0.0
+    },
+    "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate__s0": {
+      "task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "seed": 0,
+      "n_episodes": 8,
+      "n_success": 2,
+      "mean_reward": 1.2797,
+      "reward_spread": 1.7669,
+      "mean_advantage": -0.0
+    },
+    "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate__s0": {
+      "task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+      "seed": 0,
+      "n_episodes": 8,
+      "n_success": 2,
+      "mean_reward": 1.253,
+      "reward_spread": 1.6717,
+      "mean_advantage": -1e-06
+    },
+    "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate__s1": {
+      "task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+      "seed": 1,
+      "n_episodes": 9,
+      "n_success": 8,
+      "mean_reward": 1.9845,
+      "reward_spread": 1.5494,
+      "mean_advantage": -0.0
+    },
+    "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate__s0": {
+      "task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+      "seed": 0,
+      "n_episodes": 8,
+      "n_success": 4,
+      "mean_reward": 1.547,
+      "reward_spread": 1.6527,
+      "mean_advantage": -0.0
+    },
+    "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate__s0": {
+      "task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+      "seed": 0,
+      "n_episodes": 10,
+      "n_success": 1,
+      "mean_reward": 1.2254,
+      "reward_spread": 1.45,
+      "mean_advantage": 0.0
+    },
+    "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate__s0": {
+      "task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+      "seed": 0,
+      "n_episodes": 9,
+      "n_success": 8,
+      "mean_reward": 1.9103,
+      "reward_spread": 1.0357,
+      "mean_advantage": 0.0
+    },
+    "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate__s0": {
+      "task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+      "seed": 0,
+      "n_episodes": 5,
+      "n_success": 1,
+      "mean_reward": 1.3843,
+      "reward_spread": 0.9894,
+      "mean_advantage": 0.0
+    }
+  },
+  "discovered_episode_dirs": 100,
+  "skipped_non_completed": 17,
+  "indexed_record_dirs": 0
+}

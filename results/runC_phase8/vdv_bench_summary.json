@@ -1,0 +1,126 @@
+{
+  "inputs": [
+    "~/data/neso-verify/runs/runB-masked-100"
+  ],
+  "output_dir": "~/data/neso-verify/runC/vdv_bench",
+  "episodes_discovered": 100,
+  "episodes_with_outcome": 86,
+  "status_counts": {
+    "completed": 83,
+    "error": 17
+  },
+  "codex_to_process_rewards_alignment": {
+    "exact": 86,
+    "partial": 0
+  },
+  "terminal_bench": {
+    "path": "~/data/neso-verify/runC/vdv_bench/vdv_terminal_bench.jsonl",
+    "total": 83,
+    "label_counts": {
+      "true_success": 45,
+      "premature_stop": 35,
+      "destructive_overrun": 3
+    },
+    "split_in_task_counts": {
+      "train": 48,
+      "val": 35
+    },
+    "split_ood_task_counts": {
+      "id_train_val": 67,
+      "ood_test": 16
+    },
+    "ood_holdout_tasks": [
+      "next_to_the_cookie_box",
+      "next_to_the_plate"
+    ],
+    "splits_disjoint": true
+  },
+  "step_bench": {
+    "path": "~/data/neso-verify/runC/vdv_bench/vdv_step_bench.jsonl",
+    "total_steps": 802,
+    "positive_steps": 138,
+    "negative_steps": 664,
+    "milestone_role_counts": {
+      "init": 86,
+      "strided": 387,
+      "pre_success": 49,
+      "first_success": 49,
+      "last_success": 47,
+      "early": 67,
+      "mid": 56,
+      "final": 40,
+      "last_success_before_drop": 7,
+      "post_disturbance_fail": 14
+    },
+    "overrun_episodes_total": 4,
+    "overrun_episodes_completed": 3,
+    "overrun_episodes_error": 1,
+    "overrun_inventory": [
+      {
+        "episode_uid": "shard-2__episode-00002-r000",
+        "status": "completed",
+        "short_task_name": "next_to_the_ramekin",
+        "init_state": 4,
+        "num_moves": 24,
+        "first_success_move_id": 17,
+        "transition_move_ids": {
+          "pre_success": 16,
+          "first_success": 17,
+          "last_success": 23,
+          "post_disturbance_fail": 24
+        }
+      },
+      {
+        "episode_uid": "shard-3__episode-00010-r000",
+        "status": "completed",
+        "short_task_name": "next_to_the_cookie_box",
+        "init_state": 3,
+        "num_moves": 51,
+        "first_success_move_id": 35,
+        "transition_move_ids": {
+          "pre_success": 34,
+          "first_success": 35,
+          "post_disturbance_fail": 36,
+          "last_success": 49,
+          "final": 51
+        }
+      },
+      {
+        "episode_uid": "shard-4__episode-00005-r000",
+        "status": "error",
+        "short_task_name": "on_the_cookie_box",
+        "init_state": 4,
+        "num_moves": 43,
+        "first_success_move_id": 35,
+        "transition_move_ids": {
+          "pre_success": 34,
+          "first_success": 35,
+          "post_disturbance_fail": 36,
+          "final": 43
+        }
+      },
+      {
+        "episode_uid": "shard-5__episode-00013-r000",
+        "status": "completed",
+        "short_task_name": "next_to_the_plate",
+        "init_state": 3,
+        "num_moves": 39,
+        "first_success_move_id": 27,
+        "transition_move_ids": {
+          "pre_success": 26,
+          "first_success": 27,
+          "post_disturbance_fail": 28,
+          "last_success": 38,
+          "final": 39
+        }
+      }
+    ]
+  },
+  "frames": {
+    "root": "~/data/neso-verify/runC/vdv_bench/frames",
+    "png_files_verified": 1770,
+    "png_bytes_total": 110838986,
+    "corrupt_png_count": 0
+  },
+  "privileged_leak_count": 0
+}

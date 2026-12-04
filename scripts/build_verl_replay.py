@@ -22,10 +22,12 @@ Upgraded Phase 6 features:
      per-episode or per-turn bonus/penalty into `R_i` without touching RL training code.
 
 Reward definition:
-  R_i = z_i + alpha_progress * peak_progress_i
+  R_i = outcome_weight * z_i + alpha_progress * peak_progress_i
         - overrun_penalty * I(ever_task_success_i and not task_success_i)
         + verifier_weight * verifier_bonus_i
   where z_i = 1.0 if task_success_i else 0.0.
+  Set `--outcome-weight 0.0 --alpha-progress 0.0 --verifier-scores <vdv.jsonl>`
+  for pure zero-simulator-reward VDV-only RL (`R_i = verifier_weight * R_vdv`).
   Group-normalized GRPO advantage: A_i = SUCCESS_SCALE * (R_i - mean_group(R)).
 
 Safety invariants:
@@ -425,6 +427,7 @@ def parse_neso_episode(
     verifier_ep_scores: dict[str, float] | None = None,
     verifier_turn_scores: dict[tuple[str, int], float] | None = None,
     verifier_weight: float = 1.0,
+    outcome_weight: float = 1.0,
     max_turns: int = 0,
     max_images_per_prompt: int = 24,
     alpha_progress: float = 0.25,
@@ -684,7 +687,7 @@ def parse_neso_episode(
     turn_bonus_sum = sum(float(r.get("turn_verifier_bonus") or 0.0) for r in rows)
     total_verifier_bonus = verifier_bonus + turn_bonus_sum
     reward = (
-        z
+        outcome_weight * z
         + alpha_progress * peak_progress
         - (overrun_penalty if overran else 0.0)
         + verifier_weight * total_verifier_bonus
@@ -997,6 +1000,14 @@ def _run_self_test() -> int:
             assert img_urls == [f"data:image/png;base64,{tiny_png_b64}"]
             eps.append(ep)
 
+        # Verify pure zero-simulator-reward VDV-only mode (`outcome_weight=0.0, alpha_progress=0.0`)
+        ep_vdv_only = parse_neso_episode(
+            root / "runs/s0_r0", tools=tools, encoder=enc, requests_dir=req_dir, episode_uid="s0_r0",
+            recording=None, verifier_ep_scores=v_ep, verifier_turn_scores=v_turn,
+            verifier_weight=1.0, outcome_weight=0.0, alpha_progress=0.0,
+        )
+        assert ep_vdv_only is not None and abs(ep_vdv_only["reward"] - 0.20) < 1e-6, ep_vdv_only
+
         # Verify verifier_bonus merged into rewards:
         # s0_r0: 1.0 + 0.25*1.0 + 0.20 = 1.45; s0_r1: 0.0 + 0.25*0.4 - 0.10 = 0.00 -> mean=0.725, adv=+/-7.25
         assert abs(eps[0]["reward"] - 1.45) < 1e-6 and abs(eps[1]["reward"] - 0.00) < 1e-6
@@ -1022,7 +1033,9 @@ def main() -> int:
     ap.add_argument("--tokenizer", type=Path, default=None, help="HF model/tokenizer dir (e.g. Qwen3.5-4B)")
     ap.add_argument("--group", choices=("seed", "task"), default="seed",
                     help="'seed' for production G-rollouts per (task,init_state); 'task' for single-pass eval replay")
-    ap.add_argument("--alpha-progress", type=float, default=0.25, help="Weight on peak_progress in R = z + alpha*peak_progress")
+    ap.add_argument("--outcome-weight", type=float, default=1.0,
+                    help="Weight on binary simulator outcome z_i (set 0.0 with --alpha-progress 0.0 for pure zero-sim-reward VDV-only RL)")
+    ap.add_argument("--alpha-progress", type=float, default=0.25, help="Weight on peak_progress in R = outcome_weight*z + alpha*peak_progress")
     ap.add_argument("--overrun-penalty", type=float, default=0.0, help="Optional penalty when ever_task_success=True but final=False")
     ap.add_argument("--verifier-scores", type=Path, default=None, help="Optional JSONL with external Visual Verifier per-episode/per-turn scores")
     ap.add_argument("--verifier-weight", type=float, default=1.0, help="Weight applied to external verifier bonus in R_i")
@@ -1072,6 +1085,7 @@ def main() -> int:
             verifier_ep_scores=v_ep,
             verifier_turn_scores=v_turn,
             verifier_weight=args.verifier_weight,
+            outcome_weight=args.outcome_weight,
             max_turns=args.max_turns,
             max_images_per_prompt=args.max_images_per_prompt,
             alpha_progress=args.alpha_progress,
@@ -1090,6 +1104,12 @@ def main() -> int:
     manifest["discovered_episode_dirs"] = len(ep_dirs)
     manifest["skipped_non_completed"] = skipped_status
     manifest["indexed_record_dirs"] = len(recordings)
+    manifest["reward_weights"] = {
+        "outcome_weight": args.outcome_weight,
+        "alpha_progress": args.alpha_progress,
+        "overrun_penalty": args.overrun_penalty,
+        "verifier_weight": args.verifier_weight,
+    }
     (args.output / "replay_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(manifest, indent=2))
     return 0
