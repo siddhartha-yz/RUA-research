@@ -146,7 +146,21 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
   - Exact two-sided McNemar: **vs. Run B (`45/100`) `p = 0.5224`** (`−5.0 pp`, statistically indistinguishable); **vs. Run A (`65/100`) `p = 4.13e-5`** (`−25.0 pp`). Short-budget monolithic oracle-free RL fails to reduce premature stops.
 - **Eval 2 — Decoupled `Neso-4B` + `vdv_id` Gate (`scripts/run_vdv_gate_eval.py`, `35/100 → 35/100`, `45` errors):**
   - Forensic breakdown confirms `codex exec resume` succeeded cleanly (**`0/100` resume errors**), `17/45` errors were pre-gate (identical to Run B's `17`), and **`28/45` (`100%` of the jump, `71.8%` of gate-triggered eps) were `600s` `TimeoutError`s AFTER gate rejection** due to 3 fixable bugs: (1) runtime logprob calibration fell back to discrete `0.95/0.05` `structured_json` on `101/101` calls (`best_T = 12.0` unapplied), (2) missing pre-gate `initial_stop_task_success` snapshot on timeouts, and (3) unbounded retry horizon (`20–40` extra moves) + `39.1%` FRR.
-  - **Phase 11 Plan:** Fix all three bugs, cap gate retries to `8–10` moves, and retrain `vdv_id` (`neg_weight=1.0`, stronger regularization) on the **640 new disjoint Round 1–4 `init 10..17` trajectories** so all 100 `init 0..9` eps are 100% unseen!
+
+### 5. Phase 11 — `Qwen4-35B-A3B-FP8` Single-4090 (`sm_89`) `107 tok/s` Breakthrough & Zero-Shot VDV Judge ([`results/phase11_qwen4_probe/`](results/phase11_qwen4_probe/))
+- **Single-4090 Infra Verified Live (`OUTCOME A`, zero C++ compile, `GPU 5` untouched):** Using isolated `sglang 1.0.0 + qwen4@b69214f` + 4-line [`patches/sglang_qsa_sm89_triton_fallback.patch`](patches/sglang_qsa_sm89_triton_fallback.patch) (`--ple-offload-embedding --attention-backend triton --reasoning-parser qwen4 --tool-call-parser qwen4`, omitting SM90/100-only `--qsa-indexer-dtype fp8_e4m3`), `Qwen/Qwen4-35B-A3B-FP8` (`56.05 GiB`) boots in `84s` on **1× 48GB RTX 4090** (`36.64 GB` GPU FP8 weights + `82,368`-tok KV cache = **`45,524 / 49,140 MiB` VRAM**, **`+25.3 GiB` host RAM** for CPU PLE N-gram table, `41°C`).
+  - **Sustained Decode Throughput ([`scripts/bench_qwen4_tps.py`](scripts/bench_qwen4_tps.py), `tps_no_mtp.json`):** **`107.02 tok/s`** (`text_2k`, cached TTFT `0.056s`) and **`106.60 tok/s`** (`mm_8k` w/ 8× 256×256 PNGs, cached TTFT `0.173s`) — zero slowdown across 4× longer multimodal context. *(Native MTP `NEXTN` booted READY at `44.9 GiB`, blocked only by host CUDA 12.x `nvcc` vs `torch cu130` `curand.h` in `flashinfer.sampling`; logged in `mtp_error.txt`.)*
+- **Zero-Shot `Qwen4-35B-A3B-FP8` VDV Judge Beats Trained 4B VDV on BOTH Strictly Unseen Held-Out Splits (`OUTCOME A+`):**
+
+| VDV Judge Model | Strictly Unseen `val` (`init 6..9`, `n=35`) AUROC | Strictly Unseen `ood_test` (2 tasks, `n=16`) AUROC | Uncalibrated `@0.5` Catch / FRR (`val`) |
+| --- | ---: | ---: | --- |
+| Zero-Shot `Qwen3.5-4B` (Phase 9) | `0.5127` | `0.5208` | `4/12` (`33.3%`) / `7/23` (`30.4%`) |
+| Fine-Tuned `vdv_id` (4B LoRA, Phase 10) | `0.6793` | *(seen tasks)* | `9/12` (`75.0%`) / `9/23` (`39.1%` ⚠) |
+| Fine-Tuned `vdv_ood` (4B LoRA, Phase 10) | *(seen tasks)* | `0.5833` | *(seen)*; OOD `4/10` / `1/4` |
+| **Zero-Shot `Qwen4-35B-A3B-FP8` (Phase 11)** | **`0.7065` (+2.7 pp over trained `vdv_id`!)** | **`0.7292` (+14.6 pp over trained `vdv_ood`!!)** | `2/12` (`16.7%`) / **`0/23` (`0.0%`)** |
+
+  *Calibration insight:* Because zero-shot `Qwen4-35B-A3B-FP8` compresses `done_prob` near `0.9994` (median), a naive `0.05..0.95` probability sweep misses the separation region — fitting a zero-training 1-parameter logit-margin threshold (`logit_yes - logit_no >= delta` + `T`) on `init 0..5` immediately unlocks a `0.707` ID / `0.729` OOD VDV Judge running at `107 tok/s` on 1× 4090!
+- **Zero-Shot Oracle-Free LIBERO-Spatial Policy Baseline ([`scripts/run_qwen4_libero_probe.py`](scripts/run_qwen4_libero_probe.py), `20` eps, `saw_ts_in_resp = 0`):** `0/20` (`reasoning_effort=low` truncated mid-`<think>` at `max_tokens=2048`; `reasoning_effort=off` completed `19/20`, `14.89` avg moves, `0.079` avg peak progress, `2.395 s/step`) — matching stock `Qwen3.8-27B` (`0.2%–1.2%`) and `Qwen3.5-4B` (`0.0%`), confirming base VLMs require robotics SFT/RL for policy control while `Qwen4-35B-A3B-FP8` is immediately viable as both a `107 tok/s` single-4090 RL policy backbone and a superior zero-shot OOD VDV Judge / 4B distillation teacher.
 
 ---
 
@@ -154,7 +168,7 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
 
 ```text
 .
-├── README.md                                # Executive summary, Run A/B/C & Phase 10 Showdown forensic results
+├── README.md                                # Executive summary, Run A/B/C, Phase 10 Showdown & Phase 11 Qwen4 Probe
 ├── docs/
 │   ├── 01_survey_and_forensic_audit.md      # Phase 1–2 survey, CCF-A 7th-ed taxonomy & Neso forensic audit
 │   ├── 02_neso18k_audit_and_runC_plan.md    # Full N=18,249 audit, Stage-1 SFT completion & 3-way Run A/B/C analysis
@@ -163,7 +177,8 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
 │   ├── mask_task_success.patch              # 3-file schema-safe oracle-masking patch for molinx-ai/Neso
 │   ├── neso_recorder_save_tokens.patch      # Persist prompt_ids, output_ids & output_log_probs in EpisodeRecorder
 │   ├── verl_sglang0521_compat.patch         # veRL@8718ca30 weight-update + 4-GPU disjoint port-block patch for sglang 0.5.21
-│   └── roboharness_init_lora_zero_mtp.patch # Exclude Qwen3.5 mtp.layers.0.* in RoboHarness-RL init_lora_zero
+│   ├── roboharness_init_lora_zero_mtp.patch # Exclude Qwen3.5 mtp.layers.0.* in RoboHarness-RL init_lora_zero
+│   └── sglang_qsa_sm89_triton_fallback.patch # 4-line SM89 (RTX 4090) Triton QSA decode fallback for SGLang qwen4
 ├── datasets/
 │   └── libero-spatial-100.jsonl             # Exact 100 paired LIBERO-Spatial (task, init_state) episodes
 ├── results/
@@ -178,7 +193,8 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
 │   ├── runC_phase7/                         # Step-0 response_logprobs GRPO, 4/6-GPU scaling CSVs & Stage-1 launch JSON
 │   ├── runC_phase8/                         # Run B VDV benchmark summary, mock eval metrics & 83/83 replay manifest
 │   ├── runC_phase9/                         # Stage-1 final metrics, 3-way Run A/B/C analysis, eval VRAM & zero-shot 4B VDV metrics
-│   └── runC_phase10/                        # Dedicated 4B VDV (id/ood) metrics, 4-round Monolithic RL summary & Gate eval JSON
+│   ├── runC_phase10/                        # Dedicated 4B VDV (id/ood) metrics, 4-round Monolithic RL summary & Gate eval JSON
+│   └── phase11_qwen4_probe/                 # Single-4090 Qwen4-35B-A3B-FP8 TPS, boot, MTP diag, VDV & 20-ep LIBERO summaries
 └── scripts/
     ├── analyze_paired.py                    # Paired metric aggregation, MCP audit & McNemar test script
     ├── extract_excerpts.py                  # Trajectory excerpt extractor comparing Run A vs Run B
@@ -189,10 +205,12 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
     ├── launch_runC_sft.sh                   # Full Stage-1 2-epoch Oracle-Free LoRA SFT + merge_lora launcher
     ├── build_verl_replay.py                 # Zero-leak Neso-to-veRL bridge (--record-dir, --group seed, --require-release, --verifier-scores)
     ├── build_vdv_eval_bench.py              # Pure-CPU Run B/C Visual Done-is-Done benchmark & over-run split builder
-    ├── visual_verifier.py                   # Unified VDV CLI (eval, export-rl-scores, gate-check; Qwen3.5 JSON/nothink + T-scaled logprob cal)
+    ├── visual_verifier.py                   # Unified VDV CLI (eval, export-rl-scores, gate-check; Qwen3.5/Qwen4 JSON + T-scaled logprob cal)
     ├── train_vdv_4b.py                      # Dedicated 4B VDV LoRA trainer + asymmetric CE + 1-param T calibration + BF16 merge
     ├── run_vdv_gate_eval.py                 # Decoupled Neso-4B + 4B VDV Test-Time Gate orchestrator (codex exec resume + 3-split analyzer)
     ├── run_monolithic_rl_loop.sh            # Resumable 4-round Monolithic Oracle-Free RL + Final Eval 1/2 showdown launcher
+    ├── bench_qwen4_tps.py                   # Streaming decode TPS / TTFT / VRAM / Host-RAM benchmark (2K text + 8K multi-image)
+    ├── run_qwen4_libero_probe.py            # Direct OpenAI-Chat + Neso-masked MCP zero-oracle LIBERO probe runner
     ├── run_rl_stage2_smoke.sh               # Verified Stage-2 FSDP2 LoRA GRPO + merge launcher for 48GB 4090s
     ├── ds_zero2.json                        # DeepSpeed ZeRO-2 config for LoRA SFT
     └── ds_zero3.json                        # DeepSpeed ZeRO-3 config for Full-Param BF16 SFT

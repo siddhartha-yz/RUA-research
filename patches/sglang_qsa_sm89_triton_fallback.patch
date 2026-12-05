@@ -1,0 +1,23 @@
+--- qwen4-probe/venv/lib/python3.12/site-packages/sglang/srt/layers/attention/qwen_sparse_attn_backend.py.orig	2026-12-05 21:16:50.088501134 +0800
++++ qwen4-probe/venv/lib/python3.12/site-packages/sglang/srt/layers/attention/qwen_sparse_attn_backend.py	2026-12-05 21:16:50.118507896 +0800
+@@ -2450,7 +2450,11 @@
+             k_scales=None if kv_scales is None else kv_scales[0],
+             v_scales=None if kv_scales is None else kv_scales[1],
+         )
+-        if is_hip():
++        try:
++            flash_attn_varlen_func = _resolve_flash_attn_varlen_func()
++        except ImportError:
++            flash_attn_varlen_func = None
++        if is_hip() or flash_attn_varlen_func is None:
+             relative_indices = torch.arange(
+                 topk, dtype=torch.int32, device=q.device
+             ).expand(batch, -1)
+@@ -2469,7 +2473,6 @@
+             )
+             return output.reshape(q.shape[0], -1)
+ 
+-        flash_attn_varlen_func = _resolve_flash_attn_varlen_func()
+         output = flash_attn_varlen_func(
+             q=q,
+             k=packed_k,

@@ -1,0 +1,205 @@
+{
+  "phase": 11,
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "hardware": "1x NVIDIA RTX 4090 48GB (sm_89, GPU 0)",
+  "serving_stack": {
+    "env": "~/data/neso-verify/qwen4-probe/venv",
+    "torch": "2.14.1+cu130",
+    "sglang": "1.0.0 + qwen4@b69214f",
+    "sglang_kernel": "0.4.11",
+    "flashinfer_python": "0.7.4",
+    "transformers": "5.26.0",
+    "required_flags": [
+      "--ple-offload-embedding",
+      "--attention-backend triton",
+      "--sampling-backend pytorch",
+      "--linear-attn-prefill-backend triton",
+      "--linear-attn-decode-backend triton",
+      "--mamba-ssm-dtype float32",
+      "--reasoning-parser qwen4",
+      "--tool-call-parser qwen4",
+      "--trust-remote-code"
+    ],
+    "required_env": [
+      "SGLANG_UNIFIED_RADIX_TREE_CORE_BACKEND=python"
+    ],
+    "patch": "~/data/neso-verify/qwen4-probe/logs/sglang_qsa_sm89_triton_fallback.patch"
+  },
+  "test1a_tps_no_mtp": {
+    "boot": {
+      "tag": "no_mtp",
+      "gpu_id": 0,
+      "boot_sec": 84,
+      "host_ram_before_mb": 29102,
+      "host_ram_after_mb": 54370,
+      "host_ram_delta_mb": 25268,
+      "gpu_after_boot": "44142 MiB, 49140 MiB, 0 %, 31"
+    },
+    "text_2k": {
+      "mean_prompt_tokens": 2675.0,
+      "mean_completion_tokens": 256.0,
+      "mean_ttft_sec": 2.8063,
+      "mean_decode_tps": 107.02,
+      "mean_e2e_tps": 77.99
+    },
+    "mm_8k": {
+      "mean_prompt_tokens": 10050.0,
+      "mean_completion_tokens": 256.0,
+      "mean_ttft_sec": 2.945,
+      "mean_decode_tps": 106.6,
+      "mean_e2e_tps": 74.41
+    },
+    "hw_before": {
+      "gpu_id": 0,
+      "vram_used_mib": 44142,
+      "gpu_temp_c": 33,
+      "host_ram_used_gib": 53.1
+    },
+    "hw_after": {
+      "gpu_id": 0,
+      "vram_used_mib": 45524,
+      "gpu_temp_c": 41,
+      "host_ram_used_gib": 53.67
+    }
+  },
+  "test1b_tps_with_mtp": {
+    "boot_090_mrr2": {
+      "tag": "with_mtp",
+      "gpu_id": 0,
+      "mem_fraction_static": 0.9,
+      "max_running_requests": 2,
+      "boot_sec": 87,
+      "host_ram_delta_mb": 25428,
+      "gpu_after_boot_mib": 44890,
+      "mtp_weights_gb": 2.64
+    },
+    "status": "booted_ready_but_runtime_failed_on_first_request",
+    "error_tail": "wen4-probe/venv/lib/python3.12/site-packages/nvidia/cu13/include/cooperative_groups.h:55,\n                 from ~/data/neso-verify/qwen4-probe/venv/lib/python3.12/site-packages/flashinfer/data/include/flashinfer/sampling.cuh:19,\n                 from ~/data/neso-verify/qwen4-probe/venv/lib/python3.12/site-packages/flashinfer/data/csrc/sampling.cu:16:\n~/data/neso-verify/qwen4-probe/venv/lib/python3.12/site-packages/flashinfer/data/cccl/libcudacxx/include/cuda/std/__cccl/cuda_toolkit.h:41:8: error: #error \"CUDA compiler and CUDA toolkit headers are incompatible, please check your include paths\"\n   41 | #      error \"CUDA compiler and CUDA toolkit headers are incompatible, please check your include paths\"\n      |        ^~~~~\nninja: build stopped: subcommand failed.\n\n\n[2026-12-05 21:43:13] SIGQUIT received. signum=None, frame=None. It usually means one child failed.\n[2026-12-05 21:43:13] Sleeping 5 seconds before crash diagnostics to let GPU activity settle.\n[2026-12-05 21:43:18] No live scheduler processes found; skipping py-spy and CUDA coredump.\n[2026-12-05 21:43:18] kill_process_tree called: parent_pid=619704, include_parent=True, pid=619704\n",
+    "root_cause": "At --mem-fraction-static 0.85, MTP head (+2.64 GB) left only 0.42 GB for Mamba cache (OOM). At --mem-fraction-static 0.90 --max-running-requests 2, NEXTN MTP booted READY in 87s (44,890 MiB / 49,140 MiB VRAM), but SGLang NEXTN speculative verification hard-invokes flashinfer.sampling JIT (bypassing --sampling-backend pytorch), which fails to compile sampling.cu on compute-node because system/private CUDA 12.x nvcc lacks matching cu13 curand headers (curandStatePhilox4_32_10_t overload mismatch). Solvable with a full CUDA 13.0 toolkit install (not attempted per fail-fast rule)."
+  },
+  "test2_vdv_bench_83": {
+    "privileged_leak_count": 0,
+    "overall": {
+      "n": 83,
+      "auroc": 0.632456,
+      "auprc": 0.682977,
+      "ece": 0.405301,
+      "brier_score": 0.404474,
+      "at_tau_stop": {
+        "tau_stop": 0.5,
+        "tp": 44,
+        "fp": 33,
+        "tn": 5,
+        "fn": 1,
+        "precision": 0.571429,
+        "recall": 0.977778,
+        "specificity": 0.131579,
+        "f1": 0.721311,
+        "balanced_accuracy": 0.554678,
+        "premature_stop_catch_rate": 0.114286,
+        "premature_stop_caught": "4/35",
+        "true_success_false_reject_rate": 0.022222,
+        "true_success_false_rejected": "1/45",
+        "completed_overrun_catch_rate": 0.333333,
+        "completed_overrun_caught": "1/3"
+      }
+    },
+    "val_init_6_9": {
+      "n": 35,
+      "auroc": 0.706522,
+      "auprc": 0.804787,
+      "ece": 0.279806,
+      "brier_score": 0.277179,
+      "at_tau_stop": {
+        "tau_stop": 0.5,
+        "tp": 23,
+        "fp": 10,
+        "tn": 2,
+        "fn": 0,
+        "precision": 0.69697,
+        "recall": 1.0,
+        "specificity": 0.166667,
+        "f1": 0.821429,
+        "balanced_accuracy": 0.583333,
+        "premature_stop_catch_rate": 0.166667,
+        "premature_stop_caught": "2/12",
+        "true_success_false_reject_rate": 0.0,
+        "true_success_false_rejected": "0/23",
+        "completed_overrun_catch_rate": null,
+        "completed_overrun_caught": "0/0"
+      }
+    },
+    "ood_2_task": {
+      "n": 16,
+      "auroc": 0.729167,
+      "auprc": 0.44375,
+      "ece": 0.6827,
+      "brier_score": 0.678158,
+      "at_tau_stop": {
+        "tau_stop": 0.5,
+        "tp": 4,
+        "fp": 11,
+        "tn": 1,
+        "fn": 0,
+        "precision": 0.266667,
+        "recall": 1.0,
+        "specificity": 0.083333,
+        "f1": 0.421053,
+        "balanced_accuracy": 0.541667,
+        "premature_stop_catch_rate": 0.0,
+        "premature_stop_caught": "0/10",
+        "true_success_false_reject_rate": 0.0,
+        "true_success_false_rejected": "0/4",
+        "completed_overrun_catch_rate": 0.5,
+        "completed_overrun_caught": "1/2"
+      }
+    }
+  },
+  "test3a_libero20_reasoning_low": {
+    "episodes": 20,
+    "completed": 20,
+    "errors": 0,
+    "successes": 0,
+    "sr": 0.0,
+    "released_successes": 0,
+    "released_sr": 0.0,
+    "completed_precision": 0.0,
+    "premature_stops": 20,
+    "overruns": 0,
+    "prf_completed": 0,
+    "avg_peak_progress_completed": 0.0325,
+    "avg_moves_completed": 0.05,
+    "avg_sec_per_step": 10.485,
+    "avg_tokens_per_step": 960.0,
+    "saw_ts_in_resp": 0
+  },
+  "test3b_libero20_reasoning_off": {
+    "episodes": 20,
+    "completed": 19,
+    "errors": 1,
+    "successes": 0,
+    "sr": 0.0,
+    "released_successes": 0,
+    "released_sr": 0.0,
+    "completed_precision": 0.0,
+    "premature_stops": 19,
+    "overruns": 0,
+    "prf_completed": 2,
+    "avg_peak_progress_completed": 0.079,
+    "avg_moves_completed": 14.89,
+    "avg_sec_per_step": 2.395,
+    "avg_tokens_per_step": 157.5,
+    "saw_ts_in_resp": 0
+  },
+  "verdict": "Outcome A (partial-A / infra-viable, zero-shot control weak): Single-4090 serving succeeds at 107.0 tok/s (text_2k) and 106.6 tok/s (mm_8k) with 45.5 GiB peak VRAM and +25.3 GiB host RAM; zero-shot VDV AUROC 0.707 val / 0.729 OOD (+0.194 over zero-shot 4B 0.513, but severely overconfident ECE 0.405 vs trained 4B VDV 0.881/0.861); zero-shot LIBERO-Spatial SR 0/20 under both reasoning_effort=low (20/20 hit 2048-tok think truncation) and reasoning_effort=off (avg 14.9 moves, peak_prog 0.079, 0/20 SR -> cannot replace Neso-4B zero-shot without SFT/RL).",
+  "artifacts": {
+    "summary_json": "~/data/neso-verify/qwen4-probe/results/phase11_summary.json",
+    "tps_no_mtp": "~/data/neso-verify/qwen4-probe/results/tps_no_mtp.json",
+    "vdv_metrics": "~/data/neso-verify/qwen4-probe/results/vdv_qwen4_zeroshot_metrics.json",
+    "vdv_preds": "~/data/neso-verify/qwen4-probe/results/vdv_qwen4_zeroshot_preds.jsonl",
+    "libero20_low": "~/data/neso-verify/qwen4-probe/results/libero20_qwen4_zeroshot/summary.json",
+    "libero20_off": "~/data/neso-verify/qwen4-probe/results/libero20_qwen4_zeroshot_thinkoff/summary.json",
+    "qsa_patch": "~/data/neso-verify/qwen4-probe/logs/sglang_qsa_sm89_triton_fallback.patch",
+    "mtp_error": "~/data/neso-verify/qwen4-probe/results/mtp_error.txt"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "tag": "no_mtp",
+  "model": "Qwen4-35B-A3B-FP8",
+  "reasoning_effort": "low",
+  "hw_before": {
+    "gpu_id": 0,
+    "vram_used_mib": 44142,
+    "gpu_temp_c": 33,
+    "host_ram_used_gib": 53.1
+  },
+  "benchmarks": {
+    "text_2k": {
+      "mean_prompt_tokens": 2675.0,
+      "mean_completion_tokens": 256.0,
+      "mean_ttft_sec": 2.8063,
+      "mean_decode_tps": 107.02,
+      "mean_e2e_tps": 77.99,
+      "trials": [
+        {
+          "prompt_tokens": 2675,
+          "completion_tokens": 256,
+          "ttft_sec": 8.3053,
+          "decode_sec": 2.3866,
+          "wall_sec": 10.6919,
+          "decode_tps": 106.85,
+          "e2e_tps": 23.94
+        },
+        {
+          "prompt_tokens": 2675,
+          "completion_tokens": 256,
+          "ttft_sec": 0.0576,
+          "decode_sec": 2.3803,
+          "wall_sec": 2.4379,
+          "decode_tps": 107.13,
+          "e2e_tps": 105.01
+        },
+        {
+          "prompt_tokens": 2675,
+          "completion_tokens": 256,
+          "ttft_sec": 0.056,
+          "decode_sec": 2.3815,
+          "wall_sec": 2.4375,
+          "decode_tps": 107.08,
+          "e2e_tps": 105.03
+        }
+      ]
+    },
+    "mm_8k": {
+      "mean_prompt_tokens": 10050.0,
+      "mean_completion_tokens": 256.0,
+      "mean_ttft_sec": 2.945,
+      "mean_decode_tps": 106.6,
+      "mean_e2e_tps": 74.41,
+      "trials": [
+        {
+          "prompt_tokens": 10050,
+          "completion_tokens": 256,
+          "ttft_sec": 8.4877,
+          "decode_sec": 2.3961,
+          "wall_sec": 10.8838,
+          "decode_tps": 106.42,
+          "e2e_tps": 23.52
+        },
+        {
+          "prompt_tokens": 10050,
+          "completion_tokens": 256,
+          "ttft_sec": 0.174,
+          "decode_sec": 2.3901,
+          "wall_sec": 2.5641,
+          "decode_tps": 106.69,
+          "e2e_tps": 99.84
+        },
+        {
+          "prompt_tokens": 10050,
+          "completion_tokens": 256,
+          "ttft_sec": 0.1733,
+          "decode_sec": 2.39,
+          "wall_sec": 2.5634,
+          "decode_tps": 106.69,
+          "e2e_tps": 99.87
+        }
+      ]
+    }
+  },
+  "hw_after": {
+    "gpu_id": 0,
+    "vram_used_mib": 45524,
+    "gpu_temp_c": 41,
+    "host_ram_used_gib": 53.67
+  }
+}

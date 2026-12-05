@@ -1,0 +1,9 @@
+{
+  "tag": "no_mtp",
+  "gpu_id": 0,
+  "boot_sec": 84,
+  "host_ram_before_mb": 29102,
+  "host_ram_after_mb": 54370,
+  "host_ram_delta_mb": 25268,
+  "gpu_after_boot": "44142 MiB, 49140 MiB, 0 %, 31"
+}

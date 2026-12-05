@@ -1,0 +1,18 @@
+{
+  "episodes": 20,
+  "completed": 20,
+  "errors": 0,
+  "successes": 0,
+  "sr": 0.0,
+  "released_successes": 0,
+  "released_sr": 0.0,
+  "completed_precision": 0.0,
+  "premature_stops": 20,
+  "overruns": 0,
+  "prf_completed": 0,
+  "avg_peak_progress_completed": 0.0325,
+  "avg_moves_completed": 0.05,
+  "avg_sec_per_step": 10.485,
+  "avg_tokens_per_step": 960.0,
+  "saw_ts_in_resp": 0
+}
