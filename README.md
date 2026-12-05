@@ -172,7 +172,8 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
 ├── docs/
 │   ├── 01_survey_and_forensic_audit.md      # Phase 1–2 survey, CCF-A 7th-ed taxonomy & Neso forensic audit
 │   ├── 02_neso18k_audit_and_runC_plan.md    # Full N=18,249 audit, Stage-1 SFT completion & 3-way Run A/B/C analysis
-│   └── 03_visual_done_verifier_design.md    # Phase 8–10 CCF-A blueprint: VDV, zero-shot/4B-LoRA & Phase 10 forensic audit
+│   ├── 03_visual_done_verifier_design.md    # Phase 8–10 CCF-A blueprint: VDV, zero-shot/4B-LoRA & Phase 10 forensic audit
+│   └── 04_first_principles_proposal.md      # Phase 12 1-page proposal: Frequency-Bandwidth Gap (Adaptive Chunking + Visual Folding)
 ├── patches/
 │   ├── mask_task_success.patch              # 3-file schema-safe oracle-masking patch for molinx-ai/Neso
 │   ├── neso_recorder_save_tokens.patch      # Persist prompt_ids, output_ids & output_log_probs in EpisodeRecorder
