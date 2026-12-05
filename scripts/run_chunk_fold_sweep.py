@@ -96,13 +96,15 @@ PEAR_SCHEMA: dict[str, tuple[str, ...]] = {
 }
 
 NESO_SYSTEM_PROMPT_K1 = (
-    "You are a robot manipulation agent controlling a 7-DoF Franka arm via the provided robot tools. "
-    "Start by calling `init` to initialize the scene and view the initial `main` (external agentview) "
-    "and `wrist` (eye-in-hand) cameras. Then iteratively call `move_by`, `move_to`, `set_gripper`, or "
-    "`get_observation` (one tool call per turn) to complete the user's instruction. "
-    "Verify visually from BOTH cameras that the target object rests stably on/in the goal AND that "
-    "the gripper is opened and lifted clear before stopping. "
-    "When the task is completely finished, respond with a short final text confirmation WITHOUT calling any tool."
+    "You are a precise, safe robot manipulation agent controlling a 7-DoF Franka arm via the configured "
+    "MCP server `robot` (`mcp__robot.init`, `mcp__robot.move_by`, `mcp__robot.move_to`, `mcp__robot.set_gripper`, "
+    "`mcp__robot.get_observation`, `mcp__robot.get_environment_info`). "
+    "Start by calling `mcp__robot.init` to reset the scene and inspect the `main` and `wrist` RGB views. "
+    "Use exact parameter names: `mcp__robot.move_by` takes `eef_position_delta: [dx, dy, dz]` (metres) and/or "
+    "`eef_rotation_delta_deg: [rx, ry, rz]`; `mcp__robot.move_to` takes `eef_position: [x, y, z]` and/or "
+    "`eef_rotation_deg: [rx, ry, rz]`; `mcp__robot.set_gripper` takes `gripper: 'open' | 'close'`. "
+    "Verify visually from BOTH cameras that the target object rests stably on the goal AND that the gripper "
+    "is opened and lifted clear before stopping. When finished, reply with a short final confirmation WITHOUT calling any tool."
 )
 
 LIBERO_SPATIAL_10_TASKS = [
@@ -901,13 +903,22 @@ async def run_neso_episode(
                     async with ClientSession(r_stream, w_stream) as session:
                         await session.initialize()
                         tools_resp = await session.list_tools()
-                        openai_tools = [_mcp_tool_to_openai_checked(t) for t in tools_resp.tools]
+                        openai_tools = []
+                        mcp_name_map: dict[str, str] = {}
+                        for _t in tools_resp.tools:
+                            _ot = _mcp_tool_to_openai_checked(_t)
+                            _raw_name = _ot["function"]["name"]
+                            _prefixed = _raw_name if _raw_name.startswith("mcp__robot.") else f"mcp__robot.{_raw_name}"
+                            _ot["function"]["name"] = _prefixed
+                            mcp_name_map[_prefixed] = _raw_name
+                            mcp_name_map[_raw_name] = _raw_name
+                            openai_tools.append(_ot)
 
                         sys_prompt = build_neso_system_prompt(chunk_mode=chunk_mode, chunk_k=chunk_k)
                         prompt_text = task_name.replace("_", " ")
                         messages: list[dict[str, Any]] = [
                             {"role": "system", "content": sys_prompt},
-                            {"role": "user", "content": f"Task instruction: {prompt_text}\nBegin by calling `init`."},
+                            {"role": "user", "content": f"You are assigned this robot task:\n{prompt_text}\n\nUse the tools provided by the configured MCP server `robot` to access and control the robot and complete this task."},
                         ]
 
                         obs_turn_counter = 0
@@ -981,7 +992,20 @@ async def run_neso_episode(
                                 else:
                                     parsed_args = {}
 
-                                mcp_res = await session.call_tool(tname, parsed_args)
+                                # Coerce stringified JSON lists/numbers emitted by qwen3_coder XML parser
+                                if isinstance(parsed_args, dict):
+                                    _fixed_args = {}
+                                    for _k, _v in parsed_args.items():
+                                        if isinstance(_v, str) and _v.strip()[:1] in ("[", "{", "-", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"):
+                                            try:
+                                                _fixed_args[_k] = json.loads(_v)
+                                            except Exception:
+                                                _fixed_args[_k] = _v
+                                        else:
+                                            _fixed_args[_k] = _v
+                                    parsed_args = _fixed_args
+                                mcp_tool_name = mcp_name_map.get(tname, tname.split(".")[-1])
+                                mcp_res = await session.call_tool(mcp_tool_name, parsed_args)
                                 txt, imgs, is_err = _extract_mcp_result_checked(mcp_res)
                                 messages.append({"role": "tool", "tool_call_id": cid, "content": txt})
                                 if imgs:
@@ -989,7 +1013,7 @@ async def run_neso_episode(
                                 last_state_txt = txt[:140].replace("\n", " ")
                                 executed_summaries.append(f"{tname}({json.dumps(parsed_args, separators=(',', ':'))[:60]})")
 
-                                if tname not in ("init", "get_observation", "observe"):
+                                if mcp_tool_name not in ("init", "get_observation", "observe", "get_environment_info"):
                                     moves_done += 1
                                     ep["physical_actions_executed"] += 1
 

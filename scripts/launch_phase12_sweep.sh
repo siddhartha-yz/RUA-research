@@ -65,6 +65,10 @@ mkdir -p "$OUT_ROOT" "$LOG_DIR"
 
 unset PYTORCH_CUDA_ALLOC_CONF || true
 export HF_HUB_OFFLINE=1
+export CUDA_HOME="${CUDA_HOME:-${BASE_DIR}/cuda-home}"
+export PATH="${CUDA_HOME}/bin:${BASE_DIR}/envs/neso312/bin:${PATH}"
+export NO_PROXY="127.0.0.1,localhost"
+export no_proxy="127.0.0.1,localhost"
 export LIBERO_PY_EXECUTABLE="$LIBERO_PY"
 
 # Resolve cu13 LD_LIBRARY_PATH if present in neso312 site-packages
@@ -79,10 +83,12 @@ cleanup() {
   local rc=$?
   echo "[launch_phase12_sweep] Cleaning up ${#SERVER_PIDS[@]} SGLang server(s)..." >&2
   for pid in "${SERVER_PIDS[@]}"; do
+    pkill -TERM -P "$pid" 2>/dev/null || true
     kill "$pid" 2>/dev/null || true
   done
   sleep 2
   for pid in "${SERVER_PIDS[@]}"; do
+    pkill -KILL -P "$pid" 2>/dev/null || true
     kill -9 "$pid" 2>/dev/null || true
   done
   exit "$rc"
@@ -187,6 +193,7 @@ case "$MODE" in
           --context-length "$SGLANG_CTX_LEN" \
           --mem-fraction-static "$SGLANG_MEM_FRAC" \
           --attention-backend triton \
+          --sampling-backend pytorch \
           --tool-call-parser qwen3_coder \
           --reasoning-parser qwen3 \
           > "${LOG_DIR}/sglang_neso_gpu${g}.log" 2>&1 < /dev/null &
@@ -242,6 +249,7 @@ case "$MODE" in
         --context-length "$SGLANG_CTX_LEN" \
         --mem-fraction-static "$SGLANG_MEM_FRAC" \
         --attention-backend triton \
+          --sampling-backend pytorch \
         --reasoning-parser qwen3 \
         --trust-remote-code \
         > "${LOG_DIR}/sglang_pear_smoke.log" 2>&1 < /dev/null &
@@ -286,6 +294,7 @@ case "$MODE" in
           --context-length "$SGLANG_CTX_LEN" \
           --mem-fraction-static "$SGLANG_MEM_FRAC" \
           --attention-backend triton \
+          --sampling-backend pytorch \
           --reasoning-parser qwen3 \
           --trust-remote-code \
           > "${LOG_DIR}/sglang_pear_rep${idx}_${pair//,/_}.log" 2>&1 < /dev/null &

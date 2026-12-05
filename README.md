@@ -162,18 +162,36 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
   *Calibration insight:* Because zero-shot `Qwen4-35B-A3B-FP8` compresses `done_prob` near `0.9994` (median), a naive `0.05..0.95` probability sweep misses the separation region — fitting a zero-training 1-parameter logit-margin threshold (`logit_yes - logit_no >= delta` + `T`) on `init 0..5` immediately unlocks a `0.707` ID / `0.729` OOD VDV Judge running at `107 tok/s` on 1× 4090!
 - **Zero-Shot Oracle-Free LIBERO-Spatial Policy Baseline ([`scripts/run_qwen4_libero_probe.py`](scripts/run_qwen4_libero_probe.py), `20` eps, `saw_ts_in_resp = 0`):** `0/20` (`reasoning_effort=low` truncated mid-`<think>` at `max_tokens=2048`; `reasoning_effort=off` completed `19/20`, `14.89` avg moves, `0.079` avg peak progress, `2.395 s/step`) — matching stock `Qwen3.8-27B` (`0.2%–1.2%`) and `Qwen3.5-4B` (`0.0%`), confirming base VLMs require robotics SFT/RL for policy control while `Qwen4-35B-A3B-FP8` is immediately viable as both a `107 tok/s` single-4090 RL policy backbone and a superior zero-shot OOD VDV Judge / 4B distillation teacher.
 
+### 6. Phase 12 — Frequency-Bandwidth Gap Motivation Sweep (`600` LIBERO-Spatial Eps, [`docs/04_first_principles_proposal.md`](docs/04_first_principles_proposal.md), [`results/phase12/`](results/phase12/))
+- **Stage B — `PEAR-27B` (`PROMPT=plain`, ZERO privileged `asset_cards`, `6 × 50 = 300` paired eps on `3× TP=2` 48GB RTX 4090s, `max_tokens=4096/turn`):**
+
+| Cell (`N=50` paired) | SR (`n/50`) | McNemar vs `base` | **Succ-Only Eff TTS** (Mean / Med) | **Succ-Only:** Decode / Prefill / Phys | Succ Calls | All-50 TTFT | Imgs/ep | `4096`-Trunc Eps |
+| --- | ---: | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| `base_w0_k1` (`W=∞, K=1`) | **44% (22)** | — | `296.3s` / `290.4s` | **`283.3s (95.6%)`** / `6.55s` / `6.53s` | `10.14` | `3.67s` | `61.5` | `26` |
+| `fold_w4_k1` (`W=4, K=1`) | **42% (21)** | `−1/50` (`p=1.000`) | `288.5s` / `273.6s` | `270.2s` / **`11.70s` (1.79×!)** / `6.62s` | `9.48` | **`6.86s`** | `43.1` (−30%) | `25` |
+| `fold_w2_k1` (`W=2, K=1`) | **44% (22)** | `0/50` (`p=1.000`) | `316.7s` / `339.7s` | `299.8s` / **`10.22s` (1.56×!)** / `6.64s` | `9.59` | **`6.99s`** | `35.7` (−42%) | `26` |
+| `fold_w1_k1` (`W=1, K=1`) | **24% (12)** | **`−10/50` (`p=0.0064`)** | `330.8s` / `331.4s` | `316.5s` / `7.85s` / `6.44s` | `9.58` | `3.83s` | `18.2` (−70%) | `36` |
+| `adapt_w2_k4` (`W=2, ad-4`) | **18% (9)** | **`−13/50` (`p=0.0044`)** | `397.0s` / `395.9s` | `381.7s` / `9.09s` / `6.25s` | **`7.22`** | `3.25s` | `14.0` (−77%) | `39` |
+| `chunk_w0_k3` (`W=∞, K=3`) | **0% (0)** | **`−22/50` (`p=4.8e-7`)** | — | — | — | `0.84s` | `7.4` | `48` |
+
+- **Three Audited Phase 12 Scientific & Systems Discoveries:**
+  1. **`95.6%` Autoregressive Decode Wall + `100%` `4096`-Token Truncation Root Cause:** On succeeded `base_w0_k1` eps, `283.3s` (`95.6%`) of `296.3s` TTS is decode vs `6.55s` prefill and `6.53s` physical motion (`97.8%` wait/stall on successes, `98.8%` overall; `SR@120s = 0%`). Every `ParseErr` (`200/200`) hit exact `completion_tokens == 4096` mid-`<think>` (0 JSON parser bugs); conditional on not truncating at `4096`, `PEAR-27B` scored **`22/24 = 91.7%`** SR!
+  2. **Zero-Shot Chunking Explodes CoT `3.1×–5.7×`:** `adapt_w2_k4` cut succeeded decision calls **`−28.8%` (`10.14 → 7.22`)** via valid 2-pose chunks, yet zero-shot chunk prompting blew up median thinking **`447 → 1,386 / 2,569` tok/turn**, proving **chunk-native, decode-budgeted RL** is needed.
+  3. **Sharp `W=2` Visual Elbow (`p=0.0064`) + Radix KV Prefix-Cache Invalidation Discovery:** Folding to `W=2` holds `44%` SR (`−42%` images) while `W=1` drops to `24%` (`p=0.0064`), **but** naive per-turn sliding-window folding mutates the prompt prefix every turn and breaks SGLang's Radix KV cache, inflating prefill TTFT **`1.56×–1.79×`** (`6.55s → 10.22s/11.70s`) — motivating **Block-Periodic KV-Friendly Folding**!
+- **Stage A Internal Relative Control (`Neso-4B`, `6 × 50 = 300` eps, `saw_ts_in_resp = 0`):** Direct OpenAI Chat API (`max_turns=35`, median `118` tok/turn — vs `45%` under native Codex CLI in Run B) confirms `Neso-4B` cannot zero-shot chunk (`avg_chunk=0.94`, `chunk_w0_k4 4%` vs `base 14%`), while `fold_w1`/`fold_w2` cut images `5.3×–7.5×` (`794 → 106/150`) and lift `SR@60s` `2% → 6%`.
+
 ---
 
 ## Repository Structure
 
 ```text
 .
-├── README.md                                # Executive summary, Run A/B/C, Phase 10 Showdown & Phase 11 Qwen4 Probe
+├── README.md                                # Executive summary, Run A/B/C, Phase 10 Showdown, Phase 11 Qwen4 & Phase 12 Sweep
 ├── docs/
 │   ├── 01_survey_and_forensic_audit.md      # Phase 1–2 survey, CCF-A 7th-ed taxonomy & Neso forensic audit
 │   ├── 02_neso18k_audit_and_runC_plan.md    # Full N=18,249 audit, Stage-1 SFT completion & 3-way Run A/B/C analysis
 │   ├── 03_visual_done_verifier_design.md    # Phase 8–10 CCF-A blueprint: VDV, zero-shot/4B-LoRA & Phase 10 forensic audit
-│   └── 04_first_principles_proposal.md      # Phase 12 1-page proposal: Frequency-Bandwidth Gap (Adaptive Chunking + Visual Folding)
+│   └── 04_first_principles_proposal.md      # Phase 12 proposal & 600-ep empirical findings: Frequency-Bandwidth Gap
 ├── patches/
 │   ├── mask_task_success.patch              # 3-file schema-safe oracle-masking patch for molinx-ai/Neso
 │   ├── neso_recorder_save_tokens.patch      # Persist prompt_ids, output_ids & output_log_probs in EpisodeRecorder
@@ -195,7 +213,8 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
 │   ├── runC_phase8/                         # Run B VDV benchmark summary, mock eval metrics & 83/83 replay manifest
 │   ├── runC_phase9/                         # Stage-1 final metrics, 3-way Run A/B/C analysis, eval VRAM & zero-shot 4B VDV metrics
 │   ├── runC_phase10/                        # Dedicated 4B VDV (id/ood) metrics, 4-round Monolithic RL summary & Gate eval JSON
-│   └── phase11_qwen4_probe/                 # Single-4090 Qwen4-35B-A3B-FP8 TPS, boot, MTP diag, VDV & 20-ep LIBERO summaries
+│   ├── phase11_qwen4_probe/                 # Single-4090 Qwen4-35B-A3B-FP8 TPS, boot, MTP diag, VDV & 20-ep LIBERO summaries
+│   └── phase12/                             # Stage A (Neso-4B) & Stage B (PEAR-27B) 600-ep motivation sweep leaderboards
 └── scripts/
     ├── analyze_paired.py                    # Paired metric aggregation, MCP audit & McNemar test script
     ├── extract_excerpts.py                  # Trajectory excerpt extractor comparing Run A vs Run B
@@ -212,6 +231,9 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
     ├── run_monolithic_rl_loop.sh            # Resumable 4-round Monolithic Oracle-Free RL + Final Eval 1/2 showdown launcher
     ├── bench_qwen4_tps.py                   # Streaming decode TPS / TTFT / VRAM / Host-RAM benchmark (2K text + 8K multi-image)
     ├── run_qwen4_libero_probe.py            # Direct OpenAI-Chat + Neso-masked MCP zero-oracle LIBERO probe runner
+    ├── pear_libero_worker.py                # Persistent CPU-only LIBERO worker with PEAR's verbatim MotionController & chunk interrupts
+    ├── run_chunk_fold_sweep.py              # Unified Phase 12 PEAR-27B / Neso-4B multi-pose chunking + visual folding sweep harness
+    ├── launch_phase12_sweep.sh              # Multi-replica (TP=2 intra-NUMA) Phase 12 sweep launcher with GPU-5 safety guard
     ├── run_rl_stage2_smoke.sh               # Verified Stage-2 FSDP2 LoRA GRPO + merge launcher for 48GB 4090s
     ├── ds_zero2.json                        # DeepSpeed ZeRO-2 config for LoRA SFT
     └── ds_zero3.json                        # DeepSpeed ZeRO-3 config for Full-Param BF16 SFT
