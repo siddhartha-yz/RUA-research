@@ -120,7 +120,7 @@ LIBERO_SPATIAL_10_TASKS = [
     "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
 ]
 
-WALL_CLOCK_BUDGETS: tuple[float | None, ...] = (10.0, 20.0, 30.0, 45.0, 60.0, 90.0, 120.0, None)
+WALL_CLOCK_BUDGETS: tuple[float | None, ...] = (10.0, 20.0, 30.0, 45.0, 60.0, 90.0, 120.0, 180.0, 300.0, None)
 LIBERO_CONTROL_HZ = 20.0
 
 
@@ -217,40 +217,86 @@ def format_pear_chunk_compact(sub_results: list[dict[str, Any]]) -> str:
     return "; ".join(parts) if parts else "none"
 
 
+class VisualFoldTracker:
+    """Stateful visual-history folder supporting `sliding` and KV-friendly `periodic` modes.
+
+    - `visual_window == 0`: keep ALL images (full unmodified visual history, 0 prefix mutations).
+    - `fold_mode == "sliding"`: keeps Turn 0 (`obs_idx == 0`) + last `W` turns (`obs_idx > current - W`),
+      advancing `folded_cutoff` every turn once `current_obs_idx > W` (mutates prompt prefix every turn).
+    - `fold_mode == "periodic"` (Block-Periodic KV-Friendly Folding, window `W`, period `M`):
+      Maintains `folded_cutoff` (starts at `0`, meaning turns `1..folded_cutoff` are folded and all turns
+      `> folded_cutoff` plus Turn 0 keep their RGB images).
+      While `num_unfolded_turns = current_obs_idx - folded_cutoff <= W + M - 1`, `folded_cutoff` stays
+      FROZEN so the entire prior prompt prefix is byte-for-byte identical (Radix KV cache HIT!).
+      Only when `num_unfolded_turns >= W + M` does `folded_cutoff` jump in one batch to
+      `current_obs_idx - W`, folding the block `[old_cutoff + 1 .. new_cutoff]` down to compact text
+      summaries and staying frozen for the next `M` turns.
+    """
+
+    def __init__(self, visual_window: int, fold_mode: str = "sliding", fold_period: int = 4) -> None:
+        self.visual_window = int(visual_window)
+        self.fold_mode = str(fold_mode)
+        self.fold_period = max(1, int(fold_period))
+        self.folded_cutoff: int = 0
+        self.calls: int = 0
+        self.prefix_mutated_turns: int = 0
+        self.prefix_preserved_turns: int = 0
+        self.fold_events: int = 0
+
+    def apply(self, messages: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int, bool]:
+        obs_indices: list[int] = [i for i, m in enumerate(messages) if m.get("_is_visual_obs")]
+        current_obs_idx = len(obs_indices) - 1  # 0 for init obs, 1 for turn 1 obs, ...
+        prev_cutoff = self.folded_cutoff
+
+        if self.visual_window > 0 and current_obs_idx > 0:
+            if self.fold_mode == "periodic":
+                num_unfolded = current_obs_idx - self.folded_cutoff
+                if num_unfolded >= self.visual_window + self.fold_period:
+                    self.folded_cutoff = max(0, current_obs_idx - self.visual_window)
+            else:
+                if current_obs_idx > self.visual_window:
+                    self.folded_cutoff = current_obs_idx - self.visual_window
+
+        mutated = self.folded_cutoff != prev_cutoff
+        if self.calls > 0:
+            if mutated:
+                self.prefix_mutated_turns += 1
+                self.fold_events += 1
+            else:
+                self.prefix_preserved_turns += 1
+        self.calls += 1
+
+        # Keep Turn 0 (obs position 0) and any obs position > folded_cutoff
+        folded_msg_indices = {
+            obs_indices[pos] for pos in range(1, min(self.folded_cutoff + 1, len(obs_indices)))
+        }
+
+        cleaned: list[dict[str, Any]] = []
+        images_sent = 0
+        for idx, msg in enumerate(messages):
+            base = {k: v for k, v in msg.items() if not k.startswith("_")}
+            if idx in folded_msg_indices:
+                summary = str(msg.get("_fold_summary") or "[Folded earlier observation]")
+                cleaned.append({"role": base["role"], "content": summary})
+                continue
+
+            content = base.get("content")
+            if isinstance(content, list):
+                for blk in content:
+                    if isinstance(blk, dict) and blk.get("type") == "image_url":
+                        images_sent += 1
+            cleaned.append(base)
+        return cleaned, images_sent, mutated
+
+
 def fold_visual_history(
     messages: list[dict[str, Any]],
     visual_window: int,
 ) -> tuple[list[dict[str, Any]], int]:
-    """Return HTTP-clean OpenAI messages with bounded visual history and count of images sent.
-
-    - `visual_window == 0`: keep ALL images (full unmodified visual history).
-    - `visual_window > 0`: keep Turn 0 (`obs_idx == 0`) images AND the last `visual_window`
-      observation turns' images; replace older turns' image blocks with their compact 1-line
-      `_fold_summary` text.
-    """
-    obs_indices: list[int] = [i for i, m in enumerate(messages) if m.get("_is_visual_obs")]
-
-    if visual_window <= 0 or len(obs_indices) <= visual_window + 1:
-        keep_obs = set(obs_indices)
-    else:
-        keep_obs = {obs_indices[0], *obs_indices[-visual_window:]}
-
-    cleaned: list[dict[str, Any]] = []
-    images_sent = 0
-    for idx, msg in enumerate(messages):
-        base = {k: v for k, v in msg.items() if not k.startswith("_")}
-        if idx in obs_indices and idx not in keep_obs:
-            summary = str(msg.get("_fold_summary") or "[Folded earlier observation]")
-            cleaned.append({"role": base["role"], "content": summary})
-            continue
-
-        content = base.get("content")
-        if isinstance(content, list):
-            for blk in content:
-                if isinstance(blk, dict) and blk.get("type") == "image_url":
-                    images_sent += 1
-        cleaned.append(base)
-    return cleaned, images_sent
+    """Stateless sliding-window helper (backwards-compatible wrapper around VisualFoldTracker)."""
+    tracker = VisualFoldTracker(visual_window=visual_window, fold_mode="sliding")
+    cleaned, imgs, _ = tracker.apply(messages)
+    return cleaned, imgs
 
 
 # ---------------------------------------------------------------------------
@@ -397,6 +443,7 @@ def stream_chat_completion(
     reasoning_parts: list[str] = []
     tool_acc: dict[int, dict[str, Any]] = {}
     usage: dict[str, Any] = {}
+    finish_reason: str | None = None
     stream_chunks = 0
 
     with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -415,6 +462,8 @@ def stream_chat_completion(
             choices = ev.get("choices") or []
             if not choices:
                 continue
+            if choices[0].get("finish_reason"):
+                finish_reason = str(choices[0]["finish_reason"])
             delta = choices[0].get("delta") or {}
 
             r_tok = delta.get("reasoning_content") or delta.get("reasoning") or ""
@@ -449,12 +498,15 @@ def stream_chat_completion(
     total_sec = t_end - t0
 
     tool_calls = [tool_acc[i] for i in sorted(tool_acc)]
+    comp_toks = int(usage.get("completion_tokens") or stream_chunks)
     return {
         "content": "".join(content_parts),
         "reasoning_content": "".join(reasoning_parts),
         "tool_calls": tool_calls,
+        "finish_reason": finish_reason,
+        "truncated": (finish_reason == "length") or (comp_toks >= max_tokens),
         "prompt_tokens": int(usage.get("prompt_tokens") or 0),
-        "completion_tokens": int(usage.get("completion_tokens") or stream_chunks),
+        "completion_tokens": comp_toks,
         "prefill_ttft_sec": round(ttft_sec, 4),
         "decode_sec": round(decode_sec, 4),
         "llm_thinking_sec": round(total_sec, 4),
@@ -568,6 +620,7 @@ def _finalize_episode_metrics(ep: dict[str, Any], wall_start: float) -> dict[str
     ep["total_wall_sec"] = total_wall
     ep["sim_physical_motion_sec"] = sim_phys
     ep["effective_robot_time_sec"] = eff_robot
+    ep["total_eff_tts_sec"] = eff_robot
     ep["wait_stall_ratio"] = wait_ratio
     ep["avg_chunk_size"] = round(pacts / dcalls, 4) if dcalls > 0 else 0.0
     ep["time_to_success_wall_sec"] = total_wall if ep["task_success"] else None
@@ -584,6 +637,8 @@ async def run_pear_episode(
     simulator_python: str,
     worker_script: Path,
     visual_window: int,
+    fold_mode: str,
+    fold_period: int,
     chunk_mode: str,
     chunk_k: int,
     interrupt_on_gripper: bool,
@@ -604,8 +659,11 @@ async def run_pear_episode(
         "trial_id": spec["trial_id"],
         "task_name": spec.get("task_name", ""),
         "visual_window": visual_window,
+        "fold_mode": fold_mode,
+        "fold_period": fold_period,
         "chunk_mode": chunk_mode,
         "chunk_k": chunk_k,
+        "max_tokens": max_tokens,
         "status": "error",
         "end_reason": "error",
         "task_success": False,
@@ -621,16 +679,22 @@ async def run_pear_episode(
         "decode_sec": 0.0,
         "total_wall_sec": 0.0,
         "effective_robot_time_sec": 0.0,
+        "total_eff_tts_sec": 0.0,
         "wait_stall_ratio": 0.0,
         "total_output_tokens": 0,
         "total_prefill_tokens": 0,
         "total_images_sent": 0,
+        "prefix_mutated_turns": 0,
+        "prefix_preserved_turns": 0,
+        "fold_events": 0,
+        "truncated_4096_or_max_turns": 0,
         "parse_errors": 0,
         "saw_ts_in_resp": 0,
     }
     trace: list[dict[str, Any]] = []
     wall_start = time.monotonic()
     worker = PearWorkerClient(simulator_python, worker_script)
+    folder = VisualFoldTracker(visual_window=visual_window, fold_mode=fold_mode, fold_period=fold_period)
 
     try:
         await asyncio.to_thread(worker.start)
@@ -641,6 +705,7 @@ async def run_pear_episode(
         ep["task_name"] = open_resp.get("task_name", ep["task_name"])
         ep["instruction"] = open_resp["instruction"]
         ep["sim_wall_sec"] = round(ep["sim_wall_sec"] + float(open_resp["sim_wall_sec"]), 4)
+        cur_state = open_resp["state"]
 
         sys_prompt, reminder = build_pear_prompts(
             open_resp["instruction"], chunk_mode=chunk_mode, chunk_k=chunk_k
@@ -663,7 +728,7 @@ async def run_pear_episode(
                 ep["status"] = "completed"
                 break
 
-            req_msgs, imgs_sent = fold_visual_history(messages, visual_window=visual_window)
+            req_msgs, imgs_sent, prefix_mutated = folder.apply(messages)
             ep["total_images_sent"] += imgs_sent
 
             rem_timeout = max(15.0, timeout - elapsed)
@@ -685,6 +750,8 @@ async def run_pear_episode(
             ep["decode_sec"] = round(ep["decode_sec"] + llm_resp["decode_sec"], 4)
             ep["total_output_tokens"] += llm_resp["completion_tokens"]
             ep["total_prefill_tokens"] += llm_resp["prompt_tokens"]
+            if llm_resp.get("truncated"):
+                ep["truncated_4096_or_max_turns"] += 1
 
             asst_msg: dict[str, Any] = {"role": "assistant", "content": llm_resp["content"]}
             if llm_resp["reasoning_content"]:
@@ -701,11 +768,16 @@ async def run_pear_episode(
                 trace.append({
                     "turn": turn,
                     "images_sent": imgs_sent,
+                    "prefix_mutated": prefix_mutated,
+                    "folded_cutoff": folder.folded_cutoff,
+                    "finish_reason": llm_resp.get("finish_reason"),
+                    "truncated": bool(llm_resp.get("truncated")),
                     "llm_thinking_sec": llm_resp["llm_thinking_sec"],
                     "prefill_ttft_sec": llm_resp["prefill_ttft_sec"],
                     "decode_sec": llm_resp["decode_sec"],
                     "prompt_tokens": llm_resp["prompt_tokens"],
                     "completion_tokens": llm_resp["completion_tokens"],
+                    "state_before": cur_state,
                     "parse_error": str(exc),
                     "content_tail": llm_resp["content"][-400:],
                 })
@@ -724,11 +796,20 @@ async def run_pear_episode(
             trace.append({
                 "turn": turn,
                 "images_sent": imgs_sent,
+                "prefix_mutated": prefix_mutated,
+                "folded_cutoff": folder.folded_cutoff,
+                "finish_reason": llm_resp.get("finish_reason"),
+                "truncated": bool(llm_resp.get("truncated")),
                 "llm_thinking_sec": llm_resp["llm_thinking_sec"],
                 "prefill_ttft_sec": llm_resp["prefill_ttft_sec"],
                 "decode_sec": llm_resp["decode_sec"],
                 "prompt_tokens": llm_resp["prompt_tokens"],
                 "completion_tokens": llm_resp["completion_tokens"],
+                "state_before": cur_state,
+                "state_after": step_resp["state"],
+                "actions": actions,
+                "subaction_results": step_resp["subaction_results"],
+                "reasoning_excerpt": llm_resp["reasoning_content"][:800],
                 "chunk_requested": len(actions),
                 "actions_executed": step_resp["actions_executed"],
                 "chunk_native_steps": step_resp["chunk_native_steps"],
@@ -738,6 +819,7 @@ async def run_pear_episode(
                 "done": bool(step_resp["done"]),
                 "success": bool(step_resp["success"]),
             })
+            cur_state = step_resp["state"]
 
             if step_resp["done"]:
                 ep["task_success"] = bool(step_resp["success"])
@@ -760,6 +842,9 @@ async def run_pear_episode(
     except Exception as exc:
         ep["error"] = f"{type(exc).__name__}: {exc}"
     finally:
+        ep["prefix_mutated_turns"] = folder.prefix_mutated_turns
+        ep["prefix_preserved_turns"] = folder.prefix_preserved_turns
+        ep["fold_events"] = folder.fold_events
         await asyncio.to_thread(worker.close)
         _finalize_episode_metrics(ep, wall_start)
         (ep_dir / "trace.jsonl").write_text("\n".join(json.dumps(x) for x in trace) + "\n", encoding="utf-8")
@@ -821,6 +906,8 @@ async def run_neso_episode(
     model: str,
     simulator_python: str | None,
     visual_window: int,
+    fold_mode: str,
+    fold_period: int,
     chunk_mode: str,
     chunk_k: int,
     interrupt_on_gripper: bool,
@@ -853,8 +940,11 @@ async def run_neso_episode(
         "trial_id": spec["trial_id"],
         "task_name": task_name,
         "visual_window": visual_window,
+        "fold_mode": fold_mode,
+        "fold_period": fold_period,
         "chunk_mode": chunk_mode,
         "chunk_k": chunk_k,
+        "max_tokens": max_tokens,
         "status": "error",
         "end_reason": "error",
         "task_success": False,
@@ -872,15 +962,21 @@ async def run_neso_episode(
         "decode_sec": 0.0,
         "total_wall_sec": 0.0,
         "effective_robot_time_sec": 0.0,
+        "total_eff_tts_sec": 0.0,
         "wait_stall_ratio": 0.0,
         "total_output_tokens": 0,
         "total_prefill_tokens": 0,
         "total_images_sent": 0,
+        "prefix_mutated_turns": 0,
+        "prefix_preserved_turns": 0,
+        "fold_events": 0,
+        "truncated_4096_or_max_turns": 0,
         "parse_errors": 0,
         "saw_ts_in_resp": 0,
     }
     trace: list[dict[str, Any]] = []
     wall_start = time.monotonic()
+    folder = VisualFoldTracker(visual_window=visual_window, fold_mode=fold_mode, fold_period=fold_period)
     worker = EnvironmentWorker(
         task_spec,
         ep_id,
@@ -929,7 +1025,7 @@ async def run_neso_episode(
                                 ep["end_reason"] = "timeout"
                                 break
 
-                            req_msgs, imgs_sent = fold_visual_history(messages, visual_window=visual_window)
+                            req_msgs, imgs_sent, prefix_mutated = folder.apply(messages)
                             ep["total_images_sent"] += imgs_sent
                             rem = max(15.0, timeout - elapsed - 5.0)
                             llm_resp = await asyncio.to_thread(
@@ -950,6 +1046,8 @@ async def run_neso_episode(
                             ep["decode_sec"] = round(ep["decode_sec"] + llm_resp["decode_sec"], 4)
                             ep["total_output_tokens"] += llm_resp["completion_tokens"]
                             ep["total_prefill_tokens"] += llm_resp["prompt_tokens"]
+                            if llm_resp.get("truncated"):
+                                ep["truncated_4096_or_max_turns"] += 1
 
                             tool_calls = llm_resp["tool_calls"]
                             if not tool_calls and "<tool_call>" in llm_resp["content"]:
@@ -1056,6 +1154,10 @@ async def run_neso_episode(
                             trace.append({
                                 "turn": turn,
                                 "images_sent": imgs_sent,
+                                "prefix_mutated": prefix_mutated,
+                                "folded_cutoff": folder.folded_cutoff,
+                                "finish_reason": llm_resp.get("finish_reason"),
+                                "truncated": bool(llm_resp.get("truncated")),
                                 "llm_thinking_sec": llm_resp["llm_thinking_sec"],
                                 "prefill_ttft_sec": llm_resp["prefill_ttft_sec"],
                                 "decode_sec": llm_resp["decode_sec"],
@@ -1081,6 +1183,9 @@ async def run_neso_episode(
     except Exception as exc:
         ep["error"] = f"{type(exc).__name__}: {exc}"
     finally:
+        ep["prefix_mutated_turns"] = folder.prefix_mutated_turns
+        ep["prefix_preserved_turns"] = folder.prefix_preserved_turns
+        ep["fold_events"] = folder.fold_events
         try:
             await asyncio.shield(worker.close())
         except Exception as exc:
@@ -1126,6 +1231,7 @@ def summarize_sweep(results: list[dict[str, Any]], *, config: dict[str, Any]) ->
     total_dcalls = sum(int(r.get("decision_calls", 0)) for r in comp)
     total_pacts = sum(int(r.get("physical_actions_executed", 0)) for r in comp)
     parse_errs = sum(int(r.get("parse_errors", 0)) for r in comp)
+    trunc_eps = sum(1 for r in comp if int(r.get("truncated_4096_or_max_turns", 0)) > 0)
 
     return {
         "config": config,
@@ -1146,6 +1252,11 @@ def summarize_sweep(results: list[dict[str, Any]], *, config: dict[str, Any]) ->
         "median_effective_robot_time_sec": _safe_median([float(r["effective_robot_time_sec"]) for r in comp]),
         "mean_tts_wall_sec": _safe_mean([float(r["total_wall_sec"]) for r in succ]),
         "mean_tts_effective_sec": _safe_mean([float(r["effective_robot_time_sec"]) for r in succ]),
+        "median_tts_effective_sec": _safe_median([float(r["effective_robot_time_sec"]) for r in succ]),
+        "succ_mean_decode_sec": _safe_mean([float(r["decode_sec"]) for r in succ]),
+        "succ_mean_prefill_ttft_sec": _safe_mean([float(r["prefill_ttft_sec"]) for r in succ]),
+        "succ_mean_sim_physical_motion_sec": _safe_mean([float(r["sim_physical_motion_sec"]) for r in succ]),
+        "succ_mean_decision_calls": _safe_mean([float(r["decision_calls"]) for r in succ]),
         "mean_llm_thinking_sec": _safe_mean([float(r["llm_thinking_sec"]) for r in comp]),
         "mean_prefill_ttft_sec": _safe_mean([float(r["prefill_ttft_sec"]) for r in comp]),
         "mean_decode_sec": _safe_mean([float(r["decode_sec"]) for r in comp]),
@@ -1155,6 +1266,11 @@ def summarize_sweep(results: list[dict[str, Any]], *, config: dict[str, Any]) ->
         "mean_total_output_tokens": _safe_mean([float(r["total_output_tokens"]) for r in comp]),
         "mean_total_prefill_tokens": _safe_mean([float(r["total_prefill_tokens"]) for r in comp]),
         "mean_total_images_sent": _safe_mean([float(r["total_images_sent"]) for r in comp]),
+        "mean_prefix_mutated_turns": _safe_mean([float(r.get("prefix_mutated_turns", 0)) for r in comp]),
+        "mean_prefix_preserved_turns": _safe_mean([float(r.get("prefix_preserved_turns", 0)) for r in comp]),
+        "mean_fold_events": _safe_mean([float(r.get("fold_events", 0)) for r in comp]),
+        "truncated_episodes": trunc_eps,
+        "truncated_rate": round(trunc_eps / len(comp), 4) if comp else 0.0,
         "parse_error_rate": round(parse_errs / len(comp), 4) if comp else 0.0,
         "saw_ts_in_resp": sum(int(r.get("saw_ts_in_resp", 0)) for r in results),
     }
@@ -1222,6 +1338,41 @@ def _run_self_test() -> int:
     folded_texts = [m["content"] for m in w2_msgs if isinstance(m.get("content"), str) and "[Folded Turn" in m["content"]]
     assert len(folded_texts) == 3 and "Turn 1" in folded_texts[0] and "Turn 3" in folded_texts[2]
     assert all(not any(k.startswith("_") for k in m) for m in w2_msgs), "Internal keys leaked into HTTP payload!"
+
+    # 2b. Block-Periodic KV-Friendly Folding vs Sliding over 10 & 11 turns (W=2, M=4)
+    # Verify byte-for-byte prefix preservation on non-mutated turns and exact fold counts!
+    slide_tracker = VisualFoldTracker(visual_window=2, fold_mode="sliding", fold_period=4)
+    per_tracker = VisualFoldTracker(visual_window=2, fold_mode="periodic", fold_period=4)
+    seq_msgs: list[dict[str, Any]] = [{"role": "system", "content": "sys"}]
+    prev_per_payload: list[dict[str, Any]] | None = None
+    for t in range(11):  # obs 0..10 (init + 10 post-action turns)
+        seq_msgs.append({
+            "role": "user",
+            "content": [
+                {"type": "text", "text": f"turn {t}"},
+                {"type": "image_url", "image_url": {"url": f"data:image/png;base64,A{t}"}},
+                {"type": "image_url", "image_url": {"url": f"data:image/png;base64,W{t}"}},
+            ],
+            "_is_visual_obs": True,
+            "_obs_turn": t,
+            "_fold_summary": f"[Folded Turn {t}: executed step {t}]",
+        })
+        _, _, _ = slide_tracker.apply(seq_msgs)
+        cur_per_payload, _, per_mutated = per_tracker.apply(seq_msgs)
+        if prev_per_payload is not None and not per_mutated:
+            # Byte-for-byte prefix preservation (Radix KV cache HIT!)
+            assert json.dumps(cur_per_payload[: len(prev_per_payload)], sort_keys=True) == json.dumps(
+                prev_per_payload, sort_keys=True
+            ), f"Periodic prefix mutated unexpectedly on turn {t}!"
+        prev_per_payload = cur_per_payload
+        if t == 9:
+            # After 10 turns (obs 0..9): sliding mutated 7 times vs periodic only 1 time (<= 2)
+            assert slide_tracker.prefix_mutated_turns == 7, f"Expected 7 sliding mutations at t=9, got {slide_tracker.prefix_mutated_turns}"
+            assert per_tracker.prefix_mutated_turns == 1, f"Expected 1 periodic mutation at t=9, got {per_tracker.prefix_mutated_turns}"
+        seq_msgs.append({"role": "assistant", "content": f"act {t}"})
+    # After 10 post-init turns (obs 0..10): sliding=8 mutations vs periodic=2 mutations (exact period M=4!)
+    assert slide_tracker.prefix_mutated_turns == 8 and per_tracker.prefix_mutated_turns == 2
+    assert per_tracker.prefix_preserved_turns == 8 and per_tracker.fold_events == 2
 
     # 3. Single & multi-pose PEAR JSON parsing (after </think>)
     a1 = {"arm": {"x": 1, "y": -2.5, "z": 3, "roll": 0, "pitch": 0, "yaw": 0}, "gripper": {"width": 0}}
@@ -1310,7 +1461,11 @@ def _run_self_test() -> int:
     assert summ["sr_at_effective_time"]["20s"] == round(1 / 3, 4)
     assert summ["avg_chunk_size"] == round(28 / 22, 4)
 
-    print("RUN_CHUNK_FOLD_SWEEP_SELF_TEST_OK: PEAR plain prompt, [init+last W] folding, chunk parser, Neso guard, SSE TTFT/decode, and SR@WallClock math verified.")
+    print(
+        "RUN_CHUNK_FOLD_SWEEP_SELF_TEST_OK: PEAR plain prompt, sliding vs block-periodic KV folding "
+        "(1/2 mutations vs 7/8 + byte-exact prefix hits), chunk parser, Neso guard, SSE TTFT/decode, "
+        "and SR@WallClock math verified."
+    )
     return 0
 
 
@@ -1360,6 +1515,8 @@ async def _amain(args: argparse.Namespace) -> int:
                     simulator_python=str(sim_py),
                     worker_script=worker_script,
                     visual_window=args.visual_window,
+                    fold_mode=args.fold_mode,
+                    fold_period=args.fold_period,
                     chunk_mode=args.chunk_mode,
                     chunk_k=args.chunk_k,
                     interrupt_on_gripper=not args.no_gripper_interrupt,
@@ -1378,6 +1535,8 @@ async def _amain(args: argparse.Namespace) -> int:
                     model=args.model,
                     simulator_python=sim_py,
                     visual_window=args.visual_window,
+                    fold_mode=args.fold_mode,
+                    fold_period=args.fold_period,
                     chunk_mode=args.chunk_mode,
                     chunk_k=args.chunk_k,
                     interrupt_on_gripper=not args.no_gripper_interrupt,
@@ -1402,7 +1561,11 @@ async def _amain(args: argparse.Namespace) -> int:
                     "intr": ep["interrupts_triggered"],
                     "wall_s": ep["total_wall_sec"],
                     "eff_s": ep["effective_robot_time_sec"],
-                    "wait_r": ep["wait_stall_ratio"],
+                    "ttft_s": ep["prefill_ttft_sec"],
+                    "dec_s": ep["decode_sec"],
+                    "mut": ep.get("prefix_mutated_turns", 0),
+                    "pres": ep.get("prefix_preserved_turns", 0),
+                    "trunc": ep.get("truncated_4096_or_max_turns", 0),
                     "imgs": ep["total_images_sent"],
                 }),
                 flush=True,
@@ -1417,6 +1580,8 @@ async def _amain(args: argparse.Namespace) -> int:
         "task_ids": task_ids,
         "trials": trials,
         "visual_window": args.visual_window,
+        "fold_mode": args.fold_mode,
+        "fold_period": args.fold_period,
         "chunk_mode": args.chunk_mode,
         "chunk_k": args.chunk_k,
         "interrupt_on_gripper": not args.no_gripper_interrupt,
@@ -1445,6 +1610,8 @@ def main() -> int:
     ap.add_argument("--trials", type=str, default="0,1", help="Comma-separated LIBERO trial_ids (default 0,1 -> 20 eps)")
     ap.add_argument("--simulator-python", type=str, default=None)
     ap.add_argument("--visual-window", type=int, default=0, help="0=full history; W>0 keeps [init + last W turns]")
+    ap.add_argument("--fold-mode", choices=("sliding", "periodic"), default="sliding", help="Visual folding schedule")
+    ap.add_argument("--fold-period", type=int, default=4, help="Block-periodic fold period M (used when --fold-mode periodic)")
     ap.add_argument("--chunk-mode", choices=("fixed", "adaptive"), default="fixed")
     ap.add_argument("--chunk-k", type=int, default=1, help="Max sequential actions per decision call (1=native baseline)")
     ap.add_argument("--no-gripper-interrupt", action="store_true")

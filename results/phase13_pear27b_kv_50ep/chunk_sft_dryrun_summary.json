@@ -1,0 +1,30 @@
+{
+  "input_dir": "~/data/neso-verify/phase12/results/phase13_pear27b_kv_50ep/base_full_16k",
+  "max_chunk_k": 4,
+  "min_disp_cm": 4.0,
+  "episodes_scanned": 50,
+  "episodes_succeeded": 36,
+  "episodes_synthesized": 36,
+  "skipped_missing_actions": 0,
+  "orig_decision_calls": 354,
+  "synth_decision_calls": 252,
+  "decision_call_reduction_pct": 28.81,
+  "avg_chunk_size": 1.4048,
+  "chunk_size_histogram": {
+    "1": 185,
+    "2": 38,
+    "3": 23,
+    "4": 6
+  },
+  "chunk_kind_histogram": {
+    "contact_boundary": 54,
+    "free_space_chunk": 67,
+    "free_space_single": 45,
+    "precision_fine_align": 48,
+    "precision_gripper": 38
+  },
+  "orig_output_tokens_total": 400147,
+  "synth_est_output_tokens_total": 21114,
+  "avg_synth_tokens_per_turn": 83.8,
+  "token_reduction_factor": 18.95
+}

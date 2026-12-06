@@ -139,35 +139,53 @@ for p in sorted(root.glob("*/sweep_summary.json")):
         "chunk_mode": cfg.get("chunk_mode"),
         "chunk_k": cfg.get("chunk_k"),
         "visual_window": cfg.get("visual_window"),
+        "fold_mode": cfg.get("fold_mode", "sliding"),
+        "fold_period": cfg.get("fold_period", 4),
+        "max_tokens": cfg.get("max_tokens"),
         "episodes": d.get("episodes"),
+        "successes": d.get("successes"),
         "final_sr": d.get("final_sr"),
-        "sr_wall_30s": sr_w.get("30s"),
         "sr_wall_60s": sr_w.get("60s"),
-        "sr_eff_30s": sr_e.get("30s"),
+        "sr_wall_120s": sr_w.get("120s"),
         "sr_eff_60s": sr_e.get("60s"),
+        "sr_eff_120s": sr_e.get("120s"),
+        "sr_eff_180s": sr_e.get("180s"),
+        "sr_eff_300s": sr_e.get("300s"),
         "mean_dcalls": d.get("mean_decision_calls"),
+        "succ_mean_dcalls": d.get("succ_mean_decision_calls"),
         "avg_chunk": d.get("avg_chunk_size"),
         "mean_intr": d.get("mean_interrupts_triggered"),
         "mean_wall_s": d.get("mean_total_wall_sec"),
         "mean_eff_s": d.get("mean_effective_robot_time_sec"),
+        "succ_mean_eff_s": d.get("mean_tts_effective_sec"),
+        "succ_median_eff_s": d.get("median_tts_effective_sec"),
+        "succ_mean_decode_s": d.get("succ_mean_decode_sec"),
+        "succ_mean_ttft_s": d.get("succ_mean_prefill_ttft_sec"),
+        "succ_mean_sim_phys_s": d.get("succ_mean_sim_physical_motion_sec"),
         "mean_llm_s": d.get("mean_llm_thinking_sec"),
         "mean_ttft_s": d.get("mean_prefill_ttft_sec"),
+        "mean_decode_s": d.get("mean_decode_sec"),
         "mean_sim_phys_s": d.get("mean_sim_physical_motion_sec"),
         "wait_stall_ratio": d.get("mean_wait_stall_ratio"),
         "mean_out_toks": d.get("mean_total_output_tokens"),
+        "mean_prefill_toks": d.get("mean_total_prefill_tokens"),
         "mean_imgs": d.get("mean_total_images_sent"),
+        "mean_mutated_turns": d.get("mean_prefix_mutated_turns"),
+        "mean_preserved_turns": d.get("mean_prefix_preserved_turns"),
+        "mean_fold_events": d.get("mean_fold_events"),
+        "truncated_episodes": d.get("truncated_episodes"),
         "parse_err_rate": d.get("parse_error_rate"),
     })
 
 (root / "phase12_leaderboard.json").write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
-hdr = "| Cell | SR | SR@30s(eff) | SR@60s(eff) | DCalls | Chunk | Intr | Wall(s) | Eff(s) | LLM(s) | WaitRatio | Imgs |"
-sep = "|---|---|---|---|---|---|---|---|---|---|---|---|"
+hdr = "| Cell | SR | SuccEff(s) | SuccDec(s) | SuccTTFT(s) | AllTTFT(s) | Mut/Pres | SR@120s/180s/300s | DCalls | Imgs | TruncEps |"
+sep = "|---|---|---|---|---|---|---|---|---|---|---|"
 lines = [hdr, sep]
 for r in rows:
     lines.append(
-        f"| {r['cell']} | {r['final_sr']} | {r['sr_eff_30s']} | {r['sr_eff_60s']} | "
-        f"{r['mean_dcalls']} | {r['avg_chunk']} | {r['mean_intr']} | {r['mean_wall_s']} | "
-        f"{r['mean_eff_s']} | {r['mean_llm_s']} | {r['wait_stall_ratio']} | {r['mean_imgs']} |"
+        f"| {r['cell']} | {r['final_sr']} | {r['succ_mean_eff_s']} | {r['succ_mean_decode_s']} | "
+        f"{r['succ_mean_ttft_s']} | {r['mean_ttft_s']} | {r['mean_mutated_turns']}/{r['mean_preserved_turns']} | "
+        f"{r['sr_eff_120s']}/{r['sr_eff_180s']}/{r['sr_eff_300s']} | {r['mean_dcalls']} | {r['mean_imgs']} | {r['truncated_episodes']} |"
     )
 md = "\n".join(lines) + "\n"
 (root / "phase12_leaderboard.md").write_text(md, encoding="utf-8")
@@ -209,8 +227,10 @@ case "$MODE" in
     URLS_CSV=$(IFS=','; echo "${BASE_URLS[*]}")
     TOTAL_CONC=$(( ${#BASE_URLS[@]} * CONCURRENCY_PER_REPLICA ))
     for cell in "${CELLS[@]}"; do
-      IFS=':' read -r cname cmode ck vw <<< "$cell"
-      echo "=== Running Neso-4B cell: ${cname} (mode=${cmode}, K=${ck}, W=${vw}) ==="
+      IFS=':' read -r cname cmode ck vw fmode fper <<< "$cell"
+      fmode="${fmode:-sliding}"
+      fper="${fper:-4}"
+      echo "=== Running Neso-4B cell: ${cname} (mode=${cmode}, K=${ck}, W=${vw}, fold=${fmode}, M=${fper}) ==="
       PYTHONPATH="${NESO_MASKED}:${PYTHONPATH:-}" \
         "$PYTHON_BIN" "${SCRIPTS_DIR}/run_chunk_fold_sweep.py" \
           --backend neso \
@@ -222,6 +242,8 @@ case "$MODE" in
           --trials "$TRIALS" \
           --simulator-python "$LIBERO_PY" \
           --visual-window "$vw" \
+          --fold-mode "$fmode" \
+          --fold-period "$fper" \
           --chunk-mode "$cmode" \
           --chunk-k "$ck" \
           --max-turns "$MAX_TURNS" \
@@ -310,8 +332,10 @@ case "$MODE" in
     URLS_CSV=$(IFS=','; echo "${BASE_URLS[*]}")
     TOTAL_CONC=$(( ${#BASE_URLS[@]} * CONCURRENCY_PER_REPLICA ))
     for cell in "${CELLS[@]}"; do
-      IFS=':' read -r cname cmode ck vw <<< "$cell"
-      echo "=== Running PEAR-27B cell: ${cname} (mode=${cmode}, K=${ck}, W=${vw}) ==="
+      IFS=':' read -r cname cmode ck vw fmode fper <<< "$cell"
+      fmode="${fmode:-sliding}"
+      fper="${fper:-4}"
+      echo "=== Running PEAR-27B cell: ${cname} (mode=${cmode}, K=${ck}, W=${vw}, fold=${fmode}, M=${fper}) ==="
       "$PYTHON_BIN" "${SCRIPTS_DIR}/run_chunk_fold_sweep.py" \
         --backend pear \
         --base-urls "$URLS_CSV" \
@@ -322,6 +346,8 @@ case "$MODE" in
         --trials "$TRIALS" \
         --simulator-python "$LIBERO_PY" \
         --visual-window "$vw" \
+        --fold-mode "$fmode" \
+        --fold-period "$fper" \
         --chunk-mode "$cmode" \
         --chunk-k "$ck" \
         --max-turns "$MAX_TURNS" \

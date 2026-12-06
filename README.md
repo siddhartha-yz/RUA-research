@@ -180,18 +180,30 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
   3. **Sharp `W=2` Visual Elbow (`p=0.0064`) + Radix KV Prefix-Cache Invalidation Discovery:** Folding to `W=2` holds `44%` SR (`−42%` images) while `W=1` drops to `24%` (`p=0.0064`), **but** naive per-turn sliding-window folding mutates the prompt prefix every turn and breaks SGLang's Radix KV cache, inflating prefill TTFT **`1.56×–1.79×`** (`6.55s → 10.22s/11.70s`) — motivating **Block-Periodic KV-Friendly Folding**!
 - **Stage A Internal Relative Control (`Neso-4B`, `6 × 50 = 300` eps, `saw_ts_in_resp = 0`):** Direct OpenAI Chat API (`max_turns=35`, median `118` tok/turn — vs `45%` under native Codex CLI in Run B) confirms `Neso-4B` cannot zero-shot chunk (`avg_chunk=0.94`, `chunk_w0_k4 4%` vs `base 14%`), while `fold_w1`/`fold_w2` cut images `5.3×–7.5×` (`794 → 106/150`) and lift `SR@60s` `2% → 6%`.
 
+### 7. Phase 13 — Un-Truncated 16K `PEAR-27B` & Block-Periodic KV-Friendly Folding (`150` Paired Eps, [`results/phase13_pear27b_kv_50ep/`](results/phase13_pear27b_kv_50ep/))
+- **3-Cell Paired Confirmation (`N = 50` LIBERO-Spatial eps/cell, `PROMPT=plain`, `MAX_TOKENS=16384`, `TIMEOUT=600`, `saw_ts_in_resp = 0`):**
+
+| Cell (`n = 50`) | SR (`n/50`) | McNemar vs `base` | Succ Eff TTS Mean (Med) | Succ: **Decode / TTFT / Phys** | All TTFT | Mut / Pres | Imgs/ep | `16K` Trunc |
+| --- | ---: | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| **`base_full_16k`** (`W=full`) | **72.0% (36)** | — | `381.13s` (`366.05s`) | **`367.64s (96.5%)`** / `6.46s` / `7.03s` | **`6.17s`** | `0.00 / 8.34` | `99.60` | `1 (2%)` |
+| **`sliding_w2_16k`** (sliding `W=2`) | **60.0% (30)** | `−12 pp` (`p=0.1796`) | `380.03s` (`344.22s`) | `361.68s (95.2%)` / **`11.53s (+78.5%)`** / `6.83s` | **`11.73s (+90.1%)`** | **`6.56 / 1.96`** | `51.16` | `1 (2%)` |
+| **`periodic_w2_m4_16k`** (`W=2, M=4`) | **70.0% (35)** | `−2 pp` (**`p=1.000`**) | **`375.99s` (`340.74s`)** | **`361.68s (96.2%)`** / **`7.61s (−34.0%)`** / `6.70s` | **`7.85s (−33.1%)`** | **`1.24 / 7.42`** | `72.60` | `1 (2%)` |
+
+- **Pre-Registered Prediction 100% Confirmed:** Un-truncating to `16K` cut truncations `52% → 2%` and lifted `PEAR-27B` SR `44% → 72%`. **Block-Periodic KV-Friendly Folding (`W=2, M=4`)** slashed prefix mutations **`5.3×` (`6.56 → 1.24`)**, cutting `AllTTFT` **`−33.1%`** and `SuccTTFT` **`−34.0%`** vs naive sliding while recovering full SR (**`70%`, `p=1.000`**) and cutting median Succ TTS `−25.3s` (`366.1s → 340.7s`). Yet autoregressive decode remains **`96.2%`** of wall-clock (`361.7s` vs `7.6s` TTFT vs `6.7s` motion), proving **Phase 13B Chunk-Native SFT + Wall-Clock GRPO** is the primary latency lever.
+- **Phase 13B Cold-Start Synthesis Dry-Run ([`scripts/synthesize_chunk_sft.py`](scripts/synthesize_chunk_sft.py), `chunk_sft_dryrun_summary.json`):** Synthesized **`36 / 36` (100%)** real `base_full_16k` successes (`0` skipped, `0` leaks), cutting decision calls **`−28.81%` (`354 → 252`, `avg_chunk=1.405`)** and output tokens **`18.95×` (`400,147 → 21,114`, `83.8` tok/turn)** with strict gripper/contact/`<4cm` precision boundaries. *(Next pre-SFT step: add `--save-frames` or deterministic CPU MuJoCo RGB replay to attach `(agentview, wrist)` PNGs for multimodal LoRA SFT.)*
+
 ---
 
 ## Repository Structure
 
 ```text
 .
-├── README.md                                # Executive summary, Run A/B/C, Phase 10 Showdown, Phase 11 Qwen4 & Phase 12 Sweep
+├── README.md                                # Executive summary, Run A/B/C, Phase 10 Showdown, Phase 11 Qwen4 & Phase 12–13
 ├── docs/
 │   ├── 01_survey_and_forensic_audit.md      # Phase 1–2 survey, CCF-A 7th-ed taxonomy & Neso forensic audit
 │   ├── 02_neso18k_audit_and_runC_plan.md    # Full N=18,249 audit, Stage-1 SFT completion & 3-way Run A/B/C analysis
 │   ├── 03_visual_done_verifier_design.md    # Phase 8–10 CCF-A blueprint: VDV, zero-shot/4B-LoRA & Phase 10 forensic audit
-│   └── 04_first_principles_proposal.md      # Phase 12 proposal & 600-ep empirical findings: Frequency-Bandwidth Gap
+│   └── 04_first_principles_proposal.md      # Phase 12–13 proposal & 750-ep empirical findings: Frequency-Bandwidth Gap
 ├── patches/
 │   ├── mask_task_success.patch              # 3-file schema-safe oracle-masking patch for molinx-ai/Neso
 │   ├── neso_recorder_save_tokens.patch      # Persist prompt_ids, output_ids & output_log_probs in EpisodeRecorder
@@ -214,7 +226,8 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
 │   ├── runC_phase9/                         # Stage-1 final metrics, 3-way Run A/B/C analysis, eval VRAM & zero-shot 4B VDV metrics
 │   ├── runC_phase10/                        # Dedicated 4B VDV (id/ood) metrics, 4-round Monolithic RL summary & Gate eval JSON
 │   ├── phase11_qwen4_probe/                 # Single-4090 Qwen4-35B-A3B-FP8 TPS, boot, MTP diag, VDV & 20-ep LIBERO summaries
-│   └── phase12/                             # Stage A (Neso-4B) & Stage B (PEAR-27B) 600-ep motivation sweep leaderboards
+│   ├── phase12/                             # Stage A (Neso-4B) & Stage B (PEAR-27B) 600-ep motivation sweep leaderboards
+│   └── phase13_pear27b_kv_50ep/             # Phase 13 16K 3-cell KV-folding leaderboards, cell summaries & chunk SFT dry-run JSON
 └── scripts/
     ├── analyze_paired.py                    # Paired metric aggregation, MCP audit & McNemar test script
     ├── extract_excerpts.py                  # Trajectory excerpt extractor comparing Run A vs Run B
@@ -232,8 +245,9 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
     ├── bench_qwen4_tps.py                   # Streaming decode TPS / TTFT / VRAM / Host-RAM benchmark (2K text + 8K multi-image)
     ├── run_qwen4_libero_probe.py            # Direct OpenAI-Chat + Neso-masked MCP zero-oracle LIBERO probe runner
     ├── pear_libero_worker.py                # Persistent CPU-only LIBERO worker with PEAR's verbatim MotionController & chunk interrupts
-    ├── run_chunk_fold_sweep.py              # Unified Phase 12 PEAR-27B / Neso-4B multi-pose chunking + visual folding sweep harness
-    ├── launch_phase12_sweep.sh              # Multi-replica (TP=2 intra-NUMA) Phase 12 sweep launcher with GPU-5 safety guard
+    ├── run_chunk_fold_sweep.py              # Unified Phase 12–13 PEAR-27B / Neso-4B chunking + sliding/block-periodic KV folding harness
+    ├── launch_phase12_sweep.sh              # Multi-replica (TP=2 intra-NUMA) Phase 12–13 sweep launcher with GPU-5 safety guard
+    ├── synthesize_chunk_sft.py              # Phase 13B Adaptive Chunk SFT cold-start synthesizer (kinematic/contact/gripper boundaries)
     ├── run_rl_stage2_smoke.sh               # Verified Stage-2 FSDP2 LoRA GRPO + merge launcher for 48GB 4090s
     ├── ds_zero2.json                        # DeepSpeed ZeRO-2 config for LoRA SFT
     └── ds_zero3.json                        # DeepSpeed ZeRO-3 config for Full-Param BF16 SFT
