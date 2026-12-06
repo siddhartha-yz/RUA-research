@@ -32,10 +32,12 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import base64
 import json
 import math
 import os
 import re
+import shutil
 import statistics
 import subprocess
 import sys
@@ -43,6 +45,48 @@ import time
 import urllib.request
 from pathlib import Path
 from typing import Any
+
+
+def parse_int_spec(spec: str) -> list[int]:
+    """Parse comma-separated ints and inclusive ranges (e.g., '5-29', '0,1,2', '0-2,5-7')."""
+    out: list[int] = []
+    seen: set[int] = set()
+    for part in spec.split(","):
+        tok = part.strip()
+        if not tok:
+            continue
+        if "-" in tok:
+            lo_s, hi_s = tok.split("-", 1)
+            lo, hi = int(lo_s.strip()), int(hi_s.strip())
+            if hi < lo:
+                raise ValueError(f"Invalid descending int range: {tok!r}")
+            vals = range(lo, hi + 1)
+        else:
+            vals = (int(tok),)
+        for v in vals:
+            if v not in seen:
+                seen.add(v)
+                out.append(v)
+    return out
+
+
+def _save_turn_frames(
+    out_dir: Path,
+    ep_id: str,
+    turn_idx: int,
+    cam_names: tuple[str, ...],
+    images_b64: list[str],
+) -> list[str]:
+    """Save turn RGB PNGs under `<out_dir>/frames/<ep_id>/t{turn:03d}_{cam}.png` and return relative paths."""
+    frame_dir = out_dir / "frames" / ep_id
+    frame_dir.mkdir(parents=True, exist_ok=True)
+    rel_paths: list[str] = []
+    for cam, b64 in zip(cam_names, images_b64):
+        fname = f"t{turn_idx:03d}_{cam}.png"
+        fpath = frame_dir / fname
+        fpath.write_bytes(base64.b64decode(b64))
+        rel_paths.append(f"frames/{ep_id}/{fname}")
+    return rel_paths
 
 # ---------------------------------------------------------------------------
 # Verbatim PEAR Native Prompts (`PROMPT=plain`, ZERO privileged asset_cards)
@@ -642,6 +686,8 @@ async def run_pear_episode(
     chunk_mode: str,
     chunk_k: int,
     interrupt_on_gripper: bool,
+    save_frames: bool = False,
+    prune_failed_frames: bool = False,
     max_turns: int,
     max_tokens: int,
     temperature: float,
@@ -650,6 +696,7 @@ async def run_pear_episode(
     timeout: float,
 ) -> dict[str, Any]:
     ep_dir.mkdir(parents=True, exist_ok=True)
+    out_root = ep_dir.parent
     ep_id = ep_dir.name
     ep: dict[str, Any] = {
         "episode_id": ep_id,
@@ -664,6 +711,7 @@ async def run_pear_episode(
         "chunk_mode": chunk_mode,
         "chunk_k": chunk_k,
         "max_tokens": max_tokens,
+        "save_frames": save_frames,
         "status": "error",
         "end_reason": "error",
         "task_success": False,
@@ -690,6 +738,7 @@ async def run_pear_episode(
         "truncated_4096_or_max_turns": 0,
         "parse_errors": 0,
         "saw_ts_in_resp": 0,
+        "turns": [],
     }
     trace: list[dict[str, Any]] = []
     wall_start = time.monotonic()
@@ -706,6 +755,11 @@ async def run_pear_episode(
         ep["instruction"] = open_resp["instruction"]
         ep["sim_wall_sec"] = round(ep["sim_wall_sec"] + float(open_resp["sim_wall_sec"]), 4)
         cur_state = open_resp["state"]
+        cur_frame_rels: list[str] = (
+            _save_turn_frames(out_root, ep_id, 0, ("agentview", "wrist"), open_resp["images_b64"])
+            if save_frames and open_resp.get("images_b64")
+            else []
+        )
 
         sys_prompt, reminder = build_pear_prompts(
             open_resp["instruction"], chunk_mode=chunk_mode, chunk_k=chunk_k
@@ -765,8 +819,10 @@ async def run_pear_episode(
                 ep["end_reason"] = "parse_error"
                 ep["status"] = "completed"
                 ep["parse_error_detail"] = str(exc)
+                ep["turns"].append({"turn": turn, "images": list(cur_frame_rels), "parse_error": str(exc)})
                 trace.append({
                     "turn": turn,
+                    "images": list(cur_frame_rels),
                     "images_sent": imgs_sent,
                     "prefix_mutated": prefix_mutated,
                     "folded_cutoff": folder.folded_cutoff,
@@ -793,8 +849,16 @@ async def run_pear_episode(
             if step_resp.get("interrupted"):
                 ep["interrupts_triggered"] += 1
 
+            ep["turns"].append({
+                "turn": turn,
+                "images": list(cur_frame_rels),
+                "actions_executed": int(step_resp["actions_executed"]),
+                "done": bool(step_resp["done"]),
+                "success": bool(step_resp["success"]),
+            })
             trace.append({
                 "turn": turn,
+                "images": list(cur_frame_rels),
                 "images_sent": imgs_sent,
                 "prefix_mutated": prefix_mutated,
                 "folded_cutoff": folder.folded_cutoff,
@@ -827,6 +891,11 @@ async def run_pear_episode(
                 ep["status"] = "completed"
                 break
 
+            cur_frame_rels = (
+                _save_turn_frames(out_root, ep_id, turn + 1, ("agentview", "wrist"), step_resp["images_b64"])
+                if save_frames and step_resp.get("images_b64")
+                else []
+            )
             messages.append(
                 _make_pear_obs_message(
                     step_resp["state"],
@@ -845,6 +914,9 @@ async def run_pear_episode(
         ep["prefix_mutated_turns"] = folder.prefix_mutated_turns
         ep["prefix_preserved_turns"] = folder.prefix_preserved_turns
         ep["fold_events"] = folder.fold_events
+        if save_frames and prune_failed_frames and not ep.get("task_success"):
+            shutil.rmtree(out_root / "frames" / ep_id, ignore_errors=True)
+            ep["frames_pruned"] = True
         await asyncio.to_thread(worker.close)
         _finalize_episode_metrics(ep, wall_start)
         (ep_dir / "trace.jsonl").write_text("\n".join(json.dumps(x) for x in trace) + "\n", encoding="utf-8")
@@ -1461,10 +1533,23 @@ def _run_self_test() -> int:
     assert summ["sr_at_effective_time"]["20s"] == round(1 / 3, 4)
     assert summ["avg_chunk_size"] == round(28 / 22, 4)
 
+    # 7. Range spec parser & --save-frames / --prune-failed-frames verification
+    assert parse_int_spec("5-29") == list(range(5, 30))
+    assert parse_int_spec("0-2,5-7,2") == [0, 1, 2, 5, 6, 7]
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        td_p = Path(td)
+        tiny_b64 = base64.b64encode(b"\x89PNG\r\n\x1a\nFAKEPNG").decode("ascii")
+        rels = _save_turn_frames(td_p, "ep_test", 0, ("agentview", "wrist"), [tiny_b64, tiny_b64])
+        assert rels == ["frames/ep_test/t000_agentview.png", "frames/ep_test/t000_wrist.png"]
+        assert all((td_p / rp).is_file() for rp in rels)
+        shutil.rmtree(td_p / "frames" / "ep_test")
+        assert not (td_p / "frames" / "ep_test").exists()
+
     print(
         "RUN_CHUNK_FOLD_SWEEP_SELF_TEST_OK: PEAR plain prompt, sliding vs block-periodic KV folding "
-        "(1/2 mutations vs 7/8 + byte-exact prefix hits), chunk parser, Neso guard, SSE TTFT/decode, "
-        "and SR@WallClock math verified."
+        "(1/2 mutations vs 7/8 + byte-exact prefix hits), range sharding, save/prune frames, "
+        "chunk parser, Neso guard, SSE TTFT/decode, and SR@WallClock math verified."
     )
     return 0
 
@@ -1475,8 +1560,8 @@ def _run_self_test() -> int:
 
 
 async def _amain(args: argparse.Namespace) -> int:
-    task_ids = [int(x) for x in args.task_ids.split(",") if x.strip()]
-    trials = [int(x) for x in args.trials.split(",") if x.strip()]
+    task_ids = parse_int_spec(args.task_ids)
+    trials = parse_int_spec(args.init_states if args.init_states is not None else args.trials)
     base_urls = [u.strip() for u in args.base_urls.split(",") if u.strip()]
     if not base_urls:
         raise ValueError("--base-urls must provide at least one endpoint URL")
@@ -1520,6 +1605,8 @@ async def _amain(args: argparse.Namespace) -> int:
                     chunk_mode=args.chunk_mode,
                     chunk_k=args.chunk_k,
                     interrupt_on_gripper=not args.no_gripper_interrupt,
+                    save_frames=args.save_frames,
+                    prune_failed_frames=args.prune_failed_frames,
                     max_turns=args.max_turns,
                     max_tokens=args.max_tokens,
                     temperature=args.temperature,
@@ -1585,6 +1672,8 @@ async def _amain(args: argparse.Namespace) -> int:
         "chunk_mode": args.chunk_mode,
         "chunk_k": args.chunk_k,
         "interrupt_on_gripper": not args.no_gripper_interrupt,
+        "save_frames": args.save_frames,
+        "prune_failed_frames": args.prune_failed_frames,
         "max_turns": args.max_turns,
         "max_tokens": args.max_tokens,
         "temperature": args.temperature,
@@ -1606,8 +1695,9 @@ def main() -> int:
     ap.add_argument("--model", type=str, default="PEAR-27B")
     ap.add_argument("--output", type=Path, default=None)
     ap.add_argument("--suite", type=str, default="libero_spatial")
-    ap.add_argument("--task-ids", type=str, default="0,1,2,3,4,5,6,7,8,9")
-    ap.add_argument("--trials", type=str, default="0,1", help="Comma-separated LIBERO trial_ids (default 0,1 -> 20 eps)")
+    ap.add_argument("--task-ids", type=str, default="0-9", help="Comma-separated ints or ranges (e.g., 0-9 or 0,1,2)")
+    ap.add_argument("--trials", type=str, default="0,1", help="Comma-separated trial_ids or ranges (legacy alias for --init-states)")
+    ap.add_argument("--init-states", type=str, default=None, help="Init states as ints/ranges (e.g., 5-29); overrides --trials")
     ap.add_argument("--simulator-python", type=str, default=None)
     ap.add_argument("--visual-window", type=int, default=0, help="0=full history; W>0 keeps [init + last W turns]")
     ap.add_argument("--fold-mode", choices=("sliding", "periodic"), default="sliding", help="Visual folding schedule")
@@ -1615,6 +1705,8 @@ def main() -> int:
     ap.add_argument("--chunk-mode", choices=("fixed", "adaptive"), default="fixed")
     ap.add_argument("--chunk-k", type=int, default=1, help="Max sequential actions per decision call (1=native baseline)")
     ap.add_argument("--no-gripper-interrupt", action="store_true")
+    ap.add_argument("--save-frames", action="store_true", help="Save per-turn RGB PNGs under <out>/frames/<ep_id>/tNNN_<cam>.png")
+    ap.add_argument("--prune-failed-frames", action="store_true", help="Delete frames/<ep_id>/ immediately if episode fails")
     ap.add_argument("--max-turns", type=int, default=35)
     ap.add_argument("--max-tokens", type=int, default=4096)
     ap.add_argument("--temperature", type=float, default=1.0)
