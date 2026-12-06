@@ -32,6 +32,7 @@ import gc
 import json
 import math
 import os
+import random
 import re
 import time
 from pathlib import Path
@@ -42,6 +43,54 @@ ORACLE_LEAK_RE = re.compile(
     r"task_success|Task objective is already complete|Task success reported",
     re.IGNORECASE,
 )
+THINK_SPLIT_RE = re.compile(r"^\s*<think>(.*?)</think>\s*(.*)$", re.DOTALL)
+
+
+def split_assistant_think_message(msg: dict[str, Any]) -> dict[str, Any]:
+    """Split `<think>...</think>\\n<content>` into `reasoning_content` + `content` for Qwen4 chat template.
+
+    Required by `Qwen4VLProcessor.apply_chat_template`: passing raw `<think>` inside `assistant["content"]`
+    triggers Qwen4's anti-injection guard (`[248068, 248069]` followed by literal text `<think>`).
+    """
+    if msg.get("role") != "assistant":
+        return msg
+    if msg.get("reasoning_content"):
+        return msg
+    content = msg.get("content")
+    if isinstance(content, str):
+        m = THINK_SPLIT_RE.match(content)
+        if m:
+            return {
+                "role": "assistant",
+                "reasoning_content": m.group(1).strip(),
+                "content": m.group(2).strip(),
+            }
+    return msg
+
+
+def compute_cosine_lr(
+    step: int,
+    total_steps: int,
+    base_lr: float,
+    *,
+    warmup_ratio: float = 0.05,
+    min_lr_ratio: float = 0.1,
+) -> float:
+    """Linear warmup + cosine decay learning-rate schedule (0-indexed `step`)."""
+    if total_steps <= 1:
+        return base_lr
+    warmup_steps = max(1, int(round(total_steps * warmup_ratio))) if warmup_ratio > 0 else 0
+    if warmup_steps > 0 and step < warmup_steps:
+        return base_lr * float(step + 1) / float(warmup_steps)
+    denom = max(1, total_steps - warmup_steps)
+    progress = min(1.0, max(0.0, float(step - warmup_steps) / float(denom)))
+    cosine = 0.5 * (1.0 + math.cos(math.pi * progress))
+    return base_lr * (min_lr_ratio + (1.0 - min_lr_ratio) * cosine)
+
+
+def sanitize_lora_save_key(raw_key: str) -> str:
+    """Strip FSDP2 activation-checkpoint wrapper segments before writing PEFT adapter safetensors."""
+    return raw_key.replace("._checkpoint_wrapped_module.", ".")
 
 # Default dense attention + Gated-DeltaNet + shared-expert linear projections (excludes 256 routed experts & PLE)
 DEFAULT_QWEN4_LORA_TARGETS = (
@@ -736,31 +785,123 @@ def _assistant_last_turn_mask(input_ids: Any, tokenizer: Any) -> Any:
     return labels
 
 
-def _encode_real_row(row: dict[str, Any], processor: Any, *, max_seq_len: int, device: Any) -> dict[str, Any]:
+def _encode_real_row(
+    row: dict[str, Any],
+    processor: Any,
+    *,
+    max_seq_len: int,
+    reasoning_effort: str,
+    device: Any,
+) -> dict[str, Any]:
+    """Encode a real Phase 14 multimodal JSONL row with 100% Qwen4 chat-template parity.
+
+    - Splits `<think>...</think>` into `reasoning_content` + `content` on every assistant turn.
+    - Inlines PIL `RGB` images directly into `{"type": "image", "image": pil_img}` for `apply_chat_template`.
+    - Computes exact prefix-diff mask (`pref = msgs[:-1] + add_generation_prompt=True`, asserting
+      `full[:len(pref)] == pref`) so loss supervises ONLY the target assistant turn (`reasoning + </think> + json + <|im_end|>`).
+    """
+    import torch
     from PIL import Image
 
-    imgs = [Image.open(p).convert("RGB") for p in (row.get("images") or [])]
-    # Normalize `{"type": "image", "image": ...}` blocks to processor-compatible format
-    msgs = []
+    img_paths = list(row.get("images") or [])
+    img_idx = 0
+    msgs: list[dict[str, Any]] = []
     for m in row["messages"]:
-        c = m["content"]
+        m_clean = split_assistant_think_message(m)
+        c = m_clean.get("content")
         if isinstance(c, list):
-            new_c = [
-                {"type": "image"} if (isinstance(b, dict) and b.get("type") in ("image", "image_url")) else b
-                for b in c
-            ]
-            msgs.append({"role": m["role"], "content": new_c})
+            new_c: list[dict[str, Any]] = []
+            for blk in c:
+                if isinstance(blk, dict) and blk.get("type") in ("image", "image_url"):
+                    p_str = blk.get("image") or (blk.get("image_url") or {}).get("url")
+                    if not p_str and img_idx < len(img_paths):
+                        p_str = img_paths[img_idx]
+                    img_idx += 1
+                    pil_img = Image.open(str(p_str)).convert("RGB")
+                    new_c.append({"type": "image", "image": pil_img})
+                else:
+                    new_c.append(blk)
+            msgs.append({"role": m_clean["role"], "content": new_c})
         else:
-            msgs.append({"role": m["role"], "content": c})
+            entry: dict[str, Any] = {"role": m_clean["role"], "content": c}
+            if m_clean.get("reasoning_content"):
+                entry["reasoning_content"] = m_clean["reasoning_content"]
+            msgs.append(entry)
 
-    full = processor.apply_chat_template(msgs, tokenize=False, add_generation_prompt=False)
-    enc = processor(text=[full], images=imgs or None, return_tensors="pt", padding=False)
-    if enc["input_ids"].shape[1] > max_seq_len:
-        raise ValueError(f"Sample {row.get('sample_id')} has {enc['input_ids'].shape[1]} > --seq-len={max_seq_len}")
-    labels = _assistant_last_turn_mask(enc["input_ids"][0], processor.tokenizer).unsqueeze(0)
-    batch: dict[str, Any] = {k: v.to(device) for k, v in enc.items() if hasattr(v, "to")}
+    if len(msgs) < 2 or msgs[-1].get("role") != "assistant":
+        raise ValueError(f"Sample {row.get('sample_id')} must end with an assistant turn")
+
+    ct_extra: dict[str, Any] = {}
+    if reasoning_effort:
+        ct_extra["reasoning_effort"] = reasoning_effort
+
+    pref = processor.apply_chat_template(
+        msgs[:-1],
+        tokenize=True,
+        add_generation_prompt=True,
+        return_dict=True,
+        return_tensors="pt",
+        **ct_extra,
+    )
+    full = processor.apply_chat_template(
+        msgs,
+        tokenize=True,
+        add_generation_prompt=False,
+        return_dict=True,
+        return_tensors="pt",
+        **ct_extra,
+    )
+
+    pref_ids = pref["input_ids"]
+    full_ids = full["input_ids"]
+    pref_len = int(pref_ids.shape[1])
+    seq_len = int(full_ids.shape[1])
+
+    if not torch.equal(full_ids[0, :pref_len], pref_ids[0]):
+        raise RuntimeError(
+            f"Qwen4 chat-template prefix mismatch on sample {row.get('sample_id')}: "
+            f"pref_len={pref_len}, full_len={seq_len}"
+        )
+
+    if seq_len > max_seq_len:
+        # Never slice inside image tokens: safely trim ONLY trailing assistant tokens if prompt fits, else raise
+        if pref_len + 16 >= max_seq_len:
+            raise ValueError(
+                f"Sample {row.get('sample_id')} prompt ({pref_len} tok) exceeds --max-seq-len={max_seq_len}"
+            )
+        full_ids = full_ids[:, :max_seq_len]
+        full["input_ids"] = full_ids
+        if "attention_mask" in full:
+            full["attention_mask"] = full["attention_mask"][:, :max_seq_len]
+        if "mm_token_type_ids" in full:
+            full["mm_token_type_ids"] = full["mm_token_type_ids"][:, :max_seq_len]
+
+    labels = torch.full_like(full["input_ids"], IGNORE_INDEX)
+    labels[:, pref_len:] = full["input_ids"][:, pref_len:]
+    if not torch.any(labels[:, 1:] != IGNORE_INDEX):
+        raise ValueError(f"Sample {row.get('sample_id')} has 0 supervised assistant tokens")
+
+    batch: dict[str, Any] = {k: v.to(device) for k, v in full.items() if hasattr(v, "to")}
     batch["labels"] = labels.to(device)
     return batch
+
+
+def _save_lora_checkpoint(model: Any, lora_cfg: Any, save_dir: Path, rank: int) -> int:
+    """Gather FSDP2 LoRA tensors onto rank 0, strip checkpoint wrappers, and write PEFT adapter."""
+    lora_sd: dict[str, Any] = {}
+    for k, p in model.named_parameters():
+        if "lora_" in k:
+            full_t = p.full_tensor().detach().cpu() if hasattr(p, "full_tensor") else p.detach().cpu()
+            if rank == 0:
+                lora_sd[sanitize_lora_save_key(k)] = full_t
+    if rank == 0:
+        save_dir.mkdir(parents=True, exist_ok=True)
+        from safetensors.torch import save_file
+
+        save_file(lora_sd, str(save_dir / "adapter_model.safetensors"))
+        lora_cfg.save_pretrained(str(save_dir))
+        print(f"[qwen4-fsdp2] Saved LoRA adapter ({len(lora_sd)} tensors) -> {save_dir}", flush=True)
+    return len(lora_sd)
 
 
 def _run_self_test() -> int:
@@ -821,12 +962,27 @@ def _run_self_test() -> int:
         expected = [full_table[tid] for tid in orig_ids]
         assert unpadded == expected, f"Varlen sharded PLE mismatch on rank {r}: {unpadded} vs {expected}"
 
+    # Verify Qwen4 <think> anti-injection split, cosine LR schedule, and LoRA key sanitization
+    raw_asst = {"role": "assistant", "content": "<think>State: eef=(40,0,25)cm.</think>\n```json\n[{\"arm\":{}}]\n```"}
+    split_asst = split_assistant_think_message(raw_asst)
+    assert split_asst["reasoning_content"] == "State: eef=(40,0,25)cm."
+    assert split_asst["content"].startswith("```json")
+    assert "<think>" not in split_asst["content"] and "</think>" not in split_asst["content"]
+    assert sanitize_lora_save_key("base_model.model.layers.0._checkpoint_wrapped_module.self_attn.q_proj.lora_A.default.weight") == (
+        "base_model.model.layers.0.self_attn.q_proj.lora_A.default.weight"
+    )
+    lr0 = compute_cosine_lr(0, 100, 1e-4, warmup_ratio=0.05, min_lr_ratio=0.1)
+    lr_peak = compute_cosine_lr(4, 100, 1e-4, warmup_ratio=0.05, min_lr_ratio=0.1)
+    lr_end = compute_cosine_lr(100, 100, 1e-4, warmup_ratio=0.05, min_lr_ratio=0.1)
+    assert abs(lr0 - 2e-5) < 1e-10 and abs(lr_peak - 1e-4) < 1e-10 and abs(lr_end - 1e-5) < 1e-10
+
     ram = read_host_ram_gib()
     assert ram["host_ram_total_gib"] >= 0.0
     print(
         "TRAIN_QWEN4_FSDP2_LORA_SELF_TEST_OK: DTensor shard-slice arithmetic, 128-shard PLE dim-0 "
         "stitching (160,003,584 rows across 6 ranks, 22 shards/rank), variable-length per-rank PLE "
-        "padding/unpadding equivalence, host-RAM probe, and syntax verified."
+        "padding/unpadding equivalence, Qwen4 <think>->reasoning_content split, cosine LR, LoRA key "
+        "sanitization, host-RAM probe, and syntax verified."
     )
     return 0
 
@@ -962,18 +1118,57 @@ def run_training(args: argparse.Namespace) -> int:
     opt_params = [p for p in model.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(opt_params, lr=args.lr, betas=(0.9, 0.95), weight_decay=0.01)
 
+    max_seq_len = int(args.max_seq_len if args.max_seq_len is not None else args.seq_len)
     real_rows: list[dict[str, Any]] = []
     if args.data_jsonl is not None:
         real_rows = _load_real_jsonl_rows(Path(args.data_jsonl))
 
-    total_steps = args.smoke_steps if args.smoke_steps > 0 else max(1, len(real_rows) // (world_size * args.grad_accum))
+    global_batch = world_size * args.grad_accum
+    if real_rows:
+        steps_per_epoch = max(1, len(real_rows) // global_batch)
+        full_steps = steps_per_epoch * max(1, args.epochs)
+        total_steps = min(full_steps, args.max_steps) if args.max_steps > 0 else full_steps
+    else:
+        steps_per_epoch = args.max_steps if args.max_steps > 0 else max(1, args.smoke_steps)
+        total_steps = steps_per_epoch
+
+    if rank == 0:
+        print(
+            f"[qwen4-fsdp2] Training schedule: mode={'real_jsonl' if real_rows else 'synthetic_smoke'} "
+            f"| rows={len(real_rows)} | epochs={args.epochs} | steps_per_epoch={steps_per_epoch} "
+            f"| total_steps={total_steps} | global_batch={global_batch} | max_seq_len={max_seq_len} "
+            f"| lr={args.lr} | warmup_ratio={args.warmup_ratio} | reasoning_effort={args.reasoning_effort}",
+            flush=True,
+        )
+
     model.train()
     torch.cuda.reset_peak_memory_stats(device)
 
     step_logs: list[dict[str, Any]] = []
+    saved_checkpoints: list[str] = []
     nan_detected = False
 
+    # Pre-build deterministic per-epoch shuffled index order shared across all ranks
+    epoch_orders: dict[int, list[int]] = {}
+    if real_rows:
+        for ep_i in range(max(1, args.epochs) + 1):
+            idxs = list(range(len(real_rows)))
+            random.Random(args.seed + ep_i).shuffle(idxs)
+            epoch_orders[ep_i] = idxs
+
     for step in range(total_steps):
+        cur_epoch = step // max(1, steps_per_epoch)
+        step_in_epoch = step % max(1, steps_per_epoch)
+        cur_lr = compute_cosine_lr(
+            step,
+            total_steps,
+            args.lr,
+            warmup_ratio=args.warmup_ratio,
+            min_lr_ratio=args.min_lr_ratio,
+        )
+        for pg in optimizer.param_groups:
+            pg["lr"] = cur_lr
+
         t_step0 = time.monotonic()
         optimizer.zero_grad(set_to_none=True)
         accum_loss = 0.0
@@ -982,12 +1177,20 @@ def run_training(args: argparse.Namespace) -> int:
         for ga in range(args.grad_accum):
             sample_seed = step * 1000 + ga * 100 + rank
             if real_rows:
-                row = real_rows[(step * args.grad_accum * world_size + ga * world_size + rank) % len(real_rows)]
-                batch = _encode_real_row(row, processor, max_seq_len=args.seq_len, device=device)
+                order = epoch_orders[cur_epoch]
+                row_idx = order[(step_in_epoch * global_batch + ga * world_size + rank) % len(order)]
+                row = real_rows[row_idx]
+                batch = _encode_real_row(
+                    row,
+                    processor,
+                    max_seq_len=max_seq_len,
+                    reasoning_effort=args.reasoning_effort,
+                    device=device,
+                )
             else:
                 batch = _build_synthetic_multimodal_batch(
                     processor if not args.no_vision_smoke else None,
-                    seq_len=args.seq_len,
+                    seq_len=max_seq_len,
                     image_size=args.smoke_image_size,
                     num_images=0 if args.no_vision_smoke else args.smoke_num_images,
                     device=device,
@@ -1012,21 +1215,26 @@ def run_training(args: argparse.Namespace) -> int:
             "peak_alloc_gib": round(torch.cuda.max_memory_allocated(device) / (1024 ** 3), 3),
             "peak_reserved_gib": round(torch.cuda.max_memory_reserved(device) / (1024 ** 3), 3),
             "loss": round(accum_loss, 5),
+            "tokens": step_tokens,
         }
         gathered: list[dict[str, Any]] = [None] * world_size  # type: ignore
         dist.all_gather_object(gathered, rank_stat)
 
         if rank == 0:
             mean_loss = round(sum(x["loss"] for x in gathered) / world_size, 5)
+            cluster_toks = sum(int(x["tokens"]) for x in gathered)
             max_alloc = max(x["peak_alloc_gib"] for x in gathered)
             max_resv = max(x["peak_reserved_gib"] for x in gathered)
             ram = read_host_ram_gib()
             rec = {
                 "step": step + 1,
+                "epoch": cur_epoch + 1,
+                "lr": round(cur_lr, 8),
                 "loss": mean_loss,
                 "grad_norm": round(grad_norm, 5),
                 "step_sec": step_sec,
-                "tokens_per_sec_cluster": round((step_tokens * world_size) / max(1e-6, step_sec), 1),
+                "cluster_tokens": cluster_toks,
+                "tokens_per_sec_cluster": round(cluster_toks / max(1e-6, step_sec), 1),
                 "max_peak_vram_alloc_gib": max_alloc,
                 "max_peak_vram_reserved_gib": max_resv,
                 "per_rank_vram": gathered,
@@ -1034,37 +1242,45 @@ def run_training(args: argparse.Namespace) -> int:
             }
             step_logs.append(rec)
             print(
-                f"[step {step + 1}/{total_steps}] loss={mean_loss:.4f} grad_norm={grad_norm:.4f} "
-                f"sec={step_sec:.2f}s peak_alloc={max_alloc:.2f}GiB peak_resv={max_resv:.2f}GiB "
+                f"[ep {cur_epoch + 1} step {step + 1}/{total_steps}] lr={cur_lr:.2e} loss={mean_loss:.4f} "
+                f"grad_norm={grad_norm:.4f} sec={step_sec:.2f}s toks={cluster_toks} "
+                f"peak_alloc={max_alloc:.2f}GiB peak_resv={max_resv:.2f}GiB "
                 f"host_ram={ram['host_ram_used_gib']:.1f}/{ram['host_ram_total_gib']:.1f}GiB",
                 flush=True,
             )
 
-    if args.save_lora_dir is not None:
-        save_dir = Path(args.save_lora_dir)
-        # Gather full LoRA adapter state_dict on rank 0
-        lora_sd: dict[str, Any] = {}
-        for k, p in model.named_parameters():
-            if "lora_" in k:
-                full_t = p.full_tensor().detach().cpu() if hasattr(p, "full_tensor") else p.detach().cpu()
-                if rank == 0:
-                    lora_sd[k] = full_t
-        if rank == 0:
-            save_dir.mkdir(parents=True, exist_ok=True)
-            from safetensors.torch import save_file
+        # Save per-epoch LoRA checkpoint cleanly at each epoch boundary
+        is_epoch_end = ((step + 1) % max(1, steps_per_epoch) == 0)
+        if args.save_lora_dir is not None and real_rows and is_epoch_end:
+            ep_dir = Path(args.save_lora_dir) / f"epoch_{cur_epoch + 1}"
+            _save_lora_checkpoint(model, lora_cfg, ep_dir, rank)
+            if rank == 0:
+                saved_checkpoints.append(str(ep_dir))
 
-            save_file(lora_sd, str(save_dir / "adapter_model.safetensors"))
-            lora_cfg.save_pretrained(str(save_dir))
-            print(f"[qwen4-fsdp2] Saved LoRA adapter ({len(lora_sd)} tensors) -> {save_dir}", flush=True)
+    # Also save final adapter if stopped early via --max-steps or synthetic smoke
+    if args.save_lora_dir is not None:
+        final_dir = Path(args.save_lora_dir) / "final" if real_rows else Path(args.save_lora_dir)
+        if not saved_checkpoints or (total_steps % max(1, steps_per_epoch) != 0):
+            _save_lora_checkpoint(model, lora_cfg, final_dir, rank)
+            if rank == 0:
+                saved_checkpoints.append(str(final_dir))
 
     if rank == 0 and args.summary_json is not None:
         out_p = Path(args.summary_json)
         out_p.parent.mkdir(parents=True, exist_ok=True)
         summary = {
             "model_path": str(model_path),
+            "data_jsonl": args.data_jsonl,
             "world_size": world_size,
-            "seq_len": args.seq_len,
+            "max_seq_len": max_seq_len,
+            "epochs": args.epochs,
+            "total_steps": total_steps,
+            "steps_per_epoch": steps_per_epoch,
+            "lr": args.lr,
+            "warmup_ratio": args.warmup_ratio,
+            "reasoning_effort": args.reasoning_effort,
             "lora_rank": args.lora_rank,
+            "lora_alpha": args.lora_alpha if args.lora_alpha is not None else args.lora_rank * 2,
             "target_modules": target_modules,
             "grad_accum": args.grad_accum,
             "logit_chunk_size": args.logit_chunk_size,
@@ -1077,6 +1293,7 @@ def run_training(args: argparse.Namespace) -> int:
             "trainable_lora_params": trainable_params,
             "boot_sec": boot_sec,
             "load_stats": load_stats,
+            "saved_checkpoints": saved_checkpoints,
             "nan_or_inf_detected": nan_detected,
             "max_peak_vram_alloc_gib": max((s["max_peak_vram_alloc_gib"] for s in step_logs), default=0.0),
             "max_peak_vram_reserved_gib": max((s["max_peak_vram_reserved_gib"] for s in step_logs), default=0.0),
@@ -1096,26 +1313,33 @@ def run_training(args: argparse.Namespace) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--model-path", type=str, default=None, help="Path to BF16 Qwen4-35B-A3B checkpoint")
-    ap.add_argument("--data-jsonl", type=str, default=None, help="Optional multimodal chunk SFT JSONL (omit for synthetic smoke)")
-    ap.add_argument("--lora-rank", type=int, default=16)
-    ap.add_argument("--lora-alpha", type=int, default=None, help="Default: 2 * lora_rank")
+    ap.add_argument("--data-jsonl", type=str, default=None, help="Multimodal chunk SFT JSONL (omit for synthetic smoke)")
+    ap.add_argument("--lora-rank", type=int, default=32)
+    ap.add_argument("--lora-alpha", type=int, default=None, help="Default: 2 * lora_rank (e.g. 64 for r=32)")
     ap.add_argument("--lora-dropout", type=float, default=0.05)
     ap.add_argument("--target-modules", type=str, default=DEFAULT_QWEN4_LORA_TARGETS)
     ap.add_argument("--lora-include-moe-experts", action="store_true", help="Also attach LoRA to routed MoE experts (default: dense+GDN+shared only)")
-    ap.add_argument("--seq-len", type=int, default=4096)
-    ap.add_argument("--grad-accum", type=int, default=1)
-    ap.add_argument("--lr", type=float, default=2e-5)
+    ap.add_argument("--seq-len", type=int, default=4096, help="Synthetic smoke seq len (or fallback max seq len)")
+    ap.add_argument("--max-seq-len", type=int, default=None, help="Max token length for real JSONL SFT (e.g. 8192)")
+    ap.add_argument("--epochs", type=int, default=3, help="Number of training epochs for --data-jsonl")
+    ap.add_argument("--max-steps", type=int, default=0, help="Hard step cap (e.g. 3 for real-data preflight; 0 = full epochs)")
+    ap.add_argument("--grad-accum", type=int, default=2)
+    ap.add_argument("--lr", type=float, default=1e-4)
+    ap.add_argument("--warmup-ratio", type=float, default=0.05)
+    ap.add_argument("--min-lr-ratio", type=float, default=0.1)
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--reasoning-effort", type=str, default="low", help="Qwen4 chat template reasoning_effort ('low' matches eval)")
     ap.add_argument("--max-grad-norm", type=float, default=1.0)
     ap.add_argument("--logit-chunk-size", type=int, default=2048, help="Chunk size for FP32 lm_head cross-entropy")
-    ap.add_argument("--smoke-steps", type=int, default=5, help="Number of training steps (0 = 1 full epoch of --data-jsonl)")
+    ap.add_argument("--smoke-steps", type=int, default=5, help="Synthetic smoke steps when --data-jsonl is omitted")
     ap.add_argument("--smoke-image-size", type=int, default=256)
     ap.add_argument("--smoke-num-images", type=int, default=2)
     ap.add_argument("--no-vision-smoke", action="store_true", help="Run text-only synthetic smoke")
     ap.add_argument("--no-activation-checkpointing", dest="activation_checkpointing", action="store_false")
     ap.set_defaults(activation_checkpointing=True)
     ap.add_argument("--drop-mtp", action="store_true", help="Drop MTP head module/weights before FSDP2 sharding")
-    ap.add_argument("--offload-ple-cpu", action="store_true", help="Apply FSDP2 CPUOffloadPolicy to frozen 38.19 GiB PLE N-gram embedding")
-    ap.add_argument("--save-lora-dir", type=str, default=None, help="Optional directory to save trained LoRA adapter")
+    ap.add_argument("--offload-ple-cpu", action="store_true", help="Install ShardedCpuNGramEmbedding for frozen 38.19 GiB PLE N-gram table")
+    ap.add_argument("--save-lora-dir", type=str, default=None, help="Directory to save per-epoch LoRA adapters (<dir>/epoch_{e})")
     ap.add_argument("--summary-json", type=str, default=None, help="Path to write step & VRAM telemetry JSON")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args()

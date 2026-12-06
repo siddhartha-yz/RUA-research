@@ -451,11 +451,19 @@ def stream_chat_completion(
     temperature: float = 1.0,
     top_p: float = 0.95,
     enable_thinking: bool = True,
+    reasoning_effort: str | None = None,
     timeout: float = 180.0,
 ) -> dict[str, Any]:
     """Stream `/v1/chat/completions` and measure exact TTFT, decode duration, and token counts."""
     url = base_url.rstrip("/")
     url = f"{url}/chat/completions" if url.endswith("/v1") else f"{url}/v1/chat/completions"
+
+    ct_kwargs: dict[str, Any] = {
+        "enable_thinking": enable_thinking,
+        "preserve_thinking": True,
+    }
+    if reasoning_effort is not None:
+        ct_kwargs["reasoning_effort"] = reasoning_effort
 
     payload: dict[str, Any] = {
         "model": model,
@@ -465,10 +473,7 @@ def stream_chat_completion(
         "max_tokens": max_tokens,
         "stream": True,
         "stream_options": {"include_usage": True},
-        "chat_template_kwargs": {
-            "enable_thinking": enable_thinking,
-            "preserve_thinking": True,
-        },
+        "chat_template_kwargs": ct_kwargs,
     }
     if tools is not None:
         payload["tools"] = tools
@@ -693,6 +698,7 @@ async def run_pear_episode(
     temperature: float,
     top_p: float,
     enable_thinking: bool,
+    reasoning_effort: str | None = None,
     timeout: float,
 ) -> dict[str, Any]:
     ep_dir.mkdir(parents=True, exist_ok=True)
@@ -796,6 +802,7 @@ async def run_pear_episode(
                 temperature=temperature,
                 top_p=top_p,
                 enable_thinking=enable_thinking,
+                reasoning_effort=reasoning_effort,
                 timeout=rem_timeout,
             )
             ep["decision_calls"] += 1
@@ -988,6 +995,7 @@ async def run_neso_episode(
     temperature: float,
     top_p: float,
     enable_thinking: bool,
+    reasoning_effort: str | None = None,
     timeout: float,
 ) -> dict[str, Any]:
     import httpx
@@ -1612,6 +1620,7 @@ async def _amain(args: argparse.Namespace) -> int:
                     temperature=args.temperature,
                     top_p=args.top_p,
                     enable_thinking=not args.disable_thinking,
+                    reasoning_effort=args.reasoning_effort,
                     timeout=args.timeout,
                 )
             else:
@@ -1632,6 +1641,7 @@ async def _amain(args: argparse.Namespace) -> int:
                     temperature=args.temperature,
                     top_p=args.top_p,
                     enable_thinking=not args.disable_thinking,
+                    reasoning_effort=args.reasoning_effort,
                     timeout=args.timeout,
                 )
             results.append(ep)
@@ -1712,6 +1722,7 @@ def main() -> int:
     ap.add_argument("--temperature", type=float, default=1.0)
     ap.add_argument("--top-p", type=float, default=0.95)
     ap.add_argument("--disable-thinking", action="store_true")
+    ap.add_argument("--reasoning-effort", type=str, default=None, help="Optional chat_template_kwargs.reasoning_effort (e.g. 'low' for Qwen4)")
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--timeout", type=float, default=300.0)
     ap.add_argument("--resume", action="store_true")

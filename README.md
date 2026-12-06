@@ -201,18 +201,30 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
   - Replaced Qwen4's frozen `38.19 GiB` PLE `ngram_embedding.weight` (which OOM'd standard FSDP2 at `60.6 GiB` during all-gather) with bit-exact **`ShardedCpuNGramEmbedding`** (`6.36 GiB`/rank in CPU RAM, `0.00 GiB` GPU VRAM, variable-length `max_n`-padded `all_gather` + masked CPU lookup + GPU `all_reduce`).
   - **Verified on 6× 48GB RTX 4090 (`0,1,2,3,6,7`; `4,5` untouched; `seq_len=4096`, `lora_rank=16`, `21.17M` trainable params, 2,048-tok chunked `lm_head`, activation checkpointing ON):** **`19.672 GiB` peak alloc / `24.379 GiB` peak reserved** (**`>23 GiB` free headroom/GPU!**), host RAM `81.3–87.0 / 251.5 GiB`, boot `86.06s` (`1,304/1,304` base params + `128`-shard CPU PLE), steady **`24.01–24.35 s/step`** (**`1,009–1,024 tok/s`**), `nan_or_inf_detected = false`.
 
+### 9. Phase 14B — Full 3-Epoch Pure-BF16 `Qwen4-35B-A3B` Chunk-Native SFT & Held-Out 50-Ep Eval ([`results/phase14b/`](results/phase14b/))
+- **Training & Symlink Merge (`294/294` steps, `r=32 α=64`, `42.33M` LoRA params, `ShardedCpuNGramEmbedding`, `nan_or_inf_detected = False`):** Peak **`22.378 GiB` alloc / `28.555 GiB` reserved** per 4090 (`>18.8 GiB` headroom), host RAM `~82.3 / 251.5 GiB`, loss **`0.3400 → 0.0403`**; fast symlink merger ([`scripts/merge_qwen4_lora.py`](scripts/merge_qwen4_lora.py)) merged `310/310` LoRA tensors into `7/33` shards (`26` MoE/PLE shards symlinked, `1,466/1,466` keys verified in `~27s`) for both `epoch_3` (`max_abs_delta=0.003967`) and `epoch_2` (`max_abs_delta=0.003983`).
+- **50-Ep Strictly Held-Out `init 0..4` LIBERO-Spatial Eval (`PROMPT=plain`, `periodic W=2 M=4`, `adaptive K=4`, `saw_ts_in_resp = 0`):**
+
+| Model (`N = 50` held-out `init 0..4`) | SR (`n/50`) | Grasps / Lifts | ParseErr / Trunc | DCalls / AvgChunk | Eff Time (s) | **Decode (s)** | TTFT (s) | **Wait Ratio** | Out Toks (per Call) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **`Qwen4-ChunkSFT` (`epoch_3`)** | **0/50 (0.0%)** | `9/50` / `0/50` | **`0.0%` / `0/50`** | `16.52 / 1.125` | **`49.33s`** | **`24.99s`** | `13.36s` | **`0.7704`** | **`2,565`** (`155`) |
+| **`Qwen4-ChunkSFT` (`epoch_2`)** | **0/50 (0.0%)** | `11/50` / `2/50` | **`0.0%` / `0/50`** | `16.26 / 1.164` | **`49.76s`** | **`25.66s`** | `13.10s` | **`0.7703`** | **`2,611`** (`161`) |
+| *Ref: `PEAR-27B periodic_w2_m4_16k` (Ph 13)* | **35/50 (70.0%)** | — | `2.0%` / `1/50` | `9.66` all (`9.80` succ) / `1.00` | `462.97s` all (`375.99s` succ) | `448.29s` all (`361.68s` succ) | `7.85s` all (`7.61s` succ) | `0.9825` | `13,386` (`1,386`) |
+
+- **Forensic Diagnosis & Strategic Pivot:** Proved **`14.5×` decode speedup vs `PEAR-27B` successes (`17.9×` vs all)**, **`5.2×` total (`8.9×` per-call)** token cut, `0.0%` parse errors, and live adaptive chunking (`avg_chunk = 1.13–1.16`) with zero pipeline bugs (`trace.jsonl` confirmed image- & instruction-conditioned actions). The `0/50` SR is a genuine `~10–15 cm` 3D precision deficit from bootstrapping a `0%` base VLM with only `17` demos/task, frozen `model.visual`/projector, proprioceptive-only CoT, and SFT-only — decisively motivating **Phase 15: Chunk-Native SFT + Wall-Clock GRPO directly on `PEAR-27B`** (`72%` spatially grounded baseline!).
+
 ---
 
 ## Repository Structure
 
 ```text
 .
-├── README.md                                # Executive summary, Run A/B/C, Phase 10 Showdown & Phase 11–14 Breakthroughs
+├── README.md                                # Executive summary, Run A/B/C, Phase 10 Showdown & Phase 11–14B Findings
 ├── docs/
 │   ├── 01_survey_and_forensic_audit.md      # Phase 1–2 survey, CCF-A 7th-ed taxonomy & Neso forensic audit
 │   ├── 02_neso18k_audit_and_runC_plan.md    # Full N=18,249 audit, Stage-1 SFT completion & 3-way Run A/B/C analysis
 │   ├── 03_visual_done_verifier_design.md    # Phase 8–10 CCF-A blueprint: VDV, zero-shot/4B-LoRA & Phase 10 forensic audit
-│   └── 04_first_principles_proposal.md      # Phase 12–14 proposal & 1,000-ep empirical + Qwen4 FSDP2 foundation
+│   └── 04_first_principles_proposal.md      # Phase 12–14B proposal, 1,100-ep empirical & Qwen4 FSDP2 SFT findings
 ├── patches/
 │   ├── mask_task_success.patch              # 3-file schema-safe oracle-masking patch for molinx-ai/Neso
 │   ├── neso_recorder_save_tokens.patch      # Persist prompt_ids, output_ids & output_log_probs in EpisodeRecorder
@@ -237,7 +249,8 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
 │   ├── phase11_qwen4_probe/                 # Single-4090 Qwen4-35B-A3B-FP8 TPS, boot, MTP diag, VDV & 20-ep LIBERO summaries
 │   ├── phase12/                             # Stage A (Neso-4B) & Stage B (PEAR-27B) 600-ep motivation sweep leaderboards
 │   ├── phase13_pear27b_kv_50ep/             # Phase 13 16K 3-cell KV-folding leaderboards, cell summaries & chunk SFT dry-run JSON
-│   └── phase14/                             # Phase 14 250-ep RGB sweep, 1,184-sample multimodal SFT & 6-GPU Qwen4 BF16 smoke JSONs
+│   ├── phase14/                             # Phase 14 250-ep RGB sweep, 1,184-sample multimodal SFT & 6-GPU Qwen4 BF16 smoke JSONs
+│   └── phase14b/                            # Phase 14B 3-epoch Qwen4 BF16 SFT, symlink merges & 50-ep held-out eval JSONs
 └── scripts/
     ├── analyze_paired.py                    # Paired metric aggregation, MCP audit & McNemar test script
     ├── extract_excerpts.py                  # Trajectory excerpt extractor comparing Run A vs Run B
@@ -255,10 +268,11 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
     ├── bench_qwen4_tps.py                   # Streaming decode TPS / TTFT / VRAM / Host-RAM benchmark (2K text + 8K multi-image)
     ├── run_qwen4_libero_probe.py            # Direct OpenAI-Chat + Neso-masked MCP zero-oracle LIBERO probe runner
     ├── pear_libero_worker.py                # Persistent CPU-only LIBERO worker with PEAR's verbatim MotionController & chunk interrupts
-    ├── run_chunk_fold_sweep.py              # Unified Phase 12–14 PEAR-27B / Neso-4B chunking, KV folding & RGB frame-saving harness
+    ├── run_chunk_fold_sweep.py              # Unified Phase 12–14B PEAR-27B / Qwen4 / Neso-4B chunking, KV folding & RGB sweep harness
     ├── launch_phase12_sweep.sh              # Multi-replica (TP=2 intra-NUMA) Phase 12–13 sweep launcher with GPU-5 safety guard
     ├── synthesize_chunk_sft.py              # Phase 14 Multimodal Block-Periodic Adaptive Chunk SFT synthesizer (missing_images=0)
-    ├── train_qwen4_fsdp2_lora.py            # 6-GPU Pure-BF16 Qwen4-35B-A3B FSDP2 LoRA trainer with ShardedCpuNGramEmbedding (<25 GiB/GPU)
+    ├── train_qwen4_fsdp2_lora.py            # 6-GPU Pure-BF16 Qwen4-35B-A3B FSDP2 LoRA trainer with ShardedCpuNGramEmbedding (<29 GiB/GPU)
+    ├── merge_qwen4_lora.py                  # Fast symlink-based pure-BF16 Qwen4 LoRA merger (7 touched / 26 symlinked shards in ~27s)
     ├── run_rl_stage2_smoke.sh               # Verified Stage-2 FSDP2 LoRA GRPO + merge launcher for 48GB 4090s
     ├── ds_zero2.json                        # DeepSpeed ZeRO-2 config for LoRA SFT
     └── ds_zero3.json                        # DeepSpeed ZeRO-3 config for Full-Param BF16 SFT

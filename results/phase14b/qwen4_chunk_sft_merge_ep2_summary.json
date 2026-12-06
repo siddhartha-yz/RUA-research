@@ -1,0 +1,28 @@
+{
+  "base_model": "~/data/neso-verify/qwen4-probe/models/Qwen4-35B-A3B",
+  "lora_dir": "~/data/neso-verify/phase14/qwen4_chunk_sft_lora/epoch_2",
+  "output_dir": "~/data/neso-verify/phase14/qwen4_chunk_sft_merged_ep2",
+  "lora_rank": 32,
+  "lora_alpha": 64,
+  "lora_scale": 2.0,
+  "expected_lora_pairs": 310,
+  "merged_tensors": 310,
+  "total_shards": 33,
+  "touched_shards": 7,
+  "symlinked_shards": 26,
+  "touched_shard_names": [
+    "model-00019-of-00033.safetensors",
+    "model-00020-of-00033.safetensors",
+    "model-00027-of-00033.safetensors",
+    "model-00028-of-00033.safetensors",
+    "model-00031-of-00033.safetensors",
+    "model-00032-of-00033.safetensors",
+    "model-00033-of-00033.safetensors"
+  ],
+  "max_abs_delta": 0.003983,
+  "max_delta_key": "model.language_model.layers.21.mlp.shared_expert.down_proj.weight",
+  "mean_abs_delta": 0.000153,
+  "verified_index_keys": 1466,
+  "expected_index_keys": 1466,
+  "elapsed_sec": 26.91
+}
