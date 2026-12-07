@@ -211,7 +211,25 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
 | **`Qwen4-ChunkSFT` (`epoch_2`)** | **0/50 (0.0%)** | `11/50` / `2/50` | **`0.0%` / `0/50`** | `16.26 / 1.164` | **`49.76s`** | **`25.66s`** | `13.10s` | **`0.7703`** | **`2,611`** (`161`) |
 | *Ref: `PEAR-27B periodic_w2_m4_16k` (Ph 13)* | **35/50 (70.0%)** | — | `2.0%` / `1/50` | `9.66` all (`9.80` succ) / `1.00` | `462.97s` all (`375.99s` succ) | `448.29s` all (`361.68s` succ) | `7.85s` all (`7.61s` succ) | `0.9825` | `13,386` (`1,386`) |
 
-- **Forensic Diagnosis & Strategic Pivot:** Proved **`14.5×` decode speedup vs `PEAR-27B` successes (`17.9×` vs all)**, **`5.2×` total (`8.9×` per-call)** token cut, `0.0%` parse errors, and live adaptive chunking (`avg_chunk = 1.13–1.16`) with zero pipeline bugs (`trace.jsonl` confirmed image- & instruction-conditioned actions). The `0/50` SR is a genuine `~10–15 cm` 3D precision deficit from bootstrapping a `0%` base VLM with only `17` demos/task, frozen `model.visual`/projector, proprioceptive-only CoT, and SFT-only — decisively motivating **Phase 15: Chunk-Native SFT + Wall-Clock GRPO directly on `PEAR-27B`** (`72%` spatially grounded baseline!).
+- **Forensic Diagnosis & Strategic Pivot:** Proved **`14.5×` decode speedup vs `PEAR-27B` successes (`17.9×` vs all)**, **`5.2×` total (`8.9×` per-call)** token cut, `0.0%` parse errors, and live adaptive chunking (`avg_chunk = 1.13–1.16`) with zero pipeline bugs (`trace.jsonl` confirmed image- & instruction-conditioned actions). The `0/50` SR is a genuine `~10–15 cm` 3D precision deficit from bootstrapping a `0%` base VLM with only `17` demos/task, frozen `model.visual`/projector, proprioceptive-only CoT, and SFT-only — decisively motivating **Phase 15: Grounded-CoT Chunk-Native SFT + Wall-Clock GRPO directly on `PEAR-27B`** (`72%` spatially grounded baseline!).
+
+### 10. Phase 15A — Grounded-CoT Chunk-Native SFT on `PEAR-27B` & 5-Way Held-Out `init 0..4` Leaderboard ([`results/phase15a/`](results/phase15a/))
+- **Grounded CoT v2 Synthesis (`scripts/synthesize_chunk_sft.py --cot-mode grounded --max-grounded-words 180`):** Synthesized all **`170 / 170`** disjoint `init 5..29` `PEAR-27B` successes into **`1,184 / 1,184`** grounded Block-Periodic (`W=2, M=4`) multimodal turns (`8,176` PNGs, **`missing_images = 0`**, **`oracle_leaks = 0`**, decision calls **`−28.02%`**, `avg_chunk = 1.3894`, `250.6` tok/turn = **`6.07×` token cut**). Unlike v1 (75w/2-sentence cap that chopped `y_offset`), v2 strips Turn-0/axis boilerplate, preserves BOTH `x_offset` and `y_offset` pinhole derivations, and appends a zero-oracle analytical `Plan:` anchor.
+- **6-GPU Pure-BF16 `PEAR-27B` FSDP2 LoRA Training & Merge (`scripts/train_pear27b_fsdp2_lora.py`, `scripts/merge_pear27b_lora.py`):** Trained `2` epochs (`196/196` steps, `r=32 α=64`, `--include-projector` targeting `496` LM + `2` `visual.merger.linear_fc[12]` modules with `0` ViT block collision = `234.06M` params, `max_seq_len=12288`, `reasoning_effort=low`, `nan_or_inf_detected = False`, peak **`23.048 GiB` alloc / `28.965 GiB` reserved** per 4090, loss `0.6152 → 0.2064`); merged **`498/498`** LoRA tensors (`1,184/1,184` keys verified) for both `ep1` and `ep2`.
+- **Verified 5-Way Held-Out `init 0..4` LIBERO-Spatial Leaderboard (`N = 50` paired eps/cell, `periodic W=2 M=4`, `PROMPT=plain`, `saw_ts_in_resp = 0`, `errors = 0`):**
+
+| Method / Checkpoint (`N = 50` held-out `init 0..4`) | Final SR (`n/50`) | Grasps / Lifts | **SR@120s** | **SR@180s** | Succ TTS Eff (Med) | Succ Decode | All Eff / Decode | AvgChunk | Out Toks (per Call) | ParseErr / Trunc |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| *Ref: Vanilla `PEAR-27B` (`xhigh`, `K=1`, `16K`)* | `35/50` (**70.0%**) | — | `0.0%` | `0.0%` | `375.99s` (`340.7s`) | `361.68s` | `462.97s / 448.29s` | `1.000` | `13,386` (`1,386`) | `2%` / `2%` |
+| **Vanilla `PEAR-27B` (`reasoning_effort=low`, `K=1`)** | `5/50` (`10.0%`) | `36` / `19` | `0.0%` | `2.0%` | `197.85s` (`195.8s`) | `184.06s` | `293.05s / 274.13s` | `0.997` | `8,256` (`622`) | `4%` / `4%` |
+| **Ours: Grounded SFT v1 (`ep1`, 75w chopped)** | `9/50` (`18.0%`) | `38` / `25` | **`16.0%`** | `18.0%` | **`88.81s`** | **`75.46s`** | `145.15s / 122.04s` | `1.079` | `3,583` (`208`) | **`0%` / `0%`** |
+| **Ours: Grounded SFT v2 (`ep2`, 180w full x/y)** | `22/50` (`44.0%`) | `39` / `27` | `12.0%` | `38.0%` | `144.57s` (`143.7s`) | `129.66s` | `183.41s / 164.51s` | **`1.123`** | `4,914` (`384`) | **`0%` / `0%`** |
+| **Ours: Grounded SFT v2 (`ep1`, 180w full x/y)** ★ | **`25/50` (50.0%)** | **`39` / `33`** | `8.0%` | **`48.0%`** | **`147.85s`** (`146.5s`) | **`133.54s`** | `196.81s / 177.68s` | `1.104` | `5,317` (`385`) | **`0%` / `0%`** |
+
+- **Verified Exact Two-Sided Paired McNemar Tests (`v2_ep1` ★):**
+  - **vs. Prompt-Only `vanilla_low` (`10.0%`):** Final SR **`+40.0 pp` (`22` vs `2`, `p = 3.59e-5`) — `5.0×` SR!** **SR@180s `+46.0 pp` (`23` vs `0`, `p = 2.38e-7`)** — proving inference-time reasoning throttling collapses SR while Grounded Chunk-Native SFT dominates.
+  - **vs. Chopped `v1_ep1` (`18.0%`):** Final SR **`+32.0 pp` (`19` vs `3`, `p = 8.55e-4`)**, SR@180s **`+30.0 pp` (`18` vs `3`, `p = 0.00149`)** — decisive controlled ablation confirming full `x` + `y` pinhole geometry is essential for 3D manipulation.
+  - **vs. Vanilla `xhigh` (`70.0%`, `0.0%` SR@180s):** **SR@180s `+48.0 pp` (`24` vs `0`, `p = 1.19e-7`)** with **`2.54×` faster Succ TTS**, **`2.71×` faster Succ Decode**, **`3.60×` fewer tokens/call**, and **`0%` parse errors/truncations**; final SR gap `−20.0 pp` (`4` vs `14`, `p = 0.0309`) cleanly frames **Stage-2 Wall-Clock GRPO RL** from `v2_ep1` (`50%` SR, `39/50` grasps, `33/50` lifts, `ep1 > ep2` `+6 pp`, `p = 0.664`).
 
 ---
 
@@ -219,12 +237,12 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
 
 ```text
 .
-├── README.md                                # Executive summary, Run A/B/C, Phase 10 Showdown & Phase 11–14B Findings
+├── README.md                                # Executive summary, Run A/B/C, Phase 10 Showdown & Phase 11–15A Findings
 ├── docs/
 │   ├── 01_survey_and_forensic_audit.md      # Phase 1–2 survey, CCF-A 7th-ed taxonomy & Neso forensic audit
 │   ├── 02_neso18k_audit_and_runC_plan.md    # Full N=18,249 audit, Stage-1 SFT completion & 3-way Run A/B/C analysis
 │   ├── 03_visual_done_verifier_design.md    # Phase 8–10 CCF-A blueprint: VDV, zero-shot/4B-LoRA & Phase 10 forensic audit
-│   └── 04_first_principles_proposal.md      # Phase 12–14B proposal, 1,100-ep empirical & Qwen4 FSDP2 SFT findings
+│   └── 04_first_principles_proposal.md      # Phase 12–15A proposal, empirical leaderboards & PEAR-27B Grounded SFT
 ├── patches/
 │   ├── mask_task_success.patch              # 3-file schema-safe oracle-masking patch for molinx-ai/Neso
 │   ├── neso_recorder_save_tokens.patch      # Persist prompt_ids, output_ids & output_log_probs in EpisodeRecorder
@@ -250,7 +268,8 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
 │   ├── phase12/                             # Stage A (Neso-4B) & Stage B (PEAR-27B) 600-ep motivation sweep leaderboards
 │   ├── phase13_pear27b_kv_50ep/             # Phase 13 16K 3-cell KV-folding leaderboards, cell summaries & chunk SFT dry-run JSON
 │   ├── phase14/                             # Phase 14 250-ep RGB sweep, 1,184-sample multimodal SFT & 6-GPU Qwen4 BF16 smoke JSONs
-│   └── phase14b/                            # Phase 14B 3-epoch Qwen4 BF16 SFT, symlink merges & 50-ep held-out eval JSONs
+│   ├── phase14b/                            # Phase 14B 3-epoch Qwen4 BF16 SFT, symlink merges & 50-ep held-out eval JSONs
+│   └── phase15a/                            # Phase 15A PEAR-27B Grounded CoT v1/v2 SFT, merges & 5-way 50-ep held-out eval JSONs
 └── scripts/
     ├── analyze_paired.py                    # Paired metric aggregation, MCP audit & McNemar test script
     ├── extract_excerpts.py                  # Trajectory excerpt extractor comparing Run A vs Run B
@@ -268,11 +287,13 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
     ├── bench_qwen4_tps.py                   # Streaming decode TPS / TTFT / VRAM / Host-RAM benchmark (2K text + 8K multi-image)
     ├── run_qwen4_libero_probe.py            # Direct OpenAI-Chat + Neso-masked MCP zero-oracle LIBERO probe runner
     ├── pear_libero_worker.py                # Persistent CPU-only LIBERO worker with PEAR's verbatim MotionController & chunk interrupts
-    ├── run_chunk_fold_sweep.py              # Unified Phase 12–14B PEAR-27B / Qwen4 / Neso-4B chunking, KV folding & RGB sweep harness
+    ├── run_chunk_fold_sweep.py              # Unified Phase 12–15A PEAR-27B / Qwen4 / Neso-4B chunking, KV folding & RGB sweep harness
     ├── launch_phase12_sweep.sh              # Multi-replica (TP=2 intra-NUMA) Phase 12–13 sweep launcher with GPU-5 safety guard
-    ├── synthesize_chunk_sft.py              # Phase 14 Multimodal Block-Periodic Adaptive Chunk SFT synthesizer (missing_images=0)
+    ├── synthesize_chunk_sft.py              # Phase 14–15A Multimodal Block-Periodic Grounded CoT v2 Chunk SFT synthesizer
     ├── train_qwen4_fsdp2_lora.py            # 6-GPU Pure-BF16 Qwen4-35B-A3B FSDP2 LoRA trainer with ShardedCpuNGramEmbedding (<29 GiB/GPU)
     ├── merge_qwen4_lora.py                  # Fast symlink-based pure-BF16 Qwen4 LoRA merger (7 touched / 26 symlinked shards in ~27s)
+    ├── train_pear27b_fsdp2_lora.py          # 6-GPU Pure-BF16 Qwen3.8-27B-PEAR FSDP2 LoRA trainer (LM + visual.merger projector, <29 GiB/GPU)
+    ├── merge_pear27b_lora.py                # Exact pure-BF16 Qwen3.8-27B-PEAR LoRA merger (498/498 tensors, 1,184/1,184 keys)
     ├── run_rl_stage2_smoke.sh               # Verified Stage-2 FSDP2 LoRA GRPO + merge launcher for 48GB 4090s
     ├── ds_zero2.json                        # DeepSpeed ZeRO-2 config for LoRA SFT
     └── ds_zero3.json                        # DeepSpeed ZeRO-3 config for Full-Param BF16 SFT

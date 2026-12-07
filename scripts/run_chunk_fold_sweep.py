@@ -880,7 +880,7 @@ async def run_pear_episode(
                 "state_after": step_resp["state"],
                 "actions": actions,
                 "subaction_results": step_resp["subaction_results"],
-                "reasoning_excerpt": llm_resp["reasoning_content"][:800],
+                "reasoning_excerpt": llm_resp["reasoning_content"][:3000],
                 "chunk_requested": len(actions),
                 "actions_executed": step_resp["actions_executed"],
                 "chunk_native_steps": step_resp["chunk_native_steps"],

@@ -1,0 +1,23 @@
+{
+  "base_model": "~/data/neso-verify/phase12/models/Qwen3.8-27B-PEAR",
+  "lora_dir": "~/data/neso-verify/phase15/pear27b_grounded_v2_lora/epoch_2",
+  "output_dir": "~/data/neso-verify/phase15/pear27b_grounded_v2_ep2_merged",
+  "lora_rank": 32,
+  "lora_alpha": 64,
+  "lora_scale": 2.0,
+  "expected_lora_pairs": 498,
+  "merged_tensors": 498,
+  "total_shards": 2,
+  "touched_shards": 2,
+  "symlinked_shards": 0,
+  "touched_shard_names": [
+    "model-00001-of-00002.safetensors",
+    "model-00002-of-00002.safetensors"
+  ],
+  "max_abs_delta": 0.004517,
+  "max_delta_key": "model.language_model.layers.51.self_attn.k_proj.weight",
+  "mean_abs_delta": 6.3e-05,
+  "verified_index_keys": 1184,
+  "expected_index_keys": 1184,
+  "elapsed_sec": 233.61
+}

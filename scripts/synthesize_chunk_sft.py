@@ -25,6 +25,7 @@ import argparse
 import glob
 import json
 import math
+import re
 import tempfile
 from collections import Counter
 from pathlib import Path
@@ -38,6 +39,86 @@ from run_chunk_fold_sweep import (
     parse_pear_action_chunk,
     validate_pear_action,
 )
+
+BOILERPLATE_SENTENCE_RE = re.compile(
+    r"(?:"
+    r"^\s*let me understand the task\b|"
+    r"^\s*task\s*:\s*[\"']|"
+    r"the robot'?s base is at the top of|"
+    r"\+x points toward\b|"
+    r"\+y points (?:to|toward)\b|"
+    r"with the gripper pointing straight down at yaw 0|"
+    r"^\s*first,\s*let'?s (?:check|look at|understand|analyze)\b|"
+    r"^\s*let'?s (?:analyze|understand|review) the (?:task|current state|observation|coordinate)\b"
+    r")",
+    re.IGNORECASE,
+)
+ORACLE_TERM_RE = re.compile(r"task_success|task objective is already complete", re.IGNORECASE)
+HAS_X_OFFSET_RE = re.compile(r"\bx[_ ]?offset\b|\bdelta[_ ]?x\b|\bΔx\b", re.IGNORECASE)
+HAS_Y_OFFSET_RE = re.compile(r"\by[_ ]?offset\b|\bdelta[_ ]?y\b|\bΔy\b", re.IGNORECASE)
+
+
+def extract_grounded_visual_sentences(raw_excerpt: str, *, max_words: int = 180) -> str:
+    """Grounded CoT v2: strip Turn-0/axis boilerplate and preserve FULL complete pinhole x/y visual grounding.
+
+    - Strips boilerplate lines (`Let me understand the task...`, `+x points toward...`, duplicate `Task: "..."`).
+    - Drops any incomplete trailing fragment when `reasoning_excerpt` hit the char-800 cap mid-sentence.
+    - Preserves complete sentences and object-layout bullets in original narrative order up to `max_words`
+      (default 180 words — never truncates `y_offset` after `x_offset`!).
+    - Strips any forbidden oracle terminology.
+    """
+    text = (raw_excerpt or "").replace("<think>", " ").replace("</think>", " ").strip()
+    if not text:
+        return ""
+
+    # Strip incomplete truncated tail when excerpt hit 800-char cap without sentence-ending punctuation
+    if len(raw_excerpt) >= 790 and text[-1] not in ".!?)":
+        last_end = max(text.rfind(". "), text.rfind(".\n"), text.rfind("! "), text.rfind("? "), text.rfind("\n"))
+        if last_end > 40:
+            text = text[: last_end + 1].strip()
+
+    # Split into clean narrative clauses/sentences & object-layout bullets
+    raw_lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    kept_clauses: list[str] = []
+    for ln in raw_lines:
+        if ORACLE_TERM_RE.search(ln):
+            continue
+        if ln.startswith(("-", "*", "•")):
+            cleaned = re.sub(r"^[-*•]\s*", "", ln).strip()
+            if len(cleaned) < 8 or BOILERPLATE_SENTENCE_RE.search(cleaned):
+                continue
+            if cleaned[-1] not in ".!?)":
+                cleaned += "."
+            kept_clauses.append(cleaned)
+        else:
+            # Remove leading camera-header boilerplate if followed by useful scene description
+            for sent in re.split(r"(?<=[.!?])\s+", ln):
+                s = sent.strip()
+                if len(s) < 10 or ORACLE_TERM_RE.search(s) or BOILERPLATE_SENTENCE_RE.search(s):
+                    continue
+                kept_clauses.append(s)
+
+    if not kept_clauses:
+        return ""
+
+    # Keep complete clauses in exact original narrative order up to max_words (preserving BOTH x and y math!)
+    chosen: list[str] = []
+    used_words = 0
+    seen_norm: set[str] = set()
+    for clause in kept_clauses:
+        norm = re.sub(r"\W+", " ", clause.lower()).strip()
+        if not norm or norm in seen_norm:
+            continue
+        w_cnt = len(clause.split())
+        if used_words + w_cnt > max_words:
+            if not chosen:
+                chosen.append(" ".join(clause.split()[:max_words]).rstrip(",;:") + ".")
+            break
+        seen_norm.add(norm)
+        chosen.append(clause)
+        used_words += w_cnt
+
+    return " ".join(chosen).strip()
 
 
 def _arm_disp_cm(action: dict[str, dict[str, float]]) -> tuple[float, tuple[float, float, float]]:
@@ -132,6 +213,7 @@ def _extract_atomic_steps(
                     "executed_steps": int(sr.get("executed_steps", 0)),
                     "done": bool(sr.get("done", False)),
                     "images": list(turn_imgs) if s_i == 0 else [],
+                    "reasoning_excerpt": str(row.get("reasoning_excerpt") or "") if s_i == 0 else "",
                     "orig_completion_tokens": int(row.get("completion_tokens", 0)) // max(1, len(sub_res)),
                 })
                 prev_state = st_after
@@ -147,6 +229,7 @@ def _extract_atomic_steps(
                     "executed_steps": int(row.get("chunk_native_steps", 0)) // max(1, len(actions)),
                     "done": bool(row.get("done", False)),
                     "images": list(turn_imgs) if s_i == 0 else [],
+                    "reasoning_excerpt": str(row.get("reasoning_excerpt") or "") if s_i == 0 else "",
                     "orig_completion_tokens": int(row.get("completion_tokens", 0)) // max(1, len(actions)),
                 })
     return steps, missing_images
@@ -176,6 +259,7 @@ def group_steps_into_adaptive_chunks(
             "state_before": cur_buf[0].get("state_before"),
             "state_after": cur_buf[-1].get("state_after"),
             "images": list(cur_buf[0].get("images") or []),
+            "reasoning_excerpt": str(cur_buf[0].get("reasoning_excerpt") or ""),
             "obs_orig_turn": cur_buf[0]["orig_turn"],
             "total_native_steps": sum(int(s.get("executed_steps", 0)) for s in cur_buf),
         })
@@ -201,6 +285,7 @@ def group_steps_into_adaptive_chunks(
                 "state_before": step.get("state_before"),
                 "state_after": step.get("state_after"),
                 "images": list(step.get("images") or []),
+                "reasoning_excerpt": str(step.get("reasoning_excerpt") or ""),
                 "obs_orig_turn": step["orig_turn"],
                 "total_native_steps": int(step.get("executed_steps", 0)),
             })
@@ -220,8 +305,32 @@ def group_steps_into_adaptive_chunks(
     return chunks
 
 
-def _format_concise_assistant_turn(chunk: dict[str, Any], *, always_list: bool = False) -> str:
-    """Emit a concise, grounded <think>...</think> + PEAR ```json block (zero CoT bloat)."""
+def _classify_chunk_phase(net_dx: float, net_dy: float, net_dz: float, grip_w: float, kind: str) -> tuple[str, str]:
+    """Classify kinematic phase & gripper command strictly from executed chunk (zero-oracle)."""
+    if grip_w < -1e-6:
+        return "close", "grasp"
+    if grip_w > 1e-6:
+        return "open", "release"
+    xy_disp = math.sqrt(net_dx * net_dx + net_dy * net_dy)
+    if net_dz <= -5.0 and xy_disp < 4.0:
+        return "hold", "aligned->descend"
+    if net_dz >= 5.0:
+        return "hold", "lift/transport"
+    if xy_disp >= 4.0:
+        return "hold", "align/transport"
+    if kind == "precision_fine_align":
+        return "hold", "fine-align"
+    return "hold", "approach"
+
+
+def _format_concise_assistant_turn(
+    chunk: dict[str, Any],
+    *,
+    cot_mode: str = "grounded",
+    max_grounded_words: int = 180,
+    always_list: bool = False,
+) -> tuple[str, bool]:
+    """Emit a Grounded CoT v2 <think>...</think> + PEAR ```json block; returns `(text, used_grounded_cot)`."""
     actions = chunk["actions"]
     k = len(actions)
     kind = chunk["kind"]
@@ -230,33 +339,36 @@ def _format_concise_assistant_turn(chunk: dict[str, Any], *, always_list: bool =
     net_dy = sum(float(a["arm"]["y"]) for a in actions)
     net_dz = sum(float(a["arm"]["z"]) for a in actions)
     grip_w = float(actions[-1]["gripper"]["width"])
+    g_str, phase = _classify_chunk_phase(net_dx, net_dy, net_dz, grip_w, kind)
 
-    if k >= 2:
-        thought = (
-            f"State: {st_before}. Unobstructed free-space motion; chaining {k} sequential waypoints "
-            f"(net delta=({net_dx:+.1f},{net_dy:+.1f},{net_dz:+.1f}) cm) to reduce control-loop latency."
+    payload: Any = actions if (k >= 2 or always_list) else actions[0]
+    plan_line = (
+        f"State: {st_before}. "
+        f"Plan: chunk_k={k}, net Δ=({net_dx:+.1f}, {net_dy:+.1f}, {net_dz:+.1f}) cm, "
+        f"gripper={g_str}, phase={phase}."
+    )
+
+    used_grounded = False
+    if cot_mode == "grounded":
+        visual_cue = extract_grounded_visual_sentences(
+            str(chunk.get("reasoning_excerpt") or ""),
+            max_words=max_grounded_words,
         )
-        payload: Any = actions
-    else:
-        if kind == "precision_gripper":
-            g_verb = "open" if grip_w > 0 else "close"
-            thought = (
-                f"State: {st_before}. Gripper {g_verb} transition at contact boundary; "
-                f"executing 1 careful step (delta=({net_dx:+.1f},{net_dy:+.1f},{net_dz:+.1f}) cm, width={grip_w:+.1f})."
-            )
-        elif kind == "precision_fine_align":
-            thought = (
-                f"State: {st_before}. Fine alignment/placement near target (<4 cm); "
-                f"executing 1 precision step (delta=({net_dx:+.1f},{net_dy:+.1f},{net_dz:+.1f}) cm)."
-            )
+        if visual_cue:
+            # If raw 800-char excerpt stopped after x_offset without y_offset, add explicit full 3D target anchor
+            if HAS_X_OFFSET_RE.search(visual_cue) and not HAS_Y_OFFSET_RE.search(visual_cue):
+                plan_line = (
+                    f"Full target offset: Δx={net_dx:+.1f} cm, Δy={net_dy:+.1f} cm, Δz={net_dz:+.1f} cm. "
+                    + plan_line
+                )
+            thought = f"{visual_cue} {plan_line}"
+            used_grounded = True
         else:
-            thought = (
-                f"State: {st_before}. Executing single waypoint "
-                f"(delta=({net_dx:+.1f},{net_dy:+.1f},{net_dz:+.1f}) cm)."
-            )
-        payload = actions if always_list else actions[0]
+            thought = plan_line
+    else:
+        thought = plan_line
 
-    return f"<think>{thought}</think>\n```json\n{json.dumps(payload)}\n```"
+    return f"<think>{thought}</think>\n```json\n{json.dumps(payload)}\n```", used_grounded
 
 
 def _make_multimodal_user_msg(
@@ -348,6 +460,8 @@ def synthesize_episode_samples(
     fold_mode: str = "periodic",
     fold_period: int = 4,
     sample_granularity: str = "turn",
+    cot_mode: str = "grounded",
+    max_grounded_words: int = 180,
     only_success: bool = True,
     always_list: bool = False,
 ) -> tuple[dict[str, Any] | None, list[dict[str, Any]], int]:
@@ -388,6 +502,7 @@ def synthesize_episode_samples(
     samples: list[dict[str, Any]] = []
     synth_est_tokens = 0
     total_leaks = 0
+    grounded_turns = 0
     has_any_images = any(bool(ch["images"]) for ch in chunks)
     prev_summary = "init"
 
@@ -404,7 +519,14 @@ def synthesize_episode_samples(
         # Apply exact Block-Periodic KV-Friendly Folding BEFORE emitting this decision turn!
         folded_prefix, imgs_kept, prefix_mutated = folder.apply(raw_history)
 
-        asst_txt = _format_concise_assistant_turn(ch, always_list=always_list)
+        asst_txt, used_grounded = _format_concise_assistant_turn(
+            ch,
+            cot_mode=cot_mode,
+            max_grounded_words=max_grounded_words,
+            always_list=always_list,
+        )
+        if used_grounded:
+            grounded_turns += 1
         parsed = parse_pear_action_chunk(asst_txt, max_k=max_chunk_k)
         assert len(parsed) == len(ch["actions"]), "Synthesized chunk parse length mismatch"
         synth_est_tokens += max(1, len(asst_txt) // 4)
@@ -473,6 +595,7 @@ def synthesize_episode_samples(
         "chunk_kinds": [c["kind"] for c in chunks],
         "orig_output_tokens": orig_tokens,
         "synth_est_output_tokens": synth_est_tokens,
+        "grounded_turns": grounded_turns,
         "multimodal": has_any_images,
         "oracle_leaks": total_leaks,
     }
@@ -509,6 +632,8 @@ def synthesize_dataset(
     fold_mode: str = "periodic",
     fold_period: int = 4,
     sample_granularity: str = "turn",
+    cot_mode: str = "grounded",
+    max_grounded_words: int = 180,
     only_success: bool = True,
     always_list: bool = False,
     require_images: bool = False,
@@ -542,6 +667,8 @@ def synthesize_dataset(
             fold_mode=fold_mode,
             fold_period=fold_period,
             sample_granularity=sample_granularity,
+            cot_mode=cot_mode,
+            max_grounded_words=max_grounded_words,
             only_success=only_success,
             always_list=always_list,
         )
@@ -576,6 +703,7 @@ def synthesize_dataset(
     kind_hist = Counter(k for m in ep_metas for k in m["chunk_kinds"])
     orig_toks = sum(m["orig_output_tokens"] for m in ep_metas)
     synth_toks = sum(m["synth_est_output_tokens"] for m in ep_metas)
+    grounded_turns = sum(int(m.get("grounded_turns", 0)) for m in ep_metas)
     total_img_refs = sum(int(s.get("num_images", 0)) for s in all_samples)
 
     summary = {
@@ -586,11 +714,15 @@ def synthesize_dataset(
         "fold_mode": fold_mode,
         "fold_period": fold_period,
         "sample_granularity": sample_granularity,
+        "cot_mode": cot_mode,
+        "max_grounded_words": max_grounded_words,
         "episodes_scanned": scanned,
         "episodes_succeeded": succeeded,
         "episodes_synthesized": len(ep_metas),
         "multimodal_episodes": multimodal_eps,
         "samples_emitted": len(all_samples),
+        "grounded_turns": grounded_turns,
+        "template_fallback_turns": max(0, synth_calls - grounded_turns),
         "total_image_refs": total_img_refs,
         "missing_images": total_missing_images,
         "oracle_leaks": total_leaks,
@@ -663,6 +795,24 @@ def _run_self_test() -> int:
                 "state_before": st,
                 "state_after": st,
                 "actions": [act],
+                "reasoning_excerpt": (
+                    (
+                        "Let me understand the task: pick up the black bowl next to the ramekin. "
+                        "Looking at the agentview camera: The robot's base is at the top of the image, "
+                        "+x points toward the bottom of the image, and +y points to the left of the image.\n"
+                        "Task: \"Pick up the black bowl next to the ramekin\"\n"
+                        "In the agentview image:\n"
+                        "- Top-left: black bowl next to ramekin\n"
+                        "- Bottom-left: white plate with red stripes\n"
+                    )
+                    if idx == 0
+                    else (
+                        f"In the wrist camera (pointing downward), the black bowl next to the ramekin is visible at "
+                        f"approximately (365, 175) in the 480x480 image on step {idx}. Center is (240, 240). "
+                        f"Depth z = 26.2 cm. x offset = 26.2*(240-175)/240 = +7.1 cm. "
+                        f"y offset = 26.2*(365-240)/240 = +13.6 cm. Move over bowl before descending."
+                    )
+                ),
                 "subaction_results": [{"action": act, "outcome": out, "executed_steps": 12, "done": done, "state_after": st}],
                 "done": done,
                 "success": done,
@@ -703,6 +853,7 @@ def _run_self_test() -> int:
             fold_mode="periodic",
             fold_period=4,
             sample_granularity="turn",
+            cot_mode="grounded",
             require_images=True,
         )
         assert summ["episodes_scanned"] == 2 and summ["episodes_succeeded"] == 1
@@ -710,9 +861,35 @@ def _run_self_test() -> int:
         assert summ["missing_images"] == 0 and summ["oracle_leaks"] == 0
         assert summ["orig_decision_calls"] == 10 and summ["synth_decision_calls"] == 7
         assert summ["samples_emitted"] == 7 and summ["decision_call_reduction_pct"] == 30.0
+        assert summ["grounded_turns"] == 7 and summ["template_fallback_turns"] == 0
 
         samples = [json.loads(ln) for ln in out_jsonl.read_text(encoding="utf-8").splitlines() if ln.strip()]
         assert len(samples) == 7
+        t0_asst = samples[0]["messages"][-1]["content"]
+        t1_asst = samples[1]["messages"][-1]["content"]
+        # Verify Turn-0 boilerplate is STRIPPED while scene layout + Plan anchor are PRESERVED!
+        assert "Let me understand" not in t0_asst and "+x points toward" not in t0_asst
+        assert "Top-left: black bowl" in t0_asst and "Bottom-left: white plate" in t0_asst
+        assert "Plan: chunk_k=3" in t0_asst
+        # Verify Turn 1+ preserves BOTH x offset AND y offset + analytical Plan anchor!
+        assert "(365, 175)" in t1_asst and "x offset" in t1_asst and "y offset" in t1_asst
+        assert "Plan: chunk_k=1" in t1_asst
+        # Verify x-only truncated excerpt triggers explicit full 3D target offset anchor!
+        x_only_chunk = {
+            "kind": "free_space_single",
+            "actions": [_mk_act(-4.4, 24.0, 0.0, 0.0)],
+            "state_before": st,
+            "reasoning_excerpt": "In the wrist camera, bowl at (460, 280). x offset = -4.4 cm.",
+        }
+        x_only_txt, _ = _format_concise_assistant_turn(x_only_chunk, cot_mode="grounded")
+        assert "Full target offset: Δx=-4.4 cm, Δy=+24.0 cm" in x_only_txt
+        # Verify truncated char-800 fragment stripping & template mode backward compatibility
+        trunc_raw = "In the agentview camera, the black bowl is top-left near the ramekin. " + ("word " * 160) + "incomp"
+        cleaned_g = extract_grounded_visual_sentences(trunc_raw)
+        assert "incomp" not in cleaned_g and "black bowl" in cleaned_g
+        summ_tpl = synthesize_dataset(dirs, cot_mode="template", require_images=True)
+        assert summ_tpl["grounded_turns"] == 0 and summ_tpl["samples_emitted"] == 7
+
         # Turn 0 has 2 imgs (init), Turn 5 has 12 imgs (0..5 unfolded, W+M-1=5), Turn 6 triggers fold -> 6 imgs ([init + last 2])!
         assert samples[0]["num_images"] == 2
         assert samples[5]["num_images"] == 12 and samples[5]["folded_cutoff"] == 0
@@ -720,8 +897,9 @@ def _run_self_test() -> int:
         assert all(Path(p).is_file() for s in samples for p in s["images"])
 
     print(
-        "SYNTHESIZE_CHUNK_SFT_SELF_TEST_OK: multi-shard glob discovery, verified multimodal PNGs "
-        "(missing_images=0), Block-Periodic (W=2,M=4) turn folding, zero-leak guard, and chunk boundaries verified."
+        "SYNTHESIZE_CHUNK_SFT_SELF_TEST_OK: Grounded CoT v2 (Turn-0 boilerplate stripped, BOTH x & y pinhole "
+        "offsets preserved, analytical Plan anchor + x-only completion, char-800 tail stripping), verified "
+        "multimodal PNGs (missing_images=0), Block-Periodic (W=2,M=4) turn folding, and zero-leak guard verified."
     )
     return 0
 
@@ -740,6 +918,8 @@ def main() -> int:
     ap.add_argument("--fold-mode", choices=("periodic", "sliding"), default="periodic")
     ap.add_argument("--fold-period", type=int, default=4, help="Block-periodic fold period M")
     ap.add_argument("--sample-granularity", choices=("turn", "episode"), default="turn", help="'turn' emits exact Block-Periodic-Folded per-decision samples")
+    ap.add_argument("--cot-mode", choices=("grounded", "template"), default="grounded", help="'grounded' preserves complete boilerplate-free visual-spatial grounding + analytical Plan anchor")
+    ap.add_argument("--max-grounded-words", type=int, default=180, help="Word budget for Grounded CoT v2 visual-grounding sentences (default 180 preserves both x & y offsets)")
     ap.add_argument("--require-images", action="store_true", help="Fail if any synthesized episode lacks PNG frames")
     ap.add_argument("--include-failures", action="store_true")
     ap.add_argument("--always-list", action="store_true")
@@ -768,6 +948,8 @@ def main() -> int:
         fold_mode=args.fold_mode,
         fold_period=args.fold_period,
         sample_granularity=args.sample_granularity,
+        cot_mode=args.cot_mode,
+        max_grounded_words=args.max_grounded_words,
         only_success=not args.include_failures,
         always_list=args.always_list,
         require_images=args.require_images,

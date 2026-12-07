@@ -1,0 +1,45 @@
+{
+  "input_dirs": [
+    "~/data/neso-verify/phase14/raw/all_250ep"
+  ],
+  "max_chunk_k": 4,
+  "min_disp_cm": 4.0,
+  "visual_window": 2,
+  "fold_mode": "periodic",
+  "fold_period": 4,
+  "sample_granularity": "turn",
+  "cot_mode": "grounded",
+  "max_grounded_words": 180,
+  "episodes_scanned": 250,
+  "episodes_succeeded": 170,
+  "episodes_synthesized": 170,
+  "multimodal_episodes": 170,
+  "samples_emitted": 1184,
+  "grounded_turns": 1184,
+  "template_fallback_turns": 0,
+  "total_image_refs": 8176,
+  "missing_images": 0,
+  "oracle_leaks": 0,
+  "skipped_missing_actions": 0,
+  "orig_decision_calls": 1645,
+  "synth_decision_calls": 1184,
+  "decision_call_reduction_pct": 28.02,
+  "avg_chunk_size": 1.3894,
+  "chunk_size_histogram": {
+    "1": 885,
+    "2": 160,
+    "3": 116,
+    "4": 23
+  },
+  "chunk_kind_histogram": {
+    "contact_boundary": 240,
+    "free_space_chunk": 299,
+    "free_space_single": 246,
+    "precision_fine_align": 218,
+    "precision_gripper": 181
+  },
+  "orig_output_tokens_total": 1800738,
+  "synth_est_output_tokens_total": 296663,
+  "avg_synth_tokens_per_turn": 250.6,
+  "token_reduction_factor": 6.07
+}
