@@ -487,9 +487,10 @@ def _load_real_jsonl_rows(jsonl_path: Path) -> list[dict[str, Any]]:
             s = line.strip()
             if not s:
                 continue
-            if ORACLE_LEAK_RE.search(s):
-                raise ValueError(f"ZERO-LEAK VIOLATION in {jsonl_path}:{ln}!")
-            rows.append(json.loads(s))
+            obj = json.loads(s)
+            if ORACLE_LEAK_RE.search(json.dumps(obj.get("messages", []), ensure_ascii=False)):
+                raise ValueError(f"ZERO-LEAK VIOLATION in {jsonl_path}:{ln} messages!")
+            rows.append(obj)
     if not rows:
         raise ValueError(f"Empty JSONL dataset: {jsonl_path}")
     return rows
@@ -642,10 +643,31 @@ def _run_self_test() -> int:
     lr_ep2_start = compute_cosine_lr(98, 294, 1e-4, warmup_ratio=0.05)
     assert lr_ep2_start < lr_ep1_end and abs(lr_ep1_end - lr_ep2_start) < 2e-6, "Cosine LR jump at epoch 2!"
 
+    # 4. Verify _load_real_jsonl_rows allows outer RL metadata `task_success` while blocking leaks inside `messages`
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        ok_p = Path(tmp) / "ok.jsonl"
+        ok_p.write_text(
+            json.dumps({"task_success": True, "messages": [{"role": "user", "content": "obs"}, {"role": "assistant", "content": "{}"}]}) + "\n",
+            encoding="utf-8",
+        )
+        assert len(_load_real_jsonl_rows(ok_p)) == 1
+        bad_p = Path(tmp) / "bad.jsonl"
+        bad_p.write_text(
+            json.dumps({"task_success": True, "messages": [{"role": "user", "content": "task_success: true"}]}) + "\n",
+            encoding="utf-8",
+        )
+        try:
+            _load_real_jsonl_rows(bad_p)
+            raise AssertionError("Leak inside messages was not caught!")
+        except ValueError as exc:
+            assert "ZERO-LEAK" in str(exc)
+
     print(
         "TRAIN_PEAR27B_FSDP2_LORA_SELF_TEST_OK: exact LM + visual.merger projector regex (0 ViT collision), "
         "<think>->reasoning_content split, cosine LR, --init-lora/--start-epoch resume schedule, shard slicing, "
-        "and LoRA key sanitization verified."
+        "message-scoped zero-leak guard, and LoRA key sanitization verified."
     )
     return 0
 

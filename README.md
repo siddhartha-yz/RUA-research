@@ -229,7 +229,31 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
 - **Verified Exact Two-Sided Paired McNemar Tests (`v2_ep1` ★):**
   - **vs. Prompt-Only `vanilla_low` (`10.0%`):** Final SR **`+40.0 pp` (`22` vs `2`, `p = 3.59e-5`) — `5.0×` SR!** **SR@180s `+46.0 pp` (`23` vs `0`, `p = 2.38e-7`)** — proving inference-time reasoning throttling collapses SR while Grounded Chunk-Native SFT dominates.
   - **vs. Chopped `v1_ep1` (`18.0%`):** Final SR **`+32.0 pp` (`19` vs `3`, `p = 8.55e-4`)**, SR@180s **`+30.0 pp` (`18` vs `3`, `p = 0.00149`)** — decisive controlled ablation confirming full `x` + `y` pinhole geometry is essential for 3D manipulation.
-  - **vs. Vanilla `xhigh` (`70.0%`, `0.0%` SR@180s):** **SR@180s `+48.0 pp` (`24` vs `0`, `p = 1.19e-7`)** with **`2.54×` faster Succ TTS**, **`2.71×` faster Succ Decode**, **`3.60×` fewer tokens/call**, and **`0%` parse errors/truncations**; final SR gap `−20.0 pp` (`4` vs `14`, `p = 0.0309`) cleanly frames **Stage-2 Wall-Clock GRPO RL** from `v2_ep1` (`50%` SR, `39/50` grasps, `33/50` lifts, `ep1 > ep2` `+6 pp`, `p = 0.664`).
+  - **vs. Vanilla `xhigh` (`70.0%`, `0.0%` SR@180s):** **SR@180s `+48.0 pp` (`24` vs `0`, `p = 1.19e-7`)** with **`2.54×` faster Succ TTS**, **`2.71×` faster Succ Decode**, **`3.60×` fewer tokens/call**, and **`0%` parse errors/truncations**; final SR gap `−20.0 pp` (`4` vs `14`, `p = 0.0309`) cleanly frames **Phase 15B** below.
+
+### 11. Phase 15B — Controlled Self-Rollout RL Ablation & Paired Zero-Shot OOD Generalization Audit ([`results/phase15b/`](results/phase15b/))
+- **A. Controlled 3-Way Self-Rollout RL Ablation on Held-Out `init 0..4` LIBERO-Spatial (`N = 50`, `saw_ts_in_resp = 0`, `0` Held-Out Overlap):**
+  - Rolled out `160` stochastic on-policy episodes (`40` disjoint `init 5..8` groups × `G=4` from `v2_ep1`, `69/160 = 43.1%` rollout SR, `31/40` active groups covering `8/10` tasks; `0` missing PNGs across `13,710` verified frames, `0` oracle leaks, `0` `reasoning_excerpt` truncations) via `scripts/build_alp_grpo_dataset.py` and trained zero-extra-VRAM exact-ref KL (`step0_kl = 0.0`, `nan_or_inf = False`) via `scripts/train_pear27b_alp_grpo.py`:
+
+| Checkpoint (`N = 50` held-out `init 0..4`) | Training Config | Mean KL / Max KL | Final SR (`n/50`) | Grasps / Lifts | **Eff@180s** | Succ TTS Eff | Succ Decode | All Out Toks (`tok/call`) | ParseErr / Trunc | McNemar vs `v2_ep1` |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| **`v2_ep1` (SFT Base)** ★ | `1`-ep Grounded CoT v2 (`170` eps, `10/10` tasks) | `—` | **`25/50` (50.0%)** | `39` / `33` | **`48.0%`** | **`147.85s`** | **`133.54s`** | **`5,317`** (`385`) | **`0.0%` / `0`** | — |
+| **`R1-Neg` (ALP-GRPO)** | `143` steps, `lr=2e-5`, `neg_scale=0.25` (`688+ / 1035-`) | `0.0122` / `0.0352` | `14/50` (`28.0%`) | `42` / `35` | `20.0%` | `167.37s` | `151.22s` | `5,888` (`377`) | `2.0%` / `0` | SR **`p=0.0266`**, @180s **`p=0.00661`** |
+| **`R1-ALP-ReST` (Pos-Only)** | `57` steps, `lr=3e-5`, `--positive-only` (`688+ / 0-`) | `0.0215` / `0.0587` | `8/50` (`16.0%`) | `37` / `28` | `16.0%` | `148.69s` | `133.80s` | `5,693` (`378`) | `10.0%` / `0` | SR **`p=0.000221`**, @180s **`p=0.000402`** |
+
+  - **Key Finding (Safety Gate Triggered + Self-Distillation Mode Collapse):** Both negative-included (`R1-Neg`) and positive-only (`R1-ALP-ReST`, where `tasks 4 & 9` had `0` positive turns) self-rollout updates on a narrow 31-group subset with a `234M`-param LoRA (`r=32 α=64`) degraded SR monotonically with KL (`50% → 28% → 16%`, `parse_err 0% → 2% → 10%`), triggering our pre-registered stop gate and cleanly ruling out narrow single-suite self-distillation RL.
+
+- **B. Paired Zero-Shot OOD Generalization Audit (`N = 30`/suite = `tasks 0..9 × init 0..2`, `errors = 0`, `saw_ts_in_resp = 0`):**
+  *(Checkpoint `v2_ep1` was trained EXCLUSIVELY on `libero_spatial` — zero training episodes on `libero_goal` or `libero_object`!)*
+
+| OOD Suite (`N = 30` paired) | Model / Config | Final SR (`n/30`) | **Eff@180s** | **Eff@300s** | Succ TTS Eff (Med) | All Eff / Decode | AvgChunk | Out Toks (`tok/call`) | ParseErr / Trunc | Paired McNemar (`v2` vs `vanilla`) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| **`libero_goal`** | **`v2_ep1` (Zero-Shot OOD, `low`, `K=4`, `t=300s`)** | `10/30` (`33.3%`) | **`13.3%`** (`4/30`) | **`30.0%`** (`9/30`) | **`210.80s`** (`196.7s`) | **`253.0s / 227.0s`** | **`1.087`** | **`6,790`** (`384`) | `3.3%` / **`0`** | Final **`p=0.0156`** (`0 vs 7`) |
+| **`libero_goal`** | **Vanilla `PEAR-27B` (`xhigh`, `K=1`, `16K`, `t=600s`)** | **`17/30` (56.7%)** | `0.0%` (`0/30`) | `23.3%` (`7/30`) | `371.58s` (`335.9s`) | `546.8s / 537.1s` | `0.995` | `15,987` (`2,363`) | `3.3%` / `1` | @180s `p=0.125`, @300s `p=0.754` |
+| **`libero_object`** | **`v2_ep1` (Zero-Shot OOD, `low`, `K=4`, `t=300s`)** | `6/30` (`20.0%`) | `10.0%` (`3/30`) | `20.0%` (`6/30`) | **`199.46s`** (`189.0s`) | **`257.9s / 230.8s`** | **`1.115`** | **`6,872`** (`372`) | **`0.0%` / `0`** | Final **`p=4.01e-5`** (`1 vs 19`) |
+| **`libero_object`** | **Vanilla `PEAR-27B` (`xhigh`, `K=1`, `16K`, `t=600s`)** | **`24/30` (80.0%)** | `10.0%` (`3/30`) | **`56.7%`** (`17/30`) | `305.54s` (`263.9s`) | `379.6s / 366.6s` | `1.000` | `11,012` (`1,193`) | `0.0%` / `0` | @180s `p=1.000`, @300s **`p=0.00739`** |
+
+  - **Honest OOD Takeaway & Principled Next Step:** Concise reasoning (`372–384 tok/call`, `3.2×–6.2×` cut) and adaptive chunking (`1.09–1.12`) transfer zero-shot with **`0` spatial-text hallucinations across all `1,085` OOD turns**: on `libero_goal`, `v2_ep1` matches / numerically leads vanilla `xhigh` under `<=300s` budgets (`13.3% vs 0.0%` @180s, `p=0.125`; `30.0% vs 23.3%` @300s, `p=0.754`) at **`1.76×` faster Succ TTS** (`210.8s` vs `371.6s`) and **`2.16×` faster All Eff** (`253.0s` vs `546.8s`), with a `−23.4 pp` asymptotic drop (`p=0.0156`) when vanilla gets `600s`. On novel-object `libero_object`, single-suite `r=32` LoRA suffers an honest `−60.0 pp` asymptotic (`p=4.01e-5`) / `−36.7 pp` same-budget `@300s` (`p=0.00739`) forgetting drop despite `0%` parse errors — cleanly motivating **multi-suite Grounded CoT v2 SFT (mixing `spatial + goal + object`) + lower LoRA rank/LR**!
 
 ---
 
@@ -237,12 +261,12 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
 
 ```text
 .
-├── README.md                                # Executive summary, Run A/B/C, Phase 10 Showdown & Phase 11–15A Findings
+├── README.md                                # Executive summary, Run A/B/C, Phase 10 Showdown & Phase 11–15B Findings
 ├── docs/
 │   ├── 01_survey_and_forensic_audit.md      # Phase 1–2 survey, CCF-A 7th-ed taxonomy & Neso forensic audit
 │   ├── 02_neso18k_audit_and_runC_plan.md    # Full N=18,249 audit, Stage-1 SFT completion & 3-way Run A/B/C analysis
 │   ├── 03_visual_done_verifier_design.md    # Phase 8–10 CCF-A blueprint: VDV, zero-shot/4B-LoRA & Phase 10 forensic audit
-│   └── 04_first_principles_proposal.md      # Phase 12–15A proposal, empirical leaderboards & PEAR-27B Grounded SFT
+│   └── 04_first_principles_proposal.md      # Phase 12–15B proposal, empirical leaderboards, ALP-GRPO & OOD audit
 ├── patches/
 │   ├── mask_task_success.patch              # 3-file schema-safe oracle-masking patch for molinx-ai/Neso
 │   ├── neso_recorder_save_tokens.patch      # Persist prompt_ids, output_ids & output_log_probs in EpisodeRecorder
@@ -269,7 +293,8 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
 │   ├── phase13_pear27b_kv_50ep/             # Phase 13 16K 3-cell KV-folding leaderboards, cell summaries & chunk SFT dry-run JSON
 │   ├── phase14/                             # Phase 14 250-ep RGB sweep, 1,184-sample multimodal SFT & 6-GPU Qwen4 BF16 smoke JSONs
 │   ├── phase14b/                            # Phase 14B 3-epoch Qwen4 BF16 SFT, symlink merges & 50-ep held-out eval JSONs
-│   └── phase15a/                            # Phase 15A PEAR-27B Grounded CoT v1/v2 SFT, merges & 5-way 50-ep held-out eval JSONs
+│   ├── phase15a/                            # Phase 15A PEAR-27B Grounded CoT v1/v2 SFT, merges & 5-way 50-ep held-out eval JSONs
+│   └── phase15b/                            # Phase 15B ALP-GRPO / ALP-ReST RL ablation & paired zero-shot OOD (goal/object) JSONs
 └── scripts/
     ├── analyze_paired.py                    # Paired metric aggregation, MCP audit & McNemar test script
     ├── extract_excerpts.py                  # Trajectory excerpt extractor comparing Run A vs Run B
@@ -287,13 +312,15 @@ Full verified JSON & GPU telemetry in [`results/runC_phase9/`](results/runC_phas
     ├── bench_qwen4_tps.py                   # Streaming decode TPS / TTFT / VRAM / Host-RAM benchmark (2K text + 8K multi-image)
     ├── run_qwen4_libero_probe.py            # Direct OpenAI-Chat + Neso-masked MCP zero-oracle LIBERO probe runner
     ├── pear_libero_worker.py                # Persistent CPU-only LIBERO worker with PEAR's verbatim MotionController & chunk interrupts
-    ├── run_chunk_fold_sweep.py              # Unified Phase 12–15A PEAR-27B / Qwen4 / Neso-4B chunking, KV folding & RGB sweep harness
+    ├── run_chunk_fold_sweep.py              # Unified Phase 12–15B PEAR-27B / Qwen4 / Neso-4B chunking, KV folding & RGB sweep harness
     ├── launch_phase12_sweep.sh              # Multi-replica (TP=2 intra-NUMA) Phase 12–13 sweep launcher with GPU-5 safety guard
     ├── synthesize_chunk_sft.py              # Phase 14–15A Multimodal Block-Periodic Grounded CoT v2 Chunk SFT synthesizer
     ├── train_qwen4_fsdp2_lora.py            # 6-GPU Pure-BF16 Qwen4-35B-A3B FSDP2 LoRA trainer with ShardedCpuNGramEmbedding (<29 GiB/GPU)
     ├── merge_qwen4_lora.py                  # Fast symlink-based pure-BF16 Qwen4 LoRA merger (7 touched / 26 symlinked shards in ~27s)
     ├── train_pear27b_fsdp2_lora.py          # 6-GPU Pure-BF16 Qwen3.8-27B-PEAR FSDP2 LoRA trainer (LM + visual.merger projector, <29 GiB/GPU)
     ├── merge_pear27b_lora.py                # Exact pure-BF16 Qwen3.8-27B-PEAR LoRA merger (498/498 tensors, 1,184/1,184 keys)
+    ├── build_alp_grpo_dataset.py            # Phase 15B ALP difficulty-adaptive wall-clock GRPO / ReST multimodal dataset builder
+    ├── train_pear27b_alp_grpo.py            # 6-GPU Pure-BF16 PEAR-27B ALP-GRPO / ALP-ReST trainer (zero-VRAM exact-ref KL via _disable_adapters)
     ├── run_rl_stage2_smoke.sh               # Verified Stage-2 FSDP2 LoRA GRPO + merge launcher for 48GB 4090s
     ├── ds_zero2.json                        # DeepSpeed ZeRO-2 config for LoRA SFT
     └── ds_zero3.json                        # DeepSpeed ZeRO-3 config for Full-Param BF16 SFT
