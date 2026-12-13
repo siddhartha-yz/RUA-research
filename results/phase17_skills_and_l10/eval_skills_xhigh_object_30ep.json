@@ -1,0 +1,123 @@
+{
+  "config": {
+    "backend": "pear_skill_library",
+    "model": "PEAR-27B-vanilla",
+    "suite": "libero_object",
+    "task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "trials": [
+      0,
+      1,
+      2
+    ],
+    "skill_dir": "~/data/neso-verify/phase17_skills_and_l10/skills_pear27b",
+    "skills_loaded": [
+      "wrist_pixel_to_xy_delta",
+      "plan_approach_and_descend",
+      "plan_lift_and_transport",
+      "align_wrist_pixel"
+    ],
+    "visual_window": 2,
+    "fold_mode": "periodic",
+    "fold_period": 4,
+    "max_chunk_k": 4,
+    "max_tokens": 16384,
+    "temperature": 1.0,
+    "reasoning_effort": "xhigh",
+    "timeout": 600.0
+  },
+  "episodes": 30,
+  "completed": 30,
+  "errors": 0,
+  "successes": 18,
+  "final_sr": 0.6,
+  "sr_at_wall_clock": {
+    "10s": 0.0,
+    "20s": 0.0,
+    "30s": 0.0,
+    "45s": 0.0,
+    "60s": 0.0,
+    "90s": 0.0,
+    "120s": 0.0,
+    "180s": 0.0333,
+    "300s": 0.4,
+    "inf": 0.6
+  },
+  "sr_at_effective_time": {
+    "10s": 0.0,
+    "20s": 0.0,
+    "30s": 0.0,
+    "45s": 0.0,
+    "60s": 0.0,
+    "90s": 0.0,
+    "120s": 0.0,
+    "180s": 0.0333,
+    "300s": 0.4,
+    "inf": 0.6
+  },
+  "mean_decision_calls": 6.4333,
+  "mean_physical_actions_executed": 7.8333,
+  "avg_chunk_size": 1.2176,
+  "mean_interrupts_triggered": 1.0667,
+  "mean_total_wall_sec": 444.5268,
+  "median_total_wall_sec": 387.7912,
+  "mean_effective_robot_time_sec": 439.6376,
+  "median_effective_robot_time_sec": 383.5017,
+  "mean_tts_wall_sec": 289.0177,
+  "mean_tts_effective_sec": 284.5375,
+  "median_tts_effective_sec": 257.7827,
+  "succ_mean_decode_sec": 272.6082,
+  "succ_mean_prefill_ttft_sec": 5.4182,
+  "succ_mean_sim_physical_motion_sec": 6.5111,
+  "succ_mean_decision_calls": 7.4444,
+  "mean_llm_thinking_sec": 434.2292,
+  "mean_prefill_ttft_sec": 4.9438,
+  "mean_decode_sec": 429.2854,
+  "mean_sim_physical_motion_sec": 5.4083,
+  "mean_sim_wall_sec": 9.3405,
+  "mean_wait_stall_ratio": 0.9827,
+  "mean_total_output_tokens": 12856.9,
+  "mean_total_prefill_tokens": 53699.8,
+  "mean_total_images_sent": 43.8667,
+  "mean_prefix_mutated_turns": 0.6667,
+  "mean_prefix_preserved_turns": 4.7667,
+  "mean_fold_events": 0.0,
+  "truncated_episodes": 3,
+  "truncated_rate": 0.1,
+  "parse_error_rate": 0.1,
+  "saw_ts_in_resp": 0,
+  "skill_validation": {
+    "unit_tests_passed": true,
+    "required_skills_verified": [
+      "wrist_pixel_to_xy_delta",
+      "plan_approach_and_descend",
+      "plan_lift_and_transport",
+      "align_wrist_pixel"
+    ],
+    "all_skills": [
+      "wrist_pixel_to_xy_delta",
+      "plan_approach_and_descend",
+      "plan_lift_and_transport",
+      "align_wrist_pixel"
+    ],
+    "unit_test_exec_ms": 0.0122
+  },
+  "total_skill_calls": 81,
+  "total_raw_calls": 194,
+  "skill_call_ratio": 0.2945,
+  "mean_skill_exec_ms_per_ep": 0.0491,
+  "skill_name_histogram": {
+    "align_wrist_pixel": 76,
+    "plan_approach_and_descend": 5
+  }
+}

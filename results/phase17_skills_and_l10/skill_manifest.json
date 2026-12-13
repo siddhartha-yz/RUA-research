@@ -1,0 +1,48 @@
+{
+  "model": "PEAR-27B-vanilla",
+  "base_url": "http://127.0.0.1:18500",
+  "attempts": 1,
+  "synthesis_output_tokens": 3218,
+  "synthesis_wall_sec": 96.846,
+  "skill_file": "~/data/neso-verify/phase17_skills_and_l10/skills_pear27b/robot_skills.py",
+  "sha256": "94c7071766f55b7cd8b8731ca882b28375b550784c077729f59457f1e94b42f4",
+  "signatures": [
+    {
+      "name": "wrist_pixel_to_xy_delta",
+      "signature": "def wrist_pixel_to_xy_delta(u, v, z_cm, img_size=512, fov_scale=1.0)",
+      "doc": ""
+    },
+    {
+      "name": "plan_approach_and_descend",
+      "signature": "def plan_approach_and_descend(dx, dy, dz_total, safe_stop_z=8.0, cur_z=25.0)",
+      "doc": ""
+    },
+    {
+      "name": "plan_lift_and_transport",
+      "signature": "def plan_lift_and_transport(dx, dy, lift_z=15.0)",
+      "doc": ""
+    },
+    {
+      "name": "align_wrist_pixel",
+      "signature": "def align_wrist_pixel(u, v, z_cm, dz=0.0, img_size=512, fov_scale=1.0)",
+      "doc": ""
+    }
+  ],
+  "validation": {
+    "unit_tests_passed": true,
+    "required_skills_verified": [
+      "wrist_pixel_to_xy_delta",
+      "plan_approach_and_descend",
+      "plan_lift_and_transport",
+      "align_wrist_pixel"
+    ],
+    "all_skills": [
+      "wrist_pixel_to_xy_delta",
+      "plan_approach_and_descend",
+      "plan_lift_and_transport",
+      "align_wrist_pixel"
+    ],
+    "unit_test_exec_ms": 0.0153
+  },
+  "oracle_leaks": 0
+}
