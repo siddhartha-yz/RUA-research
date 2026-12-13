@@ -22,7 +22,9 @@ Designed for 6x 48GB RTX 4090 PCIe nodes (`51.83 GiB` dense BF16 -> only `8.64 G
 from __future__ import annotations
 
 import argparse
+import contextlib
 import gc
+import inspect
 import json
 import math
 import os
@@ -30,14 +32,55 @@ import random
 import re
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 IGNORE_INDEX = -100
-ORACLE_LEAK_RE = re.compile(
-    r"task_success|Task objective is already complete|Task success reported",
+STRICT_ORACLE_LEAK_RE = re.compile(
+    r"task_success|"
+    r"task objective is already complete|"
+    r"task success reported|"
+    r"[\"']?\breward\b[\"']?\s*[:=]\s*(?:[01](?:\.0+)?|true|false)\b|"
+    r"\boracle_success\b|"
+    r"\benv_success\b|"
+    r"\bground_truth_success\b",
     re.IGNORECASE,
 )
+ORACLE_LEAK_RE = STRICT_ORACLE_LEAK_RE
 THINK_SPLIT_RE = re.compile(r"^\s*<think>(.*?)</think>\s*(.*)$", re.DOTALL)
+
+
+def count_oracle_leaks_in_messages(messages: list[dict[str, Any]]) -> int:
+    """Unified strict zero-oracle leak scanner over all model-visible message fields (content, reasoning, text blocks)."""
+    leaks = 0
+    for m in messages:
+        if not isinstance(m, dict):
+            continue
+        rc = m.get("reasoning_content")
+        if isinstance(rc, str) and STRICT_ORACLE_LEAK_RE.search(rc):
+            leaks += 1
+        c = m.get("content")
+        if isinstance(c, str):
+            if STRICT_ORACLE_LEAK_RE.search(c):
+                leaks += 1
+        elif isinstance(c, list):
+            for blk in c:
+                if not isinstance(blk, dict):
+                    continue
+                if blk.get("type") == "text":
+                    if STRICT_ORACLE_LEAK_RE.search(str(blk.get("text", ""))):
+                        leaks += 1
+                elif blk.get("type") not in ("image", "image_url"):
+                    if STRICT_ORACLE_LEAK_RE.search(json.dumps(blk, ensure_ascii=False)):
+                        leaks += 1
+    return leaks
+
+
+def should_save_final_checkpoint(*, start_step: int, end_step: int, steps_per_epoch: int) -> bool:
+    """Deterministic across ALL ranks: True iff no epoch boundary was saved or run did not end on an epoch boundary."""
+    spe = max(1, int(steps_per_epoch))
+    did_save_any_epoch = any(((s + 1) % spe == 0) for s in range(start_step, end_step))
+    ended_on_epoch = (end_step > start_step) and (end_step % spe == 0)
+    return (not did_save_any_epoch) or (not ended_on_epoch)
 
 LM_LINEAR_LEAVES = (
     "q_proj|k_proj|v_proj|o_proj|"
@@ -191,30 +234,137 @@ def _find_vision_module(model: Any) -> Any | None:
     return None
 
 
-def _reinit_rope_buffers(model: Any, device: Any) -> list[str]:
-    """Re-initialize all non-persistent RoPE buffers (both language_model.rotary_emb & visual.rotary_emb)."""
+def extract_expected_rope_theta(cfg: Any) -> float | None:
+    """Extract canonical `rope_theta` from HuggingFace text config (`rope_parameters`, `rope_scaling`, or `rope_theta`)."""
+    if cfg is None:
+        return None
+    for attr in ("rope_parameters", "rope_scaling"):
+        rp = getattr(cfg, attr, None)
+        if isinstance(rp, dict) and rp.get("rope_theta") is not None:
+            return float(rp["rope_theta"])
+    if getattr(cfg, "rope_theta", None) is not None:
+        return float(getattr(cfg, "rope_theta"))
+    return None
+
+
+def verify_rope_inv_freq_values(
+    inv_freq_vals: list[float],
+    *,
+    expected_theta: float,
+    mod_name: str = "language_model.rotary_emb",
+    atol: float = 1e-6,
+) -> None:
+    """Hard runtime assertion catching `theta=10_000` fallback corruption on long-context models (e.g. PEAR θ=10,000,000)."""
+    dim = len(inv_freq_vals) * 2
+    if dim <= 0:
+        raise RuntimeError(f"Empty inv_freq buffer on {mod_name}")
+    expected = [1.0 / (float(expected_theta) ** (float(i) / float(dim))) for i in range(0, dim, 2)]
+    max_diff = max(abs(a - b) for a, b in zip(inv_freq_vals, expected))
+    if max_diff > atol:
+        mid = len(inv_freq_vals) // 2
+        raise RuntimeError(
+            f"RoPE CORRUPTION DETECTED on {mod_name}: expected theta={expected_theta:g} "
+            f"(inv_freq[{mid}]={expected[mid]:.9f}), got inv_freq[{mid}]={inv_freq_vals[mid]:.9f} "
+            f"(max_abs_diff={max_diff:.3e} > {atol:.1e})!"
+        )
+    if expected_theta >= 100_000.0 and len(inv_freq_vals) > 16:
+        # Explicit anti-regression check against the classic theta=10,000 fallback (inv_freq[16] == 0.01 for dim=64)
+        wrong_10k = 1.0 / (10_000.0 ** (32.0 / float(dim)))
+        if abs(inv_freq_vals[16] - wrong_10k) < 1e-4:
+            raise RuntimeError(
+                f"RoPE θ=10,000 FALLBACK DETECTED on {mod_name}: inv_freq[16]={inv_freq_vals[16]:.6f} "
+                f"matches wrong theta=10,000 instead of {expected_theta:g}!"
+            )
+
+
+def _construct_native_rotary_reference(mod: Any, mod_name: str, full_cfg: Any) -> tuple[Any, float | None]:
+    """Instantiate a fresh normally-constructed CPU rotary module of `type(mod)` using exact checkpoint config.
+
+    - Supports BOTH config-based vision rotary classes (Transformers 5.20+/5.26 `Qwen3_5VisionRotaryEmbedding(config)`)
+      and dim-based vision rotary classes (`cls(dim, theta=...)`).
+    - For text RoPE, ALWAYS prefers the top-level checkpoint `full_cfg.text_config` (independent of `mod.config`)
+      so a corrupted module config cannot hide a wrong `rope_theta`.
+    """
+    cls = type(mod)
+    is_vision = ("visual" in mod_name.lower()) or ("vision" in mod_name.lower()) or ("Vision" in cls.__name__)
+    text_cfg = getattr(full_cfg, "text_config", full_cfg) if full_cfg is not None else getattr(mod, "config", None)
+    vis_cfg = getattr(full_cfg, "vision_config", None) if full_cfg is not None else getattr(mod, "config", None)
+    sig = inspect.signature(cls.__init__)
+    params = list(sig.parameters.keys())
+
+    if not is_vision:
+        cfg_for_text = text_cfg if text_cfg is not None else getattr(mod, "config", None)
+        if cfg_for_text is None:
+            raise RuntimeError(f"Cannot rebuild text RoPE for {mod_name} ({cls.__name__}): missing text_config!")
+        ref_mod = cls(config=cfg_for_text) if "config" in params else cls(cfg_for_text)
+        # Independent checkpoint contract check: extract expected theta from top-level checkpoint config first!
+        expected_theta = extract_expected_rope_theta(text_cfg if text_cfg is not None else cfg_for_text)
+        return ref_mod, expected_theta
+
+    # Vision rotary embedding: Transformers 5.20+/5.26 passes `config=vision_config`, older versions pass `dim`
+    if "config" in params:
+        cfg_for_vis = vis_cfg if vis_cfg is not None else getattr(mod, "config", None)
+        if cfg_for_vis is None:
+            raise RuntimeError(f"Cannot rebuild config-based vision RoPE for {mod_name} ({cls.__name__}): missing vision_config!")
+        ref_mod = cls(config=cfg_for_vis)
+        expected_theta = extract_expected_rope_theta(cfg_for_vis)
+        return ref_mod, expected_theta
+
+    dim = int(mod.inv_freq.numel()) * 2
+    vis_theta = float(getattr(mod, "theta", getattr(vis_cfg, "rope_theta", 10000.0) if vis_cfg is not None else 10000.0))
+    if "theta" in params:
+        ref_mod = cls(dim=dim, theta=vis_theta)
+    elif "dim" in params:
+        ref_mod = cls(dim=dim)
+    else:
+        ref_mod = cls(dim)
+    return ref_mod, vis_theta
+
+
+def _reinit_rope_buffers(model: Any, device: Any, cfg: Any = None) -> list[str]:
+    """Re-initialize all non-persistent RoPE buffers via model-native constructors & assert exact theta parity."""
     import torch
 
+    if cfg is None:
+        cfg = getattr(_unwrap_base_hf_model(model), "config", None)
+
     reinitialized: list[str] = []
+    text_rope_checked = False
     for mod_name, mod in model.named_modules():
         if not hasattr(mod, "inv_freq"):
             continue
-        inv_freq = None
-        if hasattr(mod, "rope_init_fn") and hasattr(mod, "config"):
-            inv_freq, _ = mod.rope_init_fn(mod.config, device=device)
-        else:
-            # Qwen3_5VisionRotaryEmbedding: dim = 2 * len(inv_freq), default theta = 10000.0
-            dim = int(mod.inv_freq.numel()) * 2
-            theta = float(getattr(mod, "theta", getattr(mod, "base", 10000.0)))
-            inv_freq = 1.0 / (theta ** (torch.arange(0, dim, 2, dtype=torch.float32, device=device) / float(dim)))
+        ref_mod, expected_theta = _construct_native_rotary_reference(mod, mod_name, cfg)
+
         with torch.no_grad():
-            mod.inv_freq.copy_(inv_freq.to(device=mod.inv_freq.device, dtype=mod.inv_freq.dtype))
-            reinitialized.append(f"{mod_name}.inv_freq")
-            if hasattr(mod, "original_inv_freq") and mod.original_inv_freq is not None:
-                mod.original_inv_freq.copy_(
-                    inv_freq.to(device=mod.original_inv_freq.device, dtype=mod.original_inv_freq.dtype)
-                )
-                reinitialized.append(f"{mod_name}.original_inv_freq")
+            ref_bufs = dict(ref_mod.named_buffers(recurse=False))
+            for bname, buf in mod.named_buffers(recurse=False):
+                if bname not in ref_bufs:
+                    raise RuntimeError(f"Native RoPE reference {type(mod).__name__} missing buffer {bname!r}")
+                src = ref_bufs[bname]
+                if tuple(src.shape) != tuple(buf.shape):
+                    raise RuntimeError(
+                        f"RoPE buffer shape mismatch on {mod_name}.{bname}: ref={tuple(src.shape)} vs mod={tuple(buf.shape)}"
+                    )
+                buf.copy_(src.to(device=buf.device, dtype=buf.dtype))
+                reinitialized.append(f"{mod_name}.{bname}")
+            if hasattr(ref_mod, "attention_scaling") and hasattr(mod, "attention_scaling"):
+                mod.attention_scaling = ref_mod.attention_scaling
+
+        # Hard verification against native reference + explicit expected theta (catches 10M -> 10K corruption!)
+        inv_vals = [float(x) for x in mod.inv_freq.detach().float().cpu().tolist()]
+        ref_vals = [float(x) for x in ref_mod.inv_freq.detach().float().cpu().tolist()]
+        ref_diff = max(abs(a - b) for a, b in zip(inv_vals, ref_vals))
+        if ref_diff > 1e-6:
+            raise RuntimeError(f"RoPE copy verification failed on {mod_name}.inv_freq (diff={ref_diff:.3e})")
+        if expected_theta is not None:
+            rope_type = getattr(ref_mod, "rope_type", "default")
+            if rope_type in ("default", "mrope", None):
+                verify_rope_inv_freq_values(inv_vals, expected_theta=expected_theta, mod_name=mod_name)
+        if ("visual" not in mod_name.lower()) and ("vision" not in mod_name.lower()):
+            text_rope_checked = True
+
+    if not text_rope_checked:
+        raise RuntimeError("No language_model/text RoPE module found during _reinit_rope_buffers!")
 
     # Sanity-check finiteness of ALL model buffers after to_empty + reinit
     for bname, buf in model.named_buffers():
@@ -440,9 +590,73 @@ def _load_init_lora_into_fsdp2(model: Any, lora_dir: Path, *, rank: int) -> dict
     }
 
 
-def chunked_causal_lm_loss(model: Any, inputs: dict[str, Any], *, logit_chunk_size: int = 2048) -> Any:
-    """Compute exact FP32 cross-entropy on supervised tokens with 2,048-token chunked `lm_head`."""
+@contextlib.contextmanager
+def disable_lora_adapters(model: Any) -> Iterator[None]:
+    """Toggle ONLY `layer._disable_adapters` on PEFT `BaseTunerLayer`s without mutating `requires_grad`.
+
+    Preserves PyTorch 2.14 FSDP2 `_init_mp_dtypes()` (`_orig_dtype=float32`) across Pass 1 (ref) & Pass 2 (pol).
+    """
+    from peft.tuners.tuners_utils import BaseTunerLayer
+
+    tuner_layers = [m for m in model.modules() if isinstance(m, BaseTunerLayer)]
+    if not tuner_layers:
+        raise RuntimeError("No PEFT BaseTunerLayer modules found to disable for teacher-KL anchor!")
+
+    prev_states = [bool(getattr(layer, "_disable_adapters", False)) for layer in tuner_layers]
+    try:
+        for layer in tuner_layers:
+            layer._disable_adapters = True
+        yield
+    finally:
+        for layer, prev in zip(tuner_layers, prev_states):
+            layer._disable_adapters = prev
+
+
+def compute_full_vocab_forward_kl_scalar_math(
+    student_probs: list[float],
+    teacher_probs: list[float],
+    target_idx: int,
+    *,
+    kl_beta: float = 0.0,
+) -> tuple[float, float, float]:
+    """Pure-Python reference for exact full-vocabulary CE + forward Teacher KL `KL(q || p)`.
+
+    Returns `(total_loss, ce_loss, forward_kl)` for one position.
+    """
+    assert len(student_probs) == len(teacher_probs) and len(student_probs) > 0
+    eps = 1e-12
+    ce = -math.log(max(eps, float(student_probs[target_idx])))
+    if kl_beta <= 0.0:
+        return ce, ce, 0.0
+    kl = 0.0
+    for p_v, q_v in zip(student_probs, teacher_probs):
+        q = float(q_v)
+        if q > 0.0:
+            kl += q * (math.log(q) - math.log(max(eps, float(p_v))))
+    kl = max(0.0, kl)
+    return ce + float(kl_beta) * kl, ce, kl
+
+
+def chunked_causal_lm_loss(
+    model: Any,
+    inputs: dict[str, Any],
+    *,
+    logit_chunk_size: int = 2048,
+    kl_beta: float = 0.0,
+    return_sum: bool = False,
+) -> tuple[Any, dict[str, float]]:
+    """Compute exact FP32 CE + optional full-vocabulary Forward Teacher KL `KL(q || p)` in synchronized chunks.
+
+    - Synchronizes `max_chunks = all_reduce(local_chunks, MAX)` across all FSDP2 ranks so EVERY rank
+      executes the exact same number of `lm_head` forward/backward collectives (zero collective-order deadlock!).
+    - When `kl_beta > 0`: runs Pass 1 (`disable_lora_adapters` + `no_grad`) storing ONLY `ref_hidden` (~8 MB),
+      then per chunk computes `q, log_q` from `lm_head(ref_h_chunk)` under `no_grad` and immediately `del ref_logits`
+      before student `lm_head(h_chunk)` (zero 1.9 GiB lingering logit buffer, zero redundant head pass!).
+    - When `return_sum=True`: returns unnormalized token-summed loss tensor (for exact global token normalization
+      `world_size / D` across ranks & grad_accum); returns `sft_sum`, `kl_sum`, `total_sum`, `supervised_tokens`.
+    """
     import torch
+    import torch.distributed as dist
     import torch.nn.functional as F
 
     labels = inputs.pop("labels")
@@ -453,31 +667,139 @@ def chunked_causal_lm_loss(model: Any, inputs: dict[str, Any], *, logit_chunk_si
     if logit_chunk_size > 0 and backbone is not None and lm_head is not None and labels.shape[0] == 1:
         target = labels[0, 1:]
         keep = torch.nonzero(target != IGNORE_INDEX, as_tuple=False).squeeze(-1)
-        if keep.numel() == 0:
+        n_tok = int(keep.numel())
+        if n_tok == 0:
             raise ValueError("Batch has zero supervised tokens")
+        targets = target.index_select(0, keep)
+
+        local_chunks = max(1, math.ceil(n_tok / float(logit_chunk_size)))
+        max_chunks = local_chunks
+        if dist.is_available() and dist.is_initialized():
+            mc_t = torch.tensor([local_chunks], dtype=torch.int64, device=labels.device)
+            dist.all_reduce(mc_t, op=dist.ReduceOp.MAX)
+            max_chunks = int(mc_t.item())
+
+        ref_hidden: torch.Tensor | None = None
+        if kl_beta > 0.0:
+            # Pass 1 (0 extra model VRAM, ~8 MB hidden states only — NO 1.9 GiB logits held across chunks!)
+            with disable_lora_adapters(model), torch.no_grad():
+                ref_out = backbone(**inputs, use_cache=False)
+                ref_hidden = ref_out.last_hidden_state[0].index_select(0, keep).detach()
+                del ref_out
 
         out = backbone(**inputs, use_cache=False)
         hidden = out.last_hidden_state[0].index_select(0, keep)
-        targets = target.index_select(0, keep)
-        total_loss = torch.zeros((), device=hidden.device, dtype=torch.float32)
+        del out
 
-        def _chunk_nll(h_chunk: torch.Tensor, t_chunk: torch.Tensor) -> torch.Tensor:
-            logits = lm_head(h_chunk).float()
-            return F.cross_entropy(logits, t_chunk, reduction="sum")
+        total_loss_sum = torch.zeros((), device=hidden.device, dtype=torch.float32)
+        sft_sum_val = 0.0
+        kl_sum_val = 0.0
+        use_ckpt = hidden.requires_grad or any(p.requires_grad for p in lm_head.parameters())
 
-        for start in range(0, hidden.shape[0], logit_chunk_size):
-            end = min(start + logit_chunk_size, hidden.shape[0])
-            h_chunk = hidden[start:end]
-            t_chunk = targets[start:end]
-            if h_chunk.requires_grad or any(p.requires_grad for p in lm_head.parameters()):
-                chunk_loss = torch.utils.checkpoint.checkpoint(_chunk_nll, h_chunk, t_chunk, use_reentrant=False)
+        for c_idx in range(max_chunks):
+            is_real = c_idx < local_chunks
+            if is_real:
+                start = c_idx * logit_chunk_size
+                end = min(start + logit_chunk_size, n_tok)
+                h_chunk = hidden[start:end]
+                t_chunk = targets[start:end]
+                mask_scale = 1.0
             else:
-                chunk_loss = _chunk_nll(h_chunk, t_chunk)
-            total_loss = total_loss + chunk_loss
-        return total_loss / float(keep.numel())
+                # Dummy 1-token slice ensures identical FSDP2 lm_head collective count across all ranks!
+                h_chunk = hidden[:1]
+                t_chunk = targets[:1]
+                mask_scale = 0.0
 
+            if kl_beta <= 0.0:
+                captured_ce: list[float] = []
+
+                def _chunk_nll(hc: torch.Tensor, tc: torch.Tensor) -> torch.Tensor:
+                    stu_logits = lm_head(hc).float()
+                    ce_s = F.cross_entropy(stu_logits, tc, reduction="sum")
+                    del stu_logits
+                    if is_real and not captured_ce:
+                        captured_ce.append(float(ce_s.detach().item()))
+                    return ce_s * mask_scale
+
+                chunk_loss = (
+                    torch.utils.checkpoint.checkpoint(_chunk_nll, h_chunk, t_chunk, use_reentrant=False)
+                    if use_ckpt
+                    else _chunk_nll(h_chunk, t_chunk)
+                )
+                total_loss_sum = total_loss_sum + chunk_loss
+                if is_real and captured_ce:
+                    sft_sum_val += captured_ce[0]
+            else:
+                assert ref_hidden is not None
+                ref_h_chunk = ref_hidden[start:end] if is_real else ref_hidden[:1]
+                captured_pair: list[tuple[float, float]] = []
+
+                def _chunk_ce_fwd_kl(
+                    hc: torch.Tensor, tc: torch.Tensor, ref_hc: torch.Tensor
+                ) -> torch.Tensor:
+                    # Recompute teacher (q, log_q) inside checkpoint from tiny detached ref_hc (~10 MB, NOT 3.79 GiB saved tensors!)
+                    with torch.no_grad():
+                        ref_logits = lm_head(ref_hc).float()
+                        log_q = F.log_softmax(ref_logits, dim=-1)
+                        q = log_q.exp()
+                        del ref_logits
+                    stu_logits = lm_head(hc).float()
+                    log_p = F.log_softmax(stu_logits, dim=-1)
+                    del stu_logits
+                    ce_s = F.nll_loss(log_p, tc, reduction="sum")
+                    # Exact unclamped full-vocabulary forward Teacher KL: sum_v q_v * (log q_v - log p_v)
+                    # (NO .clamp_min(0.0) on differentiated loss so anchor gradient p-q is NEVER zeroed near equality!)
+                    kl_s = (q * (log_q - log_p)).sum()
+                    del q, log_q, log_p
+                    if is_real and not captured_pair:
+                        captured_pair.append((float(ce_s.detach().item()), max(0.0, float(kl_s.detach().item()))))
+                    return (ce_s + float(kl_beta) * kl_s) * mask_scale
+
+                chunk_loss = (
+                    torch.utils.checkpoint.checkpoint(
+                        _chunk_ce_fwd_kl, h_chunk, t_chunk, ref_h_chunk, use_reentrant=False
+                    )
+                    if use_ckpt
+                    else _chunk_ce_fwd_kl(h_chunk, t_chunk, ref_h_chunk)
+                )
+                total_loss_sum = total_loss_sum + chunk_loss
+                if is_real and captured_pair:
+                    sft_sum_val += captured_pair[0][0]
+                    kl_sum_val += captured_pair[0][1]
+
+        if ref_hidden is not None:
+            del ref_hidden
+
+        tot_sum_val = float(total_loss_sum.detach().float().item())
+        inv_n = 1.0 / float(n_tok)
+        metrics = {
+            "total_loss": tot_sum_val * inv_n,
+            "sft_loss": sft_sum_val * inv_n,
+            "mean_kl": kl_sum_val * inv_n,
+            "total_sum": tot_sum_val,
+            "sft_sum": sft_sum_val,
+            "kl_sum": kl_sum_val,
+            "supervised_tokens": float(n_tok),
+            "lm_head_chunks": float(max_chunks),
+        }
+        return (total_loss_sum if return_sum else (total_loss_sum * inv_n)), metrics
+
+    if kl_beta > 0.0:
+        raise RuntimeError("--kl-beta > 0 requires chunked backbone+lm_head path (batch_size=1, logit_chunk_size>0)")
     outputs = model(**inputs, labels=labels, use_cache=False)
-    return outputs.loss
+    n_tok = int((labels[:, 1:] != IGNORE_INDEX).sum().item())
+    val = float(outputs.loss.detach().float().item())
+    loss_t = outputs.loss * float(n_tok) if return_sum else outputs.loss
+    return loss_t, {
+        "total_loss": val,
+        "sft_loss": val,
+        "mean_kl": 0.0,
+        "total_sum": val * float(n_tok),
+        "sft_sum": val * float(n_tok),
+        "kl_sum": 0.0,
+        "supervised_tokens": float(n_tok),
+        "lm_head_chunks": 1.0,
+    }
 
 
 def _load_real_jsonl_rows(jsonl_path: Path) -> list[dict[str, Any]]:
@@ -488,7 +810,7 @@ def _load_real_jsonl_rows(jsonl_path: Path) -> list[dict[str, Any]]:
             if not s:
                 continue
             obj = json.loads(s)
-            if ORACLE_LEAK_RE.search(json.dumps(obj.get("messages", []), ensure_ascii=False)):
+            if count_oracle_leaks_in_messages(obj.get("messages") or []) > 0:
                 raise ValueError(f"ZERO-LEAK VIOLATION in {jsonl_path}:{ln} messages!")
             rows.append(obj)
     if not rows:
@@ -504,7 +826,7 @@ def _encode_real_row(
     reasoning_effort: str,
     device: Any,
 ) -> dict[str, Any]:
-    """Encode a multimodal chunk SFT row with exact `Qwen3_5` chat-template prefix-diff masking."""
+    """Encode a multimodal chunk SFT row with exact `Qwen3_5` chat-template prefix-diff masking (NEVER truncates targets!)."""
     import torch
     from PIL import Image
 
@@ -568,14 +890,13 @@ def _encode_real_row(
             f"pref_len={pref_len}, full_len={seq_len}"
         )
 
+    # STRICT TRUNCATION GUARD: NEVER silently chop target assistant JSON or `<|im_end|>` stop token!
     if seq_len > max_seq_len:
-        if pref_len + 16 >= max_seq_len:
-            raise ValueError(f"Sample {row.get('sample_id')} prompt ({pref_len} tok) exceeds --max-seq-len={max_seq_len}")
-        full["input_ids"] = full_ids[:, :max_seq_len]
-        if "attention_mask" in full:
-            full["attention_mask"] = full["attention_mask"][:, :max_seq_len]
-        if "mm_token_type_ids" in full:
-            full["mm_token_type_ids"] = full["mm_token_type_ids"][:, :max_seq_len]
+        raise ValueError(
+            f"OVERLENGTH TARGET VIOLATION on sample {row.get('sample_id')}: "
+            f"seq_len={seq_len} > --max-seq-len={max_seq_len} (pref_len={pref_len}, target_len={seq_len - pref_len}). "
+            f"Raise --max-seq-len (e.g. 12288 or 16384) rather than truncating target JSON/stop tokens!"
+        )
 
     labels = torch.full_like(full["input_ids"], IGNORE_INDEX)
     labels[:, pref_len:] = full["input_ids"][:, pref_len:]
@@ -587,7 +908,14 @@ def _encode_real_row(
     return batch
 
 
-def _save_lora_checkpoint(model: Any, lora_cfg: Any, save_dir: Path, rank: int) -> int:
+def _save_lora_checkpoint(
+    model: Any,
+    lora_cfg: Any,
+    save_dir: Path,
+    rank: int,
+    *,
+    expected_lora_tensors: int | None = None,
+) -> int:
     lora_sd: dict[str, Any] = {}
     for k, p in model.named_parameters():
         if "lora_" in k:
@@ -595,6 +923,10 @@ def _save_lora_checkpoint(model: Any, lora_cfg: Any, save_dir: Path, rank: int) 
             if rank == 0:
                 lora_sd[sanitize_lora_save_key(k)] = full_t
     if rank == 0:
+        if expected_lora_tensors is not None and len(lora_sd) != expected_lora_tensors:
+            raise RuntimeError(
+                f"LoRA save tensor count mismatch before write: got {len(lora_sd)} != expected {expected_lora_tensors}!"
+            )
         save_dir.mkdir(parents=True, exist_ok=True)
         from safetensors.torch import save_file
 
@@ -643,7 +975,7 @@ def _run_self_test() -> int:
     lr_ep2_start = compute_cosine_lr(98, 294, 1e-4, warmup_ratio=0.05)
     assert lr_ep2_start < lr_ep1_end and abs(lr_ep1_end - lr_ep2_start) < 2e-6, "Cosine LR jump at epoch 2!"
 
-    # 4. Verify _load_real_jsonl_rows allows outer RL metadata `task_success` while blocking leaks inside `messages`
+    # 4. Verify unified oracle-leak guard catches `task_success`, `Task success reported.`, and `reward=1`
     import tempfile
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -653,21 +985,94 @@ def _run_self_test() -> int:
             encoding="utf-8",
         )
         assert len(_load_real_jsonl_rows(ok_p)) == 1
-        bad_p = Path(tmp) / "bad.jsonl"
-        bad_p.write_text(
-            json.dumps({"task_success": True, "messages": [{"role": "user", "content": "task_success: true"}]}) + "\n",
-            encoding="utf-8",
-        )
-        try:
-            _load_real_jsonl_rows(bad_p)
-            raise AssertionError("Leak inside messages was not caught!")
-        except ValueError as exc:
-            assert "ZERO-LEAK" in str(exc)
+        for bad_txt in (
+            "task_success: true",
+            "Task success reported.",
+            "The simulator returned reward=1.",
+            '{"arm": {"x": 0}, "reward": 1}',
+        ):
+            bad_p = Path(tmp) / "bad.jsonl"
+            bad_p.write_text(
+                json.dumps({"messages": [{"role": "assistant", "content": bad_txt}]}) + "\n",
+                encoding="utf-8",
+            )
+            try:
+                _load_real_jsonl_rows(bad_p)
+                raise AssertionError(f"Leak inside messages was not caught: {bad_txt!r}")
+            except ValueError as exc:
+                assert "ZERO-LEAK" in str(exc)
+
+    # 5. Verify CRITICAL #1 RoPE theta=10M check + config-based Vision RoPE + independent top-level checkpoint config!
+    good_10m = [1.0 / (10_000_000.0 ** (i / 64.0)) for i in range(0, 64, 2)]
+    assert abs(good_10m[16] - 0.000316227766) < 1e-8
+    verify_rope_inv_freq_values(good_10m, expected_theta=10_000_000.0)
+    bad_10k = [1.0 / (10_000.0 ** (i / 64.0)) for i in range(0, 64, 2)]
+    assert abs(bad_10k[16] - 0.01) < 1e-8
+    try:
+        verify_rope_inv_freq_values(bad_10k, expected_theta=10_000_000.0)
+        raise AssertionError("Wrong theta=10,000 inv_freq was not caught!")
+    except RuntimeError as exc:
+        assert "RoPE" in str(exc)
+
+    # 5b. Mock Transformers 5.20+/5.26 config-based Vision & Text RoPE classes (independent top-level cfg contract!)
+    class _MockCfg:
+        def __init__(self, theta: float) -> None:
+            self.rope_parameters = {"rope_theta": theta}
+
+    class _MockTopCfg:
+        def __init__(self) -> None:
+            self.text_config = _MockCfg(10_000_000.0)
+            self.vision_config = _MockCfg(10_000.0)
+
+    class _MockVisionRoPE:
+        def __init__(self, config: Any) -> None:
+            self.theta = config.rope_parameters["rope_theta"]
+            self.inv_freq = [1.0 / (self.theta ** (i / 32.0)) for i in range(0, 32, 2)]
+
+    class _MockTextRoPE:
+        def __init__(self, config: Any) -> None:
+            self.config = config
+            self.theta = config.rope_parameters["rope_theta"]
+            self.inv_freq = [1.0 / (self.theta ** (i / 64.0)) for i in range(0, 64, 2)]
+
+    top_cfg = _MockTopCfg()
+    v_ref, v_th = _construct_native_rotary_reference(_MockVisionRoPE(top_cfg.vision_config), "model.visual.rotary_emb", top_cfg)
+    assert abs(v_th - 10_000.0) < 1e-6 and len(v_ref.inv_freq) == 16
+    # Even if mod.config were corrupted to 10K, top-level 10M contract MUST win!
+    corrupted_text_mod = _MockTextRoPE(_MockCfg(10_000.0))
+    t_ref, t_th = _construct_native_rotary_reference(corrupted_text_mod, "model.language_model.rotary_emb", top_cfg)
+    assert abs(t_th - 10_000_000.0) < 1e-6 and abs(t_ref.inv_freq[16] - 0.000316227766) < 1e-8
+
+    # 6. Verify CRITICAL #3 Exact Full-Vocabulary Forward Teacher KL counterexample!
+    # p=(0.50, 0.49, 0.01) vs q=(0.50, 0.01, 0.49), label=0 -> logged-token diff=0, TRUE KL(q||p) = 1.86807 nats!
+    tot_ce, ce_v, kl_v = compute_full_vocab_forward_kl_scalar_math(
+        [0.50, 0.49, 0.01], [0.50, 0.01, 0.49], target_idx=0, kl_beta=0.05
+    )
+    assert abs(kl_v - 1.8680736) < 1e-4, f"Expected full-vocab forward KL ~ 1.86807, got {kl_v}"
+    assert abs(tot_ce - (ce_v + 0.05 * kl_v)) < 1e-9
+    tot_eq, ce_eq, kl_eq = compute_full_vocab_forward_kl_scalar_math(
+        [0.50, 0.49, 0.01], [0.50, 0.49, 0.01], target_idx=0, kl_beta=0.05
+    )
+    assert abs(kl_eq) < 1e-12 and abs(tot_eq - ce_eq) < 1e-12
+    # Confirm unclamped KL loss code lines do NOT clamp differentiated kl_s
+    kl_body_lines = [
+        ln.strip()
+        for ln in Path(__file__).read_text(encoding="utf-8").split("def _chunk_ce_fwd_kl")[1].split("return (ce_s")[0].splitlines()
+        if ln.strip() and not ln.strip().startswith("#")
+    ]
+    assert "kl_s = (q * (log_q - log_p)).sum()" in kl_body_lines
+    assert all("clamp" not in ln for ln in kl_body_lines), f"Unexpected clamp in differentiated KL body: {kl_body_lines}"
+
+    # 7. Verify CRITICAL #2a deterministic final-save decision across ALL ranks (no rank-0 hang on epoch boundary!)
+    assert should_save_final_checkpoint(start_step=0, end_step=98, steps_per_epoch=98) is False
+    assert should_save_final_checkpoint(start_step=0, end_step=3, steps_per_epoch=98) is True
+    assert should_save_final_checkpoint(start_step=98, end_step=196, steps_per_epoch=98) is False
+    assert should_save_final_checkpoint(start_step=98, end_step=150, steps_per_epoch=98) is True
 
     print(
-        "TRAIN_PEAR27B_FSDP2_LORA_SELF_TEST_OK: exact LM + visual.merger projector regex (0 ViT collision), "
-        "<think>->reasoning_content split, cosine LR, --init-lora/--start-epoch resume schedule, shard slicing, "
-        "message-scoped zero-leak guard, and LoRA key sanitization verified."
+        "TRAIN_PEAR27B_FSDP2_LORA_SELF_TEST_OK: RoPE theta=10M guard (blocks 10K fallback), "
+        "exact full-vocab Forward Teacher KL (1.868 nats counterexample), deterministic all-rank checkpoint save, "
+        "unified strict zero-leak guard, LM+projector regex, cosine LR & resume schedule verified."
     )
     return 0
 
@@ -752,15 +1157,17 @@ def run_training(args: argparse.Namespace) -> int:
         lora_tensor_count = init_lora_stats["loaded_lora_tensors"]
     else:
         trainable_params, lora_tensor_count = _init_lora_params(model)
-    rope_reinited = _reinit_rope_buffers(model, device=device)
+    rope_reinited = _reinit_rope_buffers(model, device=device, cfg=cfg)
 
     dist.barrier()
     torch.cuda.synchronize()
     boot_sec = round(time.monotonic() - t_boot0, 2)
+    projector_frozen = not bool(args.include_projector)
     if rank == 0:
         print(
             f"[pear27b-fsdp2] Ready in {boot_sec}s | layers={len(decoder_layers)} "
-            f"| include_projector={args.include_projector} | init_lora={args.init_lora} "
+            f"| include_projector={args.include_projector} | projector_frozen={projector_frozen} "
+            f"| kl_beta={args.kl_beta} | init_lora={args.init_lora} "
             f"| lora_tensors={lora_tensor_count} | trainable_params={trainable_params:,} "
             f"| rope_reinit={len(rope_reinited)} | {read_host_ram_gib()}",
             flush=True,
@@ -812,9 +1219,11 @@ def run_training(args: argparse.Namespace) -> int:
 
         t_step0 = time.monotonic()
         optimizer.zero_grad(set_to_none=True)
-        accum_loss = 0.0
-        step_tokens = 0
 
+        # Pre-encode all grad_accum microbatches to compute exact global supervised token denominator D = all_reduce(sum_S)
+        step_batches: list[dict[str, Any]] = []
+        local_sup_tokens = 0
+        local_total_tokens = 0
         for ga in range(args.grad_accum):
             order = epoch_orders[cur_epoch]
             row_idx = order[(step_in_epoch * global_batch + ga * world_size + rank) % len(order)]
@@ -825,33 +1234,81 @@ def run_training(args: argparse.Namespace) -> int:
                 reasoning_effort=args.reasoning_effort,
                 device=device,
             )
-            step_tokens += int(batch["input_ids"].numel())
-            loss = chunked_causal_lm_loss(model, batch, logit_chunk_size=args.logit_chunk_size)
-            (loss / float(args.grad_accum)).backward()
-            accum_loss += float(loss.detach().float().item()) / float(args.grad_accum)
+            local_total_tokens += int(batch["input_ids"].numel())
+            local_sup_tokens += int((batch["labels"][0, 1:] != IGNORE_INDEX).sum().item())
+            step_batches.append(batch)
+
+        sup_t = torch.tensor([local_sup_tokens], dtype=torch.int64, device=device)
+        dist.all_reduce(sup_t, op=dist.ReduceOp.SUM)
+        global_sup_tokens = max(1, int(sup_t.item()))
+        # FSDP2 averages gradients across `world_size` ranks (`1/world_size`), so scaling each local
+        # token-summed loss by `world_size / D` gives the exact global-token gradient (NO double /grad_accum!).
+        tok_grad_scale = float(world_size) / float(global_sup_tokens)
+
+        local_tot_sum = 0.0
+        local_sft_sum = 0.0
+        local_kl_sum = 0.0
+        max_head_chunks = 1
+        for batch in step_batches:
+            loss_sum, loss_m = chunked_causal_lm_loss(
+                model,
+                batch,
+                logit_chunk_size=args.logit_chunk_size,
+                kl_beta=args.kl_beta,
+                return_sum=True,
+            )
+            (loss_sum * tok_grad_scale).backward()
+            local_tot_sum += loss_m["total_sum"]
+            local_sft_sum += loss_m["sft_sum"]
+            local_kl_sum += loss_m["kl_sum"]
+            max_head_chunks = max(max_head_chunks, int(loss_m.get("lm_head_chunks", 1)))
+        del step_batches
 
         grad_norm_t = torch.nn.utils.clip_grad_norm_(opt_params, max_norm=args.max_grad_norm)
         grad_norm = float(grad_norm_t.full_tensor().item() if hasattr(grad_norm_t, "full_tensor") else grad_norm_t.item())
+
+        # Collective nonfinite check BEFORE optimizer.step() so poisoned weights are NEVER stepped or saved!
+        local_finite = 1 if (
+            math.isfinite(local_tot_sum)
+            and math.isfinite(local_sft_sum)
+            and math.isfinite(local_kl_sum)
+            and math.isfinite(grad_norm)
+        ) else 0
+        fin_t = torch.tensor([local_finite], dtype=torch.int64, device=device)
+        dist.all_reduce(fin_t, op=dist.ReduceOp.MIN)
+        if int(fin_t.item()) == 0:
+            nan_detected = True
+            optimizer.zero_grad(set_to_none=True)
+            if rank == 0:
+                print(
+                    f"[pear27b-fsdp2] ABORTING before optimizer.step() at step {step + 1}: nonfinite loss/grad detected!",
+                    flush=True,
+                )
+            break
+
         optimizer.step()
         torch.cuda.synchronize()
         step_sec = round(time.monotonic() - t_step0, 3)
-
-        if not (math.isfinite(accum_loss) and math.isfinite(grad_norm)):
-            nan_detected = True
 
         rank_stat = {
             "rank": rank,
             "peak_alloc_gib": round(torch.cuda.max_memory_allocated(device) / (1024 ** 3), 3),
             "peak_reserved_gib": round(torch.cuda.max_memory_reserved(device) / (1024 ** 3), 3),
-            "loss": round(accum_loss, 5),
-            "tokens": step_tokens,
+            "tot_sum": local_tot_sum,
+            "sft_sum": local_sft_sum,
+            "kl_sum": local_kl_sum,
+            "supervised_tokens": local_sup_tokens,
+            "total_tokens": local_total_tokens,
         }
         gathered: list[dict[str, Any]] = [None] * world_size  # type: ignore
         dist.all_gather_object(gathered, rank_stat)
 
         if rank == 0:
-            mean_loss = round(sum(x["loss"] for x in gathered) / world_size, 5)
-            cluster_toks = sum(int(x["tokens"]) for x in gathered)
+            g_sup = max(1, sum(int(x["supervised_tokens"]) for x in gathered))
+            g_tot_toks = sum(int(x["total_tokens"]) for x in gathered)
+            mean_loss = round(sum(float(x["tot_sum"]) for x in gathered) / float(g_sup), 5)
+            mean_sft = round(sum(float(x["sft_sum"]) for x in gathered) / float(g_sup), 5)
+            mean_kl = round(sum(float(x["kl_sum"]) for x in gathered) / float(g_sup), 6)
             max_alloc = max(x["peak_alloc_gib"] for x in gathered)
             max_resv = max(x["peak_reserved_gib"] for x in gathered)
             ram = read_host_ram_gib()
@@ -860,10 +1317,16 @@ def run_training(args: argparse.Namespace) -> int:
                 "epoch": cur_epoch + 1,
                 "lr": round(cur_lr, 8),
                 "loss": mean_loss,
+                "total_loss": mean_loss,
+                "sft_loss": mean_sft,
+                "mean_kl": mean_kl,
                 "grad_norm": round(grad_norm, 5),
                 "step_sec": step_sec,
-                "cluster_tokens": cluster_toks,
-                "tokens_per_sec_cluster": round(cluster_toks / max(1e-6, step_sec), 1),
+                "cluster_supervised_tokens": g_sup,
+                "cluster_total_tokens": g_tot_toks,
+                "cluster_tokens": g_tot_toks,
+                "lm_head_chunks": max_head_chunks,
+                "tokens_per_sec_cluster": round(g_tot_toks / max(1e-6, step_sec), 1),
                 "max_peak_vram_alloc_gib": max_alloc,
                 "max_peak_vram_reserved_gib": max_resv,
                 "per_rank_vram": gathered,
@@ -871,8 +1334,9 @@ def run_training(args: argparse.Namespace) -> int:
             }
             step_logs.append(rec)
             print(
-                f"[ep {cur_epoch + 1} step {step + 1}/{total_steps}] lr={cur_lr:.2e} loss={mean_loss:.4f} "
-                f"grad_norm={grad_norm:.4f} sec={step_sec:.2f}s toks={cluster_toks} "
+                f"[ep {cur_epoch + 1} step {step + 1}/{total_steps}] lr={cur_lr:.2e} "
+                f"tot={mean_loss:.4f} sft={mean_sft:.4f} kl={mean_kl:.5f} "
+                f"grad_norm={grad_norm:.4f} sec={step_sec:.2f}s sup_toks={g_sup} tot_toks={g_tot_toks} "
                 f"peak_alloc={max_alloc:.2f}GiB peak_resv={max_resv:.2f}GiB "
                 f"host_ram={ram['host_ram_used_gib']:.1f}/{ram['host_ram_total_gib']:.1f}GiB",
                 flush=True,
@@ -881,19 +1345,28 @@ def run_training(args: argparse.Namespace) -> int:
         is_epoch_end = ((step + 1) % max(1, steps_per_epoch) == 0)
         if args.save_lora_dir is not None and is_epoch_end:
             ep_dir = Path(args.save_lora_dir) / f"epoch_{cur_epoch + 1}"
-            _save_lora_checkpoint(model, lora_cfg, ep_dir, rank)
+            _save_lora_checkpoint(model, lora_cfg, ep_dir, rank, expected_lora_tensors=lora_tensor_count)
             if rank == 0:
                 saved_checkpoints.append(str(ep_dir))
 
-    if args.save_lora_dir is not None and (not saved_checkpoints or (end_step % max(1, steps_per_epoch) != 0)):
+    # CRITICAL #2a: Deterministic final-save decision computed identically on ALL ranks (NEVER rank-0-only!)
+    if (
+        not nan_detected
+        and args.save_lora_dir is not None
+        and should_save_final_checkpoint(start_step=start_step, end_step=end_step, steps_per_epoch=steps_per_epoch)
+    ):
         final_dir = Path(args.save_lora_dir) / "final"
-        _save_lora_checkpoint(model, lora_cfg, final_dir, rank)
+        _save_lora_checkpoint(model, lora_cfg, final_dir, rank, expected_lora_tensors=lora_tensor_count)
         if rank == 0:
             saved_checkpoints.append(str(final_dir))
 
     if rank == 0 and args.summary_json is not None:
         out_p = Path(args.summary_json)
         out_p.parent.mkdir(parents=True, exist_ok=True)
+        mean_kl_all = round(sum(s["mean_kl"] for s in step_logs) / len(step_logs), 6) if step_logs else 0.0
+        max_kl_all = round(max((s["mean_kl"] for s in step_logs), default=0.0), 6)
+        mean_sft_all = round(sum(s["sft_loss"] for s in step_logs) / len(step_logs), 5) if step_logs else 0.0
+        mean_tot_all = round(sum(s["total_loss"] for s in step_logs) / len(step_logs), 5) if step_logs else 0.0
         summary = {
             "model_path": str(model_path),
             "data_jsonl": str(args.data_jsonl),
@@ -908,10 +1381,13 @@ def run_training(args: argparse.Namespace) -> int:
             "steps_per_epoch": steps_per_epoch,
             "lr": args.lr,
             "warmup_ratio": args.warmup_ratio,
+            "kl_beta": args.kl_beta,
+            "kl_type": "full_vocab_forward_kl" if args.kl_beta > 0.0 else "none",
             "reasoning_effort": args.reasoning_effort,
             "lora_rank": args.lora_rank,
             "lora_alpha": args.lora_alpha if args.lora_alpha is not None else args.lora_rank * 2,
             "include_projector": args.include_projector,
+            "projector_frozen": projector_frozen,
             "target_regex": target_regex,
             "lora_tensor_count": lora_tensor_count,
             "grad_accum": args.grad_accum,
@@ -925,13 +1401,18 @@ def run_training(args: argparse.Namespace) -> int:
             "init_lora_stats": init_lora_stats,
             "saved_checkpoints": saved_checkpoints,
             "nan_or_inf_detected": nan_detected,
+            "step0_kl": step_logs[0]["mean_kl"] if step_logs else 0.0,
+            "mean_kl": mean_kl_all,
+            "max_kl": max_kl_all,
+            "sft_loss": mean_sft_all,
+            "total_loss": mean_tot_all,
             "max_peak_vram_alloc_gib": max((s["max_peak_vram_alloc_gib"] for s in step_logs), default=0.0),
             "max_peak_vram_reserved_gib": max((s["max_peak_vram_reserved_gib"] for s in step_logs), default=0.0),
             "mean_step_sec": round(sum(s["step_sec"] for s in step_logs) / len(step_logs), 3) if step_logs else 0.0,
             "steps": step_logs,
         }
         out_p.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-        print(json.dumps(summary, indent=2), flush=True)
+        print(json.dumps({k: v for k, v in summary.items() if k != "steps"}, indent=2), flush=True)
 
     dist.barrier()
     dist.destroy_process_group()
@@ -957,6 +1438,13 @@ def main() -> int:
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--warmup-ratio", type=float, default=0.05)
     ap.add_argument("--min-lr-ratio", type=float, default=0.1)
+    ap.add_argument(
+        "--kl-beta",
+        type=float,
+        default=0.0,
+        help="Exact full-vocabulary Forward Teacher KL weight KL(q||p) >= 0 (0 extra model VRAM; 0.0 = standard SFT)",
+    )
+    ap.add_argument("--kl-delta-clip", type=float, default=10.0, help="(Unused for full-vocab KL; kept for CLI compat)")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--reasoning-effort", type=str, default="low", help="Qwen3.8 chat template reasoning_effort ('low' matches eval)")
     ap.add_argument("--max-grad-norm", type=float, default=1.0)

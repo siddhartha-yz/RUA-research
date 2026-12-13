@@ -48,6 +48,7 @@ from train_pear27b_fsdp2_lora import (
     build_pear27b_lora_regex,
     compute_cosine_lr,
     read_host_ram_gib,
+    should_save_final_checkpoint,
 )
 
 
@@ -418,7 +419,7 @@ def run_alp_grpo(args: argparse.Namespace) -> int:
     model.to_empty(device=device)
     load_stats = _stream_load_safetensors_into_fsdp2(model, model_path, rank=rank)
     trainable_params, lora_tensor_count = _init_lora_params(model)
-    rope_reinited = _reinit_rope_buffers(model, device=device)
+    rope_reinited = _reinit_rope_buffers(model, device=device, cfg=cfg)
 
     dist.barrier()
     torch.cuda.synchronize()
@@ -597,7 +598,11 @@ def run_alp_grpo(args: argparse.Namespace) -> int:
             if rank == 0:
                 saved_checkpoints.append(str(ep_dir))
 
-    if args.save_lora_dir is not None and (not saved_checkpoints or (run_steps % max(1, steps_per_epoch) != 0)):
+    if (
+        not nan_detected
+        and args.save_lora_dir is not None
+        and should_save_final_checkpoint(start_step=0, end_step=run_steps, steps_per_epoch=steps_per_epoch)
+    ):
         final_dir = Path(args.save_lora_dir) / "final"
         _save_lora_checkpoint(model, lora_cfg, final_dir, rank)
         if rank == 0:
