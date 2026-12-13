@@ -127,10 +127,14 @@ V3_SPATIAL_REL_RE = re.compile(
 )
 V3_GENERIC_TABLE_RE = re.compile(r"\btable\s+with\s+(?:several|various|multiple)\s+objects\b", re.IGNORECASE)
 V3_RAW_PLAN_RE = re.compile(
-    r"^\s*(?:so\s+)?(?:let'?s\s+(?:move|descend|lift|close|open|grasp|release|rotate|turn|push|pull|align)|"
-    r"i(?:'ll|\s+will|\s+should)\s+(?:move|descend|lift|close|open|grasp|release|rotate|turn|push|pull)|"
-    r"we\s+(?:should|can|will)\s+(?:move|descend|lift|close|open|grasp|release|rotate|turn|push|pull)|"
+    r"^\s*(?:so\s+)?(?:let'?s\s+(?:do|try|move|descend|lift|close|open|grasp|release|rotate|turn|push|pull|align)|"
+    r"i(?:'ll|\s+will|\s+should)\s+(?:do|try|move|descend|lift|close|open|grasp|release|rotate|turn|push|pull)|"
+    r"we\s+(?:should|can|will)\s+(?:do|try|move|descend|lift|close|open|grasp|release|rotate|turn|push|pull)|"
     r"command\s*:|action\s*:|move\s+(?:the\s+)?(?:gripper|arm)\b)",
+    re.IGNORECASE,
+)
+V4_SCALE_OR_CALC_RE = re.compile(
+    r"(?:\bcm/px\b|\bscale\b|\bfov\b|\btan\b|\bpinhole\b|[0-9.]+\s*[*×/]\s*[0-9.]+|\bpx\b|\bpixels?\b|\bcm\b)",
     re.IGNORECASE,
 )
 V3_ARITH_CONT_RE = re.compile(r"\d+(?:\.\d+)?\s*(?:(?:px|cm)\s*)?[*×/]", re.IGNORECASE)
@@ -1037,6 +1041,174 @@ def extract_grounded_visual_v3(
     return text
 
 
+def extract_grounded_visual_v4_with_meta(
+    raw_excerpt: str,
+    *,
+    instruction: str = "",
+    orig_turn: int = 0,
+    excerpt_cap: int | None = None,
+    max_words: int = 160,
+    strip_raw_plan: bool = True,
+) -> tuple[str, dict[str, Any]]:
+    """Grounded CoT v4: Prefix-Preserving First-Pass Cutoff.
+
+    Unlike v3's sparse sentence extraction (which stripped intermediate pixel->scale->cm arithmetic
+    on 79% of turns), v4 preserves the ENTIRE unbroken native first-pass reasoning chain
+    `(u,v) sighting -> pixel offset -> depth/FOV scale -> (x,y) cm derivation` in original narrative
+    order, stripping ONLY opening boilerplate/meta/raw single-step plan sentences, and cutting
+    cleanly right BEFORE the first self-doubt / recomputation loop (`Wait`, `Actually`, `Double check`,
+    `Hmm`, `Recalculate`, etc.) once the first-pass visual+metric reasoning is complete!
+    """
+    meta: dict[str, Any] = {
+        "has_paired_offsets": False,
+        "has_2d_uv": False,
+        "has_func_part": False,
+        "has_calc": False,
+        "template_fallback": True,
+        "doubt_in_output": False,
+        "word_count": 0,
+    }
+    if not raw_excerpt or ORACLE_TERM_RE.search(raw_excerpt):
+        return "", meta
+
+    orig_units = _v3_split_raw_units(raw_excerpt, excerpt_cap)
+    if not orig_units:
+        return "", meta
+
+    vocab = _v3_build_task_vocab(instruction)
+    named_re = vocab["named_re"]
+    alias_re = vocab["alias_re"]
+    func_re = vocab["func_re"]
+
+    # Pre-scan whether the remaining raw excerpt contains a complete (x, y) metric derivation
+    unit_has_x = [bool(V3_NUMERIC_X_RE.search(u) or V3_SHORT_X_RE.search(u)) for u in orig_units]
+    unit_has_y = [bool(V3_NUMERIC_Y_RE.search(u) or V3_SHORT_Y_RE.search(u)) for u in orig_units]
+    remaining_has_x = [any(unit_has_x[i + 1 :]) for i in range(len(orig_units))]
+    remaining_has_y = [any(unit_has_y[i + 1 :]) for i in range(len(orig_units))]
+
+    chosen: list[str] = []
+    seen_norm: set[str] = set()
+    used_words = 0
+    seen_visual = False
+    seen_calc = False
+    seen_x = False
+    seen_y = False
+    doubt_hits_after_visual = 0
+
+    for idx, raw_u in enumerate(orig_units):
+        m_cut = V3_CUT_RE.search(raw_u)
+        hit_doubt = m_cut is not None
+        piece = raw_u
+        if hit_doubt:
+            # If the doubt marker is ONLY a leading transition word (e.g. "Wait: ..." or "Actually, ...")
+            # AND we haven't completed the first (x, y) derivation yet while one still lies ahead,
+            # strip ONLY the leading discourse marker so the first-pass math sentence survives cleanly!
+            need_more_for_xy = not (seen_x and seen_y) and (
+                (not seen_x and (unit_has_x[idx] or remaining_has_x[idx]))
+                or (not seen_y and (unit_has_y[idx] or remaining_has_y[idx]))
+            )
+            left = raw_u[: m_cut.start()].rstrip()
+            if (
+                left
+                and left[-1] in ",;:.!?—–-"
+                and _v3_balanced_parens(left)
+                and not V3_CUT_BAD_END_RE.search(left.rstrip(",;—–- "))
+            ):
+                piece = left.rstrip(",;—–- ").strip()
+            elif need_more_for_xy and m_cut.start() <= 16:
+                after = raw_u[m_cut.end() :].lstrip(",;:.!?—–- ").strip()
+                piece = after if (after and not V3_CUT_RE.search(after)) else ""
+            else:
+                piece = ""
+
+        if piece and not (
+            ORACLE_TERM_RE.search(piece)
+            or V3_BOILER_RE.search(piece)
+            or V3_META_RE.search(piece)
+            or V3_GENERIC_TABLE_RE.search(piece)
+            or (strip_raw_plan and V3_RAW_PLAN_RE.search(piece))
+        ):
+            norm = re.sub(r"\W+", " ", piece.lower()).strip()
+            w_cnt = len(piece.split())
+            if norm and norm not in seen_norm:
+                if used_words + w_cnt <= max_words:
+                    chosen.append(piece)
+                    seen_norm.add(norm)
+                    used_words += w_cnt
+                    if (
+                        _v3_extract_non_origin_uvs(piece)
+                        or (named_re and named_re.search(piece))
+                        or (alias_re and alias_re.search(piece))
+                        or (func_re and func_re.search(piece))
+                        or re.search(
+                            r"\b(?:wrist|agentview|gripper|bowl|plate|basket|stove|drawer|bottle|can|box|mug)\b",
+                            piece,
+                            re.IGNORECASE,
+                        )
+                    ):
+                        seen_visual = True
+                    if V4_SCALE_OR_CALC_RE.search(piece):
+                        seen_calc = True
+                    if V3_NUMERIC_X_RE.search(piece) or V3_SHORT_X_RE.search(piece):
+                        seen_x = True
+                    if V3_NUMERIC_Y_RE.search(piece) or V3_SHORT_Y_RE.search(piece):
+                        seen_y = True
+                else:
+                    break
+
+        if hit_doubt:
+            if not seen_visual:
+                continue
+            # If the FIRST (x, y) derivation is ALREADY complete, STOP IMMEDIATELY at first self-doubt!
+            if seen_x and seen_y:
+                break
+            # If an (x, y) calculation is STILL ahead (first pass hasn't finished yet), keep going until it completes!
+            still_awaiting_first_xy = (not seen_x and remaining_has_x[idx]) or (not seen_y and remaining_has_y[idx])
+            if still_awaiting_first_xy and used_words < max_words - 20:
+                continue
+            # Otherwise (no x/y math ahead, e.g. grasp/lift/Turn-0 turn), stop cleanly once grounded first pass is present
+            if (seen_calc and used_words >= 25) or used_words >= 45:
+                break
+            doubt_hits_after_visual += 1
+            if doubt_hits_after_visual >= 2:
+                break
+
+    out_text = " ".join(chosen).strip()
+    if not out_text or V3_CUT_RE.search(out_text):
+        return "", meta
+
+    meta["has_paired_offsets"] = bool(
+        (V3_NUMERIC_X_RE.search(out_text) or V3_SHORT_X_RE.search(out_text))
+        and (V3_NUMERIC_Y_RE.search(out_text) or V3_SHORT_Y_RE.search(out_text))
+    )
+    meta["has_2d_uv"] = bool(_v3_extract_non_origin_uvs(out_text))
+    meta["has_func_part"] = bool(func_re and func_re.search(out_text))
+    meta["has_calc"] = bool(V4_SCALE_OR_CALC_RE.search(out_text))
+    meta["template_fallback"] = False
+    meta["doubt_in_output"] = False
+    meta["word_count"] = len(out_text.split())
+    return out_text, meta
+
+
+def extract_grounded_visual_v4(
+    raw_excerpt: str,
+    *,
+    instruction: str = "",
+    orig_turn: int = 0,
+    excerpt_cap: int | None = None,
+    max_words: int = 160,
+) -> str:
+    """Grounded CoT v4 public wrapper returning prefix-preserving first-pass native reasoning."""
+    text, _ = extract_grounded_visual_v4_with_meta(
+        raw_excerpt,
+        instruction=instruction,
+        orig_turn=orig_turn,
+        excerpt_cap=excerpt_cap,
+        max_words=max_words,
+    )
+    return text
+
+
 def _step_arm_xyz(state: dict[str, Any] | None) -> tuple[float, float, float] | None:
     if not isinstance(state, dict) or not isinstance(state.get("arm"), dict):
         return None
@@ -1613,7 +1785,21 @@ def _format_concise_assistant_turn_with_meta(
         "doubt_in_output": False,
         "word_count": 0,
     }
-    if cot_mode == "grounded-v3":
+    if cot_mode == "grounded-v4":
+        visual_cue, cot_meta = extract_grounded_visual_v4_with_meta(
+            str(chunk.get("reasoning_excerpt") or ""),
+            instruction=instruction,
+            orig_turn=int(chunk.get("obs_orig_turn", 0)),
+            excerpt_cap=excerpt_cap,
+            max_words=max_grounded_words,
+            strip_raw_plan=True,
+        )
+        if visual_cue:
+            thought = f"{visual_cue}\n{plan_line}"
+            used_grounded = True
+        else:
+            thought = plan_line
+    elif cot_mode == "grounded-v3":
         # Only the chunk's first observed turn supplies native visual text (`chunk["reasoning_excerpt"]` comes from `steps[0]`)
         visual_cue, cot_meta = extract_grounded_visual_v3_with_meta(
             str(chunk.get("reasoning_excerpt") or ""),
@@ -2952,8 +3138,25 @@ def _run_self_test() -> int:
         assert len(retry_samples[0]["messages"]) == 7, len(retry_samples[0]["messages"])
         assert retry_samples[0]["chunk_turn"] == 2
 
+        # 10) Grounded CoT v4 prefix-preserving first-pass cutoff preserves full (u,v)->px->scale->cm chain & cuts self-doubt!
+        v4_raw = (
+            "In the wrist camera (pointing down), the black bowl next to the ramekin is at (255, 240). "
+            "The center is (240, 240). So the target is right (+y) by 15 px, vertically centered. "
+            "Scale at z=30 cm: ~0.125 cm/px. 15 px * 0.125 = 1.9 cm. So y +2, x ~0. "
+            "Actually, let me double check the pixel coordinates and recalculate from scratch."
+        )
+        v4_out = extract_grounded_visual_v4(
+            v4_raw,
+            instruction="pick up the black bowl next to the ramekin and place it on the plate",
+            orig_turn=3,
+            excerpt_cap=800,
+            max_words=160,
+        )
+        assert "(255, 240)" in v4_out and "0.125 cm/px" in v4_out and "1.9 cm" in v4_out, v4_out
+        assert "double check" not in v4_out.lower() and not V3_CUT_RE.search(v4_out), v4_out
+
     print(
-        "SYNTHESIZE_CHUNK_SFT_SELF_TEST_OK: ALL Phase 16 audit + Grounded CoT v3 counterexamples verified — "
+        "SYNTHESIZE_CHUNK_SFT_SELF_TEST_OK: ALL Phase 16 audit + Grounded CoT v3/v4 counterexamples verified — "
         "v3 self-doubt cutoff, atomic X/Y bridge & cross-scale rejection, stove-knob/rack/handle cues, "
         "emission-only failed-close masking, strict camera filename & holdout manifest gates, and task-balanced weights."
     )
@@ -2996,9 +3199,9 @@ def main() -> int:
     ap.add_argument("--sample-granularity", choices=("turn", "episode"), default="turn", help="'turn' emits exact Block-Periodic-Folded per-decision samples")
     ap.add_argument(
         "--cot-mode",
-        choices=("grounded", "grounded-v3", "template"),
+        choices=("grounded", "grounded-v3", "grounded-v4", "template"),
         default="grounded",
-        help="'grounded-v3' runs deterministic self-doubt pruning & atomic visual evidence; 'grounded' is v2; 'template' is kinematic-only",
+        help="'grounded-v4' preserves full unbroken first-pass visual->metric derivation & cuts at first self-doubt; 'grounded-v3' is sparse extraction; 'grounded' is v2; 'template' is kinematic-only",
     )
     ap.add_argument("--max-grounded-words", type=int, default=180, help="Word budget for Grounded CoT v2/v3 visual-grounding sentences")
     ap.add_argument(
