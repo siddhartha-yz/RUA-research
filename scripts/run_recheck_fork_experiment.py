@@ -62,6 +62,7 @@ if str(REPO_ROOT / "scripts") not in sys.path:
 
 from recheck_logit_processor import (  # noqa: E402
     CompiledPearPoseGrammar,
+    GROUNDING_FSM_VERSION,
     GroundingFSM,
     PEAR_CLOSING_FENCE_IDS,
     PEAR_CLOSING_FENCE_STR,
@@ -1919,6 +1920,7 @@ def _run_collect_stage(args: argparse.Namespace, cfg: Dict[str, Any], run_dir: P
                         # Save `folder` state AFTER `build_policy_turn_payload` so any fork-turn fold is preserved!
                         root_rec = {
                             "schema": 1,
+                            "grounding_fsm_version": GROUNDING_FSM_VERSION,
                             "snapshot_id": snap_id,
                             "parent_id": parent_id,
                             "scout_replica_idx": scout_replica_idx,

@@ -42,6 +42,7 @@ arm_c_exact_dose_reject_early_close = true
 fixed_pose_body_tokens = 49
 min_remaining_tokens_for_readout = 64
 fsm_group_max_tokens = 256
+grounding_fsm_version = "v2"
 
 [enrollment]
 min_trial_id = 30

@@ -63,25 +63,27 @@ def tape_uniform_draw(
 
 
 # ---------------------------------------------------------------------------
-# GroundingFSM-v1: Token-by-Token Grounded Estimate Detector
+# GroundingFSM-v2: Token-by-Token Grounded Estimate & Commitment Detector
 # ---------------------------------------------------------------------------
+
+GROUNDING_FSM_VERSION = "v2"
 
 RECHECK_MARKER_RE = re.compile(
     r"\b(?:wait|double[- ]?check(?:ing|ed|s)?|actually|recheck(?:ing|ed|s)?|recalculat(?:e|ed|ing|ion|ions))\b",
     re.IGNORECASE,
 )
 VIEW_MENTION_RE = re.compile(
-    r"\b(?P<view>wrist(?:\s+camera)?|eye[- ]in[- ]hand(?:\s+camera)?|agentview(?:\s+camera)?|fixed\s+camera)\b",
+    r"\b(?P<view>wrist(?:\s+(?:camera|view|image|frame))?|eye[- ]in[- ]hand(?:\s+(?:camera|view))?|agent\s*view(?:\s+(?:camera|view|image))?|fixed\s+(?:camera|view))\b",
     re.IGNORECASE,
 )
-# Pixel pair `(u, v)` with integers in [0, 640], optionally followed by px/pixels
+# Pixel pair `(u, v)` with integers in [0, 640], optionally prefixed by `~` or followed by px/pixels
 PIXEL_PAIR_RE = re.compile(
-    r"(?P<ctx>[^\n.;!?]{0,90}?)\(\s*(?P<u>\d{1,3})\s*,\s*(?P<v>\d{1,3})\s*\)(?P<post>\s*(?:px|pixels?)?)",
+    r"(?P<ctx>[^\n.;!?]{0,90}?)\(\s*(?:pixel\s*)?~?(?P<u>\d{1,3})\s*,\s*~?(?P<v>\d{1,3})\s*\)(?P<post>\s*(?:px|pixels?)?)",
     re.IGNORECASE,
 )
-# Pixel-to-metric calculation expression e.g. `(240 - 175) / 240` or `(365-240)/256`
+# Pixel-to-metric calculation expression e.g. `(240 - 175) / 240`, `10/240*25`, `15 * (28/240)`
 PIXEL_CALC_RE = re.compile(
-    r"\(\s*\d{2,3}\s*[-+]\s*\d{2,3}\s*\)\s*/\s*(?:240|256|480|512)(?:\.0)?\b"
+    r"(?:\(\s*\d{2,3}\s*[-+]\s*\d{2,3}\s*\)|\b\d{1,3}(?:\.\d+)?)\s*/\s*(?:240|256|480|512)(?:\.0)?\b"
 )
 # Exclusions for non-target pixel/state mentions (reject camera/image center or clause-initial bare "the center is", NOT "<object>'s center is (u,v)"!)
 CAMERA_CENTER_CTX_RE = re.compile(
@@ -94,22 +96,87 @@ ROBOT_STATE_CTX_RE = re.compile(
 )
 COPIED_INSTR_CTX_RE = re.compile(r"^\s*(?:task|instruction)\s*:\s*[\"']", re.IGNORECASE)
 
+# Explicit visual spatial-alignment / contact-state grounding inside a named camera view (Path 2B for near-contact/recovery)
+VISUAL_ALIGN_CTX_RE = re.compile(
+    r"(?:"
+    r"\b(?:directly|almost\s+directly|essentially|roughly|right)\s+(?:below|above|over|overhead|centered|at\s+the\s+center|at\s+the\s+rim|around|above/near|above/around)\b"
+    r"|\bcentered\s+(?:over|above|on|in\s+the)\b"
+    r"|\bbetween\s+(?:the\s+)?(?:two\s+)?fingers\b"
+    r"|\b(?:holding|gripping)\s+(?:the\s+)?[a-z][a-z\s-]{1,28}\b"
+    r"|\bright\s+(?:above|over)\s+the\s+(?:basket|plate|bowl|stove|drawer|rim|opening|knob|can|bottle|box|mug|ramekin|cabinet)\b"
+    r")",
+    re.IGNORECASE,
+)
+
 NUM_PAT = r"[+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?"
 UNIT_PAT = r"(?:mm|cm|m)"
 # Unambiguous terminator proving both number AND unit finished (no partial numeral or `m`->`mm` ambiguity!)
 TERM_PAT = r"(?:[\s.,;:)\]!?\n])"
+# Declarative sentence/clause terminator for unit-OPTIONAL numbers (NEVER bare `.` right after a digit, which could be a decimal point like `0.5` or `-17.0`!)
+UNIT_OPT_TERM_PAT = r"(?:\.\s|\.\n|[,;:)\n!])"
+# Declarative sentence/clause terminator (excludes `?` so uncertain questions never commit!)
+DECL_TERM_PAT = r"(?:[.,;:)\n!])"
 
-# Labelled metric scalar: supports equations `x offset = 26.2*(240-175)/240 = +7.1 cm.` & `≈` / `= ~` -> extracts FINAL stated RHS!
+# Labelled metric scalar (explicit unit mm/cm/m): supports `x offset`, `offset x`, `dx`, `Δx`, `target x`, `x_target`, `+x:`, `-x:`
+# and multi-step equation RHS (`+x: 15 * (28/240) ≈ 1.75 cm.`) -> extracts FINAL stated RHS!
+_EQ_CHAIN_PAT = rf"(?:\s*(?:[:=≈~]|=>|->)\s*(?:[^.,;\n]|\.\d){{1,80}})*\s*(?:[:=≈~]|=>|->)\s*(?:[~≈]\s*)?"
+
 SCALAR_X_RE = re.compile(
-    rf"\b(?P<label>x[_ -]?offset|delta[_ -]?x|Δx|dx|target[_ -]?x)\b"
-    rf"(?P<eq>(?:\s*[:=≈~]\s*(?:[^.,;\n]|\.\d){{1,80}})*\s*[:=≈~]\s*(?:[~≈]\s*)?)"
+    rf"(?:(?P<sign_lbl>(?<![A-Za-z0-9_])[+-]x)\b|\b(?P<label>x[_ -]?offset|offset[_ -]?x|delta[_ -]?x|Δx|dx|target[_ -]?x|x[_ -]?target)\b)"
+    rf"(?P<eq>{_EQ_CHAIN_PAT})"
     rf"(?P<val>{NUM_PAT})\s*(?P<unit>{UNIT_PAT})(?P<term>{TERM_PAT})",
     re.IGNORECASE,
 )
 SCALAR_Y_RE = re.compile(
-    rf"\b(?P<label>y[_ -]?offset|delta[_ -]?y|Δy|dy|target[_ -]?y)\b"
-    rf"(?P<eq>(?:\s*[:=≈~]\s*(?:[^.,;\n]|\.\d){{1,80}})*\s*[:=≈~]\s*(?:[~≈]\s*)?)"
+    rf"(?:(?P<sign_lbl>(?<![A-Za-z0-9_])[+-]y)\b|\b(?P<label>y[_ -]?offset|offset[_ -]?y|delta[_ -]?y|Δy|dy|target[_ -]?y|y[_ -]?target)\b)"
+    rf"(?P<eq>{_EQ_CHAIN_PAT})"
     rf"(?P<val>{NUM_PAT})\s*(?P<unit>{UNIT_PAT})(?P<term>{TERM_PAT})",
+    re.IGNORECASE,
+)
+
+# Directional metric form: `1.4 cm in +y direction` / `0.7 cm in -x` / `1.2cm downward = -x`
+DIR_SCALAR_X_RE = re.compile(
+    rf"(?P<val>{NUM_PAT})\s*(?P<unit>{UNIT_PAT})\s+(?:in\s+(?:the\s+)?|along\s+(?:the\s+)?|downward\s*=\s*|upward\s*=\s*)(?P<sign>[+-])x\b(?:\s+direction)?(?P<term>{TERM_PAT})",
+    re.IGNORECASE,
+)
+DIR_SCALAR_Y_RE = re.compile(
+    rf"(?P<val>{NUM_PAT})\s*(?P<unit>{UNIT_PAT})\s+(?:in\s+(?:the\s+)?|along\s+(?:the\s+)?|left\s*=\s*|right\s*=\s*)(?P<sign>[+-])y\b(?:\s+direction)?(?P<term>{TERM_PAT})",
+    re.IGNORECASE,
+)
+
+# Unit-inherited PEAR-cm paired action/move/target statements inside an ALREADY-OPEN visual pixel/calc group:
+# e.g. `So y +1.5, x +0.5.`, `Move: x +4, y +5,`, `Slight adjustment: x -0.5, y +1.`
+MOVE_PAIR_XY_RE = re.compile(
+    r"\b(?P<kind>move|adjust(?:ment)?|shift|so|target)\b[^.\n!?]{0,20}?"
+    rf"(?:"
+    rf"\bx\s*(?:[:=≈~]\s*(?:[~≈]\s*)?|\s+)(?P<x1>[+-]\d+(?:\.\d+)?)\s*(?:cm)?\s*,\s*y\s*(?:[:=≈~]\s*(?:[~≈]\s*)?|\s+)(?P<y1>[+-]\d+(?:\.\d+)?)(?:\s*cm{DECL_TERM_PAT}|{UNIT_OPT_TERM_PAT})"
+    rf"|\by\s*(?:[:=≈~]\s*(?:[~≈]\s*)?|\s+)(?P<y2>[+-]\d+(?:\.\d+)?)\s*(?:cm)?\s*,\s*x\s*(?:[:=≈~]\s*(?:[~≈]\s*)?|\s+)(?P<x2>[+-]\d+(?:\.\d+)?)(?:\s*cm{DECL_TERM_PAT}|{UNIT_OPT_TERM_PAT})"
+    rf")",
+    re.IGNORECASE,
+)
+TARGET_SCALAR_X_CM_RE = re.compile(
+    rf"\b(?P<label>x[_ -]?target|target[_ -]?x)\b{_EQ_CHAIN_PAT}(?P<val>{NUM_PAT})(?:\s*(?P<unit>{UNIT_PAT}){DECL_TERM_PAT}|{UNIT_OPT_TERM_PAT})",
+    re.IGNORECASE,
+)
+TARGET_SCALAR_Y_CM_RE = re.compile(
+    rf"\b(?P<label>y[_ -]?target|target[_ -]?y)\b{_EQ_CHAIN_PAT}(?P<val>{NUM_PAT})(?:\s*(?P<unit>{UNIT_PAT}){DECL_TERM_PAT}|{UNIT_OPT_TERM_PAT})",
+    re.IGNORECASE,
+)
+
+# Path 3C: Vertical `z` or Gripper action commitment inside a visually-aligned named-view group (for near-contact / recovery!)
+Z_ACTION_COMMIT_RE = re.compile(
+    r"\b(?:"
+    rf"(?:move|set|change|lower|raise|lift|descend|adjust)\s+z\s*(?:by|to)?\s*[:=≈~]?\s*(?:[~≈]\s*)?(?P<val1>{NUM_PAT})(?:\s*(?P<unit1>{UNIT_PAT}){DECL_TERM_PAT}|{UNIT_OPT_TERM_PAT})"
+    rf"|(?:descend|lower|drop|lift|raise)\s+(?:to\s+z\s*[:=≈~]?|z\s+by|by)\s*(?:[~≈]\s*)?(?P<val2>{NUM_PAT})(?:\s*(?P<unit2>{UNIT_PAT}){DECL_TERM_PAT}|{UNIT_OPT_TERM_PAT})"
+    r")",
+    re.IGNORECASE,
+)
+GRIPPER_ACTION_COMMIT_RE = re.compile(
+    r"(?:"
+    r"\b(?:next|now|so|therefore|let'?s|i\s+(?:should|will|need\s+to)|we\s+(?:should|can))\b[^.\n!?]{0,24}?"
+    r"\b(?P<gact>close|open)\s+(?:the\s+)?gripper(?:\s+(?:to\s+(?:grasp|grab|pick\s+up|hold|release|drop|place|(?:about\s+)?~?\d+(?:\.\d+)?(?:\s*(?:cm|mm))?)|fully|completely)[^.\n!?]{0,30})?(?P<gt1>[.!\n])"
+    rf"|\bgripper\s+(?:width\s+)?(?:change|delta|command|action)\s*[:=≈~]\s*(?:[~≈]\s*)?(?P<gval>{NUM_PAT})\s*(?P<gunit>mm|cm)?(?P<gt2>{DECL_TERM_PAT})"
+    r")",
     re.IGNORECASE,
 )
 
@@ -224,19 +291,25 @@ class GroundingFSM:
     # Active estimate group state
     active_view: Optional[str] = None
     group_open: bool = False
+    group_has_pixel_or_calc: bool = False
+    group_has_visual_align: bool = False
     group_start_char: int = 0
     group_open_token: int = 0
     group_target_phrase: str = ""
     group_pixel_uv: Optional[Tuple[int, int]] = None
     group_depth_cm: Optional[float] = None
     group_depth_unit: Optional[str] = None
-    group_x: Optional[Tuple[float, str, str, int]] = None  # (val_cm, unit, est_type, end_char)
+    group_x: Optional[Tuple[float, str, str, int]] = None  # relative_offset (val_cm, unit, est_type, end_char)
     group_y: Optional[Tuple[float, str, str, int]] = None
+    group_abs_x: Optional[Tuple[float, str, str, int]] = None  # absolute_target (tracked separately so it never clobbers rel!)
+    group_abs_y: Optional[Tuple[float, str, str, int]] = None
 
     def _reset_group(self, *, view: Optional[str] = None, start_char: Optional[int] = None) -> None:
         if view is not None:
             self.active_view = view
         self.group_open = False
+        self.group_has_pixel_or_calc = False
+        self.group_has_visual_align = False
         self.group_start_char = len(self.full_text) if start_char is None else start_char
         self.group_open_token = self.tokens_seen
         self.group_target_phrase = ""
@@ -245,6 +318,8 @@ class GroundingFSM:
         self.group_depth_unit = None
         self.group_x = None
         self.group_y = None
+        self.group_abs_x = None
+        self.group_abs_y = None
 
     def _check_group_expiry(self) -> None:
         if self.group_open and (self.tokens_seen - self.group_open_token) > self.group_max_tokens:
@@ -289,33 +364,55 @@ class GroundingFSM:
             # Open new group or reset if a distinct new target pixel pair just completed in the latest token
             if not self.group_open:
                 self.group_open = True
+                self.group_has_pixel_or_calc = True
                 self.group_open_token = self.tokens_seen
                 self.group_target_phrase = target_phrase
                 self.group_pixel_uv = (u, v)
                 self.group_start_char = max(self.group_start_char, abs_pos)
+            elif not self.group_has_pixel_or_calc:
+                # Upgrade visual-align group with pixel coordinates (don't drop align flag)
+                self.group_has_pixel_or_calc = True
+                self.group_pixel_uv = (u, v)
+                if not self.group_target_phrase or self.group_target_phrase == "visual_align_target":
+                    self.group_target_phrase = target_phrase
             elif (u, v) != self.group_pixel_uv and uv_abs_pos >= prev_len - 16:
                 # Start new group strictly AFTER any prior group's matched scalars so old x/y can never cross-pair!
                 min_after_old = max(
                     abs_pos,
                     self.group_x[3] if self.group_x is not None else 0,
                     self.group_y[3] if self.group_y is not None else 0,
+                    self.group_abs_x[3] if self.group_abs_x is not None else 0,
+                    self.group_abs_y[3] if self.group_abs_y is not None else 0,
                 )
                 self._reset_group(view=self.active_view, start_char=min_after_old)
                 self.group_open = True
+                self.group_has_pixel_or_calc = True
                 self.group_open_token = self.tokens_seen
                 self.group_target_phrase = target_phrase
                 self.group_pixel_uv = (u, v)
 
-        if not self.group_open:
+        if not self.group_has_pixel_or_calc:
             # Fallback visual attribution via explicit pixel-to-metric formula
             cm = PIXEL_CALC_RE.search(window)
             if cm is not None:
                 ctx_before = window[max(0, cm.start() - 90) : cm.start()]
                 if not ROBOT_STATE_CTX_RE.search(ctx_before) and not COPIED_INSTR_CTX_RE.search(ctx_before):
                     self.group_open = True
+                    self.group_has_pixel_or_calc = True
                     self.group_open_token = self.tokens_seen
                     self.group_target_phrase = _extract_target_phrase(ctx_before) or "pixel_calc_target"
                     self.group_pixel_uv = None
+
+        # Path 2B: Visual spatial-alignment / contact-state grounding inside named view (for near-contact / recovery!)
+        am = VISUAL_ALIGN_CTX_RE.search(window)
+        if am is not None:
+            ctx_a = window[max(0, am.start() - 80) : am.end()]
+            if not COPIED_INSTR_CTX_RE.search(ctx_a):
+                self.group_has_visual_align = True
+                if not self.group_open:
+                    self.group_open = True
+                    self.group_open_token = self.tokens_seen
+                    self.group_target_phrase = _extract_target_phrase(ctx_a) or "visual_align_target"
 
         if not self.group_open:
             return None
@@ -329,65 +426,173 @@ class GroundingFSM:
             self.group_depth_cm = _unit_to_cm(float(dm.group("val")), self.group_depth_unit)
 
         # 3a. Check labelled metric tuples first (unambiguously closed with units!)
-        for tup_re in (TUPLE_UNIT_AFTER_RE, TUPLE_UNIT_INSIDE_RE, TUPLE_UNIT_DECLARED_RE):
-            tm = tup_re.search(g_text)
-            if tm is None:
-                continue
-            kind_s = tm.group("kind").lower()
-            est_type = "absolute_target" if "target" in kind_s else "relative_offset"
-            if tup_re is TUPLE_UNIT_INSIDE_RE:
-                ux, uy = tm.group("ux").lower(), tm.group("uy").lower()
-            else:
-                ux = uy = tm.group("unit").lower()
-            x_cm = _unit_to_cm(float(tm.group("x")), ux)
-            y_cm = _unit_to_cm(float(tm.group("y")), uy)
-            end_char = self.group_start_char + tm.end()
-            est = GroundingEstimate(
-                camera=self.active_view,
-                target_phrase=self.group_target_phrase,
-                pixel_uv=self.group_pixel_uv,
-                depth_cm=self.group_depth_cm,
-                depth_unit=self.group_depth_unit,
-                estimate_type=est_type,
-                x_cm=x_cm,
-                y_cm=y_cm,
-                x_unit=ux,
-                y_unit=uy,
-                commit_token_idx=self.tokens_seen,
-                commit_char_end=end_char,
-            )
-            return est, end_char
+        if self.group_has_pixel_or_calc:
+            for tup_re in (TUPLE_UNIT_AFTER_RE, TUPLE_UNIT_INSIDE_RE, TUPLE_UNIT_DECLARED_RE):
+                tm = tup_re.search(g_text)
+                if tm is None:
+                    continue
+                kind_s = tm.group("kind").lower()
+                est_type = "absolute_target" if "target" in kind_s else "relative_offset"
+                if tup_re is TUPLE_UNIT_INSIDE_RE:
+                    ux, uy = tm.group("ux").lower(), tm.group("uy").lower()
+                else:
+                    ux = uy = tm.group("unit").lower()
+                x_cm = _unit_to_cm(float(tm.group("x")), ux)
+                y_cm = _unit_to_cm(float(tm.group("y")), uy)
+                end_char = self.group_start_char + tm.end()
+                est = GroundingEstimate(
+                    camera=self.active_view,
+                    target_phrase=self.group_target_phrase,
+                    pixel_uv=self.group_pixel_uv,
+                    depth_cm=self.group_depth_cm,
+                    depth_unit=self.group_depth_unit,
+                    estimate_type=est_type,
+                    x_cm=x_cm,
+                    y_cm=y_cm,
+                    x_unit=ux,
+                    y_unit=uy,
+                    commit_token_idx=self.tokens_seen,
+                    commit_char_end=end_char,
+                )
+                return est, end_char
 
-        # 3b. Check labelled metric scalars (`x_offset` & `y_offset`, either order, same estimate_type!)
-        for xm in SCALAR_X_RE.finditer(g_text):
-            ux = xm.group("unit").lower()
-            et = _classify_scalar_type(xm.group("label"))
-            self.group_x = (_unit_to_cm(float(xm.group("val")), ux), ux, et, self.group_start_char + xm.end())
-        for ym in SCALAR_Y_RE.finditer(g_text):
-            uy = ym.group("unit").lower()
-            et = _classify_scalar_type(ym.group("label"))
-            self.group_y = (_unit_to_cm(float(ym.group("val")), uy), uy, et, self.group_start_char + ym.end())
+            # 3b-i. Explicit unit-inherited paired move/adjustment/target statement (`Move: x +4, y +5.` / `So y +1.5, x +0.5.`)
+            mpm = MOVE_PAIR_XY_RE.search(g_text)
+            if mpm is not None:
+                est_type = "absolute_target" if mpm.group("kind").lower() == "target" else "relative_offset"
+                if mpm.group("x1") is not None:
+                    xv, yv = float(mpm.group("x1")), float(mpm.group("y1"))
+                else:
+                    xv, yv = float(mpm.group("x2")), float(mpm.group("y2"))
+                end_char = self.group_start_char + mpm.end()
+                est = GroundingEstimate(
+                    camera=self.active_view,
+                    target_phrase=self.group_target_phrase,
+                    pixel_uv=self.group_pixel_uv,
+                    depth_cm=self.group_depth_cm,
+                    depth_unit=self.group_depth_unit,
+                    estimate_type=est_type,
+                    x_cm=xv,
+                    y_cm=yv,
+                    x_unit="cm",
+                    y_unit="cm",
+                    commit_token_idx=self.tokens_seen,
+                    commit_char_end=end_char,
+                )
+                return est, end_char
 
-        if self.group_x is not None and self.group_y is not None:
-            # Keep absolute target coordinates and relative offsets as distinct types!
-            if self.group_x[2] != self.group_y[2]:
-                return None
-            end_char = max(self.group_x[3], self.group_y[3])
-            est = GroundingEstimate(
-                camera=self.active_view,
-                target_phrase=self.group_target_phrase,
-                pixel_uv=self.group_pixel_uv,
-                depth_cm=self.group_depth_cm,
-                depth_unit=self.group_depth_unit,
-                estimate_type=self.group_x[2],
-                x_cm=self.group_x[0],
-                y_cm=self.group_y[0],
-                x_unit=self.group_x[1],
-                y_unit=self.group_y[1],
-                commit_token_idx=self.tokens_seen,
-                commit_char_end=end_char,
-            )
-            return est, end_char
+            # 3b-ii. Labelled metric scalars (`x_offset`, `offset x`, `+x:`, `-x:`, `1.4 cm in +y`, `x_target`, etc.)
+            for xm in SCALAR_X_RE.finditer(g_text):
+                ux = xm.group("unit").lower()
+                lbl = xm.group("label") or xm.group("sign_lbl") or "x_offset"
+                val_f = float(xm.group("val"))
+                eq_s = xm.group("eq") or ""
+                neg_hint = (xm.group("sign_lbl") and xm.group("sign_lbl").startswith("-")) or bool(re.search(r"(?<![A-Za-z0-9_])-x\b", eq_s, re.IGNORECASE))
+                if neg_hint and val_f > 0 and not xm.group("val").startswith(("+", "-")):
+                    val_f = -val_f
+                et = _classify_scalar_type(lbl)
+                slot = (_unit_to_cm(val_f, ux), ux, et, self.group_start_char + xm.end())
+                if et == "absolute_target":
+                    self.group_abs_x = slot
+                else:
+                    self.group_x = slot
+            for xm in DIR_SCALAR_X_RE.finditer(g_text):
+                ux = xm.group("unit").lower()
+                val_f = abs(float(xm.group("val"))) * (-1.0 if xm.group("sign") == "-" else 1.0)
+                self.group_x = (_unit_to_cm(val_f, ux), ux, "relative_offset", self.group_start_char + xm.end())
+            for xm in TARGET_SCALAR_X_CM_RE.finditer(g_text):
+                ux = (xm.group("unit") or "cm").lower()
+                self.group_abs_x = (_unit_to_cm(float(xm.group("val")), ux), ux, "absolute_target", self.group_start_char + xm.end())
+
+            for ym in SCALAR_Y_RE.finditer(g_text):
+                uy = ym.group("unit").lower()
+                lbl = ym.group("label") or ym.group("sign_lbl") or "y_offset"
+                val_f = float(ym.group("val"))
+                eq_s = ym.group("eq") or ""
+                neg_hint = (ym.group("sign_lbl") and ym.group("sign_lbl").startswith("-")) or bool(re.search(r"(?<![A-Za-z0-9_])-y\b", eq_s, re.IGNORECASE))
+                if neg_hint and val_f > 0 and not ym.group("val").startswith(("+", "-")):
+                    val_f = -val_f
+                et = _classify_scalar_type(lbl)
+                slot = (_unit_to_cm(val_f, uy), uy, et, self.group_start_char + ym.end())
+                if et == "absolute_target":
+                    self.group_abs_y = slot
+                else:
+                    self.group_y = slot
+            for ym in DIR_SCALAR_Y_RE.finditer(g_text):
+                uy = ym.group("unit").lower()
+                val_f = abs(float(ym.group("val"))) * (-1.0 if ym.group("sign") == "-" else 1.0)
+                self.group_y = (_unit_to_cm(val_f, uy), uy, "relative_offset", self.group_start_char + ym.end())
+            for ym in TARGET_SCALAR_Y_CM_RE.finditer(g_text):
+                uy = (ym.group("unit") or "cm").lower()
+                self.group_abs_y = (_unit_to_cm(float(ym.group("val")), uy), uy, "absolute_target", self.group_start_char + ym.end())
+
+            # Commit on whichever same-type (relative or absolute) pair completes first (never mixing types!)
+            ready_pairs: List[Tuple[int, Tuple[float, str, str, int], Tuple[float, str, str, int]]] = []
+            if self.group_x is not None and self.group_y is not None:
+                ready_pairs.append((max(self.group_x[3], self.group_y[3]), self.group_x, self.group_y))
+            if self.group_abs_x is not None and self.group_abs_y is not None:
+                ready_pairs.append((max(self.group_abs_x[3], self.group_abs_y[3]), self.group_abs_x, self.group_abs_y))
+            if ready_pairs:
+                ready_pairs.sort(key=lambda t: t[0])
+                end_char, gx, gy = ready_pairs[0]
+                est = GroundingEstimate(
+                    camera=self.active_view,
+                    target_phrase=self.group_target_phrase,
+                    pixel_uv=self.group_pixel_uv,
+                    depth_cm=self.group_depth_cm,
+                    depth_unit=self.group_depth_unit,
+                    estimate_type=gx[2],
+                    x_cm=gx[0],
+                    y_cm=gy[0],
+                    x_unit=gx[1],
+                    y_unit=gy[1],
+                    commit_token_idx=self.tokens_seen,
+                    commit_char_end=end_char,
+                )
+                return est, end_char
+
+        # 3c. Near-contact / recovery aligned vertical `z` or gripper commitment (strictly after visual alignment!)
+        if self.group_has_visual_align:
+            zm = Z_ACTION_COMMIT_RE.search(g_text)
+            if zm is not None:
+                val_s = zm.group("val1") if zm.group("val1") is not None else zm.group("val2")
+                u_s = (zm.group("unit1") or zm.group("unit2") or "cm").lower()
+                z_cm = _unit_to_cm(float(val_s), u_s)
+                end_char = self.group_start_char + zm.end()
+                est = GroundingEstimate(
+                    camera=self.active_view,
+                    target_phrase=self.group_target_phrase,
+                    pixel_uv=self.group_pixel_uv,
+                    depth_cm=z_cm,
+                    depth_unit=u_s,
+                    estimate_type="aligned_vertical_z",
+                    x_cm=0.0,
+                    y_cm=0.0,
+                    x_unit="cm",
+                    y_unit="cm",
+                    commit_token_idx=self.tokens_seen,
+                    commit_char_end=end_char,
+                )
+                return est, end_char
+
+            gm = GRIPPER_ACTION_COMMIT_RE.search(g_text)
+            if gm is not None:
+                end_char = self.group_start_char + gm.end()
+                est = GroundingEstimate(
+                    camera=self.active_view,
+                    target_phrase=self.group_target_phrase,
+                    pixel_uv=self.group_pixel_uv,
+                    depth_cm=self.group_depth_cm,
+                    depth_unit=self.group_depth_unit,
+                    estimate_type="aligned_gripper_action",
+                    x_cm=0.0,
+                    y_cm=0.0,
+                    x_unit="cm",
+                    y_unit="cm",
+                    commit_token_idx=self.tokens_seen,
+                    commit_char_end=end_char,
+                )
+                return est, end_char
 
         return None
 
@@ -1121,6 +1326,56 @@ def _run_self_test() -> int:
     assert res5["eligible"], f"Real PEAR center/tilde phrasing failed: {res5}"
     assert res5["estimate"]["pixel_uv"] == [255, 225]
     assert abs(res5["estimate"]["x_cm"] - 1.5) < 1e-6 and abs(res5["estimate"]["y_cm"] - (-2.3)) < 1e-6
+
+    # 1e. GroundingFSM-v2 real PEAR-27B xhigh fixtures (#344/#345 calibration regressions):
+    # - Signed axis labels `+x: 15*(28/240) ≈ 1.75 cm.` + `+y: ~0.6 cm.` BEFORE `Actually`
+    t_ids6, t_pcs6 = _tokenize_ws_fixture(
+        "In wrist camera, can at approximately (245, 225) in the image, near the center (240, 240). "
+        "Offset: dy_img = -15 px (up) => +x: 15 * (28/240) ≈ 1.75 cm. dx_img = +5 px (right) => +y: ~0.6 cm. "
+        "Actually, let's just descend now."
+    )
+    res6 = scan_tokens_with_grounding_fsm(t_ids6, t_pcs6)
+    assert res6["eligible"], f"v2 signed +x/+y fixture failed: {res6}"
+    assert abs(res6["estimate"]["x_cm"] - 1.75) < 1e-6 and abs(res6["estimate"]["y_cm"] - 0.6) < 1e-6
+    assert "Actually" not in "".join(t_pcs6[: res6["commit_token_idx"]])
+
+    # - Non-clobbering: `Offset x = 4.43 cm. So target x = 47.8. Offset y = -6.1 cm.` MUST commit on Offset y = -6.1 cm!
+    t_ids7, t_pcs7 = _tokenize_ws_fixture(
+        "In the wrist camera, butter box at (185, 200). Offset x = 26.6*40/240 = 4.43 cm. "
+        "So target x = 43.4 + 4.4 ≈ 47.8. Offset y = 26.6*(-55)/240 = -6.1 cm. Target y = -17.0 - 6.1 ≈ -23.1."
+    )
+    res7 = scan_tokens_with_grounding_fsm(t_ids7, t_pcs7)
+    assert res7["eligible"] and res7["estimate"]["estimate_type"] == "relative_offset", f"v2 non-clobber failed: {res7}"
+    assert abs(res7["estimate"]["x_cm"] - 4.43) < 1e-6 and abs(res7["estimate"]["y_cm"] - (-6.1)) < 1e-6
+
+    # - Aligned vertical `z` commitment MUST NOT truncate on decimal `~0.` of `~0.5.`!
+    t_ids8, t_pcs8 = _tokenize_ws_fixture(
+        "Current wrist camera: knob at (245, 240), essentially directly below the gripper. Descend to z ~0.5. Keep gripper open."
+    )
+    res8 = scan_tokens_with_grounding_fsm(t_ids8, t_pcs8)
+    assert res8["eligible"] and res8["estimate"]["estimate_type"] == "aligned_vertical_z", f"v2 aligned z failed: {res8}"
+    assert abs(res8["estimate"]["depth_cm"] - 0.5) < 1e-6, f"Truncated decimal z: {res8}"
+
+    # - Aligned gripper commitment commits on declarative `.` and NEVER on uncertain `?`!
+    t_ids9, t_pcs9 = _tokenize_ws_fixture(
+        "In the wrist camera, the bottle is between the fingers. Next I should close the gripper to grasp the bottle. Wait let me check."
+    )
+    res9 = scan_tokens_with_grounding_fsm(t_ids9, t_pcs9)
+    assert res9["eligible"] and res9["estimate"]["estimate_type"] == "aligned_gripper_action", f"v2 gripper failed: {res9}"
+    assert "Wait" not in "".join(t_pcs9[: res9["commit_token_idx"]])
+
+    t_ids9q, t_pcs9q = _tokenize_ws_fixture(
+        "In the wrist camera, the bottle appears to be between the fingers? Should I close the gripper to grasp the bottle? Wait."
+    )
+    res9q = scan_tokens_with_grounding_fsm(t_ids9q, t_pcs9q)
+    assert not res9q["eligible"], f"Uncertain question falsely committed: {res9q}"
+
+    # - Sign preservation on `x offset: 10 px down => -x: ~0.7 cm.`
+    t_ids10, t_pcs10 = _tokenize_ws_fixture(
+        "In wrist camera, plate at (265, 250). y offset ≈ 1.9 cm. x offset: 10 px down => -x: ~0.7 cm. Done."
+    )
+    res10 = scan_tokens_with_grounding_fsm(t_ids10, t_pcs10)
+    assert res10["eligible"] and abs(res10["estimate"]["x_cm"] - (-0.7)) < 1e-6, f"v2 -x sign failed: {res10}"
 
     # 2. GroundingFSM-v1 NEGATIVE fixtures!
     # 2a-0. Verifier regression (#318): second target MUST reset group so bowl's x NEVER pairs with plate's y!
