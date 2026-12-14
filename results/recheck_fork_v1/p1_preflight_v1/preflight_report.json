@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "checks": {
+    "snapshot_parity": {
+      "ok": true,
+      "returncode": 0,
+      "wall_sec": 46.029,
+      "stdout_tail": " not exist!\n[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n[Warning]: datasets path ~/data/neso-verify/src/LIBERO/libero/datasets does not exist!\n[Warning]: datasets path ~/data/neso-verify/src/LIBERO/libero/datasets does not exist!\n[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n[Warning]: datasets path ~/data/neso-verify/src/LIBERO/libero/datasets does not exist!\n[Warning]: datasets path ~/data/neso-verify/src/LIBERO/libero/datasets does not exist!\nPEAR_SNAPSHOT_PARITY_OK: [{\"case\": \"free_motion\", \"suite\": \"libero_spatial\", \"trial_id\": 30, \"post_poses_checked\": 3, \"native_ticks_byte_equal\": 16, \"restores_verified\": 2}, {\"case\": \"closed_gripper_contact\", \"suite\": \"libero_object\", \"trial_id\": 30, \"post_poses_checked\": 3, \"native_ticks_byte_equal\": 19, \"restores_verified\": 2}, {\"case\": \"stall_boundary\", \"suite\": \"libero_goal\", \"trial_id\": 30, \"post_poses_checked\": 3, \"native_ticks_byte_equal\": 20, \"restores_verified\": 2}]\n",
+      "stderr_tail": "[robosuite WARNING] No private macro file found! (macros.py:53)\n[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)\n[robosuite WARNING] To setup, run: python /opt/envs/libero/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)\nGym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\nUsers of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"
+    },
+    "repeated_request_parity": {
+      "ok": true,
+      "len_r1": 64,
+      "len_r2": 64
+    },
+    "ab_prefix_parity": {
+      "ok": true,
+      "g": 32,
+      "handoff_match": true
+    },
+    "calibrated_J": {
+      "ok": true,
+      "J": 49,
+      "samples": [
+        48,
+        49,
+        49,
+        49,
+        49,
+        49,
+        50,
+        50,
+        51
+      ],
+      "grammar_num_states": 112
+    },
+    "no_cut_arm_a_parity": {
+      "ok": true,
+      "tc_nat": 2798,
+      "tc_a": 2798,
+      "deliberation_id_exact": true,
+      "standardized_pose_valid": true
+    }
+  }
+}

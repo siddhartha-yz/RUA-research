@@ -1,0 +1,83 @@
+# Frozen Experiment Contract: Priority 1 — 120-Snapshot Paired Recheck Causal Fork
+# Implements /scratch/codex_causal_fork_spec.md verbatim.
+
+[experiment]
+name = "recheck_fork_v1"
+run_seed = 20261209
+bootstrap_draws = 20000
+model_path = "~/data/neso-verify/phase12/models/Qwen3.8-27B-PEAR"
+model_name = "Qwen3.8-27B-PEAR"
+output_root = "results/recheck_fork_v1"
+
+[serving]
+# Three intra-NUMA TP=2 pairs on compute-node; GPUs 4 & 5 strictly untouched!
+gpu_pairs = ["0,1", "2,3", "6,7"]
+ports = [18200, 18210, 18220]
+base_urls = ["http://127.0.0.1:18200", "http://127.0.0.1:18210", "http://127.0.0.1:18220"]
+reasoning_effort = "xhigh"
+enable_thinking = true
+preserve_thinking = true
+temperature = 1.0
+top_p = 0.95
+max_tokens_per_turn = 16384
+max_turns_per_episode = 35
+visual_window = 2
+fold_mode = "periodic"
+fold_period = 4
+chunk_mode = "fixed"
+chunk_k = 1
+disable_speculative_decoding = true
+disable_overlap_schedule = true
+enable_custom_logit_processor = true
+one_active_request_per_replica = true
+isolate_cross_arm_prefix_cache = true
+
+[intervention]
+# Exact forced handoff delimiter after grounding (Arm B) or donor length k (Arm C)
+handoff_delimiter = "\n</think>\n\n```json\n"
+closing_fence = "\n```"
+# Exact-dose C behavior: reject early </think> before donor k (true = exact-length; false = budget-matched)
+arm_c_exact_dose_reject_early_close = true
+# Fixed-token pose body length J (frozen from disjoint calibration set p1_preflight_v1: lower median of [48,49,49,49,49,49,50,50,51] = 49; grammar_num_states=112)
+fixed_pose_body_tokens = 49
+min_remaining_tokens_for_readout = 64
+fsm_group_max_tokens = 256
+
+[enrollment]
+min_trial_id = 30
+# Strict (suite, trial) exclusions covering ALL recorded train, tuning, eval, calibration, and reserved splits
+# Spatial: eval 0..4, train 5..29 -> eligible >= 30
+# Object:  eval 0..2, train 3..22 -> eligible >= 30 (extra safety buffer 23..29 excluded too)
+# Goal:    eval 0..2, train 3..27 -> eligible >= 30 (extra safety buffer 28..29 excluded too)
+calibration_trials = [30, 31]
+reserved_confirm_trials = [48, 49]
+exclude_ranges = [
+  "libero_spatial:0-29",
+  "libero_object:0-29",
+  "libero_goal:0-29",
+]
+
+[quotas.libero_spatial]
+max_native_steps = 220
+free_space = 14
+near_contact = 13
+recovery = 13
+
+[quotas.libero_object]
+max_native_steps = 280
+free_space = 13
+near_contact = 14
+recovery = 13
+
+[quotas.libero_goal]
+max_native_steps = 300
+free_space = 13
+near_contact = 13
+recovery = 14
+
+[scoring]
+rescue_window_native_ticks = 40
+rescue_hold_consecutive_ticks = 3
+rescue_lift_min_m = 0.01
+sign_flip_min_cm = 0.3
+wall_clock_budgets_sec = [180, 300, 600]
