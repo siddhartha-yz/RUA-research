@@ -221,8 +221,8 @@ def _canonical_view(raw_view: str) -> str:
     return "agentview"
 
 
-def _classify_scalar_type(label: str) -> str:
-    ll = label.lower()
+def _classify_scalar_type(label: Optional[str]) -> str:
+    ll = (label or "").lower()
     if "target" in ll:
         return "absolute_target"
     return "relative_offset"
@@ -745,11 +745,27 @@ def extract_mechanism_audit_estimates(full_think_text: str) -> Dict[str, Any]:
         xm = SCALAR_X_RE.search(seg + " ")
         ym = SCALAR_Y_RE.search(seg + " ")
         if xm:
-            ux = xm.group("unit").lower()
-            cur_x = (_unit_to_cm(float(xm.group("val")), ux), ux, _classify_scalar_type(xm.group("label")), 0)
+            ux = (xm.group("unit") or "cm").lower()
+            xlbl = xm.group("label") or xm.group("sign_lbl") or "x_offset"
+            xval = float(xm.group("val"))
+            xeq = xm.group("eq") or ""
+            xneg = bool(xm.group("sign_lbl") and xm.group("sign_lbl").startswith("-")) or bool(
+                re.search(r"(?<![A-Za-z0-9_])-x\b", xeq, re.IGNORECASE)
+            )
+            if xneg and xval > 0 and not xm.group("val").startswith(("+", "-")):
+                xval = -xval
+            cur_x = (_unit_to_cm(xval, ux), ux, _classify_scalar_type(xlbl), 0)
         if ym:
-            uy = ym.group("unit").lower()
-            cur_y = (_unit_to_cm(float(ym.group("val")), uy), uy, _classify_scalar_type(ym.group("label")), 0)
+            uy = (ym.group("unit") or "cm").lower()
+            ylbl = ym.group("label") or ym.group("sign_lbl") or "y_offset"
+            yval = float(ym.group("val"))
+            yeq = ym.group("eq") or ""
+            yneg = bool(ym.group("sign_lbl") and ym.group("sign_lbl").startswith("-")) or bool(
+                re.search(r"(?<![A-Za-z0-9_])-y\b", yeq, re.IGNORECASE)
+            )
+            if yneg and yval > 0 and not ym.group("val").startswith(("+", "-")):
+                yval = -yval
+            cur_y = (_unit_to_cm(yval, uy), uy, _classify_scalar_type(ylbl), 0)
         if cur_x is not None and cur_y is not None and cur_x[2] == cur_y[2]:
             all_ests.append({
                 "camera": cur_view,
@@ -1435,6 +1451,12 @@ def _run_self_test() -> int:
     )
     assert ma_rev["revision_status"] == "revised" and ma_rev["has_recheck_marker"]
     assert abs(ma_rev["first_estimate"]["x_cm"] - 7.1) < 1e-6 and abs(ma_rev["last_revised_estimate"]["x_cm"] - (-2.0)) < 1e-6
+    # Regression (#405): v2 `sign_lbl` branch (`+x:` / `-y:` where `group("label")` is None) must not raise NoneType.lower()!
+    ma_sign = extract_mechanism_audit_estimates(
+        "wrist: bowl at (365,175) px; +x: 15 * (28/240) ≈ 1.75 cm. -y: 12 * (40/240) ≈ 2.0 cm."
+    )
+    assert ma_sign["num_metric_estimates"] == 1
+    assert abs(ma_sign["first_estimate"]["x_cm"] - 1.75) < 1e-6 and abs(ma_sign["first_estimate"]["y_cm"] - (-2.0)) < 1e-6
 
     # 3. Exact Fixed-Length J PEAR Pose Grammar DP check (pure CPU char-level vocab!)
     chars = sorted(set("".join(PEAR_JSON_SEGMENTS) + "-0123456789."))
