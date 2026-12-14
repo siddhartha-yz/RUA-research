@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Priority 3 Campaign Launcher: Real OOD Perturbation Evaluation (`LIBERO-Pro` / `LIBERO-Plus` style)
 #
-# Orchestrates `scripts/run_libero_pro_ood.py` on 3x TP=2 pairs `(0,1)`, `(2,3)`, `(6,7)`
-# (strictly NEVER touching GPUs 4 & 5!), comparing three models on strictly disjoint `trials 48,49`
+# Orchestrates `scripts/run_libero_pro_ood.py` on STRICTLY <=4 GPUs (`2x TP=2` pairs, default `(0,1)` and `(2,3)`),
+# comparing three models on strictly disjoint `trials 48,49`
 # across `clean,lang_paraphrase,rgb_visual,obj_position,robot_init,compound_ood`:
 #   1. `vanilla_xhigh_k1`:       Vanilla `Qwen3.8-27B-PEAR` (`fixed K=1`, `xhigh`, `max_tokens=16384`, `temp=1.0`)
 #   2. `best_v4_adaptive_k4`:    `--best-v4-model` (default `pear27b_p16c_v4_kl003_ep2`, switchable to
@@ -91,13 +91,15 @@ fi
 PYTHON_BIN="${PYTHON_BIN:-${BASE_DIR}/envs/neso312/bin/python}"
 LIBERO_PY="${LIBERO_PY:-${BASE_DIR}/bin/libero-python}"
 
-# Strictly 3x TP=2 pairs on (0,1), (2,3), (6,7); GPUs 4 & 5 are permanently forbidden!
-EVAL_GPU_PAIRS="${EVAL_GPU_PAIRS:-0,1 2,3 6,7}"
+# Strictly MAX 4 GPUs = 2x TP=2 pairs (default 0,1 and 2,3; GPUs 4 & 5 blocked by default unless ALLOW_GPU45=1 within <=4 idle GPUs!)
+MAX_GPUS=4
+ALLOW_GPU45="${ALLOW_GPU45:-0}"
+EVAL_GPU_PAIRS="${EVAL_GPU_PAIRS:-0,1 2,3}"
 PORT_BASE="${PORT_BASE:-18700}"
 MAX_IDLE_MEM_MIB="${MAX_IDLE_MEM_MIB:-1024}"
 SGLANG_MEM_FRAC="${SGLANG_MEM_FRAC:-0.82}"
 SGLANG_CTX_LEN="${SGLANG_CTX_LEN:-65536}"
-CONCURRENCY="${CONCURRENCY:-6}"
+CONCURRENCY="${CONCURRENCY:-4}"
 TIMEOUT_VANILLA="${TIMEOUT_VANILLA:-900}"
 TIMEOUT_ADAPTIVE="${TIMEOUT_ADAPTIVE:-420}"
 
@@ -126,9 +128,19 @@ fi
 
 guard_forbidden_gpus() {
   local spec="$1"
-  local normalized=",${spec// /,},"
-  if [[ "$normalized" == *",4,"* || "$normalized" == *",5,"* ]]; then
-    echo "FATAL: GPUs 4 and 5 are strictly forbidden (got: '$spec'). Aborting." >&2
+  local csv="${spec// /,}"
+  IFS=',' read -r -a gpu_arr <<< "$csv"
+  declare -A uniq_gpus=()
+  for g in "${gpu_arr[@]}"; do
+    [[ -z "$g" ]] && continue
+    if [[ "$ALLOW_GPU45" != "1" && ( "$g" == "4" || "$g" == "5" ) ]]; then
+      echo "FATAL: GPU ${g} is blocked by default (set ALLOW_GPU45=1 only if idle & <=4 GPUs total). Got: '$spec'." >&2
+      exit 1
+    fi
+    uniq_gpus["$g"]=1
+  done
+  if (( ${#uniq_gpus[@]} == 0 || ${#uniq_gpus[@]} > MAX_GPUS )); then
+    echo "FATAL: Hard 4-GPU cap violated! Requested ${#uniq_gpus[@]} GPUs (allowed 1..${MAX_GPUS}, got: '$spec'). Aborting." >&2
     exit 1
   fi
 }
@@ -226,7 +238,7 @@ run_one_model_ood() {
   local timeout_sec="$9"
 
   check_gpus_idle
-  echo "=== [p3-ood] Launching 3x TP=2 OOD Eval (${tag}): ${model_dir} ==="
+  echo "=== [p3-ood] Launching 2x TP=2 (MAX 4 GPUs) OOD Eval (${tag}): ${model_dir} ==="
   read -r -a PAIR_ARR <<< "$EVAL_GPU_PAIRS"
   local base_urls=()
   local idx=0

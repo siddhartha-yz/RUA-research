@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Priority 2 Campaign Launcher: Phase 16D (v4_ep3 continuation) + Phase 16E (kl_beta=0.0 ablation)
 #
-# Runs sequentially on 6 dedicated GPUs (`0,1,2,3,6,7`; GPUs 4 & 5 strictly forbidden!):
+# Runs sequentially on STRICTLY <=4 GPUs (default `0,1,2,3`: 4-GPU FSDP2 with `--grad-accum 3` =
+# exact effective batch size 12 matching 6-GPU `grad_accum=2`; 2x TP=2 eval on `(0,1)` & `(2,3)`!):
 #   1. Phase 16D (`v4_ep3` continuation):
 #        - Resumes from `phase16/runs/v4_kl003_r16_ep2/lora/epoch_2` on `multisuite_455ep_v4_balanced.jsonl`
 #        - Exact `v4_ep1/ep2` hyperparameters: r=16, alpha=32, frozen projector (496 LM pairs), RoPE=10^7,
@@ -72,16 +73,19 @@ BASE_MODEL="${BASE_MODEL:-${PHASE12_DIR}/models/Qwen3.8-27B-PEAR}"
 DATA_JSONL="${DATA_JSONL:-${PHASE16_DIR}/data/multisuite_455ep_v4_balanced.jsonl}"
 V4_EP2_LORA="${V4_EP2_LORA:-${PHASE16_DIR}/runs/v4_kl003_r16_ep2/lora/epoch_2}"
 
-# Strictly 6 GPUs (0,1,2,3,6,7); GPUs 4 & 5 are permanently forbidden!
-TRAIN_GPUS="${TRAIN_GPUS:-0,1,2,3,6,7}"
-EVAL_GPU_PAIRS="${EVAL_GPU_PAIRS:-0,1 2,3 6,7}"
+# Strictly MAX 4 GPUs (default 0,1,2,3 -> 4-GPU FSDP2 with grad_accum=3 = eff batch 12; 2x TP=2 eval)!
+# GPUs 4 & 5 blocked by default unless explicitly reassigned via ALLOW_GPU45=1 within <=4 idle GPUs.
+MAX_GPUS=4
+ALLOW_GPU45="${ALLOW_GPU45:-0}"
+TRAIN_GPUS="${TRAIN_GPUS:-0,1,2,3}"
+EVAL_GPU_PAIRS="${EVAL_GPU_PAIRS:-0,1 2,3}"
 EVAL_PORT_BASE="${EVAL_PORT_BASE:-18600}"
 MASTER_PORT_BASE="${MASTER_PORT_BASE:-29616}"
 MAX_IDLE_MEM_MIB="${MAX_IDLE_MEM_MIB:-1024}"
 
 SGLANG_MEM_FRAC="${SGLANG_MEM_FRAC:-0.82}"
 SGLANG_CTX_LEN="${SGLANG_CTX_LEN:-65536}"
-EVAL_CONCURRENCY="${EVAL_CONCURRENCY:-6}"
+EVAL_CONCURRENCY_PER_PAIR="${EVAL_CONCURRENCY_PER_PAIR:-2}"
 EVAL_TIMEOUT="${EVAL_TIMEOUT:-600}"
 
 RUN_TAG="${RUN_TAG:-p2_ablation_$(date +%Y%m%d_%H%M%S)}"
@@ -112,9 +116,19 @@ fi
 
 guard_forbidden_gpus() {
   local spec="$1"
-  local normalized=",${spec// /,},"
-  if [[ "$normalized" == *",4,"* || "$normalized" == *",5,"* ]]; then
-    echo "FATAL: GPUs 4 and 5 are strictly forbidden (got: '$spec'). Aborting." >&2
+  local csv="${spec// /,}"
+  IFS=',' read -r -a gpu_arr <<< "$csv"
+  declare -A uniq_gpus=()
+  for g in "${gpu_arr[@]}"; do
+    [[ -z "$g" ]] && continue
+    if [[ "$ALLOW_GPU45" != "1" && ( "$g" == "4" || "$g" == "5" ) ]]; then
+      echo "FATAL: GPU ${g} is blocked by default (set ALLOW_GPU45=1 only if idle & <=4 GPUs total). Got: '$spec'." >&2
+      exit 1
+    fi
+    uniq_gpus["$g"]=1
+  done
+  if (( ${#uniq_gpus[@]} == 0 || ${#uniq_gpus[@]} > MAX_GPUS )); then
+    echo "FATAL: Hard 4-GPU cap violated! Requested ${#uniq_gpus[@]} GPUs (allowed 1..${MAX_GPUS}, got: '$spec'). Aborting." >&2
     exit 1
   fi
 }
@@ -238,7 +252,7 @@ run_fsdp2_stage() {
     "$TRAIN_PY" -m torch.distributed.run
     --standalone
     --nnodes=1
-    --nproc_per_node=6
+    --nproc_per_node=4
     --master_port="$master_port"
     "${SCRIPTS_DIR}/train_pear27b_fsdp2_lora.py"
     --model-path "$BASE_MODEL"
@@ -248,7 +262,7 @@ run_fsdp2_stage() {
     --lora-rank 16
     --lora-alpha 32
     --max-seq-len 10240
-    --grad-accum 2
+    --grad-accum 3
     --logit-chunk-size 2048
     --lr 5e-5
     --warmup-ratio 0.05
@@ -303,9 +317,13 @@ run_3suite_clean_eval() {
   local served_name="$3"
   local eval_out_root="$4"
 
-  check_gpus_idle "$TRAIN_GPUS"
-  echo "=== [p2-campaign] Starting 3-Suite Clean Eval (${label}): ${model_dir} ==="
+  check_gpus_idle "${EVAL_GPU_PAIRS// /,}"
+  echo "=== [p2-campaign] Starting 3-Suite Clean Eval on 2x TP=2 (MAX 4 GPUs) (${label}): ${model_dir} ==="
   read -r -a PAIR_ARR <<< "$EVAL_GPU_PAIRS"
+  if (( ${#PAIR_ARR[@]} != 2 )); then
+    echo "FATAL: 4-GPU eval expects exactly 2 TP=2 pairs (got ${#PAIR_ARR[@]}: '${EVAL_GPU_PAIRS}')" >&2
+    exit 1
+  fi
   local base_urls=()
   local idx=0
 
@@ -344,22 +362,16 @@ run_3suite_clean_eval() {
     done
   fi
 
-  local urls_csv
-  urls_csv=$(IFS=','; echo "${base_urls[*]}")
-
-  # 3 suites matching Phase 16C v4_kl003_ep2 eval protocol verbatim (Adaptive K=4, periodic W=2 M=4, PROMPT=plain)
-  local suite_specs=(
-    "libero_spatial:0,1,2,3,4:eval_spatial_50ep_k4"
-    "libero_object:0,1,2:eval_object_30ep_k4"
-    "libero_goal:0,1,2:eval_goal_30ep_k4"
-  )
-  for spec in "${suite_specs[@]}"; do
-    IFS=':' read -r suite trials tag <<< "$spec"
+  _run_one_suite() {
+    local suite="$1"
+    local trials="$2"
+    local tag="$3"
+    local url="$4"
     local out_dir="${eval_out_root}/${tag}"
     local cmd=(
       "$SERVE_PY" "${SCRIPTS_DIR}/run_chunk_fold_sweep.py"
       --backend pear
-      --base-urls "$urls_csv"
+      --base-urls "$url"
       --model "$served_name"
       --output "$out_dir"
       --suite "$suite"
@@ -376,15 +388,14 @@ run_3suite_clean_eval() {
       --temperature 0.6
       --top-p 0.95
       --reasoning-effort low
-      --concurrency "$EVAL_CONCURRENCY"
+      --concurrency "$EVAL_CONCURRENCY_PER_PAIR"
       --timeout "$EVAL_TIMEOUT"
       --resume
     )
     if (( DRY_RUN == 1 )); then
       run_cmd "${cmd[@]}"
     else
-      "${cmd[@]}" 2>&1 | tee "${LOG_DIR}/${label}_${tag}.log"
-      # Zero-oracle gate assertion on sweep_summary.json + mirror flat JSON to match phase16 layout!
+      "${cmd[@]}" > "${LOG_DIR}/${label}_${tag}.log" 2>&1
       "$SERVE_PY" - "${out_dir}/sweep_summary.json" <<'PYEOF'
 import json, sys
 p = sys.argv[1]
@@ -395,7 +406,27 @@ print(f"[zero-oracle OK] {p}: final_sr={d.get('final_sr')} succ={d.get('successe
 PYEOF
       cp "${out_dir}/sweep_summary.json" "${eval_out_root}/${tag}.json"
     fi
-  done
+  }
+
+  # 4-GPU schedule (#387): Spatial (50ep) on pair 0 + Object (30ep) on pair 1 in parallel, then Goal (30ep) cleanly on pair 0!
+  if (( DRY_RUN == 1 )); then
+    _run_one_suite "libero_spatial" "0,1,2,3,4" "eval_spatial_50ep_k4" "${base_urls[0]}"
+    _run_one_suite "libero_object"  "0,1,2"     "eval_object_30ep_k4"  "${base_urls[1]}"
+    _run_one_suite "libero_goal"    "0,1,2"     "eval_goal_30ep_k4"    "${base_urls[0]}"
+  else
+    _run_one_suite "libero_spatial" "0,1,2,3,4" "eval_spatial_50ep_k4" "${base_urls[0]}" &
+    local pid_sp=$!
+    _run_one_suite "libero_object"  "0,1,2"     "eval_object_30ep_k4"  "${base_urls[1]}" &
+    local pid_ob=$!
+    local rc_sp=0 rc_ob=0
+    wait "$pid_sp" || rc_sp=$?
+    wait "$pid_ob" || rc_ob=$?
+    if (( rc_sp != 0 || rc_ob != 0 )); then
+      echo "FATAL: Spatial/Object eval failed (rc_sp=${rc_sp}, rc_ob=${rc_ob})!" >&2
+      exit 1
+    fi
+    _run_one_suite "libero_goal"    "0,1,2"     "eval_goal_30ep_k4"    "${base_urls[0]}"
+  fi
 
   stop_owned_servers
 }

@@ -2189,6 +2189,40 @@ def _run_collect_stage(args: argparse.Namespace, cfg: Dict[str, Any], run_dir: P
     return 0
 
 
+def select_run_shard_sids(
+    root_schedules: Dict[str, Dict[str, Any]],
+    *,
+    run_shard_idx: Optional[int] = None,
+    run_num_shards: int = 2,
+    only_replica: Optional[int] = None,
+) -> List[str]:
+    """Deterministically select sealed root IDs for a `run` worker, balanced across `(suite, phase)`.
+
+    - If `run_shard_idx is not None`: sorts all sealed roots by `(suite, phase, snapshot_id)` and
+      returns every `run_num_shards`-th root starting at `run_shard_idx` (strictly disjoint 50/50 split
+      for `run_num_shards=2` on 4 GPUs = 2x TP=2, balanced across suites and phases!).
+    - Else if `only_replica is not None`: legacy replica filter matching `sched['replica_idx']`.
+    - Else: returns all sealed roots sorted by `(suite, phase, snapshot_id)`.
+    """
+    ordered = sorted(
+        root_schedules.keys(),
+        key=lambda sid: (
+            str(root_schedules[sid].get("suite", "")),
+            str(root_schedules[sid].get("phase", "")),
+            str(sid),
+        ),
+    )
+    if run_shard_idx is not None:
+        m = int(run_num_shards)
+        r = int(run_shard_idx)
+        if m < 1 or not (0 <= r < m):
+            raise ValueError(f"Invalid --run-shard-idx={r} for --run-num-shards={m}")
+        return [sid for idx, sid in enumerate(ordered) if (idx % m) == r]
+    if only_replica is not None:
+        return [sid for sid in ordered if int(root_schedules[sid]["replica_idx"]) == int(only_replica)]
+    return ordered
+
+
 def _run_arms_stage(args: argparse.Namespace, cfg: Dict[str, Any], run_dir: Path) -> int:
     """Stage 4 (`run`): Execute Arms A, B, C per snapshot on assigned replica with strict parity & blind event separation."""
     arm_key_path = run_dir / "arm_key.private.json"
@@ -2222,10 +2256,16 @@ def _run_arms_stage(args: argparse.Namespace, cfg: Dict[str, Any], run_dir: Path
             fixed_j = int(((pf.get("checks") or {}).get("calibrated_J") or {}).get("J") or 0)
     gram_dict = tok.build_pose_grammar(fixed_len_j=fixed_j).to_compact_dict() if fixed_j > 0 else None
 
-    # Filter roots assigned to this replica if `--replica-idx` was explicitly provided
-    target_sids = sorted(root_schedules.keys())
-    if args.only_replica is not None:
-        target_sids = [sid for sid in target_sids if int(root_schedules[sid]["replica_idx"]) == int(args.only_replica)]
+    # Select roots for this worker (`--run-shard-idx/--run-num-shards` for 2x TP=2 4-GPU cap, or `--only-replica`)
+    run_shard_idx = getattr(args, "run_shard_idx", None)
+    run_num_shards = int(getattr(args, "run_num_shards", 2) or 2)
+    override_base_url = getattr(args, "base_url", None)
+    target_sids = select_run_shard_sids(
+        root_schedules,
+        run_shard_idx=run_shard_idx,
+        run_num_shards=run_num_shards,
+        only_replica=args.only_replica,
+    )
 
     worker = ForkWorkerClient(args.simulator_python, args.worker_script, snapshot_dir=snaps_dir)
     worker.start()
@@ -2233,8 +2273,15 @@ def _run_arms_stage(args: argparse.Namespace, cfg: Dict[str, Any], run_dir: Path
     try:
         for sid in target_sids:
             sched = root_schedules[sid]
-            replica_idx = int(sched["replica_idx"])
-            base_url = base_urls[replica_idx % len(base_urls)]
+            if override_base_url:
+                base_url = str(override_base_url)
+                replica_idx = int(run_shard_idx) if run_shard_idx is not None else int(sched["replica_idx"])
+            elif run_shard_idx is not None:
+                replica_idx = int(run_shard_idx)
+                base_url = base_urls[replica_idx % len(base_urls)]
+            else:
+                replica_idx = int(sched["replica_idx"])
+                base_url = base_urls[replica_idx % len(base_urls)]
             root_rec = json.loads((roots_dir / f"{sid}.json").read_text(encoding="utf-8"))
             fork_turn = int(root_rec["fork_turn"])
             sealed_g = int(root_rec["g"])
@@ -2686,6 +2733,16 @@ def _run_self_test() -> int:
     assert all(v == 20 for v in order_counts.values()) and len(order_counts) == 6
     assert rep_counts == {0: 40, 1: 40, 2: 40}
 
+    # Verify 2-shard 4-GPU `run` partitioning (`select_run_shard_sids`) is disjoint 50/50 & balanced across suites/phases!
+    rs0 = select_run_shard_sids(arm_key_priv["root_schedules"], run_shard_idx=0, run_num_shards=2)
+    rs1 = select_run_shard_sids(arm_key_priv["root_schedules"], run_shard_idx=1, run_num_shards=2)
+    assert len(rs0) == 60 and len(rs1) == 60
+    assert set(rs0).isdisjoint(set(rs1)) and (set(rs0) | set(rs1)) == set(arm_key_priv["root_schedules"].keys())
+    for sh_sids in (rs0, rs1):
+        for s in SUITES:
+            cnt_s = sum(1 for sid_x in sh_sids if arm_key_priv["root_schedules"][sid_x]["suite"] == s)
+            assert cnt_s == 20, f"Unbalanced 2-shard run suite count for {s}: {cnt_s}"
+
     with tempfile.TemporaryDirectory() as tmpd:
         rdir = Path(tmpd)
         (rdir / "branch_events").mkdir()
@@ -2859,7 +2916,10 @@ def main() -> int:
     p_seal.add_argument("--allow-shortfall", action="store_true")
 
     p_run = sub.add_parser("run", help="Execute Arms A, B, C per snapshot on assigned replica")
-    p_run.add_argument("--only-replica", type=int, default=None)
+    p_run.add_argument("--only-replica", type=int, default=None, help="Legacy 3-replica filter by sealed replica_idx")
+    p_run.add_argument("--run-shard-idx", type=int, default=None, help="Balanced 50/50 shard index in 0..run_num_shards-1 (e.g. 0 or 1 for 2x TP=2 4-GPU cap)")
+    p_run.add_argument("--run-num-shards", type=int, default=2, help="Number of parallel run shards (default 2 for 4-GPU cap)")
+    p_run.add_argument("--base-url", type=str, default=None, help="Explicit SGLang server URL for this run worker (e.g. http://127.0.0.1:18200)")
     p_run.add_argument("--fixed-j", type=int, default=None)
 
     sub.add_parser("score-blind", help="Score opaque branch events without opening arm_key.private.json")
