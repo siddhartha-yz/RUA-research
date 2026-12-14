@@ -2269,6 +2269,7 @@ def _run_arms_stage(args: argparse.Namespace, cfg: Dict[str, Any], run_dir: Path
 
     worker = ForkWorkerClient(args.simulator_python, args.worker_script, snapshot_dir=snaps_dir)
     worker.start()
+    live_arm_ids: Dict[Tuple[str, str], List[int]] = {}
 
     try:
         for sid in target_sids:
@@ -2315,6 +2316,7 @@ def _run_arms_stage(args: argparse.Namespace, cfg: Dict[str, Any], run_dir: Path
                     "temperature": temp,
                     "top_p": top_p,
                     "cutoff_pos": sealed_g if arm == "B" else (donor_k if arm == "C" else 0),
+                    "sealed_prefix_ids": sealed_prefix_ids,
                     "exact_dose_reject_early_close": exact_dose_c,
                     "handoff_ids": tok.handoff_ids,
                     "post_natural_think_ids": tok.post_nat_ids,
@@ -2378,6 +2380,33 @@ def _run_arms_stage(args: argparse.Namespace, cfg: Dict[str, Any], run_dir: Path
                         max_output_tokens=max_toks, min_readout_room=0,
                     )
                     c_preceded = not bool(c_fsm["eligible"])
+
+                # Cross-arm A/C continuation parity verification when k > g (on same live server without early-close divergence!)
+                live_arm_ids[(sid, arm)] = list(out_ids)
+                if arm in ("A", "C") and donor_k > sealed_g:
+                    other_arm = "C" if arm == "A" else "A"
+                    other_tr_path = traces_dir / f"{sid}_arm_{other_arm}.trace.json"
+                    if other_tr_path.exists():
+                        other_tr = json.loads(other_tr_path.read_text(encoding="utf-8"))
+                        other_ids = [int(x) for x in (other_tr.get("intervention_output_ids") or [])]
+                        a_ids = out_ids if arm == "A" else other_ids
+                        c_ids = out_ids if arm == "C" else other_ids
+                        c_rejs = c_early_rejs if arm == "C" else int(other_tr.get("early_close_rejections", 0))
+                        if (
+                            c_rejs == 0
+                            and len(a_ids) >= donor_k
+                            and len(c_ids) >= donor_k
+                            and (tok.think_close_id not in a_ids[:donor_k])
+                        ):
+                            if c_ids[sealed_g:donor_k] != a_ids[sealed_g:donor_k]:
+                                if (sid, other_arm) in live_arm_ids:
+                                    raise AssertionError(
+                                        f"ARM C/A POST-G PARITY FAILURE on {sid}: C[{sealed_g}:{donor_k}] != A[{sealed_g}:{donor_k}] (same live server, early_rejs=0)!"
+                                    )
+                                print(
+                                    f"[warn] ARM C/A post-g cross-restart drift on {sid} (resumed from prior server): C[{sealed_g}:{donor_k}] != A[{sealed_g}:{donor_k}]",
+                                    flush=True,
+                                )
 
                 # 3. Execute fork pose & continue ordinary free xhigh, K=1 to termination
                 post_ticks: List[Dict[str, Any]] = []

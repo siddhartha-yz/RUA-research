@@ -236,8 +236,8 @@ URL0="http://127.0.0.1:${PORT0}"
 URL1="http://127.0.0.1:${PORT1}"
 
 if (( DRY_RUN == 1 )); then
-  echo "[dry-run] setsid SGLang TP=2 pair=${PAIR_ARR[0]} port=${PORT0} model=${MODEL_PATH} (--enable-custom-logit-processor --disable-overlap-schedule --sampling-backend pytorch)"
-  echo "[dry-run] setsid SGLang TP=2 pair=${PAIR_ARR[1]} port=${PORT1} model=${MODEL_PATH} (--enable-custom-logit-processor --disable-overlap-schedule --sampling-backend pytorch)"
+  echo "[dry-run] setsid SGLang TP=2 pair=${PAIR_ARR[0]} port=${PORT0} model=${MODEL_PATH} (--reasoning-parser qwen3 --enable-custom-logit-processor --disable-overlap-schedule --sampling-backend pytorch)"
+  echo "[dry-run] setsid SGLang TP=2 pair=${PAIR_ARR[1]} port=${PORT1} model=${MODEL_PATH} (--reasoning-parser qwen3 --enable-custom-logit-processor --disable-overlap-schedule --sampling-backend pytorch)"
 else
   for i in 0 1; do
     pair="${PAIR_ARR[$i]}"
@@ -255,6 +255,7 @@ else
         --mem-fraction-static "$SGLANG_MEM_FRAC" \
         --attention-backend triton \
         --sampling-backend pytorch \
+        --reasoning-parser qwen3 \
         --enable-custom-logit-processor \
         --disable-overlap-schedule \
         --trust-remote-code \

@@ -1183,6 +1183,10 @@ class RecheckForkLogitProcessor(_BaseCustomLogitProcessor):
                 chosen = _sample_from_tape(row, allowed, temp, top_p, u_j)
                 _force_single_token(row, chosen)
 
+            # Optional on-policy sealed grounding prefix G = output_ids[:g] (replayed token-by-token inside processor
+            # for bit-exact cross-restart parity & honest autoregressive timing without stuffing G into the prompt!)
+            sealed_prefix_ids = [int(x) for x in (params.get("sealed_prefix_ids") or [])]
+
             # Mode 0: native_tape (unmodified free xhigh decoding on deterministic request-local tape)
             if mode == "native_tape":
                 u_t = _draw_u(run_seed, root_id, abs_turn, "thought", pos)
@@ -1190,9 +1194,11 @@ class RecheckForkLogitProcessor(_BaseCustomLogitProcessor):
                 _force_single_token(row, chosen)
                 continue
 
-            # Mode A: permit_recheck (native thought until natural </think>, then standardized pose readout!)
+            # Mode A: permit_recheck (replay G for pos < g if provided, then free thought until </think>, then standardized J pose!)
             if mode == "arm_a":
-                if think_close_id not in output_ids:
+                if pos < len(sealed_prefix_ids):
+                    _force_single_token(row, sealed_prefix_ids[pos])
+                elif think_close_id not in output_ids:
                     u_t = _draw_u(run_seed, root_id, abs_turn, "thought", pos)
                     chosen = _sample_from_tape(row, None, temp, top_p, u_t)
                     _force_single_token(row, chosen)
@@ -1205,20 +1211,23 @@ class RecheckForkLogitProcessor(_BaseCustomLogitProcessor):
                         _handle_post_fence_readout(tc_idx + 1 + len(post_nat_ids))
                 continue
 
-            # Mode B: cutoff_after_grounding (identical thought until cutoff_pos == g, then forced handoff + readout)
+            # Mode B: cutoff_after_grounding (replay G for pos < cutoff_pos == g, then forced handoff + J pose readout)
             if mode == "arm_b":
                 cutoff_pos = int(params["cutoff_pos"])
                 if pos < cutoff_pos:
-                    u_t = _draw_u(run_seed, root_id, abs_turn, "thought", pos)
-                    chosen = _sample_from_tape(row, None, temp, top_p, u_t)
-                    _force_single_token(row, chosen)
+                    if pos < len(sealed_prefix_ids):
+                        _force_single_token(row, sealed_prefix_ids[pos])
+                    else:
+                        u_t = _draw_u(run_seed, root_id, abs_turn, "thought", pos)
+                        chosen = _sample_from_tape(row, None, temp, top_p, u_t)
+                        _force_single_token(row, chosen)
                 elif pos < cutoff_pos + len(handoff_ids):
                     _force_single_token(row, handoff_ids[pos - cutoff_pos])
                 else:
                     _handle_post_fence_readout(cutoff_pos + len(handoff_ids))
                 continue
 
-            # Mode C: matched_length_phase_blind (donor length k only; optional exact-dose early-close rejection)
+            # Mode C: matched_length_phase_blind (replay G[:min(g,k)], free tape for g <= pos < k if k > g, handoff at k)
             if mode == "arm_c":
                 donor_k = int(params["cutoff_pos"])
                 exact_dose = bool(params.get("exact_dose_reject_early_close", True))
@@ -1233,32 +1242,35 @@ class RecheckForkLogitProcessor(_BaseCustomLogitProcessor):
                     continue
 
                 if pos < donor_k:
-                    u_t = _draw_u(run_seed, root_id, abs_turn, "thought", pos)
-                    chosen = _sample_from_tape(row, None, temp, top_p, u_t)
-                    if exact_dose and chosen in (think_close_id, im_end_id):
-                        # Spec Section 3: record first proposed early closer & reject on a SEPARATE draw stream!
-                        orig_chosen = int(chosen)
-                        row_masked = row.clone()
-                        row_masked[think_close_id] = float("-inf")
-                        row_masked[im_end_id] = float("-inf")
-                        u_rej = _draw_u(run_seed, root_id, abs_turn, "thought_early_reject", pos)
-                        chosen = _sample_from_tape(row_masked, None, temp, top_p, u_rej)
-                        log_path = params.get("early_close_log_path")
-                        if log_path:
-                            try:
-                                import json as _json
-                                with open(str(log_path), "a", encoding="utf-8") as _ef:
-                                    _ef.write(_json.dumps({
-                                        "root_id": root_id,
-                                        "absolute_turn": abs_turn,
-                                        "pos": int(pos),
-                                        "donor_k": int(donor_k),
-                                        "proposed_id": orig_chosen,
-                                        "replacement_id": int(chosen),
-                                    }) + "\n")
-                            except Exception:
-                                pass
-                    _force_single_token(row, chosen)
+                    if pos < len(sealed_prefix_ids):
+                        _force_single_token(row, sealed_prefix_ids[pos])
+                    else:
+                        u_t = _draw_u(run_seed, root_id, abs_turn, "thought", pos)
+                        chosen = _sample_from_tape(row, None, temp, top_p, u_t)
+                        if exact_dose and chosen in (think_close_id, im_end_id):
+                            # Spec Section 3: record first proposed early closer & reject on a SEPARATE draw stream!
+                            orig_chosen = int(chosen)
+                            row_masked = row.clone()
+                            row_masked[think_close_id] = float("-inf")
+                            row_masked[im_end_id] = float("-inf")
+                            u_rej = _draw_u(run_seed, root_id, abs_turn, "thought_early_reject", pos)
+                            chosen = _sample_from_tape(row_masked, None, temp, top_p, u_rej)
+                            log_path = params.get("early_close_log_path")
+                            if log_path:
+                                try:
+                                    import json as _json
+                                    with open(str(log_path), "a", encoding="utf-8") as _ef:
+                                        _ef.write(_json.dumps({
+                                            "root_id": root_id,
+                                            "absolute_turn": abs_turn,
+                                            "pos": int(pos),
+                                            "donor_k": int(donor_k),
+                                            "proposed_id": orig_chosen,
+                                            "replacement_id": int(chosen),
+                                        }) + "\n")
+                                except Exception:
+                                    pass
+                        _force_single_token(row, chosen)
                 elif pos < donor_k + len(handoff_ids):
                     _force_single_token(row, handoff_ids[pos - donor_k])
                 else:
@@ -1576,7 +1588,14 @@ def _run_self_test() -> int:
         close_fence_t = [110, 112, im_end_t]
         gram_dict = gram.to_compact_dict()
 
-        def _simulate_arm(mode: str, *, cutoff_pos: int = 0, exact_dose: bool = True, log_path: Optional[str] = None) -> List[int]:
+        def _simulate_arm(
+            mode: str,
+            *,
+            cutoff_pos: int = 0,
+            exact_dose: bool = True,
+            log_path: Optional[str] = None,
+            sealed_prefix: Optional[List[int]] = None,
+        ) -> List[int]:
             out: List[int] = []
             for step_i in range(j_len + 30):
                 # Synthetic deterministic logits: natural </think> peaks strongly at step 6
@@ -1609,6 +1628,8 @@ def _run_self_test() -> int:
                     "im_end_id": im_end_t,
                     "grammar": gram_dict,
                 }
+                if sealed_prefix is not None:
+                    params["sealed_prefix_ids"] = list(sealed_prefix)
                 if log_path:
                     params["early_close_log_path"] = log_path
                 proc(logits_batch, [params])
@@ -1647,6 +1668,27 @@ def _run_self_test() -> int:
         b_body = "".join(toy_vocab[tid] for tid in out_b[4 + len(handoff_t) : 4 + len(handoff_t) + j_len])
         parsed_b = json.loads(b_body)
         assert set(parsed_b.keys()) == {"arm", "gripper"}
+
+        # 5b. Cross-restart `sealed_prefix_ids` causal replay test (#400/#402):
+        # Simulate an arbitrary on-policy sealed prefix G=[42, 43, 44, 45] (g=4) that differs from restarted logits!
+        sealed_g_ids = [42, 43, 44, 45]
+        sp_a = _simulate_arm("arm_a", sealed_prefix=sealed_g_ids)
+        sp_b = _simulate_arm("arm_b", cutoff_pos=4, sealed_prefix=sealed_g_ids)
+        sp_c_lt = _simulate_arm("arm_c", cutoff_pos=2, exact_dose=True, sealed_prefix=sealed_g_ids)   # k < g
+        sp_c_eq = _simulate_arm("arm_c", cutoff_pos=4, exact_dose=True, sealed_prefix=sealed_g_ids)   # k == g
+        with tempfile.NamedTemporaryFile(mode="r+", suffix=".jsonl") as tf2:
+            sp_c_gt = _simulate_arm("arm_c", cutoff_pos=9, exact_dose=True, log_path=tf2.name, sealed_prefix=sealed_g_ids)  # k > g + early close
+            tf2.seek(0)
+            ec_lines2 = [json.loads(ln) for ln in tf2.read().splitlines() if ln.strip()]
+        assert sp_a[:4] == sealed_g_ids and sp_b[:4] == sealed_g_ids
+        assert sp_a[6] == think_close_t and len(sp_b) == 4 + len(handoff_t) + j_len + len(close_fence_t)
+        assert sp_c_lt[:2] == sealed_g_ids[:2] and len(sp_c_lt) == 2 + len(handoff_t) + j_len + len(close_fence_t)
+        assert sp_c_eq == sp_b, "Arm C with k==g should match Arm B identically under sealed_prefix_ids!"
+        # For k > g: matches sealed G on [:4], matches Arm A bit-for-bit on [4:6], rejects </think> at 6, closes at 9!
+        assert sp_c_gt[:4] == sealed_g_ids
+        assert sp_c_gt[4:6] == sp_a[4:6], "Arm C[g:tc_A] diverged from Arm A[g:tc_A]!"
+        assert sp_c_gt[6] != think_close_t and len(ec_lines2) == 1 and ec_lines2[0]["pos"] == 6
+        assert len(sp_c_gt) == 9 + len(handoff_t) + j_len + len(close_fence_t)
     finally:
         if injected_mock_torch:
             sys.modules.pop("torch", None)
