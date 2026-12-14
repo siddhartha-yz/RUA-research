@@ -255,14 +255,18 @@ def build_candidate_manifest(
                 if pos < len(lst):
                     interleaved.append(lst[pos])
 
-        # Preassign candidate roots to phase queues cyclically within suite
+        # Preassign candidate roots to phase queues cyclically within suite, and assign disjoint `shard_idx`
+        # within each `(suite, assigned_phase)` cell so every shard gets an equal disjoint slice of every cell!
         s_items: List[Dict[str, Any]] = []
+        cell_rank_counter: Dict[str, int] = {p: 0 for p in PHASES}
         for idx_in_suite, (task_id, trial_id) in enumerate(interleaved):
             parent_key = (suite, task_id, trial_id)
             if parent_key in seen_parents:
                 raise ValueError(f"Duplicate parent episode detected: {parent_key}")
             seen_parents.add(parent_key)
             assigned_phase = PHASES[idx_in_suite % len(PHASES)]
+            c_rank = cell_rank_counter[assigned_phase]
+            cell_rank_counter[assigned_phase] += 1
             s_items.append({
                 "suite": suite,
                 "task_id": task_id,
@@ -270,6 +274,7 @@ def build_candidate_manifest(
                 "init_state_id": trial_id,
                 "assigned_phase": assigned_phase,
                 "suite_rank": idx_in_suite,
+                "cell_rank": c_rank,
                 "parent_id": f"{suite}__t{task_id:02d}_tr{trial_id:02d}",
             })
         suite_queues[suite] = s_items
@@ -297,6 +302,85 @@ def build_candidate_manifest(
         "total_candidates": len(manifest),
         "candidates": manifest,
     }
+
+
+def compute_shard_quotas(
+    cfg: Dict[str, Any],
+    *,
+    num_shards: int,
+    shard_idx: int,
+    only_suite: Optional[str] = None,
+) -> Dict[Tuple[str, str], int]:
+    """Partition the 9 `(suite, phase)` quotas across `num_shards` with exact suite & phase balance!
+
+    For the frozen 120-root contract (`14/13/13`, `13/14/13`, `13/13/14`) and `num_shards=3`,
+    every shard receives EXACTLY 40 roots (13–14 per suite AND 13–14 per phase), summing
+    identically to the global 120-root quota matrix.
+    """
+    if num_shards < 1 or not (0 <= shard_idx < num_shards):
+        raise ValueError(f"Invalid shard specification: shard_idx={shard_idx}, num_shards={num_shards}")
+    target_suites: Tuple[str, ...] = (only_suite,) if only_suite else SUITES
+    if num_shards == 1:
+        return {(s, p): int(cfg["quotas"][s][p]) for s in target_suites for p in PHASES}
+
+    # Exact Latin-square remainder offsets for the canonical 3x3 (suite x phase) 120-root layout:
+    # Each shard gets {14,13,13} across suites AND {14,13,13} across phases (40/40/40 exact!).
+    # General fallback uses deterministic rotating cursor for arbitrary num_shards.
+    canonical_3x3 = (
+        num_shards == 3
+        and only_suite is None
+        and all(
+            [int(cfg["quotas"][s][p]) for p in PHASES] == exp
+            for s, exp in zip(SUITES, ([14, 13, 13], [13, 14, 13], [13, 13, 14]))
+        )
+    )
+    if canonical_3x3:
+        # Exact 3-shard Latin-square remainder ownership per `(suite, phase)` cell
+        rem_owners: Dict[Tuple[str, str], Tuple[int, ...]] = {
+            ("libero_spatial", "free_space"): (0, 1),
+            ("libero_spatial", "near_contact"): (2,),
+            ("libero_spatial", "recovery"): (0,),
+            ("libero_object", "free_space"): (2,),
+            ("libero_object", "near_contact"): (0, 1),
+            ("libero_object", "recovery"): (1,),
+            ("libero_goal", "free_space"): (0,),
+            ("libero_goal", "near_contact"): (2,),
+            ("libero_goal", "recovery"): (1, 2),
+        }
+        return {
+            (s, p): (int(cfg["quotas"][s][p]) // 3) + (1 if shard_idx in rem_owners[(s, p)] else 0)
+            for s in SUITES
+            for p in PHASES
+        }
+
+    out: Dict[Tuple[str, str], int] = {}
+    cursor = 0
+    for s in target_suites:
+        for p in PHASES:
+            q = int(cfg["quotas"][s][p])
+            base, rem = divmod(q, num_shards)
+            owners = {(cursor + j) % num_shards for j in range(rem)}
+            cursor = (cursor + rem) % num_shards
+            out[(s, p)] = base + (1 if shard_idx in owners else 0)
+    return out
+
+
+def candidate_belongs_to_shard(cand: Dict[str, Any], *, shard_idx: int, num_shards: int) -> bool:
+    """Strictly disjoint deterministic partition of candidates across `num_shards` within each `(suite, phase)` cell."""
+    if num_shards <= 1:
+        return True
+    c_rank = int(cand.get("cell_rank", cand.get("manifest_idx", 0)))
+    s_off = SUITES.index(str(cand["suite"])) if str(cand.get("suite")) in SUITES else 0
+    p_off = PHASES.index(str(cand["assigned_phase"])) if str(cand.get("assigned_phase")) in PHASES else 0
+    return ((c_rank + s_off + p_off) % num_shards) == shard_idx
+
+
+def check_budget_remaining_sec(*, start_mono: float, now_mono: float, cap_sec: float) -> Tuple[bool, float]:
+    """Return `(exceeded, remaining_sec)` for wall-clock caps (`cap_sec <= 0` disables cap)."""
+    if cap_sec <= 0.0:
+        return False, 1800.0
+    rem = float(cap_sec) - (float(now_mono) - float(start_mono))
+    return (rem <= 0.0), max(0.0, rem)
 
 
 # ---------------------------------------------------------------------------
@@ -620,6 +704,15 @@ def sglang_flush_cache(base_url: str, timeout: float = 30.0) -> bool:
         return False
 
 
+def _is_pure_timeout_error(exc: BaseException) -> bool:
+    """Return True ONLY for genuine wall-clock/socket timeouts (NEVER connection refused/reset or HTTP 4xx/5xx!)."""
+    if isinstance(exc, TimeoutError):
+        return True
+    if isinstance(exc, urllib.error.URLError) and not isinstance(exc, urllib.error.HTTPError):
+        return isinstance(getattr(exc, "reason", None), TimeoutError)
+    return False
+
+
 def sglang_native_generate(
     *,
     base_url: str,
@@ -631,6 +724,7 @@ def sglang_native_generate(
     temperature: float = 1.0,
     top_p: float = 0.95,
     timeout: float = 1800.0,
+    hard_deadline_sec: Optional[float] = None,
     stream: bool = True,
 ) -> Dict[str, Any]:
     """Call native SGLang `/generate` with request-scoped `RecheckForkLogitProcessor` and raw `output_ids`."""
@@ -662,6 +756,8 @@ def sglang_native_generate(
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         if stream:
             for raw_line in resp:
+                if hard_deadline_sec is not None and (time.monotonic() - t0) > float(hard_deadline_sec):
+                    raise TimeoutError(f"SGLang stream exceeded hard_deadline_sec={hard_deadline_sec:.1f}s")
                 line = raw_line.decode("utf-8", errors="replace").strip()
                 if not line or not line.startswith("data:"):
                     continue
@@ -1773,25 +1869,36 @@ def _run_collect_stage(args: argparse.Namespace, cfg: Dict[str, Any], run_dir: P
         os.replace(tmp_man, manifest_path)
 
     only_suite: Optional[str] = getattr(args, "only_suite", None)
+    shard_idx: Optional[int] = getattr(args, "shard_idx", None)
+    num_shards: int = int(getattr(args, "num_shards", 1) or 1)
+    if shard_idx is not None and num_shards <= 1:
+        num_shards = int((cfg.get("collection") or {}).get("default_num_shards", 3))
+    if shard_idx is None:
+        eff_shard_idx = 0
+        num_shards = 1
+    else:
+        eff_shard_idx = int(shard_idx)
+
     target_suites: Tuple[str, ...] = (only_suite,) if only_suite else SUITES
+    quotas = compute_shard_quotas(cfg, num_shards=num_shards, shard_idx=eff_shard_idx, only_suite=only_suite)
 
-    # Target quotas (scoped to `target_suites` so parallel per-suite collectors stop cleanly on their own 40 roots!)
-    quotas: Dict[Tuple[str, str], int] = {}
-    for s in target_suites:
-        for p in PHASES:
-            quotas[(s, p)] = int(cfg["quotas"][s][p])
-
-    # Load already-collected roots (for safe resume)
+    # Load already-collected roots (scoped to THIS shard when num_shards > 1 for safe parallel resume!)
     filled: Dict[Tuple[str, str], int] = {k: 0 for k in quotas}
     screened_parents: set[str] = set()
     for rf in sorted(roots_dir.glob("*.json")):
         r = json.loads(rf.read_text(encoding="utf-8"))
         k_sp = (str(r["suite"]), str(r["phase"]))
-        if k_sp in filled:
+        belongs = (num_shards == 1) or (int(r.get("shard_idx", r.get("scout_replica_idx", -1))) == eff_shard_idx)
+        if belongs and k_sp in filled:
             filled[k_sp] += 1
         screened_parents.add(str(r["parent_id"]))
 
-    screen_log_path = run_dir / (f"screen_{only_suite}.jsonl" if only_suite else "screen.jsonl")
+    if shard_idx is not None:
+        screen_log_path = run_dir / f"screen_shard{eff_shard_idx}.jsonl"
+    elif only_suite:
+        screen_log_path = run_dir / f"screen_{only_suite}.jsonl"
+    else:
+        screen_log_path = run_dir / "screen.jsonl"
     for slp in sorted(run_dir.glob("screen*.jsonl")):
         for ln in slp.read_text(encoding="utf-8").splitlines():
             if ln.strip():
@@ -1810,6 +1917,7 @@ def _run_collect_stage(args: argparse.Namespace, cfg: Dict[str, Any], run_dir: P
     reason_eff = str(cfg["serving"]["reasoning_effort"])
     min_readout_room = int(cfg["intervention"]["min_remaining_tokens_for_readout"])
     group_max_toks = int(cfg["intervention"]["fsm_group_max_tokens"])
+    parent_timeout_sec = float((cfg.get("collection") or {}).get("collect_parent_timeout_sec", 600.0))
 
     worker = ForkWorkerClient(args.simulator_python, args.worker_script, snapshot_dir=snaps_dir)
     worker.start()
@@ -1821,6 +1929,8 @@ def _run_collect_stage(args: argparse.Namespace, cfg: Dict[str, Any], run_dir: P
             suite = str(cand["suite"])
             if suite not in target_suites:
                 continue
+            if not candidate_belongs_to_shard(cand, shard_idx=eff_shard_idx, num_shards=num_shards):
+                continue
             phase_target = str(cand["assigned_phase"])
             parent_id = str(cand["parent_id"])
             if filled[(suite, phase_target)] >= quotas[(suite, phase_target)]:
@@ -1828,12 +1938,13 @@ def _run_collect_stage(args: argparse.Namespace, cfg: Dict[str, Any], run_dir: P
             if parent_id in screened_parents:
                 continue
 
-            # Assign each candidate deterministically to a replica (pinned if --replica-idx set, else balanced round-robin)
-            scout_replica_idx = (
-                int(args.replica_idx) % len(base_urls)
-                if args.replica_idx is not None
-                else (int(cand["manifest_idx"]) % len(base_urls))
-            )
+            # Pin replica cleanly: explicit --replica-idx > --shard-idx > balanced round-robin
+            if args.replica_idx is not None:
+                scout_replica_idx = int(args.replica_idx) % len(base_urls)
+            elif shard_idx is not None:
+                scout_replica_idx = eff_shard_idx % len(base_urls)
+            else:
+                scout_replica_idx = int(cand["manifest_idx"]) % len(base_urls)
             base_url = base_urls[scout_replica_idx]
 
             open_resp = worker.rpc({
@@ -1842,6 +1953,7 @@ def _run_collect_stage(args: argparse.Namespace, cfg: Dict[str, Any], run_dir: P
                 "task_id": int(cand["task_id"]),
                 "trial_id": int(cand["trial_id"]),
             })
+            parent_wall_start = time.monotonic()
             sys_p, rem_p = build_pear_prompts(open_resp["instruction"], chunk_mode="fixed", chunk_k=1)
             messages: List[Dict[str, Any]] = [
                 {"role": "system", "content": sys_p},
@@ -1860,8 +1972,15 @@ def _run_collect_stage(args: argparse.Namespace, cfg: Dict[str, Any], run_dir: P
             cur_state = open_resp["state"]
             pre_turn_elapsed = 0.0
             enrolled = False
+            exhausted_status = "parent_exhausted_no_eligible_root"
 
             for turn in range(max_turns):
+                exceeded_p, rem_p_sec = check_budget_remaining_sec(
+                    start_mono=parent_wall_start, now_mono=time.monotonic(), cap_sec=parent_timeout_sec
+                )
+                if exceeded_p:
+                    exhausted_status = "exhausted_timeout"
+                    break
                 cur_phase = classify_pre_action_phase(
                     turn_idx=turn,
                     prev_action=prev_action,
@@ -1891,16 +2010,24 @@ def _run_collect_stage(args: argparse.Namespace, cfg: Dict[str, Any], run_dir: P
                     "think_close_id": tok.think_close_id,
                     "im_end_id": tok.im_end_id,
                 }
-                resp = sglang_native_generate(
-                    base_url=base_url,
-                    prompt_text=payload["prompt_text"],
-                    image_data=payload["image_data"],
-                    custom_params=cp,
-                    processor_str=proc_str,
-                    max_new_tokens=max_toks,
-                    temperature=temp,
-                    top_p=top_p,
-                )
+                try:
+                    resp = sglang_native_generate(
+                        base_url=base_url,
+                        prompt_text=payload["prompt_text"],
+                        image_data=payload["image_data"],
+                        custom_params=cp,
+                        processor_str=proc_str,
+                        max_new_tokens=max_toks,
+                        temperature=temp,
+                        top_p=top_p,
+                        timeout=max(30.0, rem_p_sec),
+                        hard_deadline_sec=(rem_p_sec if parent_timeout_sec > 0 else None),
+                    )
+                except (TimeoutError, urllib.error.URLError) as exc:
+                    if not _is_pure_timeout_error(exc):
+                        raise
+                    exhausted_status = "exhausted_timeout"
+                    break
                 dec_wall = time.monotonic() - t_dec0
 
                 # Screen ONLY if this turn matches candidate's preassigned phase queue!
@@ -1923,6 +2050,8 @@ def _run_collect_stage(args: argparse.Namespace, cfg: Dict[str, Any], run_dir: P
                             "grounding_fsm_version": GROUNDING_FSM_VERSION,
                             "snapshot_id": snap_id,
                             "parent_id": parent_id,
+                            "shard_idx": eff_shard_idx,
+                            "num_shards": num_shards,
                             "scout_replica_idx": scout_replica_idx,
                             "suite": suite,
                             "task_id": int(cand["task_id"]),
@@ -2022,7 +2151,9 @@ def _run_collect_stage(args: argparse.Namespace, cfg: Dict[str, Any], run_dir: P
                 with screen_log_path.open("a", encoding="utf-8") as sf:
                     sf.write(json.dumps({
                         "parent_id": parent_id, "suite": suite, "phase": phase_target,
-                        "status": "parent_exhausted_no_eligible_root", "parent_done": True,
+                        "shard_idx": eff_shard_idx,
+                        "elapsed_sec": round(time.monotonic() - parent_wall_start, 3),
+                        "status": exhausted_status, "parent_done": True,
                     }) + "\n")
             worker.rpc({"cmd": "close"})
             screened_parents.add(parent_id)
@@ -2231,7 +2362,17 @@ def _run_arms_stage(args: argparse.Namespace, cfg: Dict[str, Any], run_dir: Path
                         folder.folded_cutoff = int(fs["folded_cutoff"])
                         folder.calls = int(fs["calls"])
 
+                        # Post-fork continuation wall-clock cap (applies STRICTLY to turns t+1..done; NEVER truncates forked turn t!)
+                        post_fork_cap_sec = float((cfg.get("execution") or {}).get("run_post_fork_timeout_sec", 600.0))
+                        t_post_fork_start = time.monotonic()
+
                         for cont_turn in range(fork_turn + 1, max_turns):
+                            exceeded_c, rem_c_sec = check_budget_remaining_sec(
+                                start_mono=t_post_fork_start, now_mono=time.monotonic(), cap_sec=post_fork_cap_sec
+                            )
+                            if exceeded_c:
+                                end_reason = "timeout"
+                                break
                             pl_c = build_policy_turn_payload(
                                 messages=messages,
                                 folder=folder,
@@ -2250,16 +2391,24 @@ def _run_arms_stage(args: argparse.Namespace, cfg: Dict[str, Any], run_dir: Path
                                 "think_close_id": tok.think_close_id,
                                 "im_end_id": tok.im_end_id,
                             }
-                            resp_c = sglang_native_generate(
-                                base_url=base_url,
-                                prompt_text=pl_c["prompt_text"],
-                                image_data=pl_c["image_data"],
-                                custom_params=cp_cont,
-                                processor_str=proc_str,
-                                max_new_tokens=max_toks,
-                                temperature=temp,
-                                top_p=top_p,
-                            )
+                            try:
+                                resp_c = sglang_native_generate(
+                                    base_url=base_url,
+                                    prompt_text=pl_c["prompt_text"],
+                                    image_data=pl_c["image_data"],
+                                    custom_params=cp_cont,
+                                    processor_str=proc_str,
+                                    max_new_tokens=max_toks,
+                                    temperature=temp,
+                                    top_p=top_p,
+                                    timeout=max(30.0, rem_c_sec),
+                                    hard_deadline_sec=(rem_c_sec if post_fork_cap_sec > 0 else None),
+                                )
+                            except (TimeoutError, urllib.error.URLError) as exc:
+                                if not _is_pure_timeout_error(exc):
+                                    raise
+                                end_reason = "timeout"
+                                break
                             saw_ts_any += int(resp_c["saw_ts_in_resp"])
                             th_c, an_c = _split_think_and_answer(resp_c["text"])
                             am_c: Dict[str, Any] = {"role": "assistant", "content": an_c}
@@ -2361,6 +2510,44 @@ def _run_self_test() -> int:
         assert c["trial_id"] not in forbidden_trials, f"Disjointness violated: {c}"
         assert c["parent_id"] not in seen_p
         seen_p.add(c["parent_id"])
+
+    # 1b. Balanced 3-shard disjointness & exact 40/40/40 Latin-square quota verification (#358 Option A!)
+    shard_cands: List[set[str]] = [set() for _ in range(3)]
+    for c in man1["candidates"]:
+        owners = [r for r in range(3) if candidate_belongs_to_shard(c, shard_idx=r, num_shards=3)]
+        assert len(owners) == 1, f"Candidate {c['parent_id']} assigned to {owners} instead of exactly 1 shard!"
+        shard_cands[owners[0]].add(c["parent_id"])
+    assert len(shard_cands[0] | shard_cands[1] | shard_cands[2]) == 480
+    assert all(len(sc) == 160 for sc in shard_cands), f"Unbalanced candidate shard sizes: {[len(s) for s in shard_cands]}"
+
+    shard_q_list = [compute_shard_quotas(cfg, num_shards=3, shard_idx=r) for r in range(3)]
+    for r, sq in enumerate(shard_q_list):
+        assert sum(sq.values()) == 40, f"Shard {r} total != 40: {sum(sq.values())}"
+        for s in SUITES:
+            s_tot = sum(sq[(s, p)] for p in PHASES)
+            assert s_tot in (13, 14), f"Shard {r} suite {s} total {s_tot} not in (13,14)"
+        for p in PHASES:
+            p_tot = sum(sq[(s, p)] for s in SUITES)
+            assert p_tot in (13, 14), f"Shard {r} phase {p} total {p_tot} not in (13,14)"
+    for s in SUITES:
+        for p in PHASES:
+            assert sum(sq[(s, p)] for sq in shard_q_list) == int(cfg["quotas"][s][p])
+
+    # 1c. Official-parity 600s timeout helper checks (collect_parent_timeout_sec & run_post_fork_timeout_sec)
+    assert float(cfg["collection"]["collect_parent_timeout_sec"]) == 600.0
+    assert float(cfg["execution"]["run_post_fork_timeout_sec"]) == 600.0
+    ex0, rem0 = check_budget_remaining_sec(start_mono=100.0, now_mono=400.0, cap_sec=600.0)
+    assert not ex0 and abs(rem0 - 300.0) < 1e-6
+    ex1, rem1 = check_budget_remaining_sec(start_mono=100.0, now_mono=700.0, cap_sec=600.0)
+    assert ex1 and rem1 == 0.0
+    ex_off, _ = check_budget_remaining_sec(start_mono=100.0, now_mono=99999.0, cap_sec=0.0)
+    assert not ex_off
+    # Verify `_is_pure_timeout_error` NEVER swallows ConnectionRefusedError / HTTPError (server crash fails loudly!)
+    assert _is_pure_timeout_error(TimeoutError("hard deadline"))
+    assert _is_pure_timeout_error(urllib.error.URLError(TimeoutError("read timed out")))
+    assert not _is_pure_timeout_error(ConnectionRefusedError("replica died"))
+    assert not _is_pure_timeout_error(urllib.error.URLError(ConnectionRefusedError("replica died")))
+    assert not _is_pure_timeout_error(urllib.error.HTTPError("http://127.0.0.1", 500, "Internal", {}, None))
 
     # 2. Phase Classifier v1 unit tests (all 4 rules + turn 0 + zero privileged inputs)
     s_hi = {"arm": {"x": 0.0, "y": 0.0, "z": 20.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}, "gripper": {"width": 7.8}}
@@ -2587,8 +2774,10 @@ def main() -> int:
     p_pre.add_argument("--calibration-episodes-per-suite", type=int, default=3)
 
     p_col = sub.add_parser("collect", help="Collect and seal 120 eligible roots in deterministic manifest order")
-    p_col.add_argument("--replica-idx", type=int, default=None, help="Pin scouting to one replica (default: balanced round-robin across all replicas)")
-    p_col.add_argument("--only-suite", type=str, choices=list(SUITES), default=None, help="Shard collection cleanly by suite (disjoint screen_<suite>.jsonl, preserves exact per-suite manifest order)")
+    p_col.add_argument("--replica-idx", type=int, default=None, help="Pin scouting to one replica (defaults to --shard-idx when sharded, else round-robin)")
+    p_col.add_argument("--shard-idx", type=int, default=None, help="Balanced disjoint shard index in 0..num_shards-1 (recommended: 0, 1, 2 with --num-shards 3)")
+    p_col.add_argument("--num-shards", type=int, default=3, help="Total number of balanced parallel collect shards (used when --shard-idx is set; default 3)")
+    p_col.add_argument("--only-suite", type=str, choices=list(SUITES), default=None, help="Legacy suite filter (prefer --shard-idx for balanced 3-replica load!)")
 
     p_seal = sub.add_parser("seal", help="Freeze collected roots, pair donors within suite, generate private arm key")
     p_seal.add_argument("--allow-shortfall", action="store_true")
@@ -2616,11 +2805,11 @@ def main() -> int:
     if args.stage == "collect":
         return _run_collect_stage(args, cfg, run_dir)
     if args.stage == "seal":
-        # Deterministically merge per-suite screen_<suite>.jsonl logs into unified screen.jsonl if present
-        suite_screens = [run_dir / f"screen_{s}.jsonl" for s in SUITES if (run_dir / f"screen_{s}.jsonl").exists()]
-        if suite_screens:
+        # Deterministically merge per-shard (`screen_shard*.jsonl`) or per-suite (`screen_<suite>.jsonl`) logs into unified screen.jsonl
+        partial_screens = sorted(p for p in run_dir.glob("screen_*.jsonl") if p.is_file())
+        if partial_screens:
             merged_lines: List[str] = []
-            for sp in suite_screens:
+            for sp in partial_screens:
                 merged_lines.extend(ln for ln in sp.read_text(encoding="utf-8").splitlines() if ln.strip())
             (run_dir / "screen.jsonl").write_text("\n".join(merged_lines) + ("\n" if merged_lines else ""), encoding="utf-8")
         roots_dir = run_dir / "roots"
