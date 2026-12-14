@@ -847,24 +847,40 @@ def seal_roots_and_build_schedule(
         by_suite[str(r["suite"])].append(r)
 
     donor_map: Dict[str, Dict[str, Any]] = {}
-    donor_pairs_by_suite: Dict[str, List[Tuple[str, str]]] = {}
+    donor_pairs_by_suite: Dict[str, List[Tuple[str, ...]]] = {}
 
     for suite in SUITES:
         s_roots = list(by_suite[suite])
-        if len(s_roots) % 2 != 0:
-            raise ValueError(f"Suite {suite} has odd root count {len(s_roots)}; cannot form exact donor pairs!")
+        n_s = len(s_roots)
+        if n_s == 0:
+            donor_pairs_by_suite[suite] = []
+            continue
+        if n_s == 1:
+            raise ValueError(f"Suite {suite} has only 1 root; cannot form a derangement (no self-pairing)!")
         # Randomly pair roots within suite IGNORING phase and prefix length g!
         rng.shuffle(s_roots)
-        pairs: List[Tuple[str, str]] = []
-        for i in range(0, len(s_roots), 2):
+        clusters: List[Tuple[str, ...]] = []
+        pair_end = n_s if (n_s % 2 == 0) else (n_s - 3)
+        for i in range(0, pair_end, 2):
             r0, r1 = s_roots[i], s_roots[i + 1]
             id0, id1 = str(r0["snapshot_id"]), str(r1["snapshot_id"])
             g0, g1 = int(r0["g"]), int(r1["g"])
             pair_id = f"{suite}_pair_{i // 2:02d}"
-            pairs.append((id0, id1))
+            clusters.append((id0, id1))
             donor_map[id0] = {"donor_snapshot_id": id1, "donor_k": g1, "donor_pair_id": pair_id}
             donor_map[id1] = {"donor_snapshot_id": id0, "donor_k": g0, "donor_pair_id": pair_id}
-        donor_pairs_by_suite[suite] = pairs
+        if n_s % 2 == 1:
+            # Odd shortfall count (>= 3): form one 3-cycle derangement (n-3 -> n-2 -> n-1 -> n-3)
+            # strictly preserving zero self-pairing, within-suite matching, and exact multiset sorted(k)==sorted(g)!
+            r0, r1, r2 = s_roots[n_s - 3], s_roots[n_s - 2], s_roots[n_s - 1]
+            id0, id1, id2 = str(r0["snapshot_id"]), str(r1["snapshot_id"]), str(r2["snapshot_id"])
+            g0, g1, g2 = int(r0["g"]), int(r1["g"]), int(r2["g"])
+            cyc_id = f"{suite}_cycle3_{(n_s - 3) // 2:02d}"
+            clusters.append((id0, id1, id2))
+            donor_map[id0] = {"donor_snapshot_id": id1, "donor_k": g1, "donor_pair_id": cyc_id}
+            donor_map[id1] = {"donor_snapshot_id": id2, "donor_k": g2, "donor_pair_id": cyc_id}
+            donor_map[id2] = {"donor_snapshot_id": id0, "donor_k": g0, "donor_pair_id": cyc_id}
+        donor_pairs_by_suite[suite] = clusters
 
     # Assign replicas (0..num_replicas-1) and 6 balanced arm orders across (suite, phase) cells
     sorted_roots = sorted(roots, key=lambda x: (str(x["suite"]), str(x["phase"]), str(x["snapshot_id"])))
@@ -912,11 +928,14 @@ def seal_roots_and_build_schedule(
             "donor_pair_id": dinfo["donor_pair_id"],
         }
 
-    # Verify exact multiset preservation within every suite: sorted(donor_k) == sorted(g)!
+    # Verify exact multiset preservation AND zero self-pairing within every suite!
     for suite in SUITES:
         gs = sorted(int(r["g"]) for r in by_suite[suite])
         ks = sorted(int(donor_map[str(r["snapshot_id"])]["donor_k"]) for r in by_suite[suite])
         assert gs == ks, f"Donor swap multiset mismatch in {suite}: {gs} != {ks}"
+        for r in by_suite[suite]:
+            sid_r = str(r["snapshot_id"])
+            assert donor_map[sid_r]["donor_snapshot_id"] != sid_r, f"Self-pairing detected on {sid_r}!"
 
     quota_counts: Dict[str, Dict[str, int]] = {
         s: {p: sum(1 for r in by_suite[s] if r["phase"] == p) for p in PHASES} for s in SUITES
@@ -1305,15 +1324,18 @@ def bootstrap_donor_pair_bc(
     if rng._np is not None:
         np = rng._np
         bc_sum = np.zeros(num_draws, dtype=np.float64)
+        bc_cnt = np.zeros(num_draws, dtype=np.float64)
         for suite in SUITES:
             plist = pairs_by_suite[suite]
             if not plist:
                 continue
             pair_sums = np.asarray([p[0] for p in plist], dtype=np.float64)
+            pair_cnts = np.asarray([p[1] for p in plist], dtype=np.float64)
             m = len(pair_sums)
             idx = rng._gen.integers(0, m, size=(num_draws, m))
             bc_sum += pair_sums[idx].sum(axis=1)
-        bc_vals = np.sort(bc_sum / float(total_roots))
+            bc_cnt += pair_cnts[idx].sum(axis=1)
+        bc_vals = np.sort(bc_sum / np.maximum(1.0, bc_cnt))
         return {
             "num_draws": num_draws,
             "seed": seed,
@@ -1328,13 +1350,15 @@ def bootstrap_donor_pair_bc(
     draws: List[float] = []
     for _ in range(num_draws):
         tot = 0.0
+        cnt_tot = 0
         for suite in SUITES:
             plist = pairs_by_suite[suite]
             if not plist:
                 continue
             idxs = rng.choice_indices(len(plist), len(plist))
             tot += sum(plist[i][0] for i in idxs)
-        draws.append(tot / float(total_roots))
+            cnt_tot += sum(plist[i][1] for i in idxs)
+        draws.append(tot / float(max(1, cnt_tot)))
     draws.sort()
     return {
         "num_draws": num_draws,
@@ -2740,6 +2764,58 @@ def _run_self_test() -> int:
         )
         assert res["grasp_or_place_rescue"]["hit_A_not_B"] == expected_a_not_b and res["grasp_or_place_rescue"]["hit_B_not_A"] == 0
         assert res["prespecified_interaction_free_minus_recovery"]["estimate"] > 0.4
+
+    # 4b. Odd-suite 3-cycle derangement tests (#373: n in {3, 5, 29, 31} + n==1 rejection + even compatibility!)
+    for odd_n in (3, 5, 29, 31):
+        odd_roots: List[Dict[str, Any]] = []
+        for s_idx, suite in enumerate(SUITES):
+            # Mix odd_n on spatial & goal, even (odd_n + 1) on object!
+            n_this = odd_n if s_idx != 1 else (odd_n + 1)
+            for k in range(n_this):
+                odd_roots.append({
+                    "snapshot_id": f"odd_{odd_n}_{suite}_{k:02d}",
+                    "parent_id": f"p_{odd_n}_{suite}_{k:02d}",
+                    "scout_replica_idx": k % 3,
+                    "suite": suite,
+                    "phase": PHASES[k % 3],
+                    "g": 80 + k * 7 + s_idx * 100,
+                })
+        sp_odd, ak_odd = seal_roots_and_build_schedule(odd_roots, run_seed=20261209, require_numpy=False)
+        assert sp_odd["total_roots"] == len(odd_roots)
+        # Verify exact 2-cycles on even suite, exact (n-3)/2 pairs + 1 3-cycle on odd suites, 0 self-pairs, exact multiset!
+        for s_idx, suite in enumerate(SUITES):
+            clus = ak_odd["donor_pairs_by_suite"][suite]
+            if s_idx == 1:
+                assert all(len(c) == 2 for c in clus) and len(clus) == (odd_n + 1) // 2
+            else:
+                assert len(clus) == (odd_n - 3) // 2 + 1
+                assert all(len(c) == 2 for c in clus[:-1]) and len(clus[-1]) == 3
+            s_scheds = [sc for sc in ak_odd["root_schedules"].values() if sc["suite"] == suite]
+            assert sorted(sc["g"] for sc in s_scheds) == sorted(sc["donor_k"] for sc in s_scheds)
+            assert all(sc["donor_snapshot_id"] != sc["snapshot_id"] for sc in s_scheds)
+        # Verify donor-cluster bootstrap handles mixed 2-cycle & 3-cycle clusters cleanly!
+        odd_rows = [
+            {
+                "suite": sc["suite"],
+                "donor_pair_id": sc["donor_pair_id"],
+                "Y_B": 1 if (i % 2 == 0) else 0,
+                "Y_C": 0,
+            }
+            for i, sc in enumerate(ak_odd["root_schedules"].values())
+        ]
+        bc_odd = bootstrap_donor_pair_bc(odd_rows, num_draws=200, seed=20261209, require_numpy=False)
+        assert 0.0 <= bc_odd["pooled_bc_ci95"][0] <= bc_odd["pooled_bc_ci95"][1] <= 1.0
+
+    # Verify n==1 suite still raises ValueError (no valid derangement possible!)
+    try:
+        seal_roots_and_build_schedule(
+            [{"snapshot_id": "solo_0", "parent_id": "p_solo_0", "suite": "libero_spatial", "phase": "free_space", "g": 100}],
+            run_seed=20261209,
+            require_numpy=False,
+        )
+        raise AssertionError("Single-root suite should have raised ValueError!")
+    except ValueError:
+        pass
 
     # 5. Exact McNemar `binomtest` edge cases (incl. b+c == 0 -> p=1.0)
     assert mcnemar_exact_two_sided(0, 0) == 1.0
