@@ -1,0 +1,17 @@
+{
+  "episodes": 192,
+  "checks": 768,
+  "planned_files": 17,
+  "passed": 185,
+  "requests": 825,
+  "accepted": 758,
+  "handoffs": 758,
+  "skipped_ticks": 0,
+  "errors": 0,
+  "same_first_image": 48,
+  "ticks": 1141100,
+  "clock_min": 0.9999960387503762,
+  "clock_max": 1.000016806948818,
+  "max_wall_tick_gap_s": 0.007335752248764038,
+  "n_four_simultaneous": 48
+}

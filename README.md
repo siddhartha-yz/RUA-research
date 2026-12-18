@@ -1,5 +1,7 @@
 # RUA-Research: Forensic Verification & Oracle-Masking Ablation of Neso (`Neso-4B`) on LIBERO-Spatial
 
+> **2026-12-18 · [Qwen4 与 LIBERO 仿真实验归档](results/async-control/)**　[整局用时、逐次动作和失败记录](results/async-control/README.md) · [33 条同屏与单组视频](results/async-control/VIDEOS.md) · [数据与计时口径](results/async-control/DATA.md)
+
 Independent reproduction, forensic audit, and controlled 100-episode paired oracle-masking ablation of **Neso** ([`molinx-ai/Neso`](https://github.com/molinx-ai/Neso), [`arXiv:2612.02557`](https://arxiv.org/abs/2612.02557)) on **LIBERO-Spatial**, establishing a verified empirical foundation for CCF-A research on Robot-Use Agent (RUA) post-training.
 
 ---

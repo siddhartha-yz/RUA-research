@@ -1,0 +1,57 @@
+{
+  "summary": {
+    "layouts": 10,
+    "passed": {
+      "base": 10,
+      "redirect": 8
+    },
+    "both": 8,
+    "same_first_two_rgb": 8,
+    "calls": 71,
+    "median_s": 0.2812,
+    "p95_s": 0.4466,
+    "max_s": 0.6475
+  },
+  "paired_rgb": {
+    "10": [
+      true,
+      true
+    ],
+    "11": [
+      true,
+      true
+    ],
+    "12": [
+      true,
+      true
+    ],
+    "13": [
+      true,
+      true
+    ],
+    "14": [
+      true,
+      true
+    ],
+    "15": [
+      true,
+      false
+    ],
+    "16": [
+      true,
+      true
+    ],
+    "17": [
+      true,
+      false
+    ],
+    "18": [
+      true,
+      true
+    ],
+    "19": [
+      true,
+      true
+    ]
+  }
+}

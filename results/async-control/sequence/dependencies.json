@@ -1,0 +1,190 @@
+{
+  "serial": {
+    "first_C_lags_history": 0,
+    "checked": 190,
+    "accepted": 190,
+    "accepted_conflicts": [],
+    "detectable": [],
+    "all_conflicts": [],
+    "C_fresh_rejects": [],
+    "failed_reasons": {
+      "out_of_retries_2_source_hidden_or_mismatch": 1
+    }
+  },
+  "ahead1": {
+    "first_C_lags_history": 10,
+    "checked": 196,
+    "accepted": 188,
+    "accepted_conflicts": [
+      {
+        "seed": 7239,
+        "kind": "stack",
+        "config": "ahead1",
+        "success": false,
+        "part": "C",
+        "id": 116,
+        "attempt": 1,
+        "status": "accepted",
+        "from_step": 0,
+        "completed_steps": 1,
+        "img_lags_history": 1,
+        "request_img_age_s": 2.620161931961775,
+        "orig_s": 0.005485011264681816,
+        "issue_s": 2.6256469432264566,
+        "reply_s": 8.327334536239505,
+        "text": "PICK(蓝,565,445)",
+        "mismatch": "object",
+        "software_accept": true,
+        "partner": 117,
+        "disagreement_before_close_s": 0.1890619397163391,
+        "check_fraction": 1.0,
+        "checks_against_goal": true,
+        "second_object_displacement_mm": 0.05910677746004195
+      },
+      {
+        "seed": 7209,
+        "kind": "stack",
+        "config": "ahead1",
+        "success": false,
+        "part": "C",
+        "id": 784,
+        "attempt": 1,
+        "status": "accepted",
+        "from_step": 0,
+        "completed_steps": 1,
+        "img_lags_history": 1,
+        "request_img_age_s": 3.5038204193115234,
+        "orig_s": 0.0018780026584863663,
+        "issue_s": 3.50569842197001,
+        "reply_s": 8.976521765813231,
+        "text": "PICK(蓝,470,650)",
+        "mismatch": "object",
+        "software_accept": true,
+        "partner": 785,
+        "disagreement_before_close_s": -0.43651240319013596,
+        "check_fraction": 1.0,
+        "checks_against_goal": true,
+        "second_object_displacement_mm": 0.060053885920956826
+      }
+    ],
+    "detectable": [
+      {
+        "seed": 7239,
+        "kind": "stack",
+        "config": "ahead1",
+        "success": false,
+        "part": "C",
+        "id": 116,
+        "attempt": 1,
+        "status": "accepted",
+        "from_step": 0,
+        "completed_steps": 1,
+        "img_lags_history": 1,
+        "request_img_age_s": 2.620161931961775,
+        "orig_s": 0.005485011264681816,
+        "issue_s": 2.6256469432264566,
+        "reply_s": 8.327334536239505,
+        "text": "PICK(蓝,565,445)",
+        "mismatch": "object",
+        "software_accept": true,
+        "partner": 117,
+        "disagreement_before_close_s": 0.1890619397163391,
+        "check_fraction": 1.0,
+        "checks_against_goal": true,
+        "second_object_displacement_mm": 0.05910677746004195
+      }
+    ],
+    "all_conflicts": [
+      {
+        "seed": 7239,
+        "kind": "stack",
+        "config": "ahead1",
+        "success": false,
+        "part": "C",
+        "id": 116,
+        "attempt": 1,
+        "status": "accepted",
+        "from_step": 0,
+        "completed_steps": 1,
+        "img_lags_history": 1,
+        "request_img_age_s": 2.620161931961775,
+        "orig_s": 0.005485011264681816,
+        "issue_s": 2.6256469432264566,
+        "reply_s": 8.327334536239505,
+        "text": "PICK(蓝,565,445)",
+        "mismatch": "object",
+        "software_accept": true,
+        "partner": 117,
+        "disagreement_before_close_s": 0.1890619397163391,
+        "check_fraction": 1.0,
+        "checks_against_goal": true,
+        "second_object_displacement_mm": 0.05910677746004195
+      },
+      {
+        "seed": 7209,
+        "kind": "stack",
+        "config": "ahead1",
+        "success": false,
+        "part": "C",
+        "id": 784,
+        "attempt": 1,
+        "status": "accepted",
+        "from_step": 0,
+        "completed_steps": 1,
+        "img_lags_history": 1,
+        "request_img_age_s": 3.5038204193115234,
+        "orig_s": 0.0018780026584863663,
+        "issue_s": 3.50569842197001,
+        "reply_s": 8.976521765813231,
+        "text": "PICK(蓝,470,650)",
+        "mismatch": "object",
+        "software_accept": true,
+        "partner": 785,
+        "disagreement_before_close_s": -0.43651240319013596,
+        "check_fraction": 1.0,
+        "checks_against_goal": true,
+        "second_object_displacement_mm": 0.060053885920956826
+      }
+    ],
+    "C_fresh_rejects": [
+      [
+        7208,
+        1.5959455978986625e-13
+      ]
+    ],
+    "failed_reasons": {
+      "out_of_retries_3_unexpected_grasp": 2,
+      "out_of_retries_2_source_hidden_or_mismatch": 1
+    }
+  },
+  "ahead4": {
+    "first_C_lags_history": 0,
+    "checked": 192,
+    "accepted": 190,
+    "accepted_conflicts": [],
+    "detectable": [],
+    "all_conflicts": [],
+    "C_fresh_rejects": [
+      [
+        7208,
+        3.9388749484281504e-06
+      ]
+    ],
+    "failed_reasons": {
+      "out_of_retries_2_source_hidden_or_mismatch": 1
+    }
+  },
+  "fast": {
+    "first_C_lags_history": 0,
+    "checked": 190,
+    "accepted": 190,
+    "accepted_conflicts": [],
+    "detectable": [],
+    "all_conflicts": [],
+    "C_fresh_rejects": [],
+    "failed_reasons": {
+      "score_conditions": 1,
+      "out_of_retries_2_source_hidden_or_mismatch": 1
+    }
+  }
+}

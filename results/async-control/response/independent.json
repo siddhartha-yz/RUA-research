@@ -1,0 +1,18 @@
+{
+  "calls": 9721,
+  "covered": 9720,
+  "ticks": 980390,
+  "moving": 8719,
+  "gap_during": 30.7761,
+  "gap_all": 30.7761,
+  "above10": 5,
+  "above20": 2,
+  "success": 263,
+  "motion_found": 220,
+  "valid_response": 214,
+  "cases": 300,
+  "fewest_ticks": 30,
+  "median_ticks": 91.0,
+  "fewer_than_two": 0,
+  "uncovered": 1
+}

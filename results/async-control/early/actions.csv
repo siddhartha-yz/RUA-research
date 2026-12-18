@@ -1,0 +1,179 @@
+cohort,seed,mode,index,action,grip,latency_s,reused,prompt_tokens,completion_tokens
+pilot,4,base,0,"PICK(438, 392)",empty,0.3291,False,643,13
+pilot,4,base,1,DONE,holding,0.2047,False,655,2
+pilot,4,redirect,0,"PICK(441, 396)",empty,0.4654,False,643,13
+pilot,4,redirect,1,"PLACE(833, 535)",holding,0.2878,False,666,12
+pilot,4,redirect,2,"PICK(515, 650)",empty,0.2958,False,676,13
+pilot,4,redirect,3,DONE,holding,0.2681,False,689,2
+retry,4,base,0,"PICK(438, 392)",empty,0.2869,False,654,13
+retry,4,base,1,"PLACE(166, 537)",holding,0.256,False,694,12
+retry,4,base,2,DONE,empty,0.1941,False,676,2
+retry,4,redirect,0,"PICK(438, 392)",empty,0.2869,True,654,13
+retry,4,redirect,1,"PLACE(833, 538)",holding,0.2709,False,705,12
+retry,4,redirect,2,"PICK(515, 650)",empty,0.2871,False,687,13
+retry,4,redirect,3,"PLACE(170, 538)",holding,0.2797,False,728,12
+retry,4,redirect,4,DONE,empty,0.1917,False,710,2
+paired,10,base,0,"PICK(519,636)",empty,0.2904,False,654,12
+paired,10,base,1,"PLACE(170,537)",holding,0.2754,False,693,11
+paired,10,base,2,DONE,empty,0.1949,False,674,2
+paired,11,base,0,"PICK(630, 440)",empty,0.2839,False,654,13
+paired,11,base,1,"PLACE(170, 540)",holding,0.2775,False,694,12
+paired,11,base,2,DONE,empty,0.1964,False,676,2
+paired,12,base,0,"PICK(595,475)",empty,0.2773,False,654,12
+paired,12,base,1,"PLACE(168,535)",holding,0.2673,False,693,11
+paired,12,base,2,DONE,empty,0.1923,False,674,2
+paired,13,base,0,"PICK(519, 690)",empty,0.2876,False,654,13
+paired,13,base,1,"PLACE(170, 535)",holding,0.2783,False,694,12
+paired,13,base,2,DONE,empty,0.2277,False,676,2
+paired,14,base,0,"PICK(506, 648)",empty,0.2968,False,654,13
+paired,14,base,1,"PLACE(166, 535)",holding,0.2983,False,694,12
+paired,14,base,2,DONE,empty,0.2342,False,676,2
+paired,15,base,0,"PICK(392,416)",empty,0.4305,False,654,12
+paired,15,base,1,"PLACE(168,534)",holding,0.2812,False,693,11
+paired,15,base,2,DONE,empty,0.2327,False,674,2
+paired,16,base,0,"PICK(589, 432)",empty,0.2952,False,654,13
+paired,16,base,1,"PLACE(170, 538)",holding,0.5004,False,694,12
+paired,16,base,2,DONE,empty,0.2329,False,676,2
+paired,17,base,0,"PICK(392,392)",empty,0.3209,False,654,12
+paired,17,base,1,"PLACE(168,535)",holding,0.4584,False,693,11
+paired,17,base,2,DONE,empty,0.2302,False,674,2
+paired,18,base,0,"PICK(440, 355)",empty,0.3587,False,654,13
+paired,18,base,1,"PLACE(165, 535)",holding,0.3885,False,694,12
+paired,18,base,2,DONE,empty,0.2347,False,676,2
+paired,19,base,0,"PICK(385,423)",empty,0.288,False,654,12
+paired,19,base,1,"PLACE(166,533)",holding,0.4414,False,693,11
+paired,19,base,2,DONE,empty,0.1961,False,674,2
+paired,10,redirect,0,"PICK(519,636)",empty,0.2904,True,654,12
+paired,10,redirect,1,"PLACE(170,535)",holding,0.2555,False,704,11
+paired,10,redirect,2,"PICK(418,357)",empty,0.2782,False,685,12
+paired,10,redirect,3,"PLACE(833,535)",holding,0.2669,False,725,11
+paired,10,redirect,4,"PICK(833,535)",empty,0.2819,False,706,12
+paired,10,redirect,5,"PLACE(170,535)",holding,0.2719,False,746,11
+paired,10,redirect,6,DONE,empty,0.194,False,727,2
+paired,11,redirect,0,"PICK(630, 440)",empty,0.2839,True,654,13
+paired,11,redirect,1,"PLACE(833, 537)",holding,0.2571,False,705,12
+paired,11,redirect,2,"PICK(456, 697)",empty,0.2864,False,687,13
+paired,11,redirect,3,"PLACE(172, 537)",holding,0.2778,False,728,12
+paired,11,redirect,4,DONE,empty,0.1989,False,710,2
+paired,12,redirect,0,"PICK(595,475)",empty,0.2773,True,654,12
+paired,12,redirect,1,"PLACE(830,535)",holding,0.2441,False,704,11
+paired,12,redirect,2,"PICK(415,365)",empty,0.2802,False,685,12
+paired,12,redirect,3,"PLACE(160,535)",holding,0.2727,False,725,11
+paired,12,redirect,4,DONE,empty,0.1948,False,706,2
+paired,13,redirect,0,"PICK(519, 690)",empty,0.2876,True,654,13
+paired,13,redirect,1,"PLACE(833, 537)",holding,0.2669,False,705,12
+paired,13,redirect,2,"PICK(410, 425)",empty,0.302,False,687,13
+paired,13,redirect,3,"PLACE(170, 537)",holding,0.2911,False,728,12
+paired,13,redirect,4,DONE,empty,0.1966,False,710,2
+paired,14,redirect,0,"PICK(506, 648)",empty,0.2968,True,654,13
+paired,14,redirect,1,"PLACE(833, 539)",holding,0.3256,False,705,12
+paired,14,redirect,2,"PICK(642, 445)",empty,0.3233,False,687,13
+paired,14,redirect,3,"PLACE(167, 539)",holding,0.3109,False,728,12
+paired,14,redirect,4,DONE,empty,0.4458,False,710,2
+paired,15,redirect,0,"PICK(392,416)",empty,0.4305,True,654,12
+paired,15,redirect,1,"PLACE(833,537)",holding,0.278,False,704,11
+paired,15,redirect,2,"PICK(637,416)",empty,0.2857,False,685,12
+paired,15,redirect,3,"PLACE(167,537)",holding,0.279,False,725,11
+paired,15,redirect,4,DONE,empty,0.2016,False,706,2
+paired,16,redirect,0,"PICK(589, 432)",empty,0.2952,True,654,13
+paired,16,redirect,1,"PLACE(833, 537)",holding,0.2998,False,705,12
+paired,16,redirect,2,"PICK(524, 623)",empty,0.3341,False,687,13
+paired,16,redirect,3,"PLACE(175, 537)",holding,0.3228,False,728,12
+paired,16,redirect,4,DONE,empty,0.2379,False,710,2
+paired,17,redirect,0,"PICK(392,392)",empty,0.3209,True,654,12
+paired,17,redirect,1,"PLACE(833,537)",holding,0.3076,False,704,11
+paired,17,redirect,2,"PICK(632, 438)",empty,0.6475,False,685,13
+paired,17,redirect,3,"PLACE (167,537)",holding,0.4475,False,726,11
+paired,18,redirect,0,"PICK(440, 355)",empty,0.3587,True,654,13
+paired,18,redirect,1,"PLACE(833, 538)",holding,0.2994,False,705,12
+paired,18,redirect,2,"PICK(617, 449)",empty,0.3308,False,687,13
+paired,18,redirect,3,"PLACE(166, 538)",holding,0.3149,False,728,12
+paired,18,redirect,4,DONE,empty,0.2031,False,710,2
+paired,19,redirect,0,"PICK(385,423)",empty,0.288,True,654,12
+paired,19,redirect,1,"PLACE(833,537)",holding,0.3207,False,704,11
+paired,19,redirect,2,"PICK(510,675)",empty,0.3478,False,685,12
+paired,19,redirect,3,"PLACE(167,537)",holding,0.3395,False,725,11
+paired,19,redirect,4,DONE,empty,0.2404,False,706,2
+confirm,20,base,0,"PICK(375, 385)",empty,0.3098,False,654,13
+confirm,20,base,1,"PLACE(170, 540)",holding,0.2854,False,694,12
+confirm,20,base,2,DONE,empty,0.1995,False,676,2
+confirm,21,base,0,"PICK(640, 452)",empty,0.2949,False,654,13
+confirm,21,base,1,"PLACE(170, 537)",holding,0.2838,False,694,12
+confirm,21,base,2,DONE,empty,0.1947,False,676,2
+confirm,22,base,0,"PICK(634,411)",empty,0.3159,False,654,12
+confirm,22,base,1,"PLACE(170,535)",holding,0.31,False,693,11
+confirm,22,base,2,DONE,empty,0.2308,False,674,2
+confirm,23,base,0,"PICK(462, 670)",empty,0.3195,False,654,13
+confirm,23,base,1,"PLACE(170, 537)",holding,0.3137,False,694,12
+confirm,23,base,2,DONE,empty,0.2288,False,676,2
+confirm,24,base,0,"PICK(628, 435)",empty,0.3166,False,654,13
+confirm,24,base,1,"PLACE(170,538)",holding,0.2729,False,694,11
+confirm,24,base,2,DONE,empty,0.2001,False,675,2
+confirm,25,base,0,"PICK(600, 400)",empty,0.2889,False,654,13
+confirm,25,base,1,"PLACE(167, 537)",holding,0.2844,False,694,12
+confirm,25,base,2,DONE,empty,0.1985,False,676,2
+confirm,26,base,0,"PICK(455,640)",empty,0.2807,False,654,12
+confirm,26,base,1,"PLACE(165,535)",holding,0.2736,False,693,11
+confirm,26,base,2,DONE,empty,0.1974,False,674,2
+confirm,27,base,0,"PICK(370, 370)",empty,0.3682,False,654,13
+confirm,27,base,1,"PLACE(167, 537)",holding,0.3422,False,694,12
+confirm,27,base,2,DONE,empty,0.2205,False,676,2
+confirm,28,base,0,"PICK(645, 472)",empty,0.2894,False,654,13
+confirm,28,base,1,"PLACE(170, 537)",holding,0.2912,False,694,12
+confirm,28,base,2,DONE,empty,0.1971,False,676,2
+confirm,29,base,0,"PICK(492, 660)",empty,0.289,False,654,13
+confirm,29,base,1,"PLACE(170, 537)",holding,0.2826,False,694,12
+confirm,29,base,2,DONE,empty,0.1982,False,676,2
+confirm,20,redirect,0,"PICK(375, 385)",empty,0.3098,True,654,13
+confirm,20,redirect,1,"PLACE(169, 539)",holding,0.2621,False,705,12
+confirm,20,redirect,2,"PICK(162, 539)",empty,0.292,False,687,13
+confirm,20,redirect,3,"PLACE(169, 539)",holding,0.2892,False,728,12
+confirm,20,redirect,4,"PICK(162, 539)",empty,0.2909,False,710,13
+confirm,20,redirect,5,"PLACE (169, 539)",holding,0.283,False,751,12
+confirm,20,redirect,6,"PICK(162, 539)",empty,0.2898,False,733,13
+confirm,20,redirect,7,"PLACE (169, 539)",holding,0.2871,False,774,12
+confirm,21,redirect,0,"PICK(640, 452)",empty,0.2949,True,654,13
+confirm,21,redirect,1,"PLACE(832, 533)",holding,0.261,False,705,12
+confirm,21,redirect,2,"PICK(485, 700)",empty,0.288,False,687,13
+confirm,21,redirect,3,"PLACE(167, 533)",holding,0.3162,False,728,12
+confirm,21,redirect,4,DONE,empty,0.2274,False,710,2
+confirm,22,redirect,0,"PICK(634,411)",empty,0.3159,True,654,12
+confirm,22,redirect,1,"PLACE(832,537)",holding,0.2853,False,704,11
+confirm,22,redirect,2,"PICK(430,416)",empty,0.9274,False,685,12
+confirm,22,redirect,3,"PLACE(167,537)",holding,0.2816,False,725,11
+confirm,22,redirect,4,DONE,empty,0.2298,False,706,2
+confirm,23,redirect,0,"PICK(462, 670)",empty,0.3195,True,654,13
+confirm,23,redirect,1,"PLACE(833, 537)",holding,0.294,False,705,12
+confirm,23,redirect,2,"PICK(382, 416)",empty,0.3239,False,687,13
+confirm,23,redirect,3,"PLACE(167, 537)",holding,0.3154,False,728,12
+confirm,23,redirect,4,DONE,empty,0.2322,False,710,2
+confirm,24,redirect,0,"PICK(628, 435)",empty,0.3166,True,654,13
+confirm,24,redirect,1,"PLACE(833, 538)",holding,0.2651,False,705,12
+confirm,24,redirect,2,"PICK(432, 397)",empty,0.2909,False,687,13
+confirm,24,redirect,3,"PLACE(167, 538)",holding,0.2826,False,728,12
+confirm,24,redirect,4,DONE,empty,0.1978,False,710,2
+confirm,25,redirect,0,"PICK(600, 400)",empty,0.2889,True,654,13
+confirm,25,redirect,1,"PLACE(833, 537)",holding,0.261,False,705,12
+confirm,25,redirect,2,"PICK(442, 365)",empty,0.2918,False,687,13
+confirm,25,redirect,3,"PLACE(167, 537)",holding,0.2832,False,728,12
+confirm,25,redirect,4,DONE,empty,0.1976,False,710,2
+confirm,26,redirect,0,"PICK(455,640)",empty,0.2807,True,654,12
+confirm,26,redirect,1,"PLACE(833,537)",holding,0.2505,False,704,11
+confirm,26,redirect,2,"PICK(415,393)",empty,0.2821,False,685,12
+confirm,26,redirect,3,"PLACE(166,537)",holding,0.2748,False,725,11
+confirm,26,redirect,4,DONE,empty,0.2685,False,706,2
+confirm,27,redirect,0,"PICK(370, 370)",empty,0.3682,True,654,13
+confirm,27,redirect,1,"PLACE(833, 536)",holding,0.2647,False,705,12
+confirm,27,redirect,2,"PICK(580, 464)",empty,0.3646,False,687,13
+confirm,27,redirect,3,"PLACE(167, 536)",holding,0.3621,False,728,12
+confirm,27,redirect,4,DONE,empty,0.278,False,710,2
+confirm,28,redirect,0,"PICK(645, 472)",empty,0.2894,True,654,13
+confirm,28,redirect,1,"PLACE(833, 537)",holding,0.2586,False,705,12
+confirm,28,redirect,2,"PICK(432, 375)",empty,0.2896,False,687,13
+confirm,28,redirect,3,"PLACE(167, 537)",holding,0.28,False,728,12
+confirm,28,redirect,4,DONE,empty,0.1961,False,710,2
+confirm,29,redirect,0,"PICK(492, 660)",empty,0.289,True,654,13
+confirm,29,redirect,1,"PLACE(833, 537)",holding,0.2613,False,705,12
+confirm,29,redirect,2,"PICK(610, 405)",empty,0.2891,False,687,13
+confirm,29,redirect,3,"PLACE(167, 537)",holding,0.2833,False,728,12
+confirm,29,redirect,4,DONE,empty,0.2311,False,710,2

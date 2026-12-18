@@ -1,0 +1,1424 @@
+{
+  "arm_order": [
+    "A",
+    "B",
+    "C"
+  ],
+  "all": {
+    "lift_in_all_three_n": 35,
+    "lift_in_all_three_median_tick": [
+      14,
+      14,
+      14
+    ],
+    "lift_by_tick_20": [
+      29,
+      28,
+      29
+    ],
+    "initially_unheld_applicable": 75,
+    "grasp_lift_within_40_ticks": [
+      43,
+      39,
+      43
+    ],
+    "n": 93,
+    "success": [
+      70,
+      69,
+      78
+    ],
+    "timeout": [
+      17,
+      20,
+      12
+    ],
+    "success_by_600s_including_prefix": [
+      66,
+      61,
+      73
+    ],
+    "outcomes_ABC": {
+      "111": 58,
+      "011": 7,
+      "000": 8,
+      "100": 3,
+      "101": 7,
+      "010": 2,
+      "110": 2,
+      "001": 6
+    },
+    "discordant_B_to_C": {
+      "timeout -> success": 11,
+      "success -> timeout": 3,
+      "success -> parse_error": 1,
+      "parse_error -> success": 1,
+      "step_limit -> success": 1
+    },
+    "close_command": [
+      29,
+      14,
+      26
+    ],
+    "open_command": [
+      61,
+      75,
+      63
+    ],
+    "B_C_different_grip": 12,
+    "B_open_C_close_same_arm": 12,
+    "B_C_grip_flip_outcomes": {
+      "11": 9,
+      "01": 3
+    },
+    "mean_tokens": [
+      393.4516,
+      204.8817,
+      204.8817
+    ],
+    "mean_first_pose_s": [
+      15.5006,
+      9.2631,
+      9.278
+    ],
+    "mean_end_s": [
+      257.4526,
+      286.3745,
+      238.2495
+    ],
+    "mean_after_pose_s": [
+      241.952,
+      277.1114,
+      228.9715
+    ],
+    "median_paired_B_minus_A_end_s": -0.8986,
+    "median_paired_B_minus_C_end_s": 2.7724
+  },
+  "libero_goal": {
+    "lift_in_all_three_n": 8,
+    "lift_in_all_three_median_tick": [
+      16.0,
+      16.5,
+      16.0
+    ],
+    "lift_by_tick_20": [
+      6,
+      6,
+      6
+    ],
+    "initially_unheld_applicable": 19,
+    "grasp_lift_within_40_ticks": [
+      12,
+      10,
+      12
+    ],
+    "n": 23,
+    "success": [
+      16,
+      16,
+      17
+    ],
+    "timeout": [
+      6,
+      7,
+      6
+    ],
+    "success_by_600s_including_prefix": [
+      14,
+      15,
+      15
+    ],
+    "outcomes_ABC": {
+      "111": 14,
+      "011": 2,
+      "000": 5,
+      "100": 1,
+      "101": 1
+    },
+    "discordant_B_to_C": {
+      "timeout -> success": 1
+    },
+    "close_command": [
+      7,
+      4,
+      6
+    ],
+    "open_command": [
+      16,
+      19,
+      17
+    ],
+    "B_C_different_grip": 2,
+    "B_open_C_close_same_arm": 2,
+    "B_C_grip_flip_outcomes": {
+      "11": 2
+    },
+    "mean_tokens": [
+      508.2174,
+      193.3913,
+      193.3913
+    ],
+    "mean_first_pose_s": [
+      18.8949,
+      8.4999,
+      8.5158
+    ],
+    "mean_end_s": [
+      340.2417,
+      326.0743,
+      309.6401
+    ],
+    "mean_after_pose_s": [
+      321.3468,
+      317.5744,
+      301.1243
+    ],
+    "median_paired_B_minus_A_end_s": -5.0365,
+    "median_paired_B_minus_C_end_s": 2.3561
+  },
+  "libero_object": {
+    "lift_in_all_three_n": 20,
+    "lift_in_all_three_median_tick": [
+      10.0,
+      11.0,
+      10.0
+    ],
+    "lift_by_tick_20": [
+      16,
+      16,
+      16
+    ],
+    "initially_unheld_applicable": 27,
+    "grasp_lift_within_40_ticks": [
+      22,
+      21,
+      21
+    ],
+    "n": 34,
+    "success": [
+      29,
+      32,
+      30
+    ],
+    "timeout": [
+      4,
+      2,
+      3
+    ],
+    "success_by_600s_including_prefix": [
+      28,
+      28,
+      30
+    ],
+    "outcomes_ABC": {
+      "111": 25,
+      "010": 2,
+      "110": 2,
+      "011": 3,
+      "101": 2
+    },
+    "discordant_B_to_C": {
+      "success -> timeout": 3,
+      "success -> parse_error": 1,
+      "timeout -> success": 2
+    },
+    "close_command": [
+      15,
+      7,
+      14
+    ],
+    "open_command": [
+      19,
+      26,
+      19
+    ],
+    "B_C_different_grip": 7,
+    "B_open_C_close_same_arm": 7,
+    "B_C_grip_flip_outcomes": {
+      "11": 6,
+      "01": 1
+    },
+    "mean_tokens": [
+      313.3824,
+      187.7941,
+      187.7941
+    ],
+    "mean_first_pose_s": [
+      12.9627,
+      8.8182,
+      8.8228
+    ],
+    "mean_end_s": [
+      183.7311,
+      202.1626,
+      178.5053
+    ],
+    "mean_after_pose_s": [
+      170.7684,
+      193.3445,
+      169.6825
+    ],
+    "median_paired_B_minus_A_end_s": 10.8458,
+    "median_paired_B_minus_C_end_s": 2.4022
+  },
+  "libero_spatial": {
+    "lift_in_all_three_n": 7,
+    "lift_in_all_three_median_tick": [
+      16,
+      18,
+      17
+    ],
+    "lift_by_tick_20": [
+      7,
+      6,
+      7
+    ],
+    "initially_unheld_applicable": 29,
+    "grasp_lift_within_40_ticks": [
+      9,
+      8,
+      10
+    ],
+    "n": 36,
+    "success": [
+      25,
+      21,
+      31
+    ],
+    "timeout": [
+      7,
+      11,
+      3
+    ],
+    "success_by_600s_including_prefix": [
+      24,
+      18,
+      28
+    ],
+    "outcomes_ABC": {
+      "111": 19,
+      "001": 6,
+      "000": 3,
+      "101": 4,
+      "100": 2,
+      "011": 2
+    },
+    "discordant_B_to_C": {
+      "timeout -> success": 8,
+      "parse_error -> success": 1,
+      "step_limit -> success": 1
+    },
+    "close_command": [
+      7,
+      3,
+      6
+    ],
+    "open_command": [
+      26,
+      30,
+      27
+    ],
+    "B_C_different_grip": 3,
+    "B_open_C_close_same_arm": 3,
+    "B_C_grip_flip_outcomes": {
+      "01": 2,
+      "11": 1
+    },
+    "mean_tokens": [
+      395.75,
+      228.3611,
+      228.3611
+    ],
+    "mean_first_pose_s": [
+      15.7289,
+      10.1709,
+      10.1949
+    ],
+    "mean_end_s": [
+      274.1853,
+      340.5441,
+      249.0639
+    ],
+    "mean_after_pose_s": [
+      258.4564,
+      330.3732,
+      238.869
+    ],
+    "median_paired_B_minus_A_end_s": -1.5754,
+    "median_paired_B_minus_C_end_s": 7.2193
+  },
+  "kind=absolute_target": {
+    "lift_in_all_three_n": 1,
+    "lift_in_all_three_median_tick": [
+      33,
+      33,
+      33
+    ],
+    "lift_by_tick_20": [
+      0,
+      0,
+      0
+    ],
+    "initially_unheld_applicable": 1,
+    "grasp_lift_within_40_ticks": [
+      1,
+      1,
+      1
+    ],
+    "n": 2,
+    "success": [
+      2,
+      2,
+      2
+    ],
+    "timeout": [
+      0,
+      0,
+      0
+    ],
+    "success_by_600s_including_prefix": [
+      2,
+      2,
+      2
+    ],
+    "outcomes_ABC": {
+      "111": 2
+    },
+    "discordant_B_to_C": {},
+    "close_command": [
+      0,
+      0,
+      0
+    ],
+    "open_command": [
+      2,
+      2,
+      2
+    ],
+    "B_C_different_grip": 0,
+    "B_open_C_close_same_arm": 0,
+    "B_C_grip_flip_outcomes": {},
+    "mean_tokens": [
+      408.5,
+      300.5,
+      149.5
+    ],
+    "mean_first_pose_s": [
+      16.5647,
+      12.6978,
+      7.848
+    ],
+    "mean_end_s": [
+      65.6453,
+      58.4777,
+      53.8861
+    ],
+    "mean_after_pose_s": [
+      49.0806,
+      45.7798,
+      46.038
+    ],
+    "median_paired_B_minus_A_end_s": -7.1677,
+    "median_paired_B_minus_C_end_s": 4.5916
+  },
+  "kind=aligned_gripper_action": {
+    "lift_in_all_three_n": 28,
+    "lift_in_all_three_median_tick": [
+      11.5,
+      12.5,
+      12.0
+    ],
+    "lift_by_tick_20": [
+      28,
+      27,
+      28
+    ],
+    "initially_unheld_applicable": 29,
+    "grasp_lift_within_40_ticks": [
+      28,
+      28,
+      28
+    ],
+    "n": 30,
+    "success": [
+      27,
+      25,
+      28
+    ],
+    "timeout": [
+      2,
+      4,
+      1
+    ],
+    "success_by_600s_including_prefix": [
+      26,
+      23,
+      27
+    ],
+    "outcomes_ABC": {
+      "111": 22,
+      "110": 1,
+      "011": 2,
+      "101": 4,
+      "000": 1
+    },
+    "discordant_B_to_C": {
+      "success -> timeout": 1,
+      "timeout -> success": 3,
+      "parse_error -> success": 1
+    },
+    "close_command": [
+      28,
+      14,
+      26
+    ],
+    "open_command": [
+      2,
+      16,
+      4
+    ],
+    "B_C_different_grip": 12,
+    "B_open_C_close_same_arm": 12,
+    "B_C_grip_flip_outcomes": {
+      "11": 9,
+      "01": 3
+    },
+    "mean_tokens": [
+      262.4333,
+      129.9333,
+      193.5333
+    ],
+    "mean_first_pose_s": [
+      11.3484,
+      7.0003,
+      9.1077
+    ],
+    "mean_end_s": [
+      203.0972,
+      275.7184,
+      188.6785
+    ],
+    "mean_after_pose_s": [
+      191.7488,
+      268.7182,
+      179.5708
+    ],
+    "median_paired_B_minus_A_end_s": 38.8279,
+    "median_paired_B_minus_C_end_s": 44.7147
+  },
+  "kind=aligned_vertical_z": {
+    "lift_in_all_three_n": 1,
+    "lift_in_all_three_median_tick": [
+      16,
+      16,
+      20
+    ],
+    "lift_by_tick_20": [
+      1,
+      1,
+      1
+    ],
+    "initially_unheld_applicable": 4,
+    "grasp_lift_within_40_ticks": [
+      3,
+      2,
+      1
+    ],
+    "n": 8,
+    "success": [
+      6,
+      6,
+      6
+    ],
+    "timeout": [
+      1,
+      1,
+      2
+    ],
+    "success_by_600s_including_prefix": [
+      6,
+      6,
+      5
+    ],
+    "outcomes_ABC": {
+      "011": 1,
+      "000": 1,
+      "111": 5,
+      "100": 1
+    },
+    "discordant_B_to_C": {},
+    "close_command": [
+      0,
+      0,
+      0
+    ],
+    "open_command": [
+      8,
+      8,
+      8
+    ],
+    "B_C_different_grip": 0,
+    "B_open_C_close_same_arm": 0,
+    "B_C_grip_flip_outcomes": {},
+    "mean_tokens": [
+      272.5,
+      211.375,
+      216.5
+    ],
+    "mean_first_pose_s": [
+      12.4819,
+      10.3991,
+      10.688
+    ],
+    "mean_end_s": [
+      124.8154,
+      211.4578,
+      265.0197
+    ],
+    "mean_after_pose_s": [
+      112.3334,
+      201.0588,
+      254.3317
+    ],
+    "median_paired_B_minus_A_end_s": -0.0817,
+    "median_paired_B_minus_C_end_s": -2.0988
+  },
+  "kind=relative_offset": {
+    "lift_in_all_three_n": 5,
+    "lift_in_all_three_median_tick": [
+      37,
+      36,
+      35
+    ],
+    "lift_by_tick_20": [
+      0,
+      0,
+      0
+    ],
+    "initially_unheld_applicable": 41,
+    "grasp_lift_within_40_ticks": [
+      11,
+      8,
+      13
+    ],
+    "n": 53,
+    "success": [
+      35,
+      36,
+      42
+    ],
+    "timeout": [
+      14,
+      15,
+      9
+    ],
+    "success_by_600s_including_prefix": [
+      32,
+      30,
+      39
+    ],
+    "outcomes_ABC": {
+      "111": 29,
+      "000": 6,
+      "100": 2,
+      "101": 3,
+      "011": 4,
+      "010": 2,
+      "110": 1,
+      "001": 6
+    },
+    "discordant_B_to_C": {
+      "timeout -> success": 8,
+      "success -> timeout": 2,
+      "success -> parse_error": 1,
+      "step_limit -> success": 1
+    },
+    "close_command": [
+      1,
+      0,
+      0
+    ],
+    "open_command": [
+      49,
+      49,
+      49
+    ],
+    "B_C_different_grip": 0,
+    "B_open_C_close_same_arm": 0,
+    "B_C_grip_flip_outcomes": {},
+    "mean_tokens": [
+      485.3019,
+      242.717,
+      211.6415
+    ],
+    "mean_first_pose_s": [
+      18.2664,
+      10.2429,
+      9.2155
+    ],
+    "mean_end_s": [
+      315.4784,
+      312.3142,
+      269.2249
+    ],
+    "mean_after_pose_s": [
+      297.2121,
+      302.0714,
+      260.0094
+    ],
+    "median_paired_B_minus_A_end_s": -5.4515,
+    "median_paired_B_minus_C_end_s": 1.7235
+  },
+  "verb=close": {
+    "lift_in_all_three_n": 28,
+    "lift_in_all_three_median_tick": [
+      11.5,
+      12.5,
+      12.0
+    ],
+    "lift_by_tick_20": [
+      28,
+      27,
+      28
+    ],
+    "initially_unheld_applicable": 29,
+    "grasp_lift_within_40_ticks": [
+      28,
+      28,
+      28
+    ],
+    "n": 29,
+    "success": [
+      27,
+      25,
+      28
+    ],
+    "timeout": [
+      2,
+      3,
+      1
+    ],
+    "success_by_600s_including_prefix": [
+      26,
+      23,
+      27
+    ],
+    "outcomes_ABC": {
+      "111": 22,
+      "110": 1,
+      "011": 2,
+      "101": 4
+    },
+    "discordant_B_to_C": {
+      "success -> timeout": 1,
+      "timeout -> success": 3,
+      "parse_error -> success": 1
+    },
+    "close_command": [
+      28,
+      14,
+      26
+    ],
+    "open_command": [
+      1,
+      15,
+      3
+    ],
+    "B_C_different_grip": 12,
+    "B_open_C_close_same_arm": 12,
+    "B_C_grip_flip_outcomes": {
+      "11": 9,
+      "01": 3
+    },
+    "mean_tokens": [
+      262.5172,
+      129.4483,
+      192.5517
+    ],
+    "mean_first_pose_s": [
+      11.3015,
+      6.9394,
+      9.0165
+    ],
+    "mean_end_s": [
+      190.2519,
+      264.206,
+      175.3523
+    ],
+    "mean_after_pose_s": [
+      178.9504,
+      257.2666,
+      166.3358
+    ],
+    "median_paired_B_minus_A_end_s": 43.4771,
+    "median_paired_B_minus_C_end_s": 51.4763
+  },
+  "verb=open": {
+    "lift_in_all_three_n": 0,
+    "lift_in_all_three_median_tick": null,
+    "lift_by_tick_20": [
+      0,
+      0,
+      0
+    ],
+    "initially_unheld_applicable": 0,
+    "grasp_lift_within_40_ticks": [
+      0,
+      0,
+      0
+    ],
+    "n": 1,
+    "success": [
+      0,
+      0,
+      0
+    ],
+    "timeout": [
+      0,
+      1,
+      0
+    ],
+    "success_by_600s_including_prefix": [
+      0,
+      0,
+      0
+    ],
+    "outcomes_ABC": {
+      "000": 1
+    },
+    "discordant_B_to_C": {},
+    "close_command": [
+      0,
+      0,
+      0
+    ],
+    "open_command": [
+      1,
+      1,
+      1
+    ],
+    "B_C_different_grip": 0,
+    "B_open_C_close_same_arm": 0,
+    "B_C_grip_flip_outcomes": {},
+    "mean_tokens": [
+      260,
+      144,
+      222
+    ],
+    "mean_first_pose_s": [
+      12.7079,
+      8.7657,
+      11.7514
+    ],
+    "mean_end_s": [
+      575.6113,
+      609.5803,
+      575.137
+    ],
+    "mean_after_pose_s": [
+      562.9033,
+      600.8145,
+      563.3856
+    ],
+    "median_paired_B_minus_A_end_s": 33.969,
+    "median_paired_B_minus_C_end_s": 34.4433
+  },
+  "forced=False": {
+    "lift_in_all_three_n": 25,
+    "lift_in_all_three_median_tick": [
+      16,
+      16,
+      16
+    ],
+    "lift_by_tick_20": [
+      19,
+      18,
+      19
+    ],
+    "initially_unheld_applicable": 63,
+    "grasp_lift_within_40_ticks": [
+      33,
+      28,
+      33
+    ],
+    "n": 78,
+    "success": [
+      57,
+      56,
+      64
+    ],
+    "timeout": [
+      15,
+      18,
+      11
+    ],
+    "success_by_600s_including_prefix": [
+      53,
+      48,
+      59
+    ],
+    "outcomes_ABC": {
+      "111": 46,
+      "011": 6,
+      "000": 7,
+      "100": 3,
+      "101": 6,
+      "010": 2,
+      "110": 2,
+      "001": 6
+    },
+    "discordant_B_to_C": {
+      "timeout -> success": 10,
+      "success -> timeout": 3,
+      "success -> parse_error": 1,
+      "parse_error -> success": 1,
+      "step_limit -> success": 1
+    },
+    "close_command": [
+      20,
+      9,
+      17
+    ],
+    "open_command": [
+      55,
+      65,
+      57
+    ],
+    "B_C_different_grip": 8,
+    "B_open_C_close_same_arm": 8,
+    "B_C_grip_flip_outcomes": {
+      "11": 6,
+      "01": 2
+    },
+    "mean_tokens": [
+      429.9231,
+      214.359,
+      190.359
+    ],
+    "mean_first_pose_s": [
+      16.6464,
+      9.516,
+      8.7365
+    ],
+    "mean_end_s": [
+      269.6734,
+      299.3609,
+      250.1206
+    ],
+    "mean_after_pose_s": [
+      253.027,
+      289.8449,
+      241.3841
+    ],
+    "median_paired_B_minus_A_end_s": -2.1685,
+    "median_paired_B_minus_C_end_s": 3.5243
+  },
+  "forced=True": {
+    "lift_in_all_three_n": 10,
+    "lift_in_all_three_median_tick": [
+      11.0,
+      12.5,
+      11.0
+    ],
+    "lift_by_tick_20": [
+      10,
+      10,
+      10
+    ],
+    "initially_unheld_applicable": 12,
+    "grasp_lift_within_40_ticks": [
+      10,
+      11,
+      10
+    ],
+    "n": 15,
+    "success": [
+      13,
+      13,
+      14
+    ],
+    "timeout": [
+      2,
+      2,
+      1
+    ],
+    "success_by_600s_including_prefix": [
+      13,
+      13,
+      14
+    ],
+    "outcomes_ABC": {
+      "111": 12,
+      "000": 1,
+      "011": 1,
+      "101": 1
+    },
+    "discordant_B_to_C": {
+      "timeout -> success": 1
+    },
+    "close_command": [
+      9,
+      5,
+      9
+    ],
+    "open_command": [
+      6,
+      10,
+      6
+    ],
+    "B_C_different_grip": 4,
+    "B_open_C_close_same_arm": 4,
+    "B_C_grip_flip_outcomes": {
+      "11": 3,
+      "01": 1
+    },
+    "mean_tokens": [
+      203.8,
+      155.6,
+      280.4
+    ],
+    "mean_first_pose_s": [
+      9.5424,
+      7.9478,
+      12.0938
+    ],
+    "mean_end_s": [
+      193.9043,
+      218.8448,
+      176.52
+    ],
+    "mean_after_pose_s": [
+      184.3619,
+      210.8971,
+      164.4261
+    ],
+    "median_paired_B_minus_A_end_s": -0.0044,
+    "median_paired_B_minus_C_end_s": -2.5724
+  },
+  "earlier=False": {
+    "lift_in_all_three_n": 25,
+    "lift_in_all_three_median_tick": [
+      14,
+      14,
+      14
+    ],
+    "lift_by_tick_20": [
+      23,
+      22,
+      23
+    ],
+    "initially_unheld_applicable": 40,
+    "grasp_lift_within_40_ticks": [
+      27,
+      28,
+      28
+    ],
+    "n": 46,
+    "success": [
+      38,
+      37,
+      41
+    ],
+    "timeout": [
+      5,
+      7,
+      4
+    ],
+    "success_by_600s_including_prefix": [
+      36,
+      35,
+      40
+    ],
+    "outcomes_ABC": {
+      "111": 33,
+      "011": 4,
+      "000": 4,
+      "101": 4,
+      "100": 1
+    },
+    "discordant_B_to_C": {
+      "timeout -> success": 3,
+      "parse_error -> success": 1
+    },
+    "close_command": [
+      21,
+      12,
+      20
+    ],
+    "open_command": [
+      24,
+      33,
+      25
+    ],
+    "B_C_different_grip": 8,
+    "B_open_C_close_same_arm": 8,
+    "B_C_grip_flip_outcomes": {
+      "11": 6,
+      "01": 2
+    },
+    "mean_tokens": [
+      388.3043,
+      167.9348,
+      240.8043
+    ],
+    "mean_first_pose_s": [
+      15.5062,
+      8.2045,
+      10.6426
+    ],
+    "mean_end_s": [
+      233.4394,
+      265.9569,
+      204.1746
+    ],
+    "mean_after_pose_s": [
+      217.9332,
+      257.7524,
+      193.532
+    ],
+    "median_paired_B_minus_A_end_s": 10.8458,
+    "median_paired_B_minus_C_end_s": 1.0159
+  },
+  "earlier=True": {
+    "lift_in_all_three_n": 10,
+    "lift_in_all_three_median_tick": [
+      14.5,
+      15.0,
+      14.5
+    ],
+    "lift_by_tick_20": [
+      6,
+      6,
+      6
+    ],
+    "initially_unheld_applicable": 35,
+    "grasp_lift_within_40_ticks": [
+      16,
+      11,
+      15
+    ],
+    "n": 47,
+    "success": [
+      32,
+      32,
+      37
+    ],
+    "timeout": [
+      12,
+      13,
+      8
+    ],
+    "success_by_600s_including_prefix": [
+      30,
+      26,
+      33
+    ],
+    "outcomes_ABC": {
+      "011": 3,
+      "000": 4,
+      "100": 2,
+      "101": 3,
+      "111": 25,
+      "010": 2,
+      "110": 2,
+      "001": 6
+    },
+    "discordant_B_to_C": {
+      "timeout -> success": 8,
+      "success -> timeout": 3,
+      "success -> parse_error": 1,
+      "step_limit -> success": 1
+    },
+    "close_command": [
+      8,
+      2,
+      6
+    ],
+    "open_command": [
+      37,
+      42,
+      38
+    ],
+    "B_C_different_grip": 4,
+    "B_open_C_close_same_arm": 4,
+    "B_C_grip_flip_outcomes": {
+      "11": 3,
+      "01": 1
+    },
+    "mean_tokens": [
+      398.4894,
+      241.0426,
+      169.7234
+    ],
+    "mean_first_pose_s": [
+      15.495,
+      10.2992,
+      7.9424
+    ],
+    "mean_end_s": [
+      280.9547,
+      306.3576,
+      271.5994
+    ],
+    "mean_after_pose_s": [
+      265.4597,
+      296.0585,
+      263.657
+    ],
+    "median_paired_B_minus_A_end_s": -2.7131,
+    "median_paired_B_minus_C_end_s": 3.7966
+  },
+  "outside_spatial": {
+    "lift_in_all_three_n": 28,
+    "lift_in_all_three_median_tick": [
+      11.5,
+      12.5,
+      12.0
+    ],
+    "lift_by_tick_20": [
+      22,
+      22,
+      22
+    ],
+    "initially_unheld_applicable": 46,
+    "grasp_lift_within_40_ticks": [
+      34,
+      31,
+      33
+    ],
+    "n": 57,
+    "success": [
+      45,
+      48,
+      47
+    ],
+    "timeout": [
+      10,
+      9,
+      9
+    ],
+    "success_by_600s_including_prefix": [
+      42,
+      43,
+      45
+    ],
+    "outcomes_ABC": {
+      "111": 39,
+      "011": 5,
+      "000": 5,
+      "100": 1,
+      "101": 3,
+      "010": 2,
+      "110": 2
+    },
+    "discordant_B_to_C": {
+      "timeout -> success": 3,
+      "success -> timeout": 3,
+      "success -> parse_error": 1
+    },
+    "close_command": [
+      22,
+      11,
+      20
+    ],
+    "open_command": [
+      35,
+      45,
+      36
+    ],
+    "B_C_different_grip": 9,
+    "B_open_C_close_same_arm": 9,
+    "B_C_grip_flip_outcomes": {
+      "11": 8,
+      "01": 1
+    },
+    "mean_tokens": [
+      392,
+      190.0526,
+      190.0526
+    ],
+    "mean_first_pose_s": [
+      15.3564,
+      8.6898,
+      8.6989
+    ],
+    "mean_end_s": [
+      246.8845,
+      252.1621,
+      231.4193
+    ],
+    "mean_after_pose_s": [
+      231.5281,
+      243.4723,
+      222.7204
+    ],
+    "median_paired_B_minus_A_end_s": -0.7886,
+    "median_paired_B_minus_C_end_s": 2.3561
+  },
+  "other_than_close": {
+    "lift_in_all_three_n": 7,
+    "lift_in_all_three_median_tick": [
+      36,
+      35,
+      34
+    ],
+    "lift_by_tick_20": [
+      1,
+      1,
+      1
+    ],
+    "initially_unheld_applicable": 46,
+    "grasp_lift_within_40_ticks": [
+      15,
+      11,
+      15
+    ],
+    "n": 64,
+    "success": [
+      43,
+      44,
+      50
+    ],
+    "timeout": [
+      15,
+      17,
+      11
+    ],
+    "success_by_600s_including_prefix": [
+      40,
+      38,
+      46
+    ],
+    "outcomes_ABC": {
+      "111": 36,
+      "011": 5,
+      "000": 8,
+      "100": 3,
+      "101": 3,
+      "010": 2,
+      "110": 1,
+      "001": 6
+    },
+    "discordant_B_to_C": {
+      "timeout -> success": 8,
+      "success -> timeout": 2,
+      "success -> parse_error": 1,
+      "step_limit -> success": 1
+    },
+    "close_command": [
+      1,
+      0,
+      0
+    ],
+    "open_command": [
+      60,
+      60,
+      60
+    ],
+    "B_C_different_grip": 0,
+    "B_open_C_close_same_arm": 0,
+    "B_C_grip_flip_outcomes": {},
+    "mean_tokens": [
+      452.7812,
+      239.0625,
+      210.4688
+    ],
+    "mean_first_pose_s": [
+      17.4033,
+      10.316,
+      9.3965
+    ],
+    "mean_end_s": [
+      287.9028,
+      296.4196,
+      266.7498
+    ],
+    "mean_after_pose_s": [
+      270.4996,
+      286.1036,
+      257.3533
+    ],
+    "median_paired_B_minus_A_end_s": -3.665,
+    "median_paired_B_minus_C_end_s": 1.753
+  },
+  "B_C_grip_flip": {
+    "lift_in_all_three_n": 12,
+    "lift_in_all_three_median_tick": [
+      10.5,
+      12.5,
+      10.5
+    ],
+    "lift_by_tick_20": [
+      12,
+      11,
+      12
+    ],
+    "initially_unheld_applicable": 12,
+    "grasp_lift_within_40_ticks": [
+      12,
+      12,
+      12
+    ],
+    "n": 12,
+    "success": [
+      12,
+      9,
+      12
+    ],
+    "timeout": [
+      0,
+      3,
+      0
+    ],
+    "success_by_600s_including_prefix": [
+      12,
+      8,
+      11
+    ],
+    "outcomes_ABC": {
+      "111": 9,
+      "101": 3
+    },
+    "discordant_B_to_C": {
+      "timeout -> success": 3
+    },
+    "close_command": [
+      12,
+      0,
+      12
+    ],
+    "open_command": [
+      0,
+      12,
+      0
+    ],
+    "B_C_different_grip": 12,
+    "B_open_C_close_same_arm": 12,
+    "B_C_grip_flip_outcomes": {
+      "11": 9,
+      "01": 3
+    },
+    "mean_tokens": [
+      281.5833,
+      128.4167,
+      193.25
+    ],
+    "mean_first_pose_s": [
+      11.5814,
+      6.5445,
+      8.6562
+    ],
+    "mean_end_s": [
+      169.0392,
+      354.4619,
+      146.1279
+    ],
+    "mean_after_pose_s": [
+      157.4578,
+      347.9174,
+      137.4717
+    ],
+    "median_paired_B_minus_A_end_s": 153.32,
+    "median_paired_B_minus_C_end_s": 122.4593
+  }
+}

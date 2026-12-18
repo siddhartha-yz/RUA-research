@@ -1,0 +1,11 @@
+{
+  "seed": 4,
+  "actions": [
+    "PICK(438, 392)",
+    "PLACE(833, 538)",
+    "PICK(515, 650)",
+    "PLACE(170, 538)"
+  ],
+  "last": "DONE",
+  "latency": 0.3256
+}

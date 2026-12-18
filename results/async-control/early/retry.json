@@ -1,0 +1,21 @@
+{
+  "summary": {
+    "layouts": 1,
+    "passed": {
+      "base": 1,
+      "redirect": 1
+    },
+    "both": 1,
+    "same_first_two_rgb": 1,
+    "calls": 7,
+    "median_s": 0.2709,
+    "p95_s": 0.287,
+    "max_s": 0.2871
+  },
+  "paired_rgb": {
+    "4": [
+      true,
+      true
+    ]
+  }
+}

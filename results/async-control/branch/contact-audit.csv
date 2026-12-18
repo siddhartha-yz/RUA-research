@@ -1,0 +1,17 @@
+seed,config,idx,cause,step,phase,error_mm,contact_pairs
+5412,anticipate,24,endpoint_error,1065,lower,13.929,2
+5412,on_demand,25,endpoint_error,890,lower,13.929,2
+5416,on_demand,32,endpoint_error,1095,lower,13.68,2
+5416,anticipate,33,endpoint_error,895,lower,13.6,2
+5421,on_demand,42,endpoint_error,1055,lower,8.525,2
+5421,anticipate,43,endpoint_error,885,lower,13.437,2
+5425,anticipate,50,endpoint_error,1060,lower,13.919,2
+5425,on_demand,51,endpoint_error,895,lower,14.049,2
+5437,on_demand,74,endpoint_error,1110,lower,13.068,2
+5437,anticipate,75,endpoint_error,910,lower,13.068,2
+5449,on_demand,98,endpoint_error,1075,lower,13.567,2
+5449,anticipate,99,endpoint_error,890,lower,13.567,2
+5455,anticipate,110,endpoint_error,1120,lower,13.561,2
+5455,on_demand,111,endpoint_error,890,lower,13.561,2
+5467,on_demand,134,endpoint_error,1095,lower,14.679,2
+5467,anticipate,135,endpoint_error,890,lower,14.917,2

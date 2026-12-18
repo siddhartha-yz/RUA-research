@@ -1,0 +1,11 @@
+task_id,task_name,n,ok,median_success_s,min_success_s,max_success_s,sum_s,sum_success_s,sum_success_model_s,first_call_median_success_s
+0,pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate,25,21,338.1947,172.6961,582.5765,10240.8257,7345.701,7083.0728,93.3602
+1,pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate,25,23,391.1895,253.2032,603.7138,10318.4416,9054.501,8741.5727,138.463
+2,pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate,25,25,245.7676,180.1386,449.0249,6921.9356,6921.9356,6605.0941,75.1917
+3,pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate,25,22,341.4977,196.4362,500.6721,9783.4041,7466.8629,7169.3448,84.00489999999999
+4,pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate,25,6,423.23879999999997,305.4121,580.8936,15597.5654,2621.9188,2532.8574,99.38525
+5,pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate,25,12,460.0973,287.062,567.9244,13712.0969,5261.375,5091.6817,129.41165
+6,pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate,25,20,425.21915,264.5738,576.8916,11733.7905,8308.5356,8032.4241,150.3166
+7,pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate,25,21,330.6944,236.778,648.4949,10031.8472,7474.0314,7179.6776,108.9608
+8,pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate,25,10,410.3796,298.6694,612.435,13950.3146,4309.2696,4176.7657,129.7441
+9,pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate,25,10,441.6599,333.0899,756.4428,14629.8454,4931.3441,4771.5464,155.07115

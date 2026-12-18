@@ -1,0 +1,3527 @@
+{
+  "pick_or_done": {
+    "D4": {
+      "overlap": 114,
+      "post_release": 54,
+      "post_release_overlap": 54,
+      "dissent": 2
+    },
+    "U1": {
+      "post_release": 54
+    },
+    "D1": {
+      "post_release": 55
+    },
+    "U2": {
+      "overlap": 115,
+      "post_release": 55,
+      "post_release_overlap": 55,
+      "dissent": 1
+    },
+    "U4": {
+      "overlap": 114,
+      "post_release": 54,
+      "post_release_overlap": 54,
+      "dissent": 3
+    }
+  },
+  "contradictions": [
+    {
+      "idx": 40,
+      "seed": 3108,
+      "config": "U4",
+      "after_open": true,
+      "accepted": "DONE",
+      "accepted_id": 1388,
+      "other": "PICK(602,464)",
+      "other_id": 1390,
+      "difference_ms": 200.188,
+      "source_delta_ms": 120.003,
+      "success": true,
+      "end": "done"
+    },
+    {
+      "idx": 45,
+      "seed": 3109,
+      "config": "U4",
+      "after_open": true,
+      "accepted": "DONE",
+      "accepted_id": 1556,
+      "other": "PICK(160,435)",
+      "other_id": 1555,
+      "difference_ms": 13.229,
+      "source_delta_ms": -39.999,
+      "success": true,
+      "end": "done"
+    },
+    {
+      "idx": 48,
+      "seed": 3109,
+      "config": "D4",
+      "after_open": true,
+      "accepted": "DONE",
+      "accepted_id": 1663,
+      "other": "PICK(158,530)",
+      "other_id": 1662,
+      "difference_ms": 15.984,
+      "source_delta_ms": -39.991,
+      "success": false,
+      "end": "done"
+    },
+    {
+      "idx": 84,
+      "seed": 3116,
+      "config": "D4",
+      "after_open": true,
+      "accepted": "DONE",
+      "accepted_id": 2929,
+      "other": "PICK(145,570)",
+      "other_id": 2928,
+      "difference_ms": 5.024,
+      "source_delta_ms": -40.011,
+      "success": true,
+      "end": "done"
+    },
+    {
+      "idx": 162,
+      "seed": 3132,
+      "config": "U4",
+      "after_open": true,
+      "accepted": "DONE",
+      "accepted_id": 5421,
+      "other": "PICK(845,440)",
+      "other_id": 5422,
+      "difference_ms": 173.873,
+      "source_delta_ms": 40.126,
+      "success": true,
+      "end": "done"
+    },
+    {
+      "idx": 188,
+      "seed": 3137,
+      "config": "U2",
+      "after_open": true,
+      "accepted": "PICK(424,414)",
+      "accepted_id": 6248,
+      "other": "DONE",
+      "other_id": 6249,
+      "difference_ms": 18.634,
+      "source_delta_ms": 119.999,
+      "success": false,
+      "end": "timeout"
+    }
+  ],
+  "carryover": [
+    {
+      "origin": 8,
+      "arrived_in": 9,
+      "id": 280
+    }
+  ],
+  "no_reply_saved": {},
+  "by_config": {
+    "D4": {
+      "text": {
+        "n": 11,
+        "all_busy": 7,
+        "wait": {
+          "n": 11,
+          "mean": 44.5279,
+          "min": 27.423,
+          "p05": 29.342,
+          "p25": 32.294,
+          "p50": 37.588,
+          "p75": 55.255,
+          "p95": 65.9525,
+          "p99": 68.0617,
+          "max": 68.589
+        }
+      },
+      "light": {
+        "n": 12,
+        "all_busy": 9,
+        "wait": {
+          "n": 12,
+          "mean": 23.2907,
+          "min": 0.085,
+          "p05": 4.9261,
+          "p25": 13.9002,
+          "p50": 20.9055,
+          "p75": 30.266,
+          "p95": 45.2811,
+          "p99": 56.5618,
+          "max": 59.382
+        }
+      },
+      "late": {
+        "n": 11,
+        "all_busy": 8,
+        "wait": {
+          "n": 11,
+          "mean": 49.7411,
+          "min": 33.263,
+          "p05": 34.029,
+          "p25": 40.6775,
+          "p50": 50.647,
+          "p75": 56.1075,
+          "p95": 65.1385,
+          "p99": 65.3573,
+          "max": 65.412
+        }
+      },
+      "burst": {
+        "n": 10,
+        "all_busy": 5,
+        "wait": {
+          "n": 10,
+          "mean": 31.0424,
+          "min": 11.149,
+          "p05": 14.4785,
+          "p25": 22.376,
+          "p50": 30.244,
+          "p75": 38.516,
+          "p95": 50.7271,
+          "p99": 57.9678,
+          "max": 59.778
+        }
+      }
+    },
+    "U1": {
+      "text": {
+        "n": 11,
+        "all_busy": 9,
+        "wait": {
+          "n": 11,
+          "mean": 105.2169,
+          "min": 33.827,
+          "p05": 34.335,
+          "p25": 60.2525,
+          "p50": 112.098,
+          "p75": 149.6335,
+          "p95": 156.09,
+          "p99": 158.1412,
+          "max": 158.654
+        }
+      },
+      "light": {
+        "n": 12,
+        "all_busy": 12,
+        "wait": {
+          "n": 12,
+          "mean": 94.9935,
+          "min": 4.792,
+          "p05": 17.3529,
+          "p25": 52.38,
+          "p50": 101.8105,
+          "p75": 138.6327,
+          "p95": 158.1727,
+          "p99": 162.2057,
+          "max": 163.214
+        }
+      },
+      "late": {
+        "n": 11,
+        "all_busy": 11,
+        "wait": {
+          "n": 11,
+          "mean": 101.1986,
+          "min": 38.693,
+          "p05": 44.4045,
+          "p25": 54.151,
+          "p50": 104.317,
+          "p75": 143.8165,
+          "p95": 174.4555,
+          "p99": 182.1823,
+          "max": 184.114
+        }
+      },
+      "burst": {
+        "n": 10,
+        "all_busy": 10,
+        "wait": {
+          "n": 10,
+          "mean": 44.9327,
+          "min": 16.699,
+          "p05": 25.6995,
+          "p25": 37.3603,
+          "p50": 44.7885,
+          "p75": 51.454,
+          "p95": 64.6955,
+          "p99": 66.5279,
+          "max": 66.986
+        }
+      }
+    },
+    "D1": {
+      "text": {
+        "n": 11,
+        "all_busy": 11,
+        "wait": {
+          "n": 11,
+          "mean": 140.1676,
+          "min": 55.036,
+          "p05": 59.3315,
+          "p25": 69.1775,
+          "p50": 143.096,
+          "p75": 200.723,
+          "p95": 229.217,
+          "p99": 238.0778,
+          "max": 240.293
+        }
+      },
+      "light": {
+        "n": 12,
+        "all_busy": 12,
+        "wait": {
+          "n": 12,
+          "mean": 116.9471,
+          "min": 6.048,
+          "p05": 12.499,
+          "p25": 47.3097,
+          "p50": 151.387,
+          "p75": 177.3085,
+          "p95": 188.3272,
+          "p99": 193.5391,
+          "max": 194.842
+        }
+      },
+      "late": {
+        "n": 11,
+        "all_busy": 11,
+        "wait": {
+          "n": 11,
+          "mean": 160.7502,
+          "min": 44.495,
+          "p05": 59.879,
+          "p25": 128.9455,
+          "p50": 163.645,
+          "p75": 209.4995,
+          "p95": 245.772,
+          "p99": 257.9952,
+          "max": 261.051
+        }
+      },
+      "burst": {
+        "n": 10,
+        "all_busy": 10,
+        "wait": {
+          "n": 10,
+          "mean": 97.3999,
+          "min": 40.275,
+          "p05": 47.4674,
+          "p25": 66.6778,
+          "p50": 98.939,
+          "p75": 123.203,
+          "p95": 148.5254,
+          "p99": 151.3899,
+          "max": 152.106
+        }
+      }
+    },
+    "U2": {
+      "text": {
+        "n": 11,
+        "all_busy": 0,
+        "wait": {
+          "n": 11,
+          "mean": 44.5456,
+          "min": 30.052,
+          "p05": 31.015,
+          "p25": 35.7375,
+          "p50": 49.192,
+          "p75": 50.793,
+          "p95": 53.667,
+          "p99": 53.8646,
+          "max": 53.914
+        }
+      },
+      "light": {
+        "n": 12,
+        "all_busy": 0,
+        "wait": {
+          "n": 12,
+          "mean": 67.1223,
+          "min": 8.422,
+          "p05": 14.9038,
+          "p25": 22.024,
+          "p50": 43.435,
+          "p75": 110.6803,
+          "p95": 159.1635,
+          "p99": 166.5247,
+          "max": 168.365
+        }
+      },
+      "late": {
+        "n": 11,
+        "all_busy": 0,
+        "wait": {
+          "n": 11,
+          "mean": 39.1534,
+          "min": 31.724,
+          "p05": 32.259,
+          "p25": 34.1325,
+          "p50": 36.141,
+          "p75": 41.952,
+          "p95": 52.9205,
+          "p99": 55.6481,
+          "max": 56.33
+        }
+      },
+      "burst": {
+        "n": 10,
+        "all_busy": 9,
+        "wait": {
+          "n": 10,
+          "mean": 34.3977,
+          "min": 15.972,
+          "p05": 17.047,
+          "p25": 19.0875,
+          "p50": 39.7625,
+          "p75": 42.9522,
+          "p95": 53.3421,
+          "p99": 55.1572,
+          "max": 55.611
+        }
+      }
+    },
+    "U4": {
+      "text": {
+        "n": 11,
+        "all_busy": 0,
+        "wait": {
+          "n": 11,
+          "mean": 46.064,
+          "min": 29.72,
+          "p05": 30.7255,
+          "p25": 41.0185,
+          "p50": 51.451,
+          "p75": 52.7725,
+          "p95": 54.416,
+          "p99": 54.7448,
+          "max": 54.827
+        }
+      },
+      "light": {
+        "n": 12,
+        "all_busy": 0,
+        "wait": {
+          "n": 12,
+          "mean": 21.7798,
+          "min": 2.325,
+          "p05": 2.484,
+          "p25": 9.5303,
+          "p50": 13.8505,
+          "p75": 31.197,
+          "p95": 54.2285,
+          "p99": 57.5153,
+          "max": 58.337
+        }
+      },
+      "late": {
+        "n": 11,
+        "all_busy": 0,
+        "wait": {
+          "n": 11,
+          "mean": 44.595,
+          "min": 27.916,
+          "p05": 28.63,
+          "p25": 33.7525,
+          "p50": 48.058,
+          "p75": 55.5335,
+          "p95": 59.659,
+          "p99": 61.2494,
+          "max": 61.647
+        }
+      },
+      "burst": {
+        "n": 10,
+        "all_busy": 5,
+        "wait": {
+          "n": 10,
+          "mean": 36.9596,
+          "min": 18.778,
+          "p05": 20.2616,
+          "p25": 27.9337,
+          "p50": 40.401,
+          "p75": 42.086,
+          "p95": 50.4535,
+          "p99": 50.9107,
+          "max": 51.025
+        }
+      }
+    }
+  },
+  "changes": [
+    {
+      "idx": 0,
+      "kind": "text",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 54.537,
+      "worst_gap_near_change": 6.605,
+      "success": true
+    },
+    {
+      "idx": 1,
+      "kind": "text",
+      "config": "U1",
+      "busy": [
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 136.953,
+      "worst_gap_near_change": 2.966,
+      "success": true
+    },
+    {
+      "idx": 2,
+      "kind": "text",
+      "config": "D1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 63.627,
+      "worst_gap_near_change": 3.58,
+      "success": true
+    },
+    {
+      "idx": 3,
+      "kind": "text",
+      "config": "U2",
+      "busy": [
+        1
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 51.248,
+      "worst_gap_near_change": 2.812,
+      "success": true
+    },
+    {
+      "idx": 4,
+      "kind": "text",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 29.72,
+      "worst_gap_near_change": 4.654,
+      "success": true
+    },
+    {
+      "idx": 5,
+      "kind": "light",
+      "config": "U1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 135.319,
+      "worst_gap_near_change": 2.914,
+      "success": true
+    },
+    {
+      "idx": 6,
+      "kind": "light",
+      "config": "U2",
+      "busy": [
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 122.345,
+      "worst_gap_near_change": 2.916,
+      "success": true
+    },
+    {
+      "idx": 7,
+      "kind": "light",
+      "config": "D1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 17.777,
+      "worst_gap_near_change": 2.825,
+      "success": true
+    },
+    {
+      "idx": 8,
+      "kind": "light",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 33.744,
+      "worst_gap_near_change": 3.636,
+      "success": true
+    },
+    {
+      "idx": 9,
+      "kind": "light",
+      "config": "U4",
+      "busy": [
+        0,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 58.337,
+      "worst_gap_near_change": 2.748,
+      "success": true
+    },
+    {
+      "idx": 10,
+      "kind": "late",
+      "config": "U4",
+      "busy": [
+        1
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 61.647,
+      "worst_gap_near_change": 2.854,
+      "success": true
+    },
+    {
+      "idx": 11,
+      "kind": "late",
+      "config": "U2",
+      "busy": [
+        0
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 49.511,
+      "worst_gap_near_change": 5.28,
+      "success": true
+    },
+    {
+      "idx": 12,
+      "kind": "late",
+      "config": "D1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 143.612,
+      "worst_gap_near_change": 2.846,
+      "success": false
+    },
+    {
+      "idx": 13,
+      "kind": "late",
+      "config": "D4",
+      "busy": [
+        1,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 50.647,
+      "worst_gap_near_change": 5.614,
+      "success": true
+    },
+    {
+      "idx": 14,
+      "kind": "late",
+      "config": "U1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 152.329,
+      "worst_gap_near_change": 3.561,
+      "success": true
+    },
+    {
+      "idx": 15,
+      "kind": "burst",
+      "config": "U4",
+      "busy": [
+        0,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 39.223,
+      "worst_gap_near_change": 3.282,
+      "success": true
+    },
+    {
+      "idx": 16,
+      "kind": "burst",
+      "config": "D1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 124.439,
+      "worst_gap_near_change": 3.629,
+      "success": true
+    },
+    {
+      "idx": 17,
+      "kind": "burst",
+      "config": "D4",
+      "busy": [
+        0,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 4,
+      "first_request_ms": 18.548,
+      "worst_gap_near_change": 3.334,
+      "success": true
+    },
+    {
+      "idx": 18,
+      "kind": "burst",
+      "config": "U1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 66.986,
+      "worst_gap_near_change": 3.813,
+      "success": true
+    },
+    {
+      "idx": 19,
+      "kind": "burst",
+      "config": "U2",
+      "busy": [
+        1,
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 39.197,
+      "worst_gap_near_change": 3.522,
+      "success": true
+    },
+    {
+      "idx": 20,
+      "kind": "late",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 27.916,
+      "worst_gap_near_change": 3.197,
+      "success": true
+    },
+    {
+      "idx": 21,
+      "kind": "late",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 50.222,
+      "worst_gap_near_change": 3.309,
+      "success": true
+    },
+    {
+      "idx": 22,
+      "kind": "late",
+      "config": "D1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 172.803,
+      "worst_gap_near_change": 3.73,
+      "success": true
+    },
+    {
+      "idx": 23,
+      "kind": "late",
+      "config": "U1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 55.792,
+      "worst_gap_near_change": 3.534,
+      "success": true
+    },
+    {
+      "idx": 24,
+      "kind": "late",
+      "config": "U2",
+      "busy": [
+        1
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 34.287,
+      "worst_gap_near_change": 2.857,
+      "success": true
+    },
+    {
+      "idx": 25,
+      "kind": "text",
+      "config": "D4",
+      "busy": [
+        0,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 37.588,
+      "worst_gap_near_change": 3.625,
+      "success": true
+    },
+    {
+      "idx": 26,
+      "kind": "text",
+      "config": "U2",
+      "busy": [
+        2
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 53.914,
+      "worst_gap_near_change": 3.237,
+      "success": true
+    },
+    {
+      "idx": 27,
+      "kind": "text",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 31.731,
+      "worst_gap_near_change": 2.729,
+      "success": true
+    },
+    {
+      "idx": 28,
+      "kind": "text",
+      "config": "D1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 218.141,
+      "worst_gap_near_change": 2.711,
+      "success": true
+    },
+    {
+      "idx": 29,
+      "kind": "text",
+      "config": "U1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 53.983,
+      "worst_gap_near_change": 3.746,
+      "success": true
+    },
+    {
+      "idx": 30,
+      "kind": "text",
+      "config": "D4",
+      "busy": [
+        0,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 27.423,
+      "worst_gap_near_change": 3.027,
+      "success": true
+    },
+    {
+      "idx": 31,
+      "kind": "text",
+      "config": "D1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 68.008,
+      "worst_gap_near_change": 3.755,
+      "success": true
+    },
+    {
+      "idx": 32,
+      "kind": "text",
+      "config": "U1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 149.922,
+      "worst_gap_near_change": 2.793,
+      "success": true
+    },
+    {
+      "idx": 33,
+      "kind": "text",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 51.451,
+      "worst_gap_near_change": 3.548,
+      "success": true
+    },
+    {
+      "idx": 34,
+      "kind": "text",
+      "config": "U2",
+      "busy": [
+        2
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 49.215,
+      "worst_gap_near_change": 2.988,
+      "success": true
+    },
+    {
+      "idx": 40,
+      "kind": "burst",
+      "config": "U4",
+      "busy": [
+        1,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 49.755,
+      "worst_gap_near_change": 2.862,
+      "success": true
+    },
+    {
+      "idx": 41,
+      "kind": "burst",
+      "config": "U2",
+      "busy": [
+        0,
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 55.611,
+      "worst_gap_near_change": 3.349,
+      "success": true
+    },
+    {
+      "idx": 42,
+      "kind": "burst",
+      "config": "D1",
+      "busy": [
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 144.149,
+      "worst_gap_near_change": 3.724,
+      "success": true
+    },
+    {
+      "idx": 43,
+      "kind": "burst",
+      "config": "U1",
+      "busy": [
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 51.819,
+      "worst_gap_near_change": 2.934,
+      "success": true
+    },
+    {
+      "idx": 44,
+      "kind": "burst",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "all_busy": false,
+      "prior_in_flight": 4,
+      "first_request_ms": 36.263,
+      "worst_gap_near_change": 2.739,
+      "success": true
+    },
+    {
+      "idx": 45,
+      "kind": "light",
+      "config": "U4",
+      "busy": [
+        0,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 12.227,
+      "worst_gap_near_change": 2.786,
+      "success": true
+    },
+    {
+      "idx": 46,
+      "kind": "light",
+      "config": "U2",
+      "busy": [
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 106.792,
+      "worst_gap_near_change": 2.808,
+      "success": true
+    },
+    {
+      "idx": 47,
+      "kind": "light",
+      "config": "U1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 109.27,
+      "worst_gap_near_change": 3.389,
+      "success": true
+    },
+    {
+      "idx": 48,
+      "kind": "light",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 14.5,
+      "worst_gap_near_change": 2.715,
+      "success": false
+    },
+    {
+      "idx": 49,
+      "kind": "light",
+      "config": "D1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 19.031,
+      "worst_gap_near_change": 2.734,
+      "success": true
+    },
+    {
+      "idx": 55,
+      "kind": "light",
+      "config": "U4",
+      "busy": [
+        0,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 15.304,
+      "worst_gap_near_change": 8.036,
+      "success": true
+    },
+    {
+      "idx": 56,
+      "kind": "light",
+      "config": "D1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 179.566,
+      "worst_gap_near_change": 2.716,
+      "success": true
+    },
+    {
+      "idx": 57,
+      "kind": "light",
+      "config": "U1",
+      "busy": [
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 4.792,
+      "worst_gap_near_change": 2.945,
+      "success": true
+    },
+    {
+      "idx": 58,
+      "kind": "light",
+      "config": "U2",
+      "busy": [
+        0
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 8.422,
+      "worst_gap_near_change": 3.752,
+      "success": true
+    },
+    {
+      "idx": 59,
+      "kind": "light",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 33.224,
+      "worst_gap_near_change": 3.551,
+      "success": true
+    },
+    {
+      "idx": 60,
+      "kind": "burst",
+      "config": "U1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 38.216,
+      "worst_gap_near_change": 2.853,
+      "success": true
+    },
+    {
+      "idx": 61,
+      "kind": "burst",
+      "config": "U2",
+      "busy": [
+        0,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 40.937,
+      "worst_gap_near_change": 2.971,
+      "success": true
+    },
+    {
+      "idx": 62,
+      "kind": "burst",
+      "config": "D1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 152.106,
+      "worst_gap_near_change": 2.834,
+      "success": true
+    },
+    {
+      "idx": 63,
+      "kind": "burst",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 39.665,
+      "worst_gap_near_change": 2.734,
+      "success": true
+    },
+    {
+      "idx": 64,
+      "kind": "burst",
+      "config": "U4",
+      "busy": [
+        0,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 41.579,
+      "worst_gap_near_change": 3.422,
+      "success": true
+    },
+    {
+      "idx": 65,
+      "kind": "late",
+      "config": "U2",
+      "busy": [
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 47.241,
+      "worst_gap_near_change": 8.275,
+      "success": true
+    },
+    {
+      "idx": 66,
+      "kind": "late",
+      "config": "D1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 138.34,
+      "worst_gap_near_change": 3.259,
+      "success": true
+    },
+    {
+      "idx": 67,
+      "kind": "late",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 34.795,
+      "worst_gap_near_change": 2.873,
+      "success": true
+    },
+    {
+      "idx": 68,
+      "kind": "late",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 56.407,
+      "worst_gap_near_change": 2.753,
+      "success": true
+    },
+    {
+      "idx": 69,
+      "kind": "late",
+      "config": "U1",
+      "busy": [
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 38.693,
+      "worst_gap_near_change": 2.759,
+      "success": true
+    },
+    {
+      "idx": 70,
+      "kind": "text",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 45.27,
+      "worst_gap_near_change": 3.013,
+      "success": true
+    },
+    {
+      "idx": 71,
+      "kind": "text",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 32.861,
+      "worst_gap_near_change": 2.91,
+      "success": true
+    },
+    {
+      "idx": 72,
+      "kind": "text",
+      "config": "U2",
+      "busy": [
+        1
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 30.052,
+      "worst_gap_near_change": 2.901,
+      "success": true
+    },
+    {
+      "idx": 73,
+      "kind": "text",
+      "config": "D1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 122.361,
+      "worst_gap_near_change": 3.431,
+      "success": true
+    },
+    {
+      "idx": 74,
+      "kind": "text",
+      "config": "U1",
+      "busy": [],
+      "all_busy": false,
+      "prior_in_flight": 0,
+      "first_request_ms": 33.827,
+      "worst_gap_near_change": 2.973,
+      "success": true
+    },
+    {
+      "idx": 75,
+      "kind": "late",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 56.382,
+      "worst_gap_near_change": 2.817,
+      "success": true
+    },
+    {
+      "idx": 76,
+      "kind": "late",
+      "config": "U4",
+      "busy": [
+        0,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 57.671,
+      "worst_gap_near_change": 3.785,
+      "success": true
+    },
+    {
+      "idx": 77,
+      "kind": "late",
+      "config": "U2",
+      "busy": [
+        0
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 33.978,
+      "worst_gap_near_change": 2.737,
+      "success": true
+    },
+    {
+      "idx": 78,
+      "kind": "late",
+      "config": "D1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 163.645,
+      "worst_gap_near_change": 2.861,
+      "success": true
+    },
+    {
+      "idx": 79,
+      "kind": "late",
+      "config": "U1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 135.304,
+      "worst_gap_near_change": 7.892,
+      "success": true
+    },
+    {
+      "idx": 80,
+      "kind": "late",
+      "config": "D1",
+      "busy": [
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 75.263,
+      "worst_gap_near_change": 2.731,
+      "success": true
+    },
+    {
+      "idx": 81,
+      "kind": "late",
+      "config": "U2",
+      "busy": [
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 31.724,
+      "worst_gap_near_change": 2.779,
+      "success": true
+    },
+    {
+      "idx": 82,
+      "kind": "late",
+      "config": "U1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 118.281,
+      "worst_gap_near_change": 2.769,
+      "success": true
+    },
+    {
+      "idx": 83,
+      "kind": "late",
+      "config": "U4",
+      "busy": [
+        1,
+        2
+      ],
+      "all_busy": false,
+      "prior_in_flight": 2,
+      "first_request_ms": 32.855,
+      "worst_gap_near_change": 2.879,
+      "success": true
+    },
+    {
+      "idx": 84,
+      "kind": "late",
+      "config": "D4",
+      "busy": [
+        1,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 37.061,
+      "worst_gap_near_change": 2.689,
+      "success": true
+    },
+    {
+      "idx": 90,
+      "kind": "text",
+      "config": "D4",
+      "busy": [
+        1,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 31.727,
+      "worst_gap_near_change": 2.879,
+      "success": true
+    },
+    {
+      "idx": 91,
+      "kind": "text",
+      "config": "U1",
+      "busy": [],
+      "all_busy": false,
+      "prior_in_flight": 0,
+      "first_request_ms": 34.843,
+      "worst_gap_near_change": 2.708,
+      "success": true
+    },
+    {
+      "idx": 92,
+      "kind": "text",
+      "config": "U4",
+      "busy": [
+        1,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 54.827,
+      "worst_gap_near_change": 2.977,
+      "success": true
+    },
+    {
+      "idx": 93,
+      "kind": "text",
+      "config": "D1",
+      "busy": [
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 70.347,
+      "worst_gap_near_change": 2.805,
+      "success": true
+    },
+    {
+      "idx": 94,
+      "kind": "text",
+      "config": "U2",
+      "busy": [
+        0
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 50.338,
+      "worst_gap_near_change": 2.718,
+      "success": true
+    },
+    {
+      "idx": 95,
+      "kind": "text",
+      "config": "D1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 190.285,
+      "worst_gap_near_change": 2.714,
+      "success": true
+    },
+    {
+      "idx": 96,
+      "kind": "text",
+      "config": "U4",
+      "busy": [
+        0,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 36.942,
+      "worst_gap_near_change": 2.895,
+      "success": true
+    },
+    {
+      "idx": 97,
+      "kind": "text",
+      "config": "U1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 153.526,
+      "worst_gap_near_change": 2.703,
+      "success": true
+    },
+    {
+      "idx": 98,
+      "kind": "text",
+      "config": "U2",
+      "busy": [
+        1
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 53.42,
+      "worst_gap_near_change": 2.854,
+      "success": true
+    },
+    {
+      "idx": 99,
+      "kind": "text",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 68.589,
+      "worst_gap_near_change": 2.871,
+      "success": true
+    },
+    {
+      "idx": 100,
+      "kind": "burst",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 3,
+      "first_request_ms": 51.025,
+      "worst_gap_near_change": 2.944,
+      "success": true
+    },
+    {
+      "idx": 101,
+      "kind": "burst",
+      "config": "U2",
+      "busy": [
+        0,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 15.972,
+      "worst_gap_near_change": 3.882,
+      "success": true
+    },
+    {
+      "idx": 102,
+      "kind": "burst",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 22.119,
+      "worst_gap_near_change": 2.969,
+      "success": true
+    },
+    {
+      "idx": 103,
+      "kind": "burst",
+      "config": "U1",
+      "busy": [
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 36.7,
+      "worst_gap_near_change": 2.731,
+      "success": true
+    },
+    {
+      "idx": 104,
+      "kind": "burst",
+      "config": "D1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 75.743,
+      "worst_gap_near_change": 2.908,
+      "success": false
+    },
+    {
+      "idx": 105,
+      "kind": "late",
+      "config": "U4",
+      "busy": [
+        0,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 48.058,
+      "worst_gap_near_change": 2.868,
+      "success": true
+    },
+    {
+      "idx": 106,
+      "kind": "late",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 44.294,
+      "worst_gap_near_change": 3.058,
+      "success": true
+    },
+    {
+      "idx": 107,
+      "kind": "late",
+      "config": "U1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 104.317,
+      "worst_gap_near_change": 3.51,
+      "success": true
+    },
+    {
+      "idx": 108,
+      "kind": "late",
+      "config": "D1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 189.375,
+      "worst_gap_near_change": 2.886,
+      "success": true
+    },
+    {
+      "idx": 109,
+      "kind": "late",
+      "config": "U2",
+      "busy": [
+        1
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 36.141,
+      "worst_gap_near_change": 2.84,
+      "success": true
+    },
+    {
+      "idx": 110,
+      "kind": "text",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 35.527,
+      "worst_gap_near_change": 2.933,
+      "success": true
+    },
+    {
+      "idx": 111,
+      "kind": "text",
+      "config": "D1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 55.036,
+      "worst_gap_near_change": 3.99,
+      "success": true
+    },
+    {
+      "idx": 112,
+      "kind": "text",
+      "config": "U2",
+      "busy": [
+        1
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 31.978,
+      "worst_gap_near_change": 2.699,
+      "success": true
+    },
+    {
+      "idx": 113,
+      "kind": "text",
+      "config": "U4",
+      "busy": [
+        1,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 54.005,
+      "worst_gap_near_change": 2.904,
+      "success": true
+    },
+    {
+      "idx": 114,
+      "kind": "text",
+      "config": "U1",
+      "busy": [
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 112.098,
+      "worst_gap_near_change": 2.753,
+      "success": true
+    },
+    {
+      "idx": 125,
+      "kind": "late",
+      "config": "D1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 261.051,
+      "worst_gap_near_change": 3.783,
+      "success": true
+    },
+    {
+      "idx": 126,
+      "kind": "late",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 54.66,
+      "worst_gap_near_change": 3.485,
+      "success": true
+    },
+    {
+      "idx": 127,
+      "kind": "late",
+      "config": "U1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 52.51,
+      "worst_gap_near_change": 2.715,
+      "success": true
+    },
+    {
+      "idx": 128,
+      "kind": "late",
+      "config": "U2",
+      "busy": [
+        0
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 35.813,
+      "worst_gap_near_change": 2.675,
+      "success": true
+    },
+    {
+      "idx": 129,
+      "kind": "late",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 54.378,
+      "worst_gap_near_change": 3.486,
+      "success": true
+    },
+    {
+      "idx": 130,
+      "kind": "text",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 45.095,
+      "worst_gap_near_change": 2.901,
+      "success": true
+    },
+    {
+      "idx": 131,
+      "kind": "text",
+      "config": "U2",
+      "busy": [
+        1
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 35.003,
+      "worst_gap_near_change": 2.81,
+      "success": true
+    },
+    {
+      "idx": 132,
+      "kind": "text",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 55.973,
+      "worst_gap_near_change": 2.911,
+      "success": true
+    },
+    {
+      "idx": 133,
+      "kind": "text",
+      "config": "U1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 149.345,
+      "worst_gap_near_change": 2.968,
+      "success": true
+    },
+    {
+      "idx": 134,
+      "kind": "text",
+      "config": "D1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 143.096,
+      "worst_gap_near_change": 2.687,
+      "success": true
+    },
+    {
+      "idx": 135,
+      "kind": "burst",
+      "config": "D1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 88.942,
+      "worst_gap_near_change": 2.72,
+      "success": true
+    },
+    {
+      "idx": 136,
+      "kind": "burst",
+      "config": "U2",
+      "busy": [
+        0,
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 40.328,
+      "worst_gap_near_change": 2.724,
+      "success": true
+    },
+    {
+      "idx": 137,
+      "kind": "burst",
+      "config": "U4",
+      "busy": [
+        0,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 22.075,
+      "worst_gap_near_change": 2.946,
+      "success": true
+    },
+    {
+      "idx": 138,
+      "kind": "burst",
+      "config": "U1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 44.987,
+      "worst_gap_near_change": 2.956,
+      "success": true
+    },
+    {
+      "idx": 139,
+      "kind": "burst",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 4,
+      "first_request_ms": 24.282,
+      "worst_gap_near_change": 3.168,
+      "success": true
+    },
+    {
+      "idx": 140,
+      "kind": "light",
+      "config": "U1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 148.574,
+      "worst_gap_near_change": 2.865,
+      "success": true
+    },
+    {
+      "idx": 141,
+      "kind": "light",
+      "config": "U4",
+      "busy": [
+        1,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 25.983,
+      "worst_gap_near_change": 3.113,
+      "success": true
+    },
+    {
+      "idx": 142,
+      "kind": "light",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 29.28,
+      "worst_gap_near_change": 2.778,
+      "success": true
+    },
+    {
+      "idx": 143,
+      "kind": "light",
+      "config": "U2",
+      "busy": [
+        2
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 22.314,
+      "worst_gap_near_change": 2.762,
+      "success": true
+    },
+    {
+      "idx": 144,
+      "kind": "light",
+      "config": "D1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 169.252,
+      "worst_gap_near_change": 2.734,
+      "success": true
+    },
+    {
+      "idx": 150,
+      "kind": "light",
+      "config": "U4",
+      "busy": [
+        1,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 8.265,
+      "worst_gap_near_change": 2.853,
+      "success": true
+    },
+    {
+      "idx": 151,
+      "kind": "light",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 59.382,
+      "worst_gap_near_change": 2.978,
+      "success": true
+    },
+    {
+      "idx": 152,
+      "kind": "light",
+      "config": "U1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 27.63,
+      "worst_gap_near_change": 2.862,
+      "success": true
+    },
+    {
+      "idx": 153,
+      "kind": "light",
+      "config": "U2",
+      "busy": [
+        1
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 20.207,
+      "worst_gap_near_change": 2.942,
+      "success": true
+    },
+    {
+      "idx": 154,
+      "kind": "light",
+      "config": "D1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 194.842,
+      "worst_gap_near_change": 2.715,
+      "success": true
+    },
+    {
+      "idx": 160,
+      "kind": "late",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 33.263,
+      "worst_gap_near_change": 2.732,
+      "success": true
+    },
+    {
+      "idx": 161,
+      "kind": "late",
+      "config": "U2",
+      "busy": [
+        2
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 56.33,
+      "worst_gap_near_change": 2.877,
+      "success": true
+    },
+    {
+      "idx": 162,
+      "kind": "late",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 35.756,
+      "worst_gap_near_change": 2.79,
+      "success": true
+    },
+    {
+      "idx": 163,
+      "kind": "late",
+      "config": "U1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 56.932,
+      "worst_gap_near_change": 3.73,
+      "success": true
+    },
+    {
+      "idx": 164,
+      "kind": "late",
+      "config": "D1",
+      "busy": [
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 119.551,
+      "worst_gap_near_change": 2.835,
+      "success": true
+    },
+    {
+      "idx": 165,
+      "kind": "text",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 31.261,
+      "worst_gap_near_change": 3.177,
+      "success": true
+    },
+    {
+      "idx": 166,
+      "kind": "text",
+      "config": "U2",
+      "busy": [
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 49.17,
+      "worst_gap_near_change": 2.975,
+      "success": true
+    },
+    {
+      "idx": 167,
+      "kind": "text",
+      "config": "U4",
+      "busy": [
+        0,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 52.118,
+      "worst_gap_near_change": 3.401,
+      "success": true
+    },
+    {
+      "idx": 168,
+      "kind": "text",
+      "config": "U1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 66.522,
+      "worst_gap_near_change": 2.884,
+      "success": true
+    },
+    {
+      "idx": 169,
+      "kind": "text",
+      "config": "D1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 211.161,
+      "worst_gap_near_change": 2.693,
+      "success": true
+    },
+    {
+      "idx": 175,
+      "kind": "late",
+      "config": "D1",
+      "busy": [
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 229.624,
+      "worst_gap_near_change": 3.143,
+      "success": true
+    },
+    {
+      "idx": 176,
+      "kind": "late",
+      "config": "U1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 164.797,
+      "worst_gap_near_change": 3.423,
+      "success": true
+    },
+    {
+      "idx": 177,
+      "kind": "late",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 64.865,
+      "worst_gap_near_change": 3.34,
+      "success": true
+    },
+    {
+      "idx": 178,
+      "kind": "late",
+      "config": "U2",
+      "busy": [
+        0
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 36.663,
+      "worst_gap_near_change": 3.54,
+      "success": true
+    },
+    {
+      "idx": 179,
+      "kind": "late",
+      "config": "U4",
+      "busy": [
+        1,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 29.344,
+      "worst_gap_near_change": 2.99,
+      "success": true
+    },
+    {
+      "idx": 180,
+      "kind": "light",
+      "config": "U2",
+      "busy": [
+        1
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 71.702,
+      "worst_gap_near_change": 3.532,
+      "success": true
+    },
+    {
+      "idx": 181,
+      "kind": "light",
+      "config": "D4",
+      "busy": [
+        0,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 0.085,
+      "worst_gap_near_change": 3.55,
+      "success": false
+    },
+    {
+      "idx": 182,
+      "kind": "light",
+      "config": "U1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 154.048,
+      "worst_gap_near_change": 3.462,
+      "success": true
+    },
+    {
+      "idx": 183,
+      "kind": "light",
+      "config": "U4",
+      "busy": [
+        1,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 50.867,
+      "worst_gap_near_change": 3.584,
+      "success": true
+    },
+    {
+      "idx": 184,
+      "kind": "light",
+      "config": "D1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 151.453,
+      "worst_gap_near_change": 9.258,
+      "success": true
+    },
+    {
+      "idx": 185,
+      "kind": "burst",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 3,
+      "first_request_ms": 24.337,
+      "worst_gap_near_change": 4.755,
+      "success": true
+    },
+    {
+      "idx": 186,
+      "kind": "burst",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 59.778,
+      "worst_gap_near_change": 3.751,
+      "success": true
+    },
+    {
+      "idx": 187,
+      "kind": "burst",
+      "config": "U1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 16.699,
+      "worst_gap_near_change": 3.184,
+      "success": true
+    },
+    {
+      "idx": 188,
+      "kind": "burst",
+      "config": "U2",
+      "busy": [
+        0,
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 20.892,
+      "worst_gap_near_change": 3.011,
+      "success": false
+    },
+    {
+      "idx": 189,
+      "kind": "burst",
+      "config": "D1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 63.656,
+      "worst_gap_near_change": 2.972,
+      "success": true
+    },
+    {
+      "idx": 195,
+      "kind": "text",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 63.316,
+      "worst_gap_near_change": 2.968,
+      "success": true
+    },
+    {
+      "idx": 196,
+      "kind": "text",
+      "config": "U2",
+      "busy": [
+        2
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 36.472,
+      "worst_gap_near_change": 2.986,
+      "success": true
+    },
+    {
+      "idx": 197,
+      "kind": "text",
+      "config": "D1",
+      "busy": [
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 159.489,
+      "worst_gap_near_change": 2.865,
+      "success": true
+    },
+    {
+      "idx": 198,
+      "kind": "text",
+      "config": "U1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 158.654,
+      "worst_gap_near_change": 2.768,
+      "success": true
+    },
+    {
+      "idx": 199,
+      "kind": "text",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 52.933,
+      "worst_gap_near_change": 2.883,
+      "success": true
+    },
+    {
+      "idx": 200,
+      "kind": "late",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 65.412,
+      "worst_gap_near_change": 2.975,
+      "success": true
+    },
+    {
+      "idx": 201,
+      "kind": "late",
+      "config": "U4",
+      "busy": [
+        1,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 51.581,
+      "worst_gap_near_change": 2.97,
+      "success": true
+    },
+    {
+      "idx": 202,
+      "kind": "late",
+      "config": "U1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 184.114,
+      "worst_gap_near_change": 3.125,
+      "success": true
+    },
+    {
+      "idx": 203,
+      "kind": "late",
+      "config": "U2",
+      "busy": [
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 32.794,
+      "worst_gap_near_change": 2.855,
+      "success": true
+    },
+    {
+      "idx": 204,
+      "kind": "late",
+      "config": "D1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 230.493,
+      "worst_gap_near_change": 2.663,
+      "success": true
+    },
+    {
+      "idx": 205,
+      "kind": "light",
+      "config": "U2",
+      "busy": [
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 39.129,
+      "worst_gap_near_change": 2.762,
+      "success": true
+    },
+    {
+      "idx": 206,
+      "kind": "light",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 19.151,
+      "worst_gap_near_change": 2.972,
+      "success": true
+    },
+    {
+      "idx": 207,
+      "kind": "light",
+      "config": "U1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 54.021,
+      "worst_gap_near_change": 2.78,
+      "success": true
+    },
+    {
+      "idx": 208,
+      "kind": "light",
+      "config": "U4",
+      "busy": [
+        0,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 16.248,
+      "worst_gap_near_change": 3.454,
+      "success": true
+    },
+    {
+      "idx": 209,
+      "kind": "light",
+      "config": "D1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 151.321,
+      "worst_gap_near_change": 2.707,
+      "success": true
+    },
+    {
+      "idx": 210,
+      "kind": "burst",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 11.149,
+      "worst_gap_near_change": 2.793,
+      "success": true
+    },
+    {
+      "idx": 211,
+      "kind": "burst",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 3,
+      "first_request_ms": 18.778,
+      "worst_gap_near_change": 3.119,
+      "success": true
+    },
+    {
+      "idx": 212,
+      "kind": "burst",
+      "config": "U1",
+      "busy": [
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 44.59,
+      "worst_gap_near_change": 2.796,
+      "success": true
+    },
+    {
+      "idx": 213,
+      "kind": "burst",
+      "config": "D1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 0,
+      "first_request_ms": 108.936,
+      "worst_gap_near_change": 2.727,
+      "success": true
+    },
+    {
+      "idx": 214,
+      "kind": "burst",
+      "config": "U2",
+      "busy": [
+        1,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 18.361,
+      "worst_gap_near_change": 2.982,
+      "success": true
+    },
+    {
+      "idx": 220,
+      "kind": "light",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 2.614,
+      "worst_gap_near_change": 2.901,
+      "success": true
+    },
+    {
+      "idx": 221,
+      "kind": "light",
+      "config": "U1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 47.457,
+      "worst_gap_near_change": 3.086,
+      "success": true
+    },
+    {
+      "idx": 222,
+      "kind": "light",
+      "config": "D1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 182.997,
+      "worst_gap_near_change": 2.686,
+      "success": true
+    },
+    {
+      "idx": 223,
+      "kind": "light",
+      "config": "U2",
+      "busy": [
+        1
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 47.741,
+      "worst_gap_near_change": 2.913,
+      "success": true
+    },
+    {
+      "idx": 224,
+      "kind": "light",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 18.547,
+      "worst_gap_near_change": 2.988,
+      "success": true
+    },
+    {
+      "idx": 225,
+      "kind": "burst",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 3,
+      "first_request_ms": 38.724,
+      "worst_gap_near_change": 2.819,
+      "success": true
+    },
+    {
+      "idx": 226,
+      "kind": "burst",
+      "config": "U1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 50.359,
+      "worst_gap_near_change": 2.693,
+      "success": true
+    },
+    {
+      "idx": 227,
+      "kind": "burst",
+      "config": "D1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 40.275,
+      "worst_gap_near_change": 2.887,
+      "success": true
+    },
+    {
+      "idx": 228,
+      "kind": "burst",
+      "config": "U2",
+      "busy": [
+        0
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 18.486,
+      "worst_gap_near_change": 3.661,
+      "success": true
+    },
+    {
+      "idx": 229,
+      "kind": "burst",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 39.267,
+      "worst_gap_near_change": 2.721,
+      "success": true
+    },
+    {
+      "idx": 230,
+      "kind": "late",
+      "config": "U2",
+      "busy": [
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 36.205,
+      "worst_gap_near_change": 6.031,
+      "success": true
+    },
+    {
+      "idx": 231,
+      "kind": "late",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 55.833,
+      "worst_gap_near_change": 2.758,
+      "success": true
+    },
+    {
+      "idx": 232,
+      "kind": "late",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 34.65,
+      "worst_gap_near_change": 2.835,
+      "success": true
+    },
+    {
+      "idx": 233,
+      "kind": "late",
+      "config": "D1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 44.495,
+      "worst_gap_near_change": 2.705,
+      "success": true
+    },
+    {
+      "idx": 234,
+      "kind": "late",
+      "config": "U1",
+      "busy": [
+        1
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 50.116,
+      "worst_gap_near_change": 2.781,
+      "success": true
+    },
+    {
+      "idx": 240,
+      "kind": "burst",
+      "config": "U1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 61.896,
+      "worst_gap_near_change": 2.967,
+      "success": true
+    },
+    {
+      "idx": 241,
+      "kind": "burst",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 3,
+      "first_request_ms": 41.978,
+      "worst_gap_near_change": 2.853,
+      "success": true
+    },
+    {
+      "idx": 242,
+      "kind": "burst",
+      "config": "D4",
+      "busy": [
+        1,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 4,
+      "first_request_ms": 36.206,
+      "worst_gap_near_change": 2.956,
+      "success": true
+    },
+    {
+      "idx": 243,
+      "kind": "burst",
+      "config": "U2",
+      "busy": [
+        0,
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 50.569,
+      "worst_gap_near_change": 2.824,
+      "success": true
+    },
+    {
+      "idx": 244,
+      "kind": "burst",
+      "config": "D1",
+      "busy": [
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 56.258,
+      "worst_gap_near_change": 3.644,
+      "success": true
+    },
+    {
+      "idx": 245,
+      "kind": "light",
+      "config": "U1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 132.957,
+      "worst_gap_near_change": 3.257,
+      "success": true
+    },
+    {
+      "idx": 246,
+      "kind": "light",
+      "config": "U2",
+      "busy": [
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 168.365,
+      "worst_gap_near_change": 2.919,
+      "success": true
+    },
+    {
+      "idx": 247,
+      "kind": "light",
+      "config": "D4",
+      "busy": [
+        0,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 8.887,
+      "worst_gap_near_change": 2.985,
+      "success": true
+    },
+    {
+      "idx": 248,
+      "kind": "light",
+      "config": "D1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 56.736,
+      "worst_gap_near_change": 2.951,
+      "success": true
+    },
+    {
+      "idx": 249,
+      "kind": "light",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 12.397,
+      "worst_gap_near_change": 2.916,
+      "success": true
+    },
+    {
+      "idx": 255,
+      "kind": "burst",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 42.122,
+      "worst_gap_near_change": 3.73,
+      "success": true
+    },
+    {
+      "idx": 256,
+      "kind": "burst",
+      "config": "U2",
+      "busy": [
+        0,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 43.624,
+      "worst_gap_near_change": 2.729,
+      "success": true
+    },
+    {
+      "idx": 257,
+      "kind": "burst",
+      "config": "D1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 119.495,
+      "worst_gap_near_change": 3.17,
+      "success": false
+    },
+    {
+      "idx": 258,
+      "kind": "burst",
+      "config": "D4",
+      "busy": [
+        1,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 4,
+      "first_request_ms": 23.147,
+      "worst_gap_near_change": 3.562,
+      "success": true
+    },
+    {
+      "idx": 259,
+      "kind": "burst",
+      "config": "U1",
+      "busy": [
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 37.075,
+      "worst_gap_near_change": 2.887,
+      "success": true
+    },
+    {
+      "idx": 265,
+      "kind": "light",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 22.66,
+      "worst_gap_near_change": 2.859,
+      "success": true
+    },
+    {
+      "idx": 266,
+      "kind": "light",
+      "config": "D1",
+      "busy": [
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 176.556,
+      "worst_gap_near_change": 2.774,
+      "success": true
+    },
+    {
+      "idx": 267,
+      "kind": "light",
+      "config": "U2",
+      "busy": [
+        2
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 25.661,
+      "worst_gap_near_change": 2.897,
+      "success": true
+    },
+    {
+      "idx": 268,
+      "kind": "light",
+      "config": "U4",
+      "busy": [
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 2,
+      "first_request_ms": 2.325,
+      "worst_gap_near_change": 2.872,
+      "success": true
+    },
+    {
+      "idx": 269,
+      "kind": "light",
+      "config": "U1",
+      "busy": [
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 68.289,
+      "worst_gap_near_change": 2.961,
+      "success": true
+    },
+    {
+      "idx": 275,
+      "kind": "text",
+      "config": "U1",
+      "busy": [
+        2
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 107.713,
+      "worst_gap_near_change": 2.783,
+      "success": true
+    },
+    {
+      "idx": 276,
+      "kind": "text",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        2
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 52.612,
+      "worst_gap_near_change": 2.893,
+      "success": true
+    },
+    {
+      "idx": 277,
+      "kind": "text",
+      "config": "D1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 240.293,
+      "worst_gap_near_change": 2.796,
+      "success": true
+    },
+    {
+      "idx": 278,
+      "kind": "text",
+      "config": "U2",
+      "busy": [
+        2
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 49.192,
+      "worst_gap_near_change": 2.968,
+      "success": true
+    },
+    {
+      "idx": 279,
+      "kind": "text",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 51.005,
+      "worst_gap_near_change": 3.172,
+      "success": true
+    },
+    {
+      "idx": 285,
+      "kind": "light",
+      "config": "U4",
+      "busy": [
+        0,
+        1,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 46.839,
+      "worst_gap_near_change": 2.855,
+      "success": true
+    },
+    {
+      "idx": 286,
+      "kind": "light",
+      "config": "U1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 94.351,
+      "worst_gap_near_change": 2.976,
+      "success": true
+    },
+    {
+      "idx": 287,
+      "kind": "light",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 12.101,
+      "worst_gap_near_change": 2.706,
+      "success": true
+    },
+    {
+      "idx": 288,
+      "kind": "light",
+      "config": "U2",
+      "busy": [
+        0
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 21.154,
+      "worst_gap_near_change": 2.974,
+      "success": true
+    },
+    {
+      "idx": 289,
+      "kind": "light",
+      "config": "D1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 97.786,
+      "worst_gap_near_change": 3.14,
+      "success": true
+    },
+    {
+      "idx": 290,
+      "kind": "light",
+      "config": "U4",
+      "busy": [
+        0,
+        2,
+        3
+      ],
+      "all_busy": false,
+      "prior_in_flight": 3,
+      "first_request_ms": 9.952,
+      "worst_gap_near_change": 2.978,
+      "success": true
+    },
+    {
+      "idx": 291,
+      "kind": "light",
+      "config": "U2",
+      "busy": [
+        0
+      ],
+      "all_busy": false,
+      "prior_in_flight": 1,
+      "first_request_ms": 151.635,
+      "worst_gap_near_change": 2.73,
+      "success": true
+    },
+    {
+      "idx": 292,
+      "kind": "light",
+      "config": "D4",
+      "busy": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 4,
+      "first_request_ms": 27.928,
+      "worst_gap_near_change": 2.724,
+      "success": true
+    },
+    {
+      "idx": 293,
+      "kind": "light",
+      "config": "D1",
+      "busy": [
+        0
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 6.048,
+      "worst_gap_near_change": 2.729,
+      "success": true
+    },
+    {
+      "idx": 294,
+      "kind": "light",
+      "config": "U1",
+      "busy": [
+        3
+      ],
+      "all_busy": true,
+      "prior_in_flight": 1,
+      "first_request_ms": 163.214,
+      "worst_gap_near_change": 2.888,
+      "success": true
+    }
+  ]
+}

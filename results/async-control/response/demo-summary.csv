@@ -1,0 +1,6 @@
+case,n_workers,error_count,intervention,left_to_right,first_decision_ms,decision_ms,motion_ms,cancel_ms,release_ms,visible_ms,steps,gap_ms,rtf,images_received,presses,light_switches,stop_ack_ms,brake_end_ms,sim_after_stop_s
+browser,1,1,True,True,6840.066,109.745,221.719,1.7,1567.647,,28890,6.995,1.000001,,4,1,2.421,74.378,9.17
+conditional,2,0,True,False,305.835,,,,1051.787,,3740,4.534,1.000009,185,1,1,,,
+four-light,4,0,True,True,359.209,187.082,465.041,,1971.004,531.2,4590,6.808,1.000005,211,1,1,,,
+four-text,4,0,True,True,303.32,125.749,263.768,1.715,1891.704,438.07,4490,4.222,1.000006,209,2,0,,,
+one-text,1,0,True,True,305.606,175.502,296.092,1.395,1755.366,351.29,4090,3.549,1.000004,201,2,0,,,

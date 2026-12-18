@@ -1,0 +1,234 @@
+{
+  "r1": {
+    "n": 25,
+    "ok": 20,
+    "physical_control_steps": 3396,
+    "positions": 3421,
+    "at_goal_touching_gripper": 17,
+    "at_goal_clear_of_gripper": [
+      8,
+      9,
+      12
+    ],
+    "changed_on_forward": [],
+    "goal_body_to_saved_qpos_mm": {
+      "n": 20,
+      "total": 2.3480373177127913,
+      "mean": 0.11740186588563957,
+      "min": 0.010945778928536053,
+      "q25": 0.08980389700865957,
+      "median": 0.11973191522079538,
+      "q75": 0.1440090931153147,
+      "max": 0.20049014082983077
+    }
+  },
+  "pi": {
+    "n": 25,
+    "ok": 14,
+    "physical_control_steps": 9114,
+    "positions": 9139,
+    "at_goal_touching_gripper": 14,
+    "at_goal_clear_of_gripper": [],
+    "changed_on_forward": [
+      25,
+      27
+    ],
+    "goal_body_to_saved_qpos_mm": {
+      "n": 14,
+      "total": 0.34361722901048625,
+      "mean": 0.024544087786463303,
+      "min": 0.0026841190996070613,
+      "q25": 0.012720567123192918,
+      "median": 0.024447856429965727,
+      "q75": 0.0319930540608138,
+      "max": 0.06302891203203516
+    }
+  },
+  "pear": {
+    "n": 10,
+    "ok": 10,
+    "physical_control_steps": 56431,
+    "positions": 56441,
+    "at_goal_touching_gripper": 10,
+    "at_goal_clear_of_gripper": [],
+    "changed_on_forward": [],
+    "goal_body_to_saved_qpos_mm": {
+      "n": 10,
+      "total": 1.3473202745417636,
+      "mean": 0.13473202745417637,
+      "min": 0.019246038552758804,
+      "q25": 0.06450608674494011,
+      "median": 0.13167282149803405,
+      "q75": 0.18174543919173125,
+      "max": 0.3063643626520447
+    }
+  },
+  "qwen": {
+    "n": 25,
+    "ok": 1,
+    "physical_control_steps": 42837,
+    "positions": 42862,
+    "at_goal_touching_gripper": 0,
+    "at_goal_clear_of_gripper": [
+      19
+    ],
+    "changed_on_forward": [],
+    "goal_body_to_saved_qpos_mm": {
+      "n": 1,
+      "total": 0.05996759568458985,
+      "mean": 0.05996759568458985,
+      "min": 0.05996759568458985,
+      "q25": 0.05996759568458985,
+      "median": 0.05996759568458985,
+      "q75": 0.05996759568458985,
+      "max": 0.05996759568458985
+    }
+  },
+  "sync-pear": {
+    "n": 25,
+    "ok": 25,
+    "physical_control_steps": 2882,
+    "positions": 2907,
+    "at_goal_touching_gripper": 25,
+    "at_goal_clear_of_gripper": [],
+    "changed_on_forward": [
+      5,
+      7,
+      10,
+      18,
+      28
+    ],
+    "goal_body_to_saved_qpos_mm": {
+      "n": 25,
+      "total": 7.993446529764956,
+      "mean": 0.3197378611905982,
+      "min": 0.013152133782506594,
+      "q25": 0.1528678481012188,
+      "median": 0.23354937796798805,
+      "q75": 0.3916607213493142,
+      "max": 1.3401463977532573
+    }
+  },
+  "sync-pi": {
+    "n": 25,
+    "ok": 25,
+    "physical_control_steps": 2315,
+    "positions": 2340,
+    "at_goal_touching_gripper": 25,
+    "at_goal_clear_of_gripper": [],
+    "changed_on_forward": [
+      9,
+      18,
+      19,
+      22,
+      29
+    ],
+    "goal_body_to_saved_qpos_mm": {
+      "n": 25,
+      "total": 2.763736139181652,
+      "mean": 0.11054944556726609,
+      "min": 0.003909360236841716,
+      "q25": 0.06252741637413199,
+      "median": 0.0890573540232586,
+      "q75": 0.169155707808645,
+      "max": 0.2937071383461593
+    }
+  },
+  "live_all": {
+    "n": 85,
+    "ok": 45,
+    "physical_control_steps": 111778,
+    "positions": 111863,
+    "at_goal_touching_gripper": 41,
+    "at_goal_clear_of_gripper": [
+      8,
+      9,
+      12,
+      19
+    ],
+    "changed_on_forward": [
+      25,
+      27
+    ],
+    "goal_body_to_saved_qpos_mm": {
+      "n": 45,
+      "total": 4.098942416949631,
+      "mean": 0.09108760926554736,
+      "min": 0.0026841190996070613,
+      "q25": 0.025166898977802655,
+      "median": 0.08857449966437171,
+      "q75": 0.1414731837020958,
+      "max": 0.3063643626520447
+    }
+  },
+  "sync-pi-50": {
+    "n": 50,
+    "ok": 49,
+    "physical_control_steps": 4742,
+    "positions": 4792,
+    "at_goal_touching_gripper": 49,
+    "at_goal_clear_of_gripper": [],
+    "changed_on_forward": [
+      0,
+      9,
+      18,
+      19,
+      22,
+      29,
+      35,
+      37,
+      43
+    ],
+    "goal_body_to_saved_qpos_mm": {
+      "n": 49,
+      "total": 5.6877891619215095,
+      "mean": 0.11607732983513284,
+      "min": 0.0015323912698289798,
+      "q25": 0.06050736382169561,
+      "median": 0.1036006515424471,
+      "q75": 0.1699703914536315,
+      "max": 0.3194379769906828
+    }
+  },
+  "all": {
+    "n": 160,
+    "ok": 119,
+    "physical_control_steps": 119402,
+    "positions": 119562,
+    "at_goal_touching_gripper": 115,
+    "at_goal_clear_of_gripper": [
+      8,
+      9,
+      12,
+      19
+    ],
+    "changed_on_forward": [
+      25,
+      27,
+      5,
+      7,
+      10,
+      18,
+      28,
+      0,
+      9,
+      18,
+      19,
+      22,
+      29,
+      35,
+      37,
+      43
+    ],
+    "goal_body_to_saved_qpos_mm": {
+      "n": 119,
+      "total": 17.7801781086361,
+      "mean": 0.1494132614171101,
+      "min": 0.0015323912698289798,
+      "q25": 0.048274659343729334,
+      "median": 0.11221918215272161,
+      "q75": 0.18129414706367922,
+      "max": 1.3401463977532573
+    }
+  }
+}

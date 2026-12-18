@@ -1,0 +1,57 @@
+{
+  "summary": {
+    "layouts": 10,
+    "passed": {
+      "base": 10,
+      "redirect": 9
+    },
+    "both": 9,
+    "same_first_two_rgb": 10,
+    "calls": 73,
+    "median_s": 0.283,
+    "p95_s": 0.3502,
+    "max_s": 0.9274
+  },
+  "paired_rgb": {
+    "20": [
+      true,
+      true
+    ],
+    "21": [
+      true,
+      true
+    ],
+    "22": [
+      true,
+      true
+    ],
+    "23": [
+      true,
+      true
+    ],
+    "24": [
+      true,
+      true
+    ],
+    "25": [
+      true,
+      true
+    ],
+    "26": [
+      true,
+      true
+    ],
+    "27": [
+      true,
+      true
+    ],
+    "28": [
+      true,
+      true
+    ],
+    "29": [
+      true,
+      true
+    ]
+  }
+}
