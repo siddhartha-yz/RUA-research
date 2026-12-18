@@ -1,0 +1,49 @@
+{
+  "base_ids": 170,
+  "cases": 680,
+  "concurrent_factual_qa_cases": 640,
+  "determination_equals_voice_offset": 2280,
+  "direct_switch_interrupt_base_ids": 10,
+  "direct_switch_interrupt_state_digests": 10,
+  "direct_switch_interrupt_verbatim_questions": 20,
+  "event_types": {
+    "cancel": 40,
+    "clarification": 80,
+    "factual_qa": 640,
+    "pause": 360,
+    "push": 40,
+    "resume": 160,
+    "set": 960
+  },
+  "events": 2280,
+  "goal_verifiers": {
+    "bddl_predicate": 1000
+  },
+  "interrupt_operations": {
+    "pause": 120,
+    "resume": 40,
+    "set": 40
+  },
+  "interrupts_answer_cases": 200,
+  "manifest_sha256": "62eec5b89c09bebefa1a397a171eec85a24ff79978b4b880e12b64bbd10aa9c2",
+  "milestones": {
+    "cancel": 40,
+    "clarification": 80,
+    "goal": 640,
+    "motion": 1160,
+    "return": 40,
+    "stop": 360
+  },
+  "questions_reused_across_tasks": 40,
+  "questions_with_exactly_one_distinct_answer_list": 51,
+  "revision": "2c073f829d3b058643badf22ac3abde4ae53d949",
+  "sha256_of_concatenated_case_digest_bytes_manifest_order": "fce489016c7865cd2462e0448afb4ec0ff15076e4e9d9bcec13886ef14fbdb72",
+  "state_digests": 170,
+  "triggers": {
+    "motion": 520,
+    "paused": 40,
+    "ready": 40,
+    "robot_voiced": 40
+  },
+  "verbatim_questions": 51
+}

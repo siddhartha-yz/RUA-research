@@ -1,6 +1,6 @@
 # RUA-Research: Forensic Verification & Oracle-Masking Ablation of Neso (`Neso-4B`) on LIBERO-Spatial
 
-> **2026-12-19 · [LIBERO-OmniDuplex 数据审计](results/omniduplex-audit/)**　核对训练窗口、44 个分片的相机时间戳、7 对公开样例的动作分叉和默认评测时钟。含复核脚本，未训练或评分模型。
+> **2026-12-19 · [LIBERO-OmniDuplex 数据审计](results/omniduplex-audit/)**　对齐全部 2,562 对分支，核验 6,000 条核心轨迹的采样时钟及 680 个评测脚本。语音结束到两条示范执行命令首次不同的中位间隔为 1.390 秒。含误差下界和复核脚本。
 
 > **2026-12-18 · [Qwen4 与 LIBERO 仿真实验归档](results/async-control/)**　[整局用时、逐次动作和失败记录](results/async-control/README.md) · [33 条同屏与单组视频](results/async-control/VIDEOS.md) · [数据与计时口径](results/async-control/DATA.md)
 

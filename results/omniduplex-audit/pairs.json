@@ -1,0 +1,272 @@
+{
+  "all": {
+    "change_at_or_after_two_seconds": 1,
+    "change_exactly_at_one_second": 0,
+    "change_strictly_before_one_second": 0,
+    "declared_fork_matches_ceil_determination_plus_one_second": 2562,
+    "determination_equals_voice_offset": 2562,
+    "different_user_identical_robot_pcm_at_fork": 2562,
+    "families": 2310,
+    "first_executed_change_minus_determination_s": {
+      "max": 2.341042,
+      "min": 1.000083,
+      "p05": 1.014687,
+      "p50": 1.390229,
+      "p95": 1.937419
+    },
+    "full_second_on_grid_before_fork": 2562,
+    "histogram_first_minus_fork_ticks": {
+      "actions": {
+        "0": 2561,
+        "5": 1
+      },
+      "executed_actions": {
+        "0": 2561,
+        "5": 1
+      }
+    },
+    "label_and_executed_command_first_change_on_fork": 2561,
+    "matched_prefix_fields": 2562,
+    "matches_ceil_determination_plus_one_second": 2561,
+    "n_pairs": 2562,
+    "rgb_captured_on_fork": 2562,
+    "timed_pairs": 2562,
+    "valid_pair_first_10": 2562
+  },
+  "core_episodes": 6000,
+  "core_rgb": {
+    "at_least_one_gap_gt_10_ticks": 0,
+    "first_tick": {
+      "0": 495,
+      "10": 5505
+    },
+    "regular_10_tick_intervals": 5520,
+    "total_control_steps": 1269170,
+    "total_rgb_captures": 122603
+  },
+  "epsilon": 1e-06,
+  "manifest_sha256": "a8faa2eabf5ba2c4cd84358ab3cc1d087ebee304a8be0f26a5f85b8023923f7e",
+  "per_paradigm": {
+    "afterdone_same_object": {
+      "change_at_or_after_two_seconds": 0,
+      "change_exactly_at_one_second": 0,
+      "change_strictly_before_one_second": 0,
+      "declared_fork_matches_ceil_determination_plus_one_second": 189,
+      "determination_equals_voice_offset": 189,
+      "different_user_identical_robot_pcm_at_fork": 189,
+      "families": 189,
+      "first_executed_change_minus_determination_s": {
+        "max": 1.998333,
+        "min": 1.004042,
+        "p05": 1.0535,
+        "p50": 1.479167,
+        "p95": 1.958167
+      },
+      "full_second_on_grid_before_fork": 189,
+      "histogram_first_minus_fork_ticks": {
+        "actions": {
+          "0": 189
+        },
+        "executed_actions": {
+          "0": 189
+        }
+      },
+      "label_and_executed_command_first_change_on_fork": 189,
+      "matched_prefix_fields": 189,
+      "matches_ceil_determination_plus_one_second": 189,
+      "n_pairs": 189,
+      "rgb_captured_on_fork": 189,
+      "timed_pairs": 189,
+      "valid_pair_first_10": 189
+    },
+    "direct_switch": {
+      "change_at_or_after_two_seconds": 0,
+      "change_exactly_at_one_second": 0,
+      "change_strictly_before_one_second": 0,
+      "declared_fork_matches_ceil_determination_plus_one_second": 759,
+      "determination_equals_voice_offset": 759,
+      "different_user_identical_robot_pcm_at_fork": 759,
+      "families": 759,
+      "first_executed_change_minus_determination_s": {
+        "max": 1.997792,
+        "min": 1.000083,
+        "p05": 1.006279,
+        "p50": 1.229708,
+        "p95": 1.902733
+      },
+      "full_second_on_grid_before_fork": 759,
+      "histogram_first_minus_fork_ticks": {
+        "actions": {
+          "0": 759
+        },
+        "executed_actions": {
+          "0": 759
+        }
+      },
+      "label_and_executed_command_first_change_on_fork": 759,
+      "matched_prefix_fields": 759,
+      "matches_ceil_determination_plus_one_second": 759,
+      "n_pairs": 759,
+      "rgb_captured_on_fork": 759,
+      "timed_pairs": 759,
+      "valid_pair_first_10": 759
+    },
+    "multibranch_switch": {
+      "change_at_or_after_two_seconds": 0,
+      "change_exactly_at_one_second": 0,
+      "change_strictly_before_one_second": 0,
+      "declared_fork_matches_ceil_determination_plus_one_second": 378,
+      "determination_equals_voice_offset": 378,
+      "different_user_identical_robot_pcm_at_fork": 378,
+      "families": 126,
+      "first_executed_change_minus_determination_s": {
+        "max": 1.998083,
+        "min": 1.002792,
+        "p05": 1.015642,
+        "p50": 1.398208,
+        "p95": 1.957938
+      },
+      "full_second_on_grid_before_fork": 378,
+      "histogram_first_minus_fork_ticks": {
+        "actions": {
+          "0": 378
+        },
+        "executed_actions": {
+          "0": 378
+        }
+      },
+      "label_and_executed_command_first_change_on_fork": 378,
+      "matched_prefix_fields": 378,
+      "matches_ceil_determination_plus_one_second": 378,
+      "n_pairs": 378,
+      "rgb_captured_on_fork": 378,
+      "timed_pairs": 378,
+      "valid_pair_first_10": 378
+    },
+    "pause_resume": {
+      "change_at_or_after_two_seconds": 0,
+      "change_exactly_at_one_second": 0,
+      "change_strictly_before_one_second": 0,
+      "declared_fork_matches_ceil_determination_plus_one_second": 253,
+      "determination_equals_voice_offset": 253,
+      "different_user_identical_robot_pcm_at_fork": 253,
+      "families": 253,
+      "first_executed_change_minus_determination_s": {
+        "max": 1.990167,
+        "min": 1.000375,
+        "p05": 1.031883,
+        "p50": 1.37,
+        "p95": 1.92
+      },
+      "full_second_on_grid_before_fork": 253,
+      "histogram_first_minus_fork_ticks": {
+        "actions": {
+          "0": 253
+        },
+        "executed_actions": {
+          "0": 253
+        }
+      },
+      "label_and_executed_command_first_change_on_fork": 253,
+      "matched_prefix_fields": 253,
+      "matches_ceil_determination_plus_one_second": 253,
+      "n_pairs": 253,
+      "rgb_captured_on_fork": 253,
+      "timed_pairs": 253,
+      "valid_pair_first_10": 253
+    },
+    "paused_cancel": {
+      "change_at_or_after_two_seconds": 0,
+      "change_exactly_at_one_second": 0,
+      "change_strictly_before_one_second": 0,
+      "declared_fork_matches_ceil_determination_plus_one_second": 242,
+      "determination_equals_voice_offset": 242,
+      "different_user_identical_robot_pcm_at_fork": 242,
+      "families": 242,
+      "first_executed_change_minus_determination_s": {
+        "max": 1.999542,
+        "min": 1.002875,
+        "p05": 1.041996,
+        "p50": 1.545208,
+        "p95": 1.949819
+      },
+      "full_second_on_grid_before_fork": 242,
+      "histogram_first_minus_fork_ticks": {
+        "actions": {
+          "0": 242
+        },
+        "executed_actions": {
+          "0": 242
+        }
+      },
+      "label_and_executed_command_first_change_on_fork": 242,
+      "matched_prefix_fields": 242,
+      "matches_ceil_determination_plus_one_second": 242,
+      "n_pairs": 242,
+      "rgb_captured_on_fork": 242,
+      "timed_pairs": 242,
+      "valid_pair_first_10": 242
+    },
+    "paused_switch": {
+      "change_at_or_after_two_seconds": 1,
+      "change_exactly_at_one_second": 0,
+      "change_strictly_before_one_second": 0,
+      "declared_fork_matches_ceil_determination_plus_one_second": 741,
+      "determination_equals_voice_offset": 741,
+      "different_user_identical_robot_pcm_at_fork": 741,
+      "families": 741,
+      "first_executed_change_minus_determination_s": {
+        "max": 2.341042,
+        "min": 1.004292,
+        "p05": 1.044417,
+        "p50": 1.502667,
+        "p95": 1.927625
+      },
+      "full_second_on_grid_before_fork": 741,
+      "histogram_first_minus_fork_ticks": {
+        "actions": {
+          "0": 740,
+          "5": 1
+        },
+        "executed_actions": {
+          "0": 740,
+          "5": 1
+        }
+      },
+      "label_and_executed_command_first_change_on_fork": 740,
+      "matched_prefix_fields": 741,
+      "matches_ceil_determination_plus_one_second": 740,
+      "n_pairs": 741,
+      "rgb_captured_on_fork": 741,
+      "timed_pairs": 741,
+      "valid_pair_first_10": 741
+    }
+  },
+  "shards_sha256": "c70a94c20e4969b0ba893b22a1d36e9ada5d7f6ea566acbbb98b0649f1033914",
+  "snapshot": "2c073f829d3b058643badf22ac3abde4ae53d949",
+  "user_blind_squared_error_lower_bound_by_horizon": {
+    "1": {
+      "eligible_pairs": 2562,
+      "mean_mse_lower_bound_per_entry": 0.0217204108,
+      "per_pair_mse_lower_bound": {
+        "max": 0.163496,
+        "min": 0.0,
+        "p05": 0.000594,
+        "p50": 0.005406,
+        "p95": 0.144665
+      }
+    },
+    "10": {
+      "eligible_pairs": 2562,
+      "mean_mse_lower_bound_per_entry": 0.0535879797,
+      "per_pair_mse_lower_bound": {
+        "max": 0.180084,
+        "min": 0.000863,
+        "p05": 0.007069,
+        "p50": 0.040261,
+        "p95": 0.14402
+      }
+    }
+  },
+  "verified_core_shards": 24
+}
