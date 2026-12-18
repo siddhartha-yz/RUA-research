@@ -60,6 +60,32 @@
     "ready_by_next_nominal_tick": 449,
     "previous_frame_used": 431,
     "distinct_consumed": 573,
+    "ready_vs_nominal_cutoff": {
+      "by_revision": {
+        "offered": 429,
+        "used_next": 429
+      },
+      "between_revision_and_tick": {
+        "offered": 20,
+        "used_next": 2
+      },
+      "after_tick": {
+        "offered": 147,
+        "used_next": 0
+      },
+      "never_encoded": {
+        "offered": 4,
+        "used_next": 0
+      }
+    },
+    "longest_consecutive_misses_of_next_tick": [
+      1,
+      1,
+      51,
+      25,
+      1,
+      47
+    ],
     "consumed_per_s": 9.55,
     "per_10s_consumed": [
       94,
@@ -138,6 +164,32 @@
     "ready_by_next_nominal_tick": 541,
     "previous_frame_used": 278,
     "distinct_consumed": 594,
+    "ready_vs_nominal_cutoff": {
+      "by_revision": {
+        "offered": 278,
+        "used_next": 278
+      },
+      "between_revision_and_tick": {
+        "offered": 263,
+        "used_next": 0
+      },
+      "after_tick": {
+        "offered": 59,
+        "used_next": 0
+      },
+      "never_encoded": {
+        "offered": 0,
+        "used_next": 0
+      }
+    },
+    "longest_consecutive_misses_of_next_tick": [
+      19,
+      77,
+      31,
+      96,
+      54,
+      45
+    ],
     "consumed_per_s": 9.9,
     "per_10s_consumed": [
       99,

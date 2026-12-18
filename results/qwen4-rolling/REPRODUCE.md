@@ -212,3 +212,35 @@ python temporal_metrics.py --plan run/plan.json --run run/twoview --table run/tw
 ```
 
 独立核对本目录汇总结果用 `python temporal_metrics.py --out "$check/temporal_results.json"`，再用 `cmp temporal_results.json "$check/temporal_results.json"`。`check` 是上面用 `mktemp -d` 创建的目录。
+## 双帧顺序与动作干预
+
+这里需要上述 `twoview` 的完整本地记录和先前训练的检查点。先用模拟器环境以原控制指令重放，确认所有状态与原采样一致。保存双视角画面，依据预处理配置与存储的权重计算第一层差异。
+
+```bash
+"$LP" pair_frames.py --run run/twoview --plan run/plan.json --images run/order7
+python order_signal.py --images run/order7 --model "$Q4" --out run/order_signal.json
+```
+
+随后在相同的双帧服务上采集六种输入。确认服务已用上节开关启动，客户端启用二进制传输。提取结束后可释放 Qwen4 服务。动作重放只需较小的 GPU 空间。下列评测刻意核验原命令，在不同机器上可能受内核或数值精度影响。若校验失败，先排查版本、场景和时钟，勿绕过。
+
+```bash
+export Q4_COMPACT_TRANSPORT=1
+python order_readout.py --model "$Q4" --run run/twoview --plan run/plan.json --images run/order7 --cache run/order_cache
+python order_readout.py --run run/twoview --plan run/plan.json --cache run/order_cache --table run/order_private.json --commands run/two_commands.npz
+python order_metrics.py --raw run/order_private.json --table run/order_distances.jsonl.gz --out run/order_results.json
+"$LP" order_physics.py --run run/twoview --plan run/plan.json --commands run/two_commands.npz --out run/order_physics.jsonl
+python fork_metrics.py --source run/order_physics.jsonl --plan run/plan.json --table run/order_physics.jsonl.gz --distances run/order_distances.jsonl.gz --out run/fork_results.json
+```
+
+仅用 Python 3.11+ 和 NumPy，可从公开的差值重新计算分位数、相对变化和按起点重采样的物理误差区间。第一条读取已发布的投影统计，不能替代取权重重算。
+
+```bash
+check=$(mktemp -d)
+python order_signal.py
+python order_metrics.py --out "$check/order_results.json"
+cmp order_results.json "$check/order_results.json"
+python fork_metrics.py --out "$check/fork_results.json"
+cmp fork_results.json "$check/fork_results.json"
+```
+
+在线调度会随硬件负载变化。顺序诊断和两拍重放针对固定 24 个初态。每支有三次双帧机会，脚本按实际日志构建比较集合，完整跳过的双帧在 not_used 中列出，本次实际采用了 143 对图。若发生延迟到第二拍才开始采用、采用后不足两拍或一个分支完全没有可用时刻，就不再满足这里的两拍配对设计，脚本会提示检查。不能把两个时序不同的运行当成完全相同的试验。

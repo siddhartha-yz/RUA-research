@@ -103,6 +103,16 @@ def summarize(rows):
     ages = []
     by_deadline = []
     per = []
+    deadlines = {
+        k: {"offered": 0, "used_next": 0}
+        for k in (
+            "by_revision",
+            "between_revision_and_tick",
+            "after_tick",
+            "never_encoded",
+        )
+    }
+    longest_by_run = []
     delays = []
     calls = []
     slot = []
@@ -114,6 +124,8 @@ def summarize(rows):
         )
         assert r["sim_ms"] == 10100
         seen = set()
+        longest = consecutive = 0
+        lead = r.get("revise_ms", 6)
         lookup = {f["frame"]: f for f in r["frames"]}
         assert len(lookup) == len(r["frames"])
         processed += len(r["frames"])
@@ -139,6 +151,20 @@ def summarize(rows):
             calls.append(q["compute_ms"])
             missed += int(s["missed"])
             v = q["version"]
+            f = lookup.get(j - 1)
+            if f is None:
+                band = "never_encoded"
+            elif f["end"] <= j * 100 - lead:
+                band = "by_revision"
+            elif f["end"] <= j * 100:
+                band = "between_revision_and_tick"
+            else:
+                band = "after_tick"
+            on_time = not s["missed"] and v == j - 1
+            deadlines[band]["offered"] += 1
+            deadlines[band]["used_next"] += int(on_time)
+            consecutive = 0 if on_time else consecutive + 1
+            longest = max(longest, consecutive)
             if s["missed"] or v < 0:
                 continue
             assert v < j and lookup[v]["end"] <= q["sent"] + 0.001
@@ -146,6 +172,7 @@ def summarize(rows):
             ages.append(s["applied"] - lookup[v]["capture"])
             prev += int(v == j - 1)
             seen.add(v)
+        longest_by_run.append(longest)
         unique += len(seen)
         per.append(len(seen))
     return {
@@ -165,6 +192,8 @@ def summarize(rows):
         "ready_by_next_nominal_tick": sum(by_deadline),
         "previous_frame_used": prev,
         "distinct_consumed": unique,
+        "ready_vs_nominal_cutoff": deadlines,
+        "longest_consecutive_misses_of_next_tick": longest_by_run,
         "consumed_per_s": round(unique / (10 * len(rows)), 3),
         "per_10s_consumed": per,
         "age_at_action_ms": stats(ages),
