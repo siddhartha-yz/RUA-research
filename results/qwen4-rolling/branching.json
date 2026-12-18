@@ -1,0 +1,74 @@
+{
+  "all_separated_ticks_after_fork_per_family": {
+    "max": 78.0,
+    "min": 0.0,
+    "p05": 0.0,
+    "p50": 41.0,
+    "p95": 72.0
+  },
+  "all_three_equal_for_first_h": {
+    "1": 108,
+    "10": 107,
+    "20": 101,
+    "30": 71,
+    "40": 32,
+    "50": 5,
+    "60": 0
+  },
+  "all_three_observed_h": {
+    "1": 126,
+    "10": 126,
+    "20": 126,
+    "30": 126,
+    "40": 126,
+    "50": 126,
+    "60": 126
+  },
+  "all_three_separable_within_first_h": {
+    "1": 13,
+    "10": 13,
+    "20": 18,
+    "30": 31,
+    "40": 55,
+    "50": 84,
+    "60": 110
+  },
+  "different_label_and_execution_onset_count": 0,
+  "families": 126,
+  "families_fully_separated": 126,
+  "families_with_any_difference": 126,
+  "families_with_three_distinct_transcripts": 126,
+  "first_different_action_by_pair_ticks_from_fork": {
+    "max": 78.0,
+    "min": 0.0,
+    "p05": 0.0,
+    "p50": 35.5,
+    "p95": 58.0
+  },
+  "first_different_executed_by_pair_ticks_from_fork": {
+    "max": 78.0,
+    "min": 0.0,
+    "p05": 0.0,
+    "p50": 35.5,
+    "p95": 58.0
+  },
+  "first_separation_s_after_last_determination_per_family": {
+    "max": 7.1615833,
+    "min": 1.0094167,
+    "p05": 1.05075,
+    "p50": 4.4955,
+    "p95": 5.9549479
+  },
+  "first_separation_ticks_after_fork_per_family": {
+    "max": 58.0,
+    "min": 0.0,
+    "p05": 0.0,
+    "p50": 32.5,
+    "p95": 47.75
+  },
+  "no_action_difference_by_shorter_end": 0,
+  "pairwise_comparisons_between_replacement_branches": 378,
+  "pairwise_nonzero_mse10": 51,
+  "reference_included": false,
+  "three_branch_mse10_floor": 0.0026466975530244916
+}

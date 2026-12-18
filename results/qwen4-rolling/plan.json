@@ -1,0 +1,194 @@
+[
+  {
+    "key": "e695fca66304c22068558d63",
+    "folder": "train-00018",
+    "task": "libero_10/t03",
+    "split": "novel",
+    "suite": "libero_10",
+    "order": "18782b9ad162ffca"
+  },
+  {
+    "key": "57b3d489285b4f302e35502e",
+    "folder": "train-00018",
+    "task": "libero_10/t03",
+    "split": "novel",
+    "suite": "libero_10",
+    "order": "2484fc7e15d650f3"
+  },
+  {
+    "key": "ea2d45cf7702a60d98a632e3",
+    "folder": "train-00019",
+    "task": "libero_10/t03",
+    "split": "novel",
+    "suite": "libero_10",
+    "order": "27ec0a4b3bd8a415"
+  },
+  {
+    "key": "0249dcd63feab4fb3182f1e5",
+    "folder": "train-00018",
+    "task": "libero_10/t05",
+    "split": "test",
+    "suite": "libero_10",
+    "order": "020ea1a5bf5f2c65"
+  },
+  {
+    "key": "bd9d7cfba622620f200b1247",
+    "folder": "train-00023",
+    "task": "libero_10/t09",
+    "split": "test",
+    "suite": "libero_10",
+    "order": "06818516bd806800"
+  },
+  {
+    "key": "1d94a1417ba22b0bd1d61444",
+    "folder": "train-00018",
+    "task": "libero_10/t09",
+    "split": "test",
+    "suite": "libero_10",
+    "order": "11756246979abe3f"
+  },
+  {
+    "key": "8471e12a69364fec75998d94",
+    "folder": "train-00015",
+    "task": "libero_goal/t00",
+    "split": "test",
+    "suite": "libero_goal",
+    "order": "054fcb3c1be576be"
+  },
+  {
+    "key": "c2584f6fb9410f93e5d66c6f",
+    "folder": "train-00015",
+    "task": "libero_goal/t01",
+    "split": "test",
+    "suite": "libero_goal",
+    "order": "029b90f551114b4d"
+  },
+  {
+    "key": "1506a0f7d7f77f64012706c1",
+    "folder": "train-00014",
+    "task": "libero_goal/t03",
+    "split": "novel",
+    "suite": "libero_goal",
+    "order": "044432a350c4ffa9"
+  },
+  {
+    "key": "c6ad7d034530e0c11b7190a4",
+    "folder": "train-00012",
+    "task": "libero_goal/t03",
+    "split": "novel",
+    "suite": "libero_goal",
+    "order": "07e64c52e1a0aca1"
+  },
+  {
+    "key": "d31f041ae6949382f6db1ee5",
+    "folder": "train-00013",
+    "task": "libero_goal/t06",
+    "split": "test",
+    "suite": "libero_goal",
+    "order": "013059c421266b5b"
+  },
+  {
+    "key": "8a3abb6695201dcb898cf857",
+    "folder": "train-00014",
+    "task": "libero_goal/t07",
+    "split": "novel",
+    "suite": "libero_goal",
+    "order": "123f194ed80a78cf"
+  },
+  {
+    "key": "6e19b030904dbaf9dbacce27",
+    "folder": "train-00010",
+    "task": "libero_object/t02",
+    "split": "test",
+    "suite": "libero_object",
+    "order": "031bce5cf19bc483"
+  },
+  {
+    "key": "575dfa170c244c27b32ae063",
+    "folder": "train-00009",
+    "task": "libero_object/t02",
+    "split": "test",
+    "suite": "libero_object",
+    "order": "09d60c81acac18f9"
+  },
+  {
+    "key": "92c7a1d96c2a9b26d614ef9d",
+    "folder": "train-00006",
+    "task": "libero_object/t03",
+    "split": "novel",
+    "suite": "libero_object",
+    "order": "1b61856eb8887f06"
+  },
+  {
+    "key": "d917211a548c122a6edb4730",
+    "folder": "train-00006",
+    "task": "libero_object/t06",
+    "split": "test",
+    "suite": "libero_object",
+    "order": "05c6ae2240f558d1"
+  },
+  {
+    "key": "ba6e681bae8ece904eb499fd",
+    "folder": "train-00009",
+    "task": "libero_object/t07",
+    "split": "novel",
+    "suite": "libero_object",
+    "order": "33d5f9064ef59aa7"
+  },
+  {
+    "key": "875da0e737fc4bb10d1414e1",
+    "folder": "train-00009",
+    "task": "libero_object/t07",
+    "split": "novel",
+    "suite": "libero_object",
+    "order": "50d3f0f3fe9e8eea"
+  },
+  {
+    "key": "c8f696a9275f548f3b8816c4",
+    "folder": "train-00001",
+    "task": "libero_spatial/t01",
+    "split": "test",
+    "suite": "libero_spatial",
+    "order": "080272dde5927e3b"
+  },
+  {
+    "key": "fb07c39fbc91690250fcc83b",
+    "folder": "train-00001",
+    "task": "libero_spatial/t03",
+    "split": "novel",
+    "suite": "libero_spatial",
+    "order": "0fb13b13a41bb49d"
+  },
+  {
+    "key": "052dbde0b2d0930972f4ef81",
+    "folder": "train-00005",
+    "task": "libero_spatial/t04",
+    "split": "test",
+    "suite": "libero_spatial",
+    "order": "056132e42e700912"
+  },
+  {
+    "key": "f70edf2199d0ee961323322f",
+    "folder": "train-00002",
+    "task": "libero_spatial/t07",
+    "split": "novel",
+    "suite": "libero_spatial",
+    "order": "0a9008c3e57bc39c"
+  },
+  {
+    "key": "5851f7c98f5dac3e5bfc7cfe",
+    "folder": "train-00000",
+    "task": "libero_spatial/t07",
+    "split": "novel",
+    "suite": "libero_spatial",
+    "order": "0fbf874410166f86"
+  },
+  {
+    "key": "e79e8024f6d12ce0206d26dd",
+    "folder": "train-00004",
+    "task": "libero_spatial/t08",
+    "split": "test",
+    "suite": "libero_spatial",
+    "order": "00b73ad585fbdfe6"
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "requests": 174,
+  "prompt_range": [
+    108,
+    139
+  ],
+  "total_ms": {
+    "p50": 198.737,
+    "p95": 232.71,
+    "p99": 234.166,
+    "max": 238.702
+  },
+  "at_most_100ms": 0,
+  "different_instruction": {
+    "cosine_min": 0.334644,
+    "cosine_median": 0.938974,
+    "maxabs": 16.96875,
+    "relative_error": {
+      "p50": 0.352,
+      "p95": 0.918,
+      "p99": 1.209,
+      "max": 1.319
+    },
+    "exact_rows": 0,
+    "rows": 522
+  },
+  "different_image": {
+    "cosine_min": 0.234012,
+    "cosine_median": 0.82009,
+    "maxabs": 17.75,
+    "relative_error": {
+      "p50": 0.6,
+      "p95": 0.926,
+      "p99": 1.129,
+      "max": 1.502
+    },
+    "exact_rows": 0,
+    "rows": 522
+  }
+}

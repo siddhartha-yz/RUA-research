@@ -1,0 +1,1091 @@
+{
+  "candidates": 378,
+  "valid": 378,
+  "checks": {
+    "same_history": 378,
+    "same_state": 378,
+    "same_rgb": 378,
+    "different_words": 378,
+    "valid": 378
+  },
+  "source_groups": {
+    "absent": 282,
+    "train": 63,
+    "test": 21,
+    "dev": 9,
+    "novel": 3
+  },
+  "training_seeds": [
+    20261219,
+    20261220,
+    20261221
+  ],
+  "noise_seeds": [
+    18031,
+    62193,
+    72247,
+    91214
+  ],
+  "groups": {
+    "unseen_source": {
+      "pairs": 306,
+      "families": 102,
+      "sources": 99,
+      "tasks": 20,
+      "standard/full": {
+        "1": {
+          "correct_mse": 0.04344789,
+          "swapped_mse": 0.0432819,
+          "swapped_minus_correct": {
+            "value": -0.00016599,
+            "interval": [
+              -0.00038668,
+              5.026e-05
+            ]
+          },
+          "assignment_win": {
+            "value": 0.48366013,
+            "interval": [
+              0.42665705,
+              0.54166667
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.28128953,
+            "interval": [
+              -0.54853449,
+              -0.14886056
+            ]
+          },
+          "rms_expert_difference": 0.109712,
+          "rms_model_difference": 0.0552613,
+          "advantage_by_training_seed": [
+            -0.00021924,
+            -0.0002083,
+            -7.044e-05
+          ]
+        },
+        "10": {
+          "correct_mse": 0.10933815,
+          "swapped_mse": 0.10822158,
+          "swapped_minus_correct": {
+            "value": -0.00111657,
+            "interval": [
+              -0.00225381,
+              5.143e-05
+            ]
+          },
+          "assignment_win": {
+            "value": 0.47058824,
+            "interval": [
+              0.41025641,
+              0.53000397
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.19996462,
+            "interval": [
+              -0.26578806,
+              -0.14642662
+            ]
+          },
+          "rms_expert_difference": 0.2914021,
+          "rms_model_difference": 0.1214367,
+          "advantage_by_training_seed": [
+            -0.0016653,
+            -0.00093476,
+            -0.00074966
+          ]
+        }
+      },
+      "repair/full": {
+        "1": {
+          "correct_mse": 0.03848209,
+          "swapped_mse": 0.03847436,
+          "swapped_minus_correct": {
+            "value": -7.73e-06,
+            "interval": [
+              -0.00020042,
+              0.00017885
+            ]
+          },
+          "assignment_win": {
+            "value": 0.50980392,
+            "interval": [
+              0.44780897,
+              0.57190622
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.1594449,
+            "interval": [
+              -0.30059988,
+              -0.08277015
+            ]
+          },
+          "rms_expert_difference": 0.109712,
+          "rms_model_difference": 0.0436318,
+          "advantage_by_training_seed": [
+            -1.34e-05,
+            0.00011822,
+            -0.000128
+          ]
+        },
+        "10": {
+          "correct_mse": 0.10550319,
+          "swapped_mse": 0.10578506,
+          "swapped_minus_correct": {
+            "value": 0.00028188,
+            "interval": [
+              -0.00080749,
+              0.00139612
+            ]
+          },
+          "assignment_win": {
+            "value": 0.51633987,
+            "interval": [
+              0.45512821,
+              0.5784487
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.1189578,
+            "interval": [
+              -0.16406759,
+              -0.08096107
+            ]
+          },
+          "rms_expert_difference": 0.2914021,
+          "rms_model_difference": 0.1032718,
+          "advantage_by_training_seed": [
+            0.00052528,
+            0.00071062,
+            -0.00039027
+          ]
+        }
+      },
+      "standard/first": {
+        "1": {
+          "correct_mse": 0.04412263,
+          "swapped_mse": 0.04392864,
+          "swapped_minus_correct": {
+            "value": -0.000194,
+            "interval": [
+              -0.00042557,
+              4.049e-05
+            ]
+          },
+          "assignment_win": {
+            "value": 0.47385621,
+            "interval": [
+              0.41346154,
+              0.53525884
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.30603988,
+            "interval": [
+              -0.52945833,
+              -0.17511127
+            ]
+          },
+          "rms_expert_difference": 0.109712,
+          "rms_model_difference": 0.0574084,
+          "advantage_by_training_seed": [
+            -0.00028459,
+            -0.00029748,
+            9e-08
+          ]
+        }
+      },
+      "repair/first": {
+        "1": {
+          "correct_mse": 0.04120927,
+          "swapped_mse": 0.04118612,
+          "swapped_minus_correct": {
+            "value": -2.315e-05,
+            "interval": [
+              -0.00026498,
+              0.00021042
+            ]
+          },
+          "assignment_win": {
+            "value": 0.53267974,
+            "interval": [
+              0.47138047,
+              0.59477124
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.24656108,
+            "interval": [
+              -0.4372946,
+              -0.13790064
+            ]
+          },
+          "rms_expert_difference": 0.109712,
+          "rms_model_difference": 0.0540507,
+          "advantage_by_training_seed": [
+            -0.00011959,
+            0.00016595,
+            -0.00011582
+          ]
+        }
+      }
+    },
+    "unseen_initial_task": {
+      "pairs": 45,
+      "families": 15,
+      "sources": 15,
+      "tasks": 3,
+      "standard/full": {
+        "1": {
+          "correct_mse": 0.1102449,
+          "swapped_mse": 0.11008889,
+          "swapped_minus_correct": {
+            "value": -0.00015601,
+            "interval": [
+              -0.00090931,
+              0.00058174
+            ]
+          },
+          "assignment_win": {
+            "value": 0.48888889,
+            "interval": [
+              0.35555556,
+              0.62222222
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.06127421,
+            "interval": [
+              -0.34549815,
+              -0.01531351
+            ]
+          },
+          "rms_expert_difference": 0.1888323,
+          "rms_model_difference": 0.0432767,
+          "advantage_by_training_seed": [
+            1.254e-05,
+            -0.0006502,
+            0.00016963
+          ]
+        },
+        "10": {
+          "correct_mse": 0.15056881,
+          "swapped_mse": 0.1520079,
+          "swapped_minus_correct": {
+            "value": 0.00143908,
+            "interval": [
+              -0.00231211,
+              0.00507394
+            ]
+          },
+          "assignment_win": {
+            "value": 0.62222222,
+            "interval": [
+              0.46666667,
+              0.77777778
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.04821431,
+            "interval": [
+              -0.16073035,
+              0.03305258
+            ]
+          },
+          "rms_expert_difference": 0.3009267,
+          "rms_model_difference": 0.0851134,
+          "advantage_by_training_seed": [
+            0.00032284,
+            0.00166305,
+            0.00233135
+          ]
+        }
+      },
+      "repair/full": {
+        "1": {
+          "correct_mse": 0.10109319,
+          "swapped_mse": 0.10097152,
+          "swapped_minus_correct": {
+            "value": -0.00012167,
+            "interval": [
+              -0.00086168,
+              0.00061287
+            ]
+          },
+          "assignment_win": {
+            "value": 0.53333333,
+            "interval": [
+              0.4,
+              0.66666667
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.05451564,
+            "interval": [
+              -0.32393229,
+              -0.0077418
+            ]
+          },
+          "rms_expert_difference": 0.1888323,
+          "rms_model_difference": 0.0412379,
+          "advantage_by_training_seed": [
+            -0.00028856,
+            0.00028467,
+            -0.00036111
+          ]
+        },
+        "10": {
+          "correct_mse": 0.1438281,
+          "swapped_mse": 0.1445237,
+          "swapped_minus_correct": {
+            "value": 0.00069561,
+            "interval": [
+              -0.00276667,
+              0.00381464
+            ]
+          },
+          "assignment_win": {
+            "value": 0.57777778,
+            "interval": [
+              0.4,
+              0.73333333
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.0466023,
+            "interval": [
+              -0.14339913,
+              0.02308009
+            ]
+          },
+          "rms_expert_difference": 0.3009267,
+          "rms_model_difference": 0.0749091,
+          "advantage_by_training_seed": [
+            0.00043481,
+            0.00227685,
+            -0.00062484
+          ]
+        }
+      },
+      "standard/first": {
+        "1": {
+          "correct_mse": 0.10292603,
+          "swapped_mse": 0.10277015,
+          "swapped_minus_correct": {
+            "value": -0.00015587,
+            "interval": [
+              -0.00098112,
+              0.00066609
+            ]
+          },
+          "assignment_win": {
+            "value": 0.51111111,
+            "interval": [
+              0.35555556,
+              0.66666667
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.07855421,
+            "interval": [
+              -0.40903483,
+              -0.02516617
+            ]
+          },
+          "rms_expert_difference": 0.1888323,
+          "rms_model_difference": 0.049893,
+          "advantage_by_training_seed": [
+            -2.947e-05,
+            -0.00055643,
+            0.00011828
+          ]
+        }
+      },
+      "repair/first": {
+        "1": {
+          "correct_mse": 0.09403889,
+          "swapped_mse": 0.09389135,
+          "swapped_minus_correct": {
+            "value": -0.00014754,
+            "interval": [
+              -0.00107547,
+              0.00073369
+            ]
+          },
+          "assignment_win": {
+            "value": 0.57777778,
+            "interval": [
+              0.42222222,
+              0.73333333
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.08034386,
+            "interval": [
+              -0.43858771,
+              -0.01936565
+            ]
+          },
+          "rms_expert_difference": 0.1888323,
+          "rms_model_difference": 0.0506931,
+          "advantage_by_training_seed": [
+            -8.778e-05,
+            -3.083e-05,
+            -0.00032402
+          ]
+        }
+      }
+    },
+    "unseen_object_suite_source": {
+      "pairs": 66,
+      "families": 22,
+      "sources": 22,
+      "tasks": 6,
+      "standard/full": {
+        "1": {
+          "correct_mse": 0.03879158,
+          "swapped_mse": 0.03876565,
+          "swapped_minus_correct": {
+            "value": -2.594e-05,
+            "interval": [
+              -0.00061042,
+              0.00052694
+            ]
+          },
+          "assignment_win": {
+            "value": 0.53030303,
+            "interval": [
+              0.42424242,
+              0.63636364
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.12209865,
+            "interval": [
+              -0.20347276,
+              -0.04740011
+            ]
+          },
+          "rms_expert_difference": 0.1251334,
+          "rms_model_difference": 0.0431276,
+          "advantage_by_training_seed": [
+            -0.00013467,
+            -0.00018806,
+            0.00024493
+          ]
+        },
+        "10": {
+          "correct_mse": 0.09005798,
+          "swapped_mse": 0.08941871,
+          "swapped_minus_correct": {
+            "value": -0.00063927,
+            "interval": [
+              -0.00378461,
+              0.00250928
+            ]
+          },
+          "assignment_win": {
+            "value": 0.51515152,
+            "interval": [
+              0.37878788,
+              0.63674242
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.10030674,
+            "interval": [
+              -0.16766747,
+              -0.03463117
+            ]
+          },
+          "rms_expert_difference": 0.3201036,
+          "rms_model_difference": 0.0948658,
+          "advantage_by_training_seed": [
+            -0.00027441,
+            -0.00167217,
+            2.877e-05
+          ]
+        }
+      },
+      "repair/full": {
+        "1": {
+          "correct_mse": 0.03370695,
+          "swapped_mse": 0.03357323,
+          "swapped_minus_correct": {
+            "value": -0.00013372,
+            "interval": [
+              -0.00075753,
+              0.00046854
+            ]
+          },
+          "assignment_win": {
+            "value": 0.53030303,
+            "interval": [
+              0.40909091,
+              0.65151515
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.12178413,
+            "interval": [
+              -0.20816051,
+              -0.03769296
+            ]
+          },
+          "rms_expert_difference": 0.1251334,
+          "rms_model_difference": 0.0404906,
+          "advantage_by_training_seed": [
+            -0.0002975,
+            5.501e-05,
+            -0.00015868
+          ]
+        },
+        "10": {
+          "correct_mse": 0.08490805,
+          "swapped_mse": 0.08388732,
+          "swapped_minus_correct": {
+            "value": -0.00102073,
+            "interval": [
+              -0.00418452,
+              0.00185796
+            ]
+          },
+          "assignment_win": {
+            "value": 0.48484848,
+            "interval": [
+              0.36363636,
+              0.60606061
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.0860927,
+            "interval": [
+              -0.14711416,
+              -0.02752322
+            ]
+          },
+          "rms_expert_difference": 0.3201036,
+          "rms_model_difference": 0.0823417,
+          "advantage_by_training_seed": [
+            -0.00082869,
+            -0.00034611,
+            -0.00188738
+          ]
+        }
+      },
+      "standard/first": {
+        "1": {
+          "correct_mse": 0.04033996,
+          "swapped_mse": 0.04021155,
+          "swapped_minus_correct": {
+            "value": -0.00012841,
+            "interval": [
+              -0.00076004,
+              0.00051694
+            ]
+          },
+          "assignment_win": {
+            "value": 0.48484848,
+            "interval": [
+              0.36363636,
+              0.60606061
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.20140026,
+            "interval": [
+              -0.3020279,
+              -0.10748513
+            ]
+          },
+          "rms_expert_difference": 0.1251334,
+          "rms_model_difference": 0.0538217,
+          "advantage_by_training_seed": [
+            -0.00022422,
+            -0.00029952,
+            0.00013851
+          ]
+        }
+      },
+      "repair/first": {
+        "1": {
+          "correct_mse": 0.03772443,
+          "swapped_mse": 0.03756541,
+          "swapped_minus_correct": {
+            "value": -0.00015902,
+            "interval": [
+              -0.00094273,
+              0.00058625
+            ]
+          },
+          "assignment_win": {
+            "value": 0.54545455,
+            "interval": [
+              0.40909091,
+              0.68181818
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.20376984,
+            "interval": [
+              -0.30553781,
+              -0.10262743
+            ]
+          },
+          "rms_expert_difference": 0.1251334,
+          "rms_model_difference": 0.0535972,
+          "advantage_by_training_seed": [
+            -0.00035581,
+            0.00014905,
+            -0.0002703
+          ]
+        }
+      }
+    },
+    "unseen_after_first_second": {
+      "pairs": 257,
+      "families": 89,
+      "sources": 86,
+      "tasks": 18,
+      "standard/full": {
+        "1": {
+          "correct_mse": 0.02963327,
+          "swapped_mse": 0.02941116,
+          "swapped_minus_correct": {
+            "value": -0.00022212,
+            "interval": [
+              -0.00045821,
+              1.254e-05
+            ]
+          },
+          "assignment_win": {
+            "value": 0.45914397,
+            "interval": [
+              0.39836087,
+              0.52092062
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.41677056,
+            "interval": [
+              -0.61459766,
+              -0.27516276
+            ]
+          },
+          "rms_expert_difference": 0.0942868,
+          "rms_model_difference": 0.0571039,
+          "advantage_by_training_seed": [
+            -0.00029043,
+            -0.00024312,
+            -0.00013279
+          ]
+        },
+        "10": {
+          "correct_mse": 0.10498195,
+          "swapped_mse": 0.10352342,
+          "swapped_minus_correct": {
+            "value": -0.00145853,
+            "interval": [
+              -0.00279475,
+              -9.467e-05
+            ]
+          },
+          "assignment_win": {
+            "value": 0.44747082,
+            "interval": [
+              0.38289963,
+              0.51341255
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.21568198,
+            "interval": [
+              -0.28684881,
+              -0.15708896
+            ]
+          },
+          "rms_expert_difference": 0.2993614,
+          "rms_model_difference": 0.1281084,
+          "advantage_by_training_seed": [
+            -0.00179836,
+            -0.00136364,
+            -0.00121359
+          ]
+        }
+      },
+      "repair/full": {
+        "1": {
+          "correct_mse": 0.02590027,
+          "swapped_mse": 0.02584616,
+          "swapped_minus_correct": {
+            "value": -5.411e-05,
+            "interval": [
+              -0.00027596,
+              0.00017322
+            ]
+          },
+          "assignment_win": {
+            "value": 0.47470817,
+            "interval": [
+              0.40697674,
+              0.54198933
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.22608639,
+            "interval": [
+              -0.32162004,
+              -0.14598161
+            ]
+          },
+          "rms_expert_difference": 0.0942868,
+          "rms_model_difference": 0.0436083,
+          "advantage_by_training_seed": [
+            -4.978e-05,
+            2.077e-05,
+            -0.00013333
+          ]
+        },
+        "10": {
+          "correct_mse": 0.10157287,
+          "swapped_mse": 0.10157201,
+          "swapped_minus_correct": {
+            "value": -8.5e-07,
+            "interval": [
+              -0.00128725,
+              0.00134039
+            ]
+          },
+          "assignment_win": {
+            "value": 0.47470817,
+            "interval": [
+              0.4085523,
+              0.54166667
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.13102002,
+            "interval": [
+              -0.18067303,
+              -0.08800208
+            ]
+          },
+          "rms_expert_difference": 0.2993614,
+          "rms_model_difference": 0.1083511,
+          "advantage_by_training_seed": [
+            0.00030291,
+            0.00025684,
+            -0.0005623
+          ]
+        }
+      },
+      "standard/first": {
+        "1": {
+          "correct_mse": 0.0320043,
+          "swapped_mse": 0.03175021,
+          "swapped_minus_correct": {
+            "value": -0.00025409,
+            "interval": [
+              -0.00051147,
+              6.91e-06
+            ]
+          },
+          "assignment_win": {
+            "value": 0.43579767,
+            "interval": [
+              0.375,
+              0.49800836
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.44579889,
+            "interval": [
+              -0.5727129,
+              -0.34514295
+            ]
+          },
+          "rms_expert_difference": 0.0942868,
+          "rms_model_difference": 0.058779,
+          "advantage_by_training_seed": [
+            -0.00035696,
+            -0.00033417,
+            -7.114e-05
+          ]
+        }
+      },
+      "repair/first": {
+        "1": {
+          "correct_mse": 0.03078735,
+          "swapped_mse": 0.03070501,
+          "swapped_minus_correct": {
+            "value": -8.234e-05,
+            "interval": [
+              -0.00035589,
+              0.00019797
+            ]
+          },
+          "assignment_win": {
+            "value": 0.50583658,
+            "interval": [
+              0.43846154,
+              0.57430984
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.35352772,
+            "interval": [
+              -0.46512747,
+              -0.25929098
+            ]
+          },
+          "rms_expert_difference": 0.0942868,
+          "rms_model_difference": 0.0545728,
+          "advantage_by_training_seed": [
+            -0.00019398,
+            9.745e-05,
+            -0.00015048
+          ]
+        }
+      }
+    },
+    "all": {
+      "pairs": 378,
+      "families": 126,
+      "sources": 122,
+      "tasks": 20,
+      "standard/full": {
+        "1": {
+          "correct_mse": 0.04142659,
+          "swapped_mse": 0.04133169,
+          "swapped_minus_correct": {
+            "value": -9.49e-05,
+            "interval": [
+              -0.00028969,
+              0.00010525
+            ]
+          },
+          "assignment_win": {
+            "value": 0.47883598,
+            "interval": [
+              0.42856227,
+              0.53066667
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.25252698,
+            "interval": [
+              -0.43888446,
+              -0.14090326
+            ]
+          },
+          "rms_expert_difference": 0.1090312,
+          "rms_model_difference": 0.05303,
+          "advantage_by_training_seed": [
+            -0.0001496,
+            -0.00010861,
+            -2.65e-05
+          ]
+        },
+        "10": {
+          "correct_mse": 0.10554727,
+          "swapped_mse": 0.10467535,
+          "swapped_minus_correct": {
+            "value": -0.00087193,
+            "interval": [
+              -0.00200223,
+              0.00025865
+            ]
+          },
+          "assignment_win": {
+            "value": 0.47089947,
+            "interval": [
+              0.41666667,
+              0.52533333
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.19595396,
+            "interval": [
+              -0.24990606,
+              -0.14985761
+            ]
+          },
+          "rms_expert_difference": 0.2919877,
+          "rms_model_difference": 0.1223215,
+          "advantage_by_training_seed": [
+            -0.00147576,
+            -0.00048117,
+            -0.00065885
+          ]
+        }
+      },
+      "repair/full": {
+        "1": {
+          "correct_mse": 0.03707768,
+          "swapped_mse": 0.0371039,
+          "swapped_minus_correct": {
+            "value": 2.622e-05,
+            "interval": [
+              -0.00015182,
+              0.00021015
+            ]
+          },
+          "assignment_win": {
+            "value": 0.51587302,
+            "interval": [
+              0.46236559,
+              0.56878307
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.1460039,
+            "interval": [
+              -0.24703462,
+              -0.08206019
+            ]
+          },
+          "rms_expert_difference": 0.1090312,
+          "rms_model_difference": 0.042286,
+          "advantage_by_training_seed": [
+            1.001e-05,
+            0.00016445,
+            -9.58e-05
+          ]
+        },
+        "10": {
+          "correct_mse": 0.10202108,
+          "swapped_mse": 0.10240442,
+          "swapped_minus_correct": {
+            "value": 0.00038335,
+            "interval": [
+              -0.00067772,
+              0.00145527
+            ]
+          },
+          "assignment_win": {
+            "value": 0.51587302,
+            "interval": [
+              0.46194226,
+              0.57142857
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.11907646,
+            "interval": [
+              -0.15784515,
+              -0.08447082
+            ]
+          },
+          "rms_expert_difference": 0.2919877,
+          "rms_model_difference": 0.1044929,
+          "advantage_by_training_seed": [
+            0.00052238,
+            0.00086078,
+            -0.00023311
+          ]
+        }
+      },
+      "standard/first": {
+        "1": {
+          "correct_mse": 0.04242086,
+          "swapped_mse": 0.04230316,
+          "swapped_minus_correct": {
+            "value": -0.0001177,
+            "interval": [
+              -0.00033523,
+              9.897e-05
+            ]
+          },
+          "assignment_win": {
+            "value": 0.47354497,
+            "interval": [
+              0.42076177,
+              0.52688172
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.29210517,
+            "interval": [
+              -0.45463056,
+              -0.17919328
+            ]
+          },
+          "rms_expert_difference": 0.1090312,
+          "rms_model_difference": 0.0568955,
+          "advantage_by_training_seed": [
+            -0.00022995,
+            -0.00014496,
+            2.181e-05
+          ]
+        }
+      },
+      "repair/first": {
+        "1": {
+          "correct_mse": 0.04030016,
+          "swapped_mse": 0.0403467,
+          "swapped_minus_correct": {
+            "value": 4.654e-05,
+            "interval": [
+              -0.00017928,
+              0.00027998
+            ]
+          },
+          "assignment_win": {
+            "value": 0.53968254,
+            "interval": [
+              0.48412698,
+              0.59466667
+            ]
+          },
+          "ties": 0,
+          "contrast_skill": {
+            "value": -0.23357613,
+            "interval": [
+              -0.3727772,
+              -0.13909154
+            ]
+          },
+          "rms_expert_difference": 0.1090312,
+          "rms_model_difference": 0.0535704,
+          "advantage_by_training_seed": [
+            -3.557e-05,
+            0.00023234,
+            -5.717e-05
+          ]
+        }
+      }
+    }
+  }
+}
