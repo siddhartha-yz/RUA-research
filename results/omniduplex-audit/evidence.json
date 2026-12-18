@@ -1,0 +1,140 @@
+{
+  "n_train": 10000,
+  "n_train_families": 7438,
+  "n_pairs": 2562,
+  "pair_types": {
+    "multibranch_switch": 378,
+    "pause_resume": 253,
+    "paused_cancel": 242,
+    "paused_switch": 741,
+    "direct_switch": 759,
+    "afterdone_same_object": 189
+  },
+  "n_pairs_with_prefix_hashes": 2562,
+  "train_suite": {
+    "libero_spatial": 2500,
+    "libero_object": 2500,
+    "libero_goal": 2500,
+    "libero_10": 2500
+  },
+  "n_test": 680,
+  "n_base": 170,
+  "cases_per_base": {
+    "4": 170
+  },
+  "cases_per_workflow": {
+    "long_no_interrupt/15b": 40,
+    "long_no_interrupt/2f": 40,
+    "long_no_interrupt/3f": 40,
+    "long_no_interrupt/4a": 40,
+    "long_no_interrupt/5e": 40,
+    "long_no_interrupt/6a": 40,
+    "long_interrupt/2a": 40,
+    "long_interrupt/4b": 40,
+    "no_long/15": 40,
+    "long_interrupt/3c": 40,
+    "long_no_interrupt/3d": 40,
+    "long_no_interrupt/6b": 40,
+    "long_no_interrupt/8b": 40,
+    "long_no_interrupt/9c": 40,
+    "long_no_interrupt/10d": 40,
+    "long_interrupt/3b": 40,
+    "long_interrupt/7": 40
+  },
+  "groups_voice_wording_script": {
+    "seen/unseen/unseen": 340,
+    "unseen/unseen/unseen": 340
+  },
+  "clock": [
+    "sim_physics_step_hz: 20",
+    "freeze_sim_during_inference: true",
+    "record_wall_time_telemetry: true",
+    "handover_slice_s: 1.0"
+  ],
+  "latency_anchor": "voice_offset_sample",
+  "task_key": {
+    "train": 40,
+    "test": 40,
+    "shared": 40
+  },
+  "source_program": {
+    "train": 117,
+    "test": 17,
+    "shared": 0
+  },
+  "test_paradigm": {
+    "clarification": 80,
+    "pause": 80,
+    "pause_resume": 160,
+    "pause_switch": 120,
+    "direct_switch": 120,
+    "cancel": 40,
+    "interleave_return": 40,
+    "after_done": 40
+  },
+  "test_base_paradigm": {
+    "clarification": 20,
+    "pause": 20,
+    "pause_resume": 40,
+    "pause_switch": 30,
+    "direct_switch": 30,
+    "cancel": 10,
+    "interleave_return": 10,
+    "after_done": 10
+  },
+  "family_structure": {
+    "n_pair_families": 2310,
+    "training_episodes_by_group": {
+      "native10": 6000,
+      "long_no_interrupt": 2608,
+      "no_long": 676,
+      "long_interrupt": 716
+    },
+    "paired_family_episodes_by_group": {
+      "native10": 4872
+    },
+    "n_task_demo_keys": 1755,
+    "task_demo_keys_with_multiple_families": 1654,
+    "max_families_per_task_demo": 41,
+    "max_task_demo_keys_per_family": 1
+  },
+  "indexed_windows": {
+    "n": 224851,
+    "episodes": 10000,
+    "layout_mod10_horizon": {
+      "(0, 10)": 224851
+    },
+    "coarse": {
+      "wait": 95395,
+      "response": 37673,
+      "ordinary": 33461,
+      "grip": 26457,
+      "switch": 30199,
+      "retry": 1666
+    }
+  },
+  "fork_tick_mod10": {
+    "0": 2562
+  },
+  "fork_delta_seconds_median_only_not_reaction_time": {
+    "afterdone_same_object": 4.0012,
+    "direct_switch": 3.525,
+    "multibranch_switch": 4.1904,
+    "pause_resume": 2.6,
+    "paused_cancel": 3.0798,
+    "paused_switch": 4.1226
+  },
+  "cache_GiB_for_2048_BF16": {
+    "32": 27.45,
+    "64": 54.9,
+    "128": 109.79,
+    "256": 219.58,
+    "512": 439.16
+  },
+  "sha256": {
+    "https://huggingface.co/datasets/habaniu/Libero-OmniDuplex/resolve/2c073f829d3b058643badf22ac3abde4ae53d949/demonstrations/manifest.json": "a8faa2eabf5ba2c4cd84358ab3cc1d087ebee304a8be0f26a5f85b8023923f7e",
+    "https://huggingface.co/datasets/habaniu/Libero-OmniDuplex/resolve/2c073f829d3b058643badf22ac3abde4ae53d949/benchmark/manifest.json": "62eec5b89c09bebefa1a397a171eec85a24ff79978b4b880e12b64bbd10aa9c2",
+    "https://huggingface.co/datasets/habaniu/Libero-OmniDuplex/resolve/2c073f829d3b058643badf22ac3abde4ae53d949/benchmark/eval_profile_v1.yaml": "a17dd7139675c223099233deb044ef4f9579f106871e34fa5a414f1f87ccb270",
+    "https://huggingface.co/datasets/habaniu/Libero-OmniDuplex/resolve/2c073f829d3b058643badf22ac3abde4ae53d949/demonstrations/windows.jsonl": "21824047e480682b4876f3c6ce078b355954b4c7524fac82baf381d0304ecd62"
+  }
+}

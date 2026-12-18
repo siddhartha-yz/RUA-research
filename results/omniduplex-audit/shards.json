@@ -1,0 +1,762 @@
+{
+  "bytes_total": 48510013440,
+  "n": 44,
+  "rgb_hz": {
+    "null": 6,
+    "1": 38
+  },
+  "control_hz": {
+    "10": 44
+  },
+  "n_replay": 44,
+  "samples": [
+    {
+      "shard": "train-00000",
+      "episode": "native-01a8ab8fa4fe92ea7e068556-single",
+      "sha256": "89d6e06689d7f7d49cfaad6d10e0b837e7b2ff22810fa8a1fc8fbc6793d7c29a",
+      "control_hz": 10,
+      "rgb_hz": null,
+      "rgb_shape": [
+        25,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 230,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00001",
+      "episode": "native-6665add7c863f86f79018e38-reference",
+      "sha256": "f082e255612261f9d4412a11b9427891e65bf1bf6475aea500addc2cdf6d6146",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        18,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 190,
+      "first": 10,
+      "replay": true
+    },
+    {
+      "shard": "train-00002",
+      "episode": "native-r10k-switch_s08_spatial-t06-d39-s004878-reference",
+      "sha256": "be2ed0fe4bac6d611859bc69a097174160c67871e46cbacfee79f586150fd98d",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        28,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 290,
+      "first": 10,
+      "replay": true
+    },
+    {
+      "shard": "train-00003",
+      "episode": "native-r10k-switch_s01_spatial-t06-d30-s001199-reference",
+      "sha256": "a2ddcb4f152a31c929a7e9d5afae3e9fe57a702492e71ff65593df5b79405393",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        20,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 210,
+      "first": 10,
+      "replay": true
+    },
+    {
+      "shard": "train-00004",
+      "episode": "native-r10k-switch_s07_spatial-t04-d23-s000472-reference",
+      "sha256": "50f9e1cd770d574ce8beedd9ea635582f33c42e5d0f6d6ab4f0e86e740402d4e",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        24,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 250,
+      "first": 10,
+      "replay": true
+    },
+    {
+      "shard": "train-00005",
+      "episode": "native-af1804ef5e424887e03f0e20-resume",
+      "sha256": "64a676b416ea09366d6ec93cde10982963974496c58cebbd8c4e041510f267b6",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        20,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 210,
+      "first": 10,
+      "replay": true
+    },
+    {
+      "shard": "train-00006",
+      "episode": "native-07260706a30abe0cc7aa3226-single",
+      "sha256": "fa98915f8b95c4dc8b2dc41062dc3af8857a5489c040a887073e3ff032f9ce50",
+      "control_hz": 10,
+      "rgb_hz": null,
+      "rgb_shape": [
+        25,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 220,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00007",
+      "episode": "native-r10k-switch_s02_object-t07-d18-s005664-reference",
+      "sha256": "55d78bb4b1683c0f3c5b9b695eaca1c7747cd39d62b775bf4256e16c2168f0f0",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        17,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 180,
+      "first": 10,
+      "replay": true
+    },
+    {
+      "shard": "train-00008",
+      "episode": "native-r10k-switch_s07_object-t07-d20-s003348-reference",
+      "sha256": "3432015d7e05551c326db154ce84743558ec0eb4bb9fbe72a4183adf6e860695",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        20,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 210,
+      "first": 10,
+      "replay": true
+    },
+    {
+      "shard": "train-00009",
+      "episode": "native-r10k-regrasp_topple_object-t03_bbq_sauce_1-d33-s007738-retry",
+      "sha256": "c012bcd99c9c4b8d992bd6a9bb89970226b1c2cfbfcdc9719a66e29f23db0d14",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        16,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 170,
+      "first": 10,
+      "replay": true
+    },
+    {
+      "shard": "train-00010",
+      "episode": "native-e01e63f5a3b789893cc2394e-reference",
+      "sha256": "e07b80f71987cdfa2049048173001d35a68e08fc60926df9805dac031fb2f549",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        12,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 130,
+      "first": 10,
+      "replay": true
+    },
+    {
+      "shard": "train-00011",
+      "episode": "native-90caf05e6a2ea1c80b3e82c0-continue",
+      "sha256": "df2f215260879a96ca20ca218998af9619ba4876d199fb474bcff78b07f9afcc",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        13,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 140,
+      "first": 10,
+      "replay": true
+    },
+    {
+      "shard": "train-00012",
+      "episode": "native-r10k-dlg-libero_goal-t04-d44-n00045-single",
+      "sha256": "d04c39ec96212720ff3c391713db6865d347f364b7b45b75237b240c32fe86d1",
+      "control_hz": 10,
+      "rgb_hz": null,
+      "rgb_shape": [
+        22,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 190,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00013",
+      "episode": "native-dd514384b844544fc6c74638-reference",
+      "sha256": "25a26fb19b06c6640e0bb9e5f32989dcf49a9afecf061cd3ced8f9024c4e212e",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        24,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 250,
+      "first": 10,
+      "replay": true
+    },
+    {
+      "shard": "train-00014",
+      "episode": "native-e2299d7094398b1be25a9902-single",
+      "sha256": "64590eb1f906590bb829df3aed2883f0e6e7c8577f09906050d2f9d3c4726376",
+      "control_hz": 10,
+      "rgb_hz": null,
+      "rgb_shape": [
+        23,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 210,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00015",
+      "episode": "native-116ab878e22d5dec15cec8d8-reference",
+      "sha256": "02b5c402b6b1c635571dd264653ec8d801e222658d4259cdeb7c9867b59e6a8e",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        12,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 130,
+      "first": 10,
+      "replay": true
+    },
+    {
+      "shard": "train-00016",
+      "episode": "native-7bcc92849ea78ab7f3c37736-continue",
+      "sha256": "634bb77b4492ebac9a00719bdce100279ed0b770c2680e0fdab73ff290aae968",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        13,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 140,
+      "first": 10,
+      "replay": true
+    },
+    {
+      "shard": "train-00017",
+      "episode": "native-r2-s0-direct_switch-n0000003-reference",
+      "sha256": "00f6728f80c8178b288aad74f0a9abab7a30f80932af824fa577f5021499105f",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        15,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 160,
+      "first": 10,
+      "replay": true
+    },
+    {
+      "shard": "train-00018",
+      "episode": "native-82d5c88d60be57b4c756ba53-single",
+      "sha256": "f4b904f88be2cb20d5c468d76a1f9610984bb3d5c8f8355f4fb0077225defaf0",
+      "control_hz": 10,
+      "rgb_hz": null,
+      "rgb_shape": [
+        28,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 260,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00019",
+      "episode": "native-r10k-switch_s05_long-t01-d38-s003310-reference",
+      "sha256": "0c007c8e7abc8356fcf130072d5f7baa884b105908070a54a0110b9b753e8bc1",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        20,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 210,
+      "first": 10,
+      "replay": true
+    },
+    {
+      "shard": "train-00020",
+      "episode": "native-28fe9f8a0e2b0ee6426c286d-reference",
+      "sha256": "6a6bead655aa2446a45c189104159b9fe73c320e6ada32a23704d2d4083d683f",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        19,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 200,
+      "first": 10,
+      "replay": true
+    },
+    {
+      "shard": "train-00021",
+      "episode": "native-df57636f893839ed9f4c8640-single",
+      "sha256": "f80dd1c960b44f46615ae2a877eafffbf4abf24093f659199074a2a1a8051f30",
+      "control_hz": 10,
+      "rgb_hz": null,
+      "rgb_shape": [
+        27,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 250,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00022",
+      "episode": "native-r10k-switch_s05_long-t02-d44-s002404-reference",
+      "sha256": "f39c45c9dfd1b91f04ecde321d7aee0c15b172de169d9d2c92d3fa6dca717b4a",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        21,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 220,
+      "first": 10,
+      "replay": true
+    },
+    {
+      "shard": "train-00023",
+      "episode": "native-r2-s3-paused_cancel-n0000003-reference",
+      "sha256": "6a117b8d1c9d879b810064f1a61fd6dffb25b398dc458cdec324b4f95a1a846d",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        18,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 190,
+      "first": 10,
+      "replay": true
+    },
+    {
+      "shard": "train-00024",
+      "episode": "wf-0001",
+      "sha256": "43a3db094f318713718ee852d482d4e5cbe41727c3d3cb3bbb1950121c4a9747",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        30,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 296,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00025",
+      "episode": "wf-0267",
+      "sha256": "41f5c0420cca81b3cd2faa14b39c2fbdf655287ea8c9b277044ba64d80d47927",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        36,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 359,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00026",
+      "episode": "wf-0559",
+      "sha256": "33fc34725faaefad4147e87636469bc446a62ee05edf9b117d24b7f9e27e83ac",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        18,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 170,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00027",
+      "episode": "wf-0870",
+      "sha256": "ef6477e1eec9fd2afeda1e98d5b7a869a2a4ae7575cc1fbfab3fcd1d630bdbce",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        27,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 267,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00028",
+      "episode": "wf-1159",
+      "sha256": "c5c4c299f4f69fea8ba42d23616e4fe7b94d3bac927895453ae17827376f6ffa",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        16,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 156,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00029",
+      "episode": "wf-1445",
+      "sha256": "712f500aae29e938abe80ba4bde72c24c5a91aa051307ec60d976b6f2cf1bb8b",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        39,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 380,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00030",
+      "episode": "wf-1750",
+      "sha256": "f087f1600bbddf8a4390d9ef381a7a531123ddab83c08600ef050a62ca4857fd",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        24,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 238,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00031",
+      "episode": "wf-2042",
+      "sha256": "b79a9f181dbba4d9ede404baa8173ad1261723d4f8a28f63925747f29013fd25",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        23,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 223,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00032",
+      "episode": "wf-2355",
+      "sha256": "064e08896afcdbef126743f5f3b400d761bcac87340e06f447c58a11cb923bce",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        24,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 234,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00033",
+      "episode": "wf-2687",
+      "sha256": "71745e24129b3b9a7588f3a2450fc29ab8e330b02c5864a2061b24a044cd1d43",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        33,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 321,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00034",
+      "episode": "wf-3002",
+      "sha256": "df1278486246bee8b9ae9624736be08eadd418a58f600db3aaaeff5db2d26a35",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        27,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 268,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00035",
+      "episode": "wf-3316",
+      "sha256": "aec0657e21920103005f0098765a55d1dbacff1041c5a1de641abd9cc1385447",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        28,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 273,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00036",
+      "episode": "wf-3618",
+      "sha256": "687e59a9e066f2eb347b4db9f2e84c5d2e4b33fccb3c9fd629fc716f15fe89bc",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        34,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 336,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00037",
+      "episode": "wf-3930",
+      "sha256": "7a92474561012410c265f436ddd9cb6bfab2b1b0b42944ab17a929633c18fd50",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        25,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 245,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00038",
+      "episode": "wf-4478",
+      "sha256": "0e500a77c0b6422de88c27328fb0fa211d5701af354ee6f59c53e925fe71e402",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        15,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 145,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00039",
+      "episode": "wf-4852",
+      "sha256": "382e0e61e317e4ce2e71cf49813efaf20b5e7fdda0d8580962f7ceab4ded8c9e",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        32,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 317,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00040",
+      "episode": "wf6-0169",
+      "sha256": "cfeb3f694c1c5d1541756aa1718585124f35016a646ce3cf4c436b031202adc8",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        17,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 164,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00041",
+      "episode": "wf6-0496",
+      "sha256": "7e5502bab3d0eb1a2876c02408ce8813a54b10c4f9408c62990bb06b3ea50406",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        20,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 196,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00042",
+      "episode": "wf6-0814",
+      "sha256": "a4f3b85c3824fda98228d2ed8bfbba4d678b11b75a60c00afec8adef70110384",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        35,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 349,
+      "first": 0,
+      "replay": true
+    },
+    {
+      "shard": "train-00043",
+      "episode": "wf6-1178",
+      "sha256": "fc8090681d427ab9905e978574e6e44f0d86c5d4b9aa327c107e7eed628757b0",
+      "control_hz": 10,
+      "rgb_hz": 1,
+      "rgb_shape": [
+        29,
+        2,
+        200,
+        200,
+        3
+      ],
+      "ticks_total": 285,
+      "first": 0,
+      "replay": true
+    }
+  ]
+}
