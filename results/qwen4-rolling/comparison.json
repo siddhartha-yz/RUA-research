@@ -1,0 +1,305 @@
+{
+  "paths": {
+    "eager": {
+      "position_lengths_match": true,
+      "measured": 200,
+      "within_100": 0,
+      "ms": {
+        "p50": 183.77,
+        "p95": 261.043,
+        "p99": 288.609,
+        "max": 534.02
+      }
+    },
+    "graph": {
+      "position_lengths_match": true,
+      "measured": 200,
+      "within_100": 0,
+      "ms": {
+        "p50": 199.709,
+        "p95": 213.232,
+        "p99": 229.888,
+        "max": 233.944
+      }
+    },
+    "replay_matched": {
+      "position_lengths_match": true,
+      "measured": 200,
+      "within_100": 0,
+      "ms": {
+        "p50": 125.318,
+        "p95": 155.598,
+        "p99": 164.551,
+        "max": 167.612
+      }
+    },
+    "compact": {
+      "position_lengths_match": true,
+      "measured": 200,
+      "within_100": 145,
+      "ms": {
+        "p50": 91.466,
+        "p95": 126.844,
+        "p99": 134.835,
+        "max": 142.776
+      }
+    }
+  },
+  "per_pair": {
+    "compact minus original": {
+      "mean_final_mm": {
+        "difference": -4.36716,
+        "interval": [
+          -6.737766,
+          -2.034015
+        ]
+      },
+      "switch_final_mm": {
+        "difference": -10.69219,
+        "interval": [
+          -15.52205,
+          -5.824647
+        ]
+      },
+      "keep_final_mm": {
+        "difference": 1.95786,
+        "interval": [
+          -0.045199,
+          3.817695
+        ]
+      },
+      "mean_path_error_mm": {
+        "difference": -3.2812,
+        "interval": [
+          -4.513912,
+          -2.061089
+        ]
+      },
+      "switch_closer": {
+        "difference": 0.16667,
+        "interval": [
+          0.083333,
+          0.25
+        ]
+      },
+      "both_closer": {
+        "difference": 0.18056,
+        "interval": [
+          0.097222,
+          0.263889
+        ]
+      },
+      "controls_mse": {
+        "difference": -0.02192,
+        "interval": [
+          -0.030453,
+          -0.014188
+        ]
+      }
+    },
+    "late minus original": {
+      "mean_final_mm": {
+        "difference": -6.89437,
+        "interval": [
+          -10.922494,
+          -2.843901
+        ]
+      },
+      "switch_final_mm": {
+        "difference": -17.45297,
+        "interval": [
+          -24.986211,
+          -9.904406
+        ]
+      },
+      "keep_final_mm": {
+        "difference": 3.66424,
+        "interval": [
+          0.686278,
+          6.534438
+        ]
+      },
+      "mean_path_error_mm": {
+        "difference": -6.35925,
+        "interval": [
+          -8.710422,
+          -4.01566
+        ]
+      },
+      "switch_closer": {
+        "difference": 0.23611,
+        "interval": [
+          0.166667,
+          0.305556
+        ]
+      },
+      "both_closer": {
+        "difference": 0.26389,
+        "interval": [
+          0.194444,
+          0.333333
+        ]
+      },
+      "controls_mse": {
+        "difference": -0.02924,
+        "interval": [
+          -0.040908,
+          -0.018228
+        ]
+      }
+    },
+    "late minus compact": {
+      "mean_final_mm": {
+        "difference": -2.5272,
+        "interval": [
+          -4.571967,
+          -0.445941
+        ]
+      },
+      "switch_final_mm": {
+        "difference": -6.76078,
+        "interval": [
+          -9.940449,
+          -3.548853
+        ]
+      },
+      "keep_final_mm": {
+        "difference": 1.70638,
+        "interval": [
+          -0.301299,
+          3.586354
+        ]
+      },
+      "mean_path_error_mm": {
+        "difference": -3.07805,
+        "interval": [
+          -4.296271,
+          -1.887919
+        ]
+      },
+      "switch_closer": {
+        "difference": 0.06944,
+        "interval": [
+          0.013889,
+          0.125
+        ]
+      },
+      "both_closer": {
+        "difference": 0.08333,
+        "interval": [
+          0.027778,
+          0.138889
+        ]
+      },
+      "controls_mse": {
+        "difference": -0.00733,
+        "interval": [
+          -0.012245,
+          -0.002547
+        ]
+      }
+    }
+  },
+  "pooled": {
+    "original": {
+      "windows": 72,
+      "feature_ms": {
+        "p50": 199.242,
+        "p95": 259.053,
+        "p99": 314.444,
+        "max": 330.746
+      },
+      "first_applied_ms": {
+        "p50": 300.681,
+        "p95": 301.081,
+        "p99": 400.685,
+        "max": 400.703
+      },
+      "first_slot_counts": {
+        "2": 4,
+        "3": 66,
+        "4": 2
+      },
+      "new_image_age_ms": {
+        "p50": 447.35,
+        "p95": 568.68,
+        "p99": 646.257,
+        "max": 753.201
+      },
+      "distinct_contexts_per_second": 3.597,
+      "mean_final_mm": 82.410461,
+      "switch_final_mm": 127.370087,
+      "keep_final_mm": 37.450836,
+      "mean_path_error_mm": 47.845897,
+      "switch_closer": 0.333333,
+      "both_closer": 0.263889,
+      "controls_mse": 0.125773
+    },
+    "compact": {
+      "windows": 72,
+      "feature_ms": {
+        "p50": 84.491,
+        "p95": 103.231,
+        "p99": 112.314,
+        "max": 114.803
+      },
+      "first_applied_ms": {
+        "p50": 200.686,
+        "p95": 200.743,
+        "p99": 200.905,
+        "max": 201.2
+      },
+      "first_slot_counts": {
+        "1": 8,
+        "2": 64
+      },
+      "new_image_age_ms": {
+        "p50": 264.776,
+        "p95": 272.489,
+        "p99": 472.474,
+        "max": 900.524
+      },
+      "distinct_contexts_per_second": 7.792,
+      "mean_final_mm": 78.043298,
+      "switch_final_mm": 116.677901,
+      "keep_final_mm": 39.408696,
+      "mean_path_error_mm": 44.564698,
+      "switch_closer": 0.5,
+      "both_closer": 0.444444,
+      "controls_mse": 0.103858
+    },
+    "late": {
+      "windows": 72,
+      "feature_ms": {
+        "p50": 81.556,
+        "p95": 94.459,
+        "p99": 107.842,
+        "max": 110.431
+      },
+      "first_applied_ms": {
+        "p50": 100.744,
+        "p95": 200.688,
+        "p99": 200.721,
+        "max": 200.748
+      },
+      "first_slot_counts": {
+        "1": 67,
+        "2": 5
+      },
+      "new_image_age_ms": {
+        "p50": 168.321,
+        "p95": 269.906,
+        "p99": 272.244,
+        "max": 274.044
+      },
+      "distinct_contexts_per_second": 8.306,
+      "mean_final_mm": 75.516095,
+      "switch_final_mm": 109.917116,
+      "keep_final_mm": 41.115074,
+      "mean_path_error_mm": 41.48665,
+      "switch_closer": 0.569444,
+      "both_closer": 0.527778,
+      "controls_mse": 0.096532
+    }
+  }
+}

@@ -46,6 +46,7 @@ def execute(conn, env, obs, first, n, save, dt):
             deadline = clock + i * PERIOD
             until(deadline)
             picked = None
+            used_revision = False
             if i == 0:
                 picked = first
             else:
@@ -55,7 +56,12 @@ def execute(conn, env, obs, first, n, save, dt):
                     if msg[0] != "action":
                         raise ValueError(msg[0])
                     if msg[1] == i:
+                        revision = len(msg) > 3 and msg[3]
+                        if revision and (picked is None or msg[4] > deadline):
+                            # Reject a revision offered after the nominal deadline.
+                            continue
                         picked = msg[2]
+                        used_revision = bool(revision)
                     elif msg[1] > i:
                         raise ValueError("Future command")
             missed = picked is None
@@ -77,6 +83,7 @@ def execute(conn, env, obs, first, n, save, dt):
                 xyz.tolist(),
                 action.tolist(),
                 rgb.tobytes(),
+                used_revision,
             )
             conn.send(packet)
             applied = now()
@@ -90,6 +97,7 @@ def execute(conn, env, obs, first, n, save, dt):
                     "applied": round(applied - clock, 3),
                     "step_end": round(completed - clock, 3),
                     "missed": missed,
+                    "revised": used_revision,
                     "position": state(obs)[:3].tolist(),
                     "action": action.tolist(),
                 }
@@ -127,7 +135,8 @@ def main():
                 continue  # A command which missed the final boundary.
             if msg[0] == "close":
                 return
-            tag, item, path = msg
+            tag, item, path, grip = msg
+            assert grip in ("history", "reset")
             assert tag == "prepare"
             if task != item["task"]:
                 if env is not None:
@@ -139,7 +148,8 @@ def main():
             env.reset()
             with np.load(Path(path), allow_pickle=False) as z:
                 init = z["sim"][-1].copy()
-            obs = initialize(env, init)
+                past = z["pre_actions"][-10:].copy() if grip == "history" else None
+            obs = initialize(env, init, past)
             conn.send(("ready", state(obs).tolist()))
             tag, first, n, save = conn.recv()
             assert tag == "go"

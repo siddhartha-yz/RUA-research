@@ -27,11 +27,14 @@ from policy import K
 
 
 class Camera:
-    def __init__(self, encoder, initial, new):
+    def __init__(self, encoder, initial, new, lag_test=False):
         self.encoder = encoder
         self.initial = initial
         self.new = new
         self.latest = None
+        self.lag_test = lag_test
+        self.recent = ()
+        self.ready = threading.Event()
         self.work = queue.Queue(maxsize=1)
         self.done = []
         self.failed = None
@@ -65,8 +68,25 @@ class Camera:
                 }
                 self.done.append(metadata)
                 self.latest = (index, h, metadata)
+                if self.lag_test:
+                    self.recent = (*self.recent[-1:], self.latest)
+                self.ready.set()
         except Exception as e:  # noqa: BLE001 -- propagate to the caller after the thread exits
             self.failed = e
+            self.ready.set()
+
+    def wait_newer(self, version, until):
+        """Offer the first newer result, with the existing primary as a fallback."""
+        while True:
+            self.ready.clear()
+            latest = self.latest
+            if self.failed:
+                raise self.failed
+            if latest is not None and latest[0] > version:
+                return
+            remaining = (until - now()) * 0.001
+            if remaining <= 0 or not self.ready.wait(remaining):
+                return
 
     def close(self):
         self.push(None)
@@ -122,16 +142,28 @@ def load_past(args, item):
 @torch.inference_mode()
 def episode(args, item, name, branch, models, encoder, conn, trace):
     kind, mode = name.split("/")
+    retry = mode.endswith("+late")
+    mode = mode.removesuffix("+late")
+    if mode not in ("retain", "flush", "stale") or (retry and args.revise is None):
+        raise ValueError("Unknown update mode or missing revision time")
     bit = kind.startswith("bit")
     net = models[kind]
     key = item["key"]
     start_path = args.data / item["folder"] / "physics" / (key + "_physics.npz")
-    conn.send(("prepare", item, str(start_path)))
+    conn.send(("prepare", item, str(start_path), args.gripper))
     row, history, prev_pose, prev_command, age0, initial = load_past(args, item)
     s = int.from_bytes(
         hashlib.sha256((key + "/wall-roll").encode()).digest()[:4], "big"
     )
     noise = noise_bank(1, "cuda", s)
+    # Longer timing traces keep the original noise sequence identical in the
+    # first ten ticks. No extension is used for the one-second benchmark.
+    if args.horizon > K:
+        extra = [
+            noise_bank(1, "cuda", s + j + 1)
+            for j in range((args.horizon - K + 3 * K - 1) // (3 * K))
+        ]
+        noise = torch.cat([noise, *extra], dim=1)
     h = net_project(net, initial, bit, False)
     buf = noise[:, :K].clone()
     depth = torch.zeros(1, dtype=torch.long, device="cuda")
@@ -151,9 +183,19 @@ def episode(args, item, name, branch, models, encoder, conn, trace):
         h, cuda(cur)[None], cuda([age0]), buf, depth, noise[:, 2 * K : 2 * K + 1]
     )
     command = first[0].cpu().tolist()
-    camera = Camera(encoder, row["initial"], row["new"] if branch else "")
+    stride = getattr(args, "control_stride", None)
+    paired = getattr(args, "patch_pair", False)
+    last_rgb = None
+    if stride is not None:
+        # A matched-frequency test fixes the first readable slot for all arms.
+        assert not retry and stride in (1, 2, 4, 8) and args.horizon == 10
+    camera = Camera(
+        encoder, row["initial"], row["new"] if branch else "", stride is not None
+    )
     ctx = None
     version = -1
+    provisional = None
+    revisions = []
     decisions = [
         {
             "command": 0,
@@ -171,13 +213,27 @@ def episode(args, item, name, branch, models, encoder, conn, trace):
             if message[0] == "done":
                 stats = message[1]
                 break
-            tag, i, clock, capture, published, pose, chosen, raw = message
+            tag, i, clock, capture, published, pose, chosen, raw, revised = message
+            if provisional is not None:
+                alternative, log = provisional
+                revisions[-1]["accepted"] = revised
+                if revised:
+                    version, h, ctx, buf, depth = alternative
+                    decisions[-1] = log
+                provisional = None
+            else:
+                assert not revised
             assert tag == "frame"
             rgb = np.frombuffer(raw, dtype=np.uint8).reshape(200, 400, 3)
             # All new frames have a real timestamp. The pair uses the same old policy
             # at t=0. The latest language evidence is first released at t=0.
-            if i < args.horizon - 1:
-                camera.push((i, clock, capture, published, rgb))
+            if (stride is None and i < args.horizon - 1) or (
+                stride is not None and i < args.horizon - 2 and i % stride == 0
+            ):
+                frame = (last_rgb, rgb) if paired and last_rgb is not None else rgb
+                camera.push((i, clock, capture, published, frame))
+            if paired:
+                last_rgb = rgb
             if i == args.horizon - 1:
                 continue
             j = i + 1
@@ -185,36 +241,62 @@ def episode(args, item, name, branch, models, encoder, conn, trace):
             remain = block_until - now()
             if remain > 0:
                 time.sleep(remain * 0.001)
-            begin = now()
-            shown = camera.latest
-            refresh = shown is not None and shown[0] > version
-            update = refresh and version < 0
-            if refresh:
-                version, feature, ctx = shown
-                if mode != "stale":
-                    h = net_project(net, feature, bit, bool(branch))
-            if update and mode == "flush":
-                buf = noise[:, K + j : 2 * K + j].clone()
-                depth = depth * 0
-            if ctx is not None and mode != "stale":
-                age_ms = 100 * j - ctx["capture"]
-            else:
-                age_ms = age0 * 1000 + 100 * j
-            fast = local_inputs(np.asarray(pose), prev_pose, np.asarray(chosen))
-            a, buf, depth = net.step(
-                h,
-                cuda(fast)[None],
-                cuda([age_ms / 1000]),
-                buf,
-                depth,
-                noise[:, 2 * K + j : 2 * K + j + 1],
-            )
-            output = a[0].cpu().tolist()
-            conn.send(("action", j, output))
-            sent = now()
-            prev_pose = np.array(pose)
-            decisions.append(
-                {
+            before = version, h, ctx, buf, depth
+            for is_revision in (False, True):
+                if is_revision:
+                    if not retry:
+                        break
+                    cutoff = clock + 100 * j - args.revise
+                    if getattr(args, "on_ready", False):
+                        camera.wait_newer(version, cutoff)
+                        if now() >= cutoff:
+                            break
+                    else:
+                        delay = cutoff - now()
+                        if delay > 0:
+                            time.sleep(delay * 0.001)
+                    if (
+                        camera.latest is None
+                        or camera.latest[0] <= version
+                        or now() >= clock + 100 * j
+                    ):
+                        break
+                    primary = version, h, ctx, buf, depth
+                    version, h, ctx, buf, depth = before
+                begin = now()
+                shown = camera.latest
+                if stride is not None:
+                    # Hold a just-finished image for at most one extra control
+                    # period, never wait for it or use later observations.
+                    shown = next(
+                        (p for p in reversed(camera.recent) if p[0] <= j - 2), None
+                    )
+                refresh = shown is not None and shown[0] > version
+                update = refresh and version < 0
+                if refresh:
+                    version, feature, ctx = shown
+                    if mode != "stale":
+                        h = net_project(net, feature, bit, bool(branch))
+                if update and mode == "flush":
+                    buf = noise[:, K + j : 2 * K + j].clone()
+                    depth = depth * 0
+                if ctx is not None and mode != "stale":
+                    age_ms = 100 * j - ctx["capture"]
+                else:
+                    age_ms = age0 * 1000 + 100 * j
+                fast = local_inputs(np.asarray(pose), prev_pose, np.asarray(chosen))
+                a, buf, depth = net.step(
+                    h,
+                    cuda(fast)[None],
+                    cuda([age_ms / 1000]),
+                    buf,
+                    depth,
+                    noise[:, 2 * K + j : 2 * K + j + 1],
+                )
+                output = a[0].cpu().tolist()
+                conn.send(("action", j, output, is_revision, now()))
+                sent = now()
+                log = {
                     "command": j,
                     "version": version if mode != "stale" else -1,
                     "age_ms": round(age_ms, 3),
@@ -224,14 +306,31 @@ def episode(args, item, name, branch, models, encoder, conn, trace):
                     "refresh": refresh,
                     "update": update,
                 }
-            )
+                if not is_revision:
+                    decisions.append(log)
+                else:
+                    # The revision starts from the *same* pre-step buffer and noise.
+                    # Wait for the simulator's verdict before adopting its shifted buffer.
+                    revisions.append({"primary": decisions[-1], "alternative": log})
+                    provisional = ((version, h, ctx, buf, depth), log)
+                    version, h, ctx, buf, depth = primary
+            prev_pose = np.asarray(pose)
     finally:
         camera.close()
     assert len(decisions) == len(stats["steps"]) == args.horizon
+    assert provisional is None
+    assert sum(r["accepted"] for r in revisions) == sum(
+        s["revised"] for s in stats["steps"]
+    )
+    for r in revisions:
+        assert r["alternative"]["version"] > r["primary"]["version"]
+        d = decisions[r["primary"]["command"]]
+        assert d == r["alternative" if r["accepted"] else "primary"]
     return {
         **stats,
         "compute": decisions,
         "frames": camera.done,
+        "revisions": revisions,
         "mode": name,
         "branch": branch,
         "split": item["split"],
@@ -248,9 +347,26 @@ def main():
     ap.add_argument("--libero-python", required=True)
     ap.add_argument("--seed", type=int, default=20261219)
     ap.add_argument("--lead", type=float, default=25)
+    ap.add_argument(
+        "--on-ready",
+        action="store_true",
+        help="Try once when the first newer image arrives before the revision cutoff",
+    )
+    ap.add_argument("--action-graph", action="store_true")
+    ap.add_argument(
+        "--revise",
+        type=float,
+        help="Optionally retry with new features N ms before expiry",
+    )
     ap.add_argument("--plan", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--traces", action="store_true")
+    ap.add_argument(
+        "--gripper",
+        choices=["history", "reset"],
+        default="history",
+        help="Restore controller from executed history. Use reset only for the original faulty runs.",
+    )
     ap.add_argument("--horizon", type=int, default=10, choices=range(2, 11))
     ap.add_argument(
         "--modes",
@@ -259,13 +375,19 @@ def main():
     )
     ap.add_argument("--limit", type=int)
     args = ap.parse_args()
+    if args.revise is not None and not (0 < args.revise < args.lead < 100):
+        raise ValueError("Expected 0 < revise < lead < 100")
     if not __debug__:
         raise ValueError("Use assertions")
     torch.backends.cuda.matmul.allow_tf32 = True
     items = json.loads(args.plan.read_text())[: args.limit]
     args.out.mkdir(parents=True, exist_ok=False)
     config = {
+        "on_ready": args.on_ready,
+        "action_graph": args.action_graph,
+        "gripper": args.gripper,
         "lead": args.lead,
+        "revise": args.revise,
         "horizon": args.horizon,
         "modes": args.modes,
         "pairs": len(items),
@@ -278,6 +400,10 @@ def main():
         k: checkpoint(args.checkpoints / f"{k}-{args.seed}" / "best.pt")
         for k in sorted({m.split("/")[0] for m in args.modes})
     }
+    if args.action_graph:
+        from replay_action import Captured
+
+        models = {k: Captured(net) for k, net in models.items()}
     # Bring up the same path used at evaluation, using only untimed prior frames.
     for test in items[:2]:
         row, *_ = load_past(args, test)

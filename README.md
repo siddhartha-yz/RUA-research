@@ -1,6 +1,8 @@
 # RUA-Research: Forensic Verification & Oracle-Masking Ablation of Neso (`Neso-4B`) on LIBERO-Spatial
 
-> **2026-12-19 · [冻结 Qwen4 的连续动作头与改令延迟](results/qwen4-rolling/)**　单卡完成 24 组配对、192 段一秒闭环仿真。控制周期 100 ms，改令首次进入执行动作的中位时间约 301 ms。附短时改令失败、离线训练记录、时间戳和复算代码。未测完整任务成功率。
+> **2026-12-19 · [冻结 Qwen4 的连续动作头与改令延迟](results/qwen4-rolling/)**　[校正仿真接管](results/qwen4-rolling/grip.md)后重新测试 24 个起点、384 个一秒窗口。计时、改令、物体运动分开验证。只替换新目标的 306 对诊断中，正确匹配更优占 51.6%，未证明能可靠区分新目标。没有测完整任务成功率。
+
+> **[连续读图](results/qwen4-rolling/refresh.md) 与 [双帧压缩](results/qwen4-rolling/compression.md)**　单卡 10 Hz 控制。5 Hz 双帧相对 10 Hz 单帧，编码线程累计忙时均值从 708 降至 388 ms，改令一秒末手部误差从 96.3 增至 99.7 mm。相同 5 Hz 预算下，双帧未优于只读当前帧。附相对时刻和复算程序。
 
 > **2026-12-19 · [LIBERO-OmniDuplex 数据审计](results/omniduplex-audit/)**　对齐全部 2,562 对分支，核验 6,000 条核心轨迹的采样时钟及 680 个评测脚本。语音结束到两条示范执行命令首次不同的中位间隔为 1.390 秒。含误差下界和复核脚本。
 

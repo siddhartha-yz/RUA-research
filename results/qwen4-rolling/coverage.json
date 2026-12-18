@@ -1,0 +1,578 @@
+{
+  "train": {
+    "all": {
+      "pairs": 453,
+      "sources": 357,
+      "positive_prior_grip": 321,
+      "up": 306,
+      "x_over_100": 5,
+      "down_80_or_more": 2,
+      "min_median_max_xyz_mm": [
+        [
+          -141.783,
+          -158.737,
+          -136.34
+        ],
+        [
+          -19.163,
+          -3.899,
+          24.173
+        ],
+        [
+          122.211,
+          170.615,
+          173.253
+        ]
+      ],
+      "tasks": [
+        "libero_10/t01",
+        "libero_10/t02",
+        "libero_10/t04",
+        "libero_10/t05",
+        "libero_10/t06",
+        "libero_10/t08",
+        "libero_10/t09",
+        "libero_goal/t00",
+        "libero_goal/t01",
+        "libero_goal/t02",
+        "libero_goal/t04",
+        "libero_goal/t05",
+        "libero_goal/t06",
+        "libero_goal/t08",
+        "libero_goal/t09",
+        "libero_object/t00",
+        "libero_object/t01",
+        "libero_object/t02",
+        "libero_object/t04",
+        "libero_object/t05",
+        "libero_object/t06",
+        "libero_object/t08",
+        "libero_object/t09",
+        "libero_spatial/t00",
+        "libero_spatial/t01",
+        "libero_spatial/t02",
+        "libero_spatial/t04",
+        "libero_spatial/t05",
+        "libero_spatial/t06",
+        "libero_spatial/t08",
+        "libero_spatial/t09"
+      ]
+    },
+    "new_mentions_table": {
+      "pairs": 116,
+      "sources": 100,
+      "positive_prior_grip": 116,
+      "up": 75,
+      "x_over_100": 5,
+      "down_80_or_more": 2,
+      "min_median_max_xyz_mm": [
+        [
+          -141.783,
+          -151.667,
+          -136.34
+        ],
+        [
+          -36.362,
+          -8.842,
+          36.89
+        ],
+        [
+          122.211,
+          168.602,
+          170.579
+        ]
+      ],
+      "tasks": [
+        "libero_10/t02",
+        "libero_10/t04",
+        "libero_10/t05",
+        "libero_10/t08",
+        "libero_10/t09",
+        "libero_goal/t01",
+        "libero_goal/t02",
+        "libero_goal/t04",
+        "libero_goal/t06",
+        "libero_goal/t08",
+        "libero_spatial/t00",
+        "libero_spatial/t01",
+        "libero_spatial/t02",
+        "libero_spatial/t04",
+        "libero_spatial/t05",
+        "libero_spatial/t06",
+        "libero_spatial/t08",
+        "libero_spatial/t09"
+      ]
+    },
+    "new_mentions_drawer": {
+      "pairs": 0
+    },
+    "old_bowl_new_table": {
+      "pairs": 64,
+      "sources": 57,
+      "positive_prior_grip": 64,
+      "up": 44,
+      "x_over_100": 0,
+      "down_80_or_more": 0,
+      "min_median_max_xyz_mm": [
+        [
+          -111.864,
+          -104.036,
+          -67.717
+        ],
+        [
+          -27.718,
+          -9.108,
+          75.199
+        ],
+        [
+          66.25,
+          135.791,
+          151.436
+        ]
+      ],
+      "tasks": [
+        "libero_goal/t01",
+        "libero_goal/t04",
+        "libero_goal/t06",
+        "libero_goal/t08",
+        "libero_spatial/t00",
+        "libero_spatial/t01",
+        "libero_spatial/t02",
+        "libero_spatial/t04",
+        "libero_spatial/t05",
+        "libero_spatial/t06",
+        "libero_spatial/t08",
+        "libero_spatial/t09"
+      ]
+    },
+    "old_bowl_new_table_drawer": {
+      "pairs": 0
+    }
+  },
+  "dev": {
+    "all": {
+      "pairs": 58,
+      "sources": 47,
+      "positive_prior_grip": 40,
+      "up": 40,
+      "x_over_100": 1,
+      "down_80_or_more": 0,
+      "min_median_max_xyz_mm": [
+        [
+          -140.59,
+          -152.78,
+          -70.801
+        ],
+        [
+          -40.682,
+          -11.036,
+          20.836
+        ],
+        [
+          121.568,
+          137.602,
+          150.23
+        ]
+      ],
+      "tasks": [
+        "libero_10/t01",
+        "libero_10/t02",
+        "libero_10/t04",
+        "libero_10/t05",
+        "libero_10/t09",
+        "libero_goal/t00",
+        "libero_goal/t01",
+        "libero_goal/t02",
+        "libero_goal/t04",
+        "libero_goal/t08",
+        "libero_object/t01",
+        "libero_object/t02",
+        "libero_object/t04",
+        "libero_object/t05",
+        "libero_object/t06",
+        "libero_object/t09",
+        "libero_spatial/t01",
+        "libero_spatial/t04",
+        "libero_spatial/t05",
+        "libero_spatial/t06",
+        "libero_spatial/t08",
+        "libero_spatial/t09"
+      ]
+    },
+    "new_mentions_table": {
+      "pairs": 19,
+      "sources": 17,
+      "positive_prior_grip": 19,
+      "up": 13,
+      "x_over_100": 1,
+      "down_80_or_more": 0,
+      "min_median_max_xyz_mm": [
+        [
+          -140.59,
+          -111.969,
+          -47.847
+        ],
+        [
+          -52.317,
+          -5.94,
+          14.408
+        ],
+        [
+          121.568,
+          137.602,
+          150.23
+        ]
+      ],
+      "tasks": [
+        "libero_10/t02",
+        "libero_10/t04",
+        "libero_10/t05",
+        "libero_10/t09",
+        "libero_goal/t02",
+        "libero_goal/t04",
+        "libero_goal/t08",
+        "libero_spatial/t04",
+        "libero_spatial/t05",
+        "libero_spatial/t06",
+        "libero_spatial/t09"
+      ]
+    },
+    "new_mentions_drawer": {
+      "pairs": 0
+    },
+    "old_bowl_new_table": {
+      "pairs": 11,
+      "sources": 10,
+      "positive_prior_grip": 11,
+      "up": 9,
+      "x_over_100": 0,
+      "down_80_or_more": 0,
+      "min_median_max_xyz_mm": [
+        [
+          -112.372,
+          -98.322,
+          -47.847
+        ],
+        [
+          -50.207,
+          -8.432,
+          46.97
+        ],
+        [
+          -11.836,
+          82.167,
+          150.23
+        ]
+      ],
+      "tasks": [
+        "libero_goal/t04",
+        "libero_goal/t08",
+        "libero_spatial/t04",
+        "libero_spatial/t05",
+        "libero_spatial/t06",
+        "libero_spatial/t09"
+      ]
+    },
+    "old_bowl_new_table_drawer": {
+      "pairs": 0
+    }
+  },
+  "test": {
+    "all": {
+      "pairs": 130,
+      "sources": 104,
+      "positive_prior_grip": 84,
+      "up": 91,
+      "x_over_100": 1,
+      "down_80_or_more": 2,
+      "min_median_max_xyz_mm": [
+        [
+          -124.341,
+          -154.951,
+          -99.887
+        ],
+        [
+          -21.391,
+          -0.689,
+          23.882
+        ],
+        [
+          111.356,
+          166.691,
+          178.592
+        ]
+      ],
+      "tasks": [
+        "libero_10/t01",
+        "libero_10/t02",
+        "libero_10/t04",
+        "libero_10/t05",
+        "libero_10/t08",
+        "libero_10/t09",
+        "libero_goal/t00",
+        "libero_goal/t01",
+        "libero_goal/t02",
+        "libero_goal/t04",
+        "libero_goal/t06",
+        "libero_goal/t08",
+        "libero_goal/t09",
+        "libero_object/t00",
+        "libero_object/t01",
+        "libero_object/t02",
+        "libero_object/t04",
+        "libero_object/t05",
+        "libero_object/t06",
+        "libero_object/t08",
+        "libero_spatial/t00",
+        "libero_spatial/t01",
+        "libero_spatial/t02",
+        "libero_spatial/t04",
+        "libero_spatial/t05",
+        "libero_spatial/t06",
+        "libero_spatial/t08",
+        "libero_spatial/t09"
+      ]
+    },
+    "new_mentions_table": {
+      "pairs": 29,
+      "sources": 23,
+      "positive_prior_grip": 29,
+      "up": 19,
+      "x_over_100": 1,
+      "down_80_or_more": 1,
+      "min_median_max_xyz_mm": [
+        [
+          -115.415,
+          -145.085,
+          -91.33
+        ],
+        [
+          -35.21,
+          -9.654,
+          28.572
+        ],
+        [
+          111.356,
+          122.463,
+          150.194
+        ]
+      ],
+      "tasks": [
+        "libero_10/t02",
+        "libero_10/t04",
+        "libero_10/t05",
+        "libero_10/t09",
+        "libero_goal/t01",
+        "libero_goal/t02",
+        "libero_goal/t04",
+        "libero_goal/t06",
+        "libero_goal/t08",
+        "libero_spatial/t00",
+        "libero_spatial/t01",
+        "libero_spatial/t02",
+        "libero_spatial/t04",
+        "libero_spatial/t05",
+        "libero_spatial/t06",
+        "libero_spatial/t09"
+      ]
+    },
+    "new_mentions_drawer": {
+      "pairs": 0
+    },
+    "old_bowl_new_table": {
+      "pairs": 20,
+      "sources": 15,
+      "positive_prior_grip": 20,
+      "up": 12,
+      "x_over_100": 0,
+      "down_80_or_more": 0,
+      "min_median_max_xyz_mm": [
+        [
+          -101.86,
+          -90.643,
+          -60.003
+        ],
+        [
+          -34.442,
+          -12.652,
+          19.431
+        ],
+        [
+          54.299,
+          122.463,
+          150.194
+        ]
+      ],
+      "tasks": [
+        "libero_goal/t01",
+        "libero_goal/t04",
+        "libero_goal/t06",
+        "libero_goal/t08",
+        "libero_spatial/t00",
+        "libero_spatial/t01",
+        "libero_spatial/t02",
+        "libero_spatial/t04",
+        "libero_spatial/t05",
+        "libero_spatial/t06",
+        "libero_spatial/t09"
+      ]
+    },
+    "old_bowl_new_table_drawer": {
+      "pairs": 0
+    }
+  },
+  "novel": {
+    "all": {
+      "pairs": 118,
+      "sources": 106,
+      "positive_prior_grip": 104,
+      "up": 95,
+      "x_over_100": 5,
+      "down_80_or_more": 7,
+      "min_median_max_xyz_mm": [
+        [
+          -66.647,
+          -159.969,
+          -92.155
+        ],
+        [
+          -10.318,
+          -37.376,
+          33.793
+        ],
+        [
+          133.888,
+          135.336,
+          147.683
+        ]
+      ],
+      "tasks": [
+        "libero_10/t03",
+        "libero_goal/t03",
+        "libero_goal/t07",
+        "libero_object/t03",
+        "libero_object/t07",
+        "libero_spatial/t03",
+        "libero_spatial/t07"
+      ]
+    },
+    "new_mentions_table": {
+      "pairs": 27,
+      "sources": 26,
+      "positive_prior_grip": 27,
+      "up": 19,
+      "x_over_100": 5,
+      "down_80_or_more": 7,
+      "min_median_max_xyz_mm": [
+        [
+          -66.647,
+          -113.277,
+          -92.155
+        ],
+        [
+          -10.221,
+          -23.519,
+          48.931
+        ],
+        [
+          133.888,
+          135.336,
+          147.683
+        ]
+      ],
+      "tasks": [
+        "libero_10/t03",
+        "libero_goal/t03",
+        "libero_spatial/t03",
+        "libero_spatial/t07"
+      ]
+    },
+    "new_mentions_drawer": {
+      "pairs": 8,
+      "sources": 8,
+      "positive_prior_grip": 8,
+      "up": 0,
+      "x_over_100": 5,
+      "down_80_or_more": 7,
+      "min_median_max_xyz_mm": [
+        [
+          77.08,
+          -69.69,
+          -92.155
+        ],
+        [
+          122.654,
+          -37.394,
+          -86.096
+        ],
+        [
+          133.888,
+          0.696,
+          -78.931
+        ]
+      ],
+      "tasks": [
+        "libero_10/t03"
+      ]
+    },
+    "old_bowl_new_table": {
+      "pairs": 27,
+      "sources": 26,
+      "positive_prior_grip": 27,
+      "up": 19,
+      "x_over_100": 5,
+      "down_80_or_more": 7,
+      "min_median_max_xyz_mm": [
+        [
+          -66.647,
+          -113.277,
+          -92.155
+        ],
+        [
+          -10.221,
+          -23.519,
+          48.931
+        ],
+        [
+          133.888,
+          135.336,
+          147.683
+        ]
+      ],
+      "tasks": [
+        "libero_10/t03",
+        "libero_goal/t03",
+        "libero_spatial/t03",
+        "libero_spatial/t07"
+      ]
+    },
+    "old_bowl_new_table_drawer": {
+      "pairs": 8,
+      "sources": 8,
+      "positive_prior_grip": 8,
+      "up": 0,
+      "x_over_100": 5,
+      "down_80_or_more": 7,
+      "min_median_max_xyz_mm": [
+        [
+          77.08,
+          -69.69,
+          -92.155
+        ],
+        [
+          122.654,
+          -37.394,
+          -86.096
+        ],
+        [
+          133.888,
+          0.696,
+          -78.931
+        ]
+      ],
+      "tasks": [
+        "libero_10/t03"
+      ]
+    }
+  }
+}

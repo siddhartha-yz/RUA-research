@@ -1,0 +1,74 @@
+{
+  "live": {
+    "windows": 192,
+    "all_encoded": 1029,
+    "all_le_100ms": 0,
+    "full_feature_windows": 144,
+    "full_feature_offered": 1296,
+    "full_feature_encoded": 771,
+    "full_feature_le_100ms": 0,
+    "full_feature_ready_by_boundary": 0,
+    "full_feature_encode_ms_p50_p95": [
+      199.593,
+      272.189
+    ],
+    "distinct_starts": 24,
+    "groups_by_start_and_head": 72,
+    "same_initial_state": true,
+    "same_first_100ms_within_group": true
+  },
+  "fast": {
+    "windows": 288,
+    "all_encoded": 2578,
+    "all_le_100ms": 1790,
+    "full_feature_windows": 288,
+    "full_feature_offered": 2592,
+    "full_feature_encoded": 2578,
+    "full_feature_le_100ms": 1790,
+    "full_feature_ready_by_boundary": 1763,
+    "full_feature_encode_ms_p50_p95": [
+      90.4355,
+      107.0943
+    ],
+    "distinct_starts": 24,
+    "groups_by_start_and_head": 48,
+    "same_initial_state": true,
+    "same_first_100ms_within_group": true
+  },
+  "uncached": {
+    "windows": 288,
+    "all_encoded": 2548,
+    "all_le_100ms": 1542,
+    "full_feature_windows": 288,
+    "full_feature_offered": 2592,
+    "full_feature_encoded": 2548,
+    "full_feature_le_100ms": 1542,
+    "full_feature_ready_by_boundary": 1404,
+    "full_feature_encode_ms_p50_p95": [
+      93.749,
+      123.2279
+    ],
+    "distinct_starts": 24,
+    "groups_by_start_and_head": 48,
+    "same_initial_state": true,
+    "same_first_100ms_within_group": true
+  },
+  "restored": {
+    "windows": 384,
+    "all_encoded": 3447,
+    "all_le_100ms": 2220,
+    "full_feature_windows": 288,
+    "full_feature_offered": 2592,
+    "full_feature_encoded": 2583,
+    "full_feature_le_100ms": 1655,
+    "full_feature_ready_by_boundary": 1611,
+    "full_feature_encode_ms_p50_p95": [
+      91.057,
+      107.1835
+    ],
+    "distinct_starts": 24,
+    "groups_by_start_and_head": 72,
+    "same_initial_state": true,
+    "same_first_100ms_within_group": true
+  }
+}

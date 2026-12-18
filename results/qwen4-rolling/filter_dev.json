@@ -1,0 +1,66 @@
+{
+  "requests": 174,
+  "prompt_range": [
+    108,
+    139
+  ],
+  "total_ms": {
+    "p50": 81.565,
+    "p95": 88.153,
+    "p99": 97.326,
+    "max": 100.586
+  },
+  "at_most_100ms": 173,
+  "vs_eager": {
+    "cosine_min": 1.0,
+    "cosine_median": 1.0,
+    "maxabs": 0.0,
+    "relative_error": {
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+    },
+    "exact_rows": 1566,
+    "rows": 1566
+  },
+  "vs_eager_last": {
+    "cosine_min": 1.0,
+    "cosine_median": 1.0,
+    "maxabs": 0.0,
+    "relative_error": {
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+    },
+    "exact_rows": 174,
+    "rows": 174
+  },
+  "different_instruction": {
+    "cosine_min": 0.334644,
+    "cosine_median": 0.938974,
+    "maxabs": 16.96875,
+    "relative_error": {
+      "p50": 0.352,
+      "p95": 0.918,
+      "p99": 1.209,
+      "max": 1.319
+    },
+    "exact_rows": 0,
+    "rows": 522
+  },
+  "different_image": {
+    "cosine_min": 0.234012,
+    "cosine_median": 0.82009,
+    "maxabs": 17.75,
+    "relative_error": {
+      "p50": 0.6,
+      "p95": 0.926,
+      "p99": 1.129,
+      "max": 1.502
+    },
+    "exact_rows": 0,
+    "rows": 522
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "families": 58,
+  "visual_positions": 72,
+  "min_max_total_positions": [
+    116,
+    139
+  ],
+  "duplicate_vs_single_reference": {
+    "cosine_min": 1.0,
+    "cosine_median": 1.0,
+    "maxabs": 0.0,
+    "relative_error": {
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+    },
+    "exact_rows": 1566,
+    "rows": 1566
+  },
+  "current_vs_single_reference": {
+    "cosine_min": 1.0,
+    "cosine_median": 1.0,
+    "maxabs": 0.0,
+    "relative_error": {
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+    },
+    "exact_rows": 522,
+    "rows": 522
+  },
+  "pair_vs_current": {
+    "cosine_min": 0.264679,
+    "cosine_median": 0.836025,
+    "maxabs": 20.125,
+    "relative_error": {
+      "p50": 0.582,
+      "p95": 0.903,
+      "p99": 1.101,
+      "max": 1.377
+    },
+    "exact_rows": 0,
+    "rows": 522
+  },
+  "forward_vs_reversed": {
+    "cosine_min": 0.380701,
+    "cosine_median": 0.866043,
+    "maxabs": 15.890625,
+    "relative_error": {
+      "p50": 0.521,
+      "p95": 0.82,
+      "p99": 1.06,
+      "max": 1.379
+    },
+    "exact_rows": 0,
+    "rows": 522
+  },
+  "cost_including_cold_ms": {
+    "current": {
+      "p50": 82.59,
+      "p95": 97.974,
+      "p99": 98.542,
+      "max": 98.617
+    },
+    "pair": {
+      "p50": 88.448,
+      "p95": 104.254,
+      "p99": 108.157,
+      "max": 110.626
+    },
+    "duplicated": {
+      "p50": 88.127,
+      "p95": 103.482,
+      "p99": 114.807,
+      "max": 811.87
+    },
+    "reversed": {
+      "p50": 88.036,
+      "p95": 103.061,
+      "p99": 104.134,
+      "max": 104.642
+    }
+  }
+}

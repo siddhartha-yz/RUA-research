@@ -45,11 +45,36 @@ def views(obs):
     )
 
 
-def initialize(env, init):
+def restore_gripper(env, past):
+    """Reconstruct PandaGripper.current_action without stepping physics or reading future actions."""
+    g = env.robots[0].gripper
+    substeps = round(0.1 / float(env.env.model_timestep))
+    if type(g).__name__ != "PandaGripper" or substeps != 50 or g.speed != 0.01:
+        raise ValueError("Audited only for the 500 Hz robosuite 1.4.1 Panda gripper")
+    a = np.asarray(past)[-10:, 6]
+    assert len(a) == 10 and np.isfinite(a).all()
+    # This component-wise clipped sum is monotone in its initial state. Propagate
+    # the whole interval. Use recent history only when both limits agree.
+    ends = np.array([[-1.0, -1.0], [1.0, 1.0]])
+    for cmd in a:
+        ends = np.clip(
+            ends + substeps * g.speed * np.sign(cmd) * np.array([-1.0, 1.0]), -1.0, 1.0
+        )
+    if not np.allclose(ends[0], ends[1], rtol=0, atol=1e-10):
+        raise ValueError(
+            "Ambiguous gripper state. Provide a longer history or saved controller state."
+        )
+    g.current_action = ends[0].copy()
+    return ends[0].copy()
+
+
+def initialize(env, init, past=None):
     obs = env.set_init_state(init.copy())
     robot = env.robots[0]
     robot.controller.update(force=True)
     robot.controller.reset_goal()
+    if past is not None:
+        restore_gripper(env, past)
     return obs
 
 

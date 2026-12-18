@@ -41,11 +41,11 @@ bash serve.sh eager
 在另一终端测试热服务。服务健康后再运行下列命令，计时期间不要并行跑特征提取或机器人仿真。
 
 ```bash
-python timing.py --model "$Q4" --out run/eager.json
+python timing.py --model "$Q4" --end 12 --out run/eager.json
 python encode.py --model "$Q4" --jobs 4
 ```
 
-每对数据提取旧观测、保持和改令三份特征。可将 `serve.sh` 的参数换成 `breakable` 重启服务，重测为 `run/graph.json`。原始部署中，breakable 也让多模态输入走 eager。`--disable-radix-cache` 使词表前各张量的布局检查简单可审计。图像缓存、主机 PLE 查表、CUDA 内核和 HTTP 都会影响计时。
+每对数据提取旧观测、保持和改令三份特征。可将 `serve.sh` 的参数换成 `breakable` 重启服务，运行 `python timing.py --model "$Q4" --end 12 --out run/graph.json`。原始部署中，breakable 也让多模态输入走 eager。`--disable-radix-cache` 使词表前各张量的布局检查简单可审计。图像缓存、主机 PLE 查表、CUDA 内核和 HTTP 都会影响计时。
 
 ### 第三步　训练与离线评估
 
@@ -57,14 +57,16 @@ python perf.py --plan run/plan.json --out run/expert.json
 
 先训练的三种头为 standard、repair、bit。bit-repair 后加，单独训练用于公平比较修正目标。每次训练独立设种子。开发集一律按各头的滚动推理评分，之后比较不同部署方法。`retain+2` 在最初两步使用当前画面和原令条件，之后切换，和在线实验中沿用旧图的真实延迟不同。`stale` 也会看到分叉处新图，但不会看到新指令。`rebuild` 只在首次更新时做一次十步积分，随后播放整个块。`expanded.json` 保存所有模型及其训练记录。
 
-### 第四步　检查环境并做闭环测量
+### 第四步　重建旧轮次及其偏差
+
+**只在复原原实验偏差时使用 `--gripper reset`。** 这个选项会让部分抓持失效。新的 `live.py` 默认用历史执行命令恢复夹爪，此处显式选择旧行为是为了可重复校验与反事实对照。新的 settings 会写入夹爪、通知和动作图回放配置，旧归档中缺失的字段表示初版默认使用 reset、固定时刻和动作头逐算子执行。
 
 配置好 LIBERO 资源及路径，`LP` 指向单独模拟器环境中的 Python。设置 `MUJOCO_GL=egl` 和 `PYOPENGL_PLATFORM=egl`，EGL 设备号要和分配的 GPU 对应。仿真进程通过 Unix socket 与 GPU 进程通信。两进程共享同一台主机的单调墙钟。主进程使用推理环境的 Python。每次运行用一个新目录。
 
 ```bash
 "$LP" replay_audit.py --plan run/dev.json --out run/replay_dev.json --freq 10 20 --render
 "$LP" replay_audit.py --plan run/plan.json --out run/replay_test.json --freq 10 --render
-python live.py --model "$Q4" --libero-python "$LP" --plan run/plan.json \
+python live.py --gripper reset --model "$Q4" --libero-python "$LP" --plan run/plan.json \
   --out run/paired1 --traces --modes standard/retain standard/flush repair/retain bit-repair/retain
 python summarize.py --plan run/plan.json --run run/paired1 --out run/live.json --movie run/film.json
 ```
@@ -85,3 +87,128 @@ python targets.py score --out run/targets.json
 ```
 
 `diverge.py` 找到第一次出现不同动作的时刻。`targets.py encode` 只读观测目录，`score` 才读标签。首步诊断从同一噪声、同一初始进度开始。完整十步诊断也使用同一噪声，仅替换语言。比较两个目标在首次需要分辨时有没有可用的动作信号，不能据此报告任务成功率。
+
+## 图回放与在线重测
+
+最初的计时使用前 12 个分片的数据，指定 `--end 12`。首次不带该参数的 24 分片试跑单独归档。严谨的比较固定相同分片前缀和随机顺序。`Q4_HEADLESS_GRAPH_TEST`、`Q4_COMPACT_TRANSPORT` 都默认为关闭。以下仅在独立的环回服务使用，限已核对的 SGLang 1.0.0、TP 1、embedding、无前缀缓存。与上面一样，常驻服务单独占一个终端，切换服务前先停止上一实例。
+
+1. 原服务设为 `bash serve.sh breakable`。在客户端执行 `python parity.py --model "$Q4" --dest run/orig_dev`，再加 `--ref run/orig_dev.npz` 并换 `--dest run/repeat_dev` 重测。
+2. 服务端用 `Q4_HEADLESS_GRAPH_TEST=1 bash serve.sh breakable`，客户端仍用旧传输。以 `--ref run/orig_dev.npz --dest run/experimental_dev` 运行同一 `parity.py`。验证无偏差后，用 `python timing.py --model "$Q4" --end 12 --out run/replay_matched.json`。核对日志中实际的 `cuda graph: True`。
+3. 两端另设 `export Q4_COMPACT_TRANSPORT=1`，服务端仍打开上述 graph 实验开关。客户端执行下列指令，务必先检查 `compact_dev.json` 与开发集基线相等。该实验没有修改已安装的 SGLang 或原始 Qwen4 权重。
+
+```bash
+python parity.py --model "$Q4" --ref run/orig_dev.npz --dest run/compact_dev
+python timing.py --model "$Q4" --end 12 --out run/compact.json
+python live.py --gripper reset --model "$Q4" --libero-python "$LP" --plan run/plan.json --out run/paired2 \
+  --traces --lead 25 --revise 6 --modes standard/retain standard/flush repair/retain \
+  standard/retain+late standard/flush+late repair/retain+late
+python summarize.py --plan run/plan.json --run run/paired2 --out run/fast.json
+python clocks.py --source run/paired2/live.jsonl --table run/fast_clocks.jsonl.gz --report run/fast.json
+python compare.py --dir run --output run/comparison.json
+```
+
+不需要重跑 GPU 就能核对归档时间戳和统计。
+
+```bash
+python clocks.py
+python clocks.py --table fast_clocks.jsonl.gz --report fast.json
+python compare.py --output /tmp/checked-comparison.json
+cmp /tmp/checked-comparison.json comparison.json
+```
+
+## 无图像缓存与仿真接管修复
+
+后续只用以下配置启动主干，客户端也需 `export Q4_COMPACT_TRANSPORT=1`。服务端在独立终端执行。
+
+```bash
+Q4_HEADLESS_GRAPH_TEST=1 Q4_COMPACT_TRANSPORT=1 Q4_NO_IMAGE_CACHE=1 bash serve.sh breakable
+```
+
+客户端先核对一致性。`zero_dev.json` 的 `vs_eager.exact_rows` 应为 1566。以下每个实时调用按顺序运行，同一时间只跑一个计时客户端。
+
+```bash
+export Q4_COMPACT_TRANSPORT=1
+python parity.py --model "$Q4" --ref run/orig_dev.npz --dest run/zero_dev
+python timing.py --model "$Q4" --end 12 --out run/zero.json
+modes=(standard/retain standard/flush repair/retain standard/retain+late standard/flush+late repair/retain+late)
+python live.py --model "$Q4" --libero-python "$LP" --plan run/plan.json --out run/paired3 \
+  --traces --gripper reset --lead 25 --revise 6 --modes "${modes[@]}"
+python summarize.py --plan run/plan.json --run run/paired3 --out run/uncached.json
+python clocks.py --source run/paired3/live.jsonl --table run/uncached_clocks.jsonl.gz --report run/uncached.json
+python compare.py --run uncached --dir run --output run/no_cache_comparison.json
+"$LP" contact.py --plan run/plan.json --original run/paired1 --traces run/replay_bowl --out run/contact.json
+python live.py --model "$Q4" --libero-python "$LP" --plan run/plan.json --out run/paired4 \
+  --traces --gripper history --lead 25 --revise 6 --modes "${modes[@]}" bit-repair/retain bit-repair/retain+late
+python summarize.py --plan run/plan.json --run run/paired4 --out run/restored.json
+python clocks.py --source run/paired4/live.jsonl --table run/restored_clocks.jsonl.gz --report run/restored.json
+python bowl.py --contact run/contact.json --restored run/paired4 --out run/bowl.json
+python coverage_audit.py --out run/coverage.json
+python integrity.py --root run --out run/integrity.json
+```
+
+`contact.py` 重放时逐支重置，`replay_audit.py` 复原旧报告时会跨支复用环境。`bowl.py` 核对旧接管方式是否能准确回放旧视频，具体误差可能依平台变化。若数值未通过，先核对版本和逐支原始记录。实际运行中不含渲染的接管重放与第四轮前段有时间重叠，不含视觉推理。三轮关缓存实验没有重新选择头或训练权重。
+
+## 持续读图和对更新频率的干预
+
+先核验固定滤波、动作头图回放的结果，与初始逐元素参考比较。使用同一关闭图像缓存的服务。只在开发校验通过后执行后续时钟测量。
+
+```bash
+Q4_PNG_FILTER_ZERO=1 python parity.py --model "$Q4" --ref run/orig_dev.npz --dest run/filter_dev
+python replay_action.py --out run/replay_action.json
+options=(--collect --model "$Q4" --libero-python "$LP" --plan run/plan.json)
+python sustain.py "${options[@]}" --source run/sustain.jsonl.gz --out run/sustain.json
+python sustain.py "${options[@]}" --action-graph --source run/sustain_graph.jsonl.gz --out run/sustain_graph.json
+python sustain.py "${options[@]}" --action-graph --events --source run/events.jsonl.gz --out run/events.json
+python rates.py --model "$Q4" --libero-python "$LP" --plan run/plan.json --out run/rates
+python frequency.py --plan run/plan.json --run run/rates --table run/rates.jsonl.gz --out run/frequency.json
+```
+
+单独核对仓库中的时钟和成对统计无需模型或仿真器。在新临时目录输出结果。`rates.jsonl.gz` 提供每段的派生运动指标、分支和时间戳。核查计算这些指标所依赖的控制和物体原始状态需从数据集重新运行。
+
+```bash
+check=$(mktemp -d)
+for name in fast uncached restored; do
+  python clocks.py --table "${name}_clocks.jsonl.gz" --report "$name.json"
+done
+python compare.py --run uncached --output "$check/no_cache_comparison.json"
+cmp no_cache_comparison.json "$check/no_cache_comparison.json"
+for name in sustain sustain_graph events; do
+  python sustain.py --source "$name.jsonl.gz" --out "$check/$name.json"
+  cmp "$name.json" "$check/$name.json"
+done
+python frequency.py --out "$check/frequency.json"
+cmp frequency.json "$check/frequency.json"
+```
+
+## 复做三路提速视频和黑碗对照视频
+
+依赖同前，先完成 `paired1` 原片的图像渲染，再继续。视频展示原记录中选定的案例，字幕和解读依据本轮实测。环境、输入或结果改变后应重审说明文字。
+
+```bash
+"$LP" views.py --traces run/paired2 --plan run/plan.json --dest run/frames2 \
+  --indices 17 21 2 --modes repair_retain repair_retain+late --width 640
+(cd run && REPORT_DIR="$PWD" node --expose-gc ../speed.cjs speed.mp4)
+"$LP" views.py --traces run/replay_bowl --plan run/plan.json --dest run/bowl_frames \
+  --indices 2 --modes expert_reset expert_history recorded_reset recorded_history --width 640
+"$LP" views.py --traces run/paired4 --plan run/plan.json --dest run/bowl_frames \
+  --indices 2 --modes repair_retain+late --width 640
+(cd run && node --expose-gc ../bowl.cjs bowl.mp4)
+```
+
+## 实验性双帧输入
+
+这是专用的本地服务，**仅限这两种分辨率和这个客户端**。384×192 解释为一张拼好的双视角图。384×384 解释为两张相邻的双视角图，先拆开再按时间合并。不要把普通方图送进该端点。停止上一服务后在服务终端重新启动。
+
+```bash
+Q4_TWO_FRAME_PATCH=1 Q4_HEADLESS_GRAPH_TEST=1 Q4_COMPACT_TRANSPORT=1 Q4_NO_IMAGE_CACHE=1 bash serve.sh breakable
+```
+
+客户端仅在重复图能逐元素复现原版、不同图交换顺序有差异时继续。服务端应有 `two-frame patcher enabled` 标记。直接继承之前的 `Q4_COMPACT_TRANSPORT=1`。
+
+```bash
+python paired_check.py --model "$Q4" --ref run/orig_dev.npz --out run/paired_check.json
+python rates.py --model "$Q4" --libero-python "$LP" --plan run/plan.json --out run/twoview --temporal
+python temporal_metrics.py --plan run/plan.json --run run/twoview --table run/twoview.jsonl.gz --out run/temporal_results.json
+```
+
+独立核对本目录汇总结果用 `python temporal_metrics.py --out "$check/temporal_results.json"`，再用 `cmp temporal_results.json "$check/temporal_results.json"`。`check` 是上面用 `mktemp -d` 创建的目录。

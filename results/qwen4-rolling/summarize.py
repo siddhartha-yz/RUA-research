@@ -266,6 +266,29 @@ def main():
         "outcomes": {},
         "matched_deltas": {},
     }
+    if config.get("revise") is not None:
+        result["updates"] = {}
+        for mode in ("normal", "late"):
+            sub = [
+                r
+                for r in rows
+                if not r["mode"].startswith("bit")
+                and r["mode"].endswith("+late") == (mode == "late")
+            ]
+            attempts = [v for r in sub for v in r["revisions"]]
+            result["updates"][mode] = {
+                "all": latency(sub),
+                "switch": latency([r for r in sub if r["branch"]]),
+                "attempts": len(attempts),
+                "accepted": sum(q["accepted"] for q in attempts),
+                "first_revocations": sum(
+                    int(q["accepted"] and q["primary"]["version"] < 0) for q in attempts
+                ),
+                "late_compute_ms": stats(
+                    [q["alternative"]["compute_ms"] for q in attempts]
+                ),
+                "all_next_step_calls": 9 * len(sub) + len(attempts),
+            }
     staged = {}
     for mode in config["modes"]:
         sub = [r for r in rows if r["mode"] == mode]
@@ -293,7 +316,12 @@ def main():
         ("repair/retain", "standard/flush"),
         ("repair/retain", "bit-repair/retain"),
         ("repair/flush", "repair/retain"),
-        ("repair/replan", "repair/retain"),
+        ("standard/retain+late", "standard/retain"),
+        ("standard/flush+late", "standard/flush"),
+        ("repair/retain+late", "repair/retain"),
+        ("repair/retain+late", "standard/flush+late"),
+        ("standard/flush+late", "standard/retain+late"),
+        ("repair/retain+late", "bit-repair/retain+late"),
     ]:
         if a in staged and b in staged:
             result["matched_deltas"][a + " minus " + b] = compare(staged[a], staged[b])

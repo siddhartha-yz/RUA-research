@@ -1,0 +1,175 @@
+{
+  "action_graph": true,
+  "settings": {
+    "seed": 20261219,
+    "ticks": 101,
+    "offer_frames": 100,
+    "lead_ms": 25,
+    "revise_ms": [
+      6,
+      1
+    ],
+    "gripper": "history",
+    "indices": [
+      2,
+      17,
+      21
+    ]
+  },
+  "poll": {
+    "runs": 6,
+    "offered": 600,
+    "processed_including_drain": 600,
+    "dropped": 0,
+    "ready_by_end_of_10s": 600,
+    "ready_per_s": 10.0,
+    "published_after_nominal_ms": {
+      "p50": 0.338,
+      "p95": 0.375,
+      "p99": 0.407,
+      "max": 0.629
+    },
+    "queued_ms": {
+      "p50": 0.514,
+      "p95": 1.169,
+      "p99": 4.48,
+      "max": 12.224
+    },
+    "client_before_post_ms": {
+      "p50": 3.899,
+      "p95": 5.219,
+      "p99": 5.573,
+      "max": 7.044
+    },
+    "server_reported_ms": {
+      "p50": 73.608,
+      "p95": 89.336,
+      "p99": 91.245,
+      "max": 96.657
+    },
+    "encoder_ms": {
+      "p50": 84.898,
+      "p95": 99.013,
+      "p99": 102.114,
+      "max": 111.686
+    },
+    "encoder_le_100ms": 584,
+    "publication_to_ready_ms": {
+      "p50": 85.477,
+      "p95": 101.038,
+      "p99": 104.672,
+      "max": 112.154
+    },
+    "ready_by_next_nominal_tick": 555,
+    "previous_frame_used": 411,
+    "distinct_consumed": 592,
+    "consumed_per_s": 9.867,
+    "per_10s_consumed": [
+      99,
+      97,
+      98,
+      98,
+      100,
+      100
+    ],
+    "age_at_action_ms": {
+      "p50": 167.84,
+      "p95": 268.658,
+      "p99": 269.488,
+      "max": 271.176
+    },
+    "lag_slots": {
+      "p50": 1.0,
+      "p95": 2.0,
+      "p99": 2.0,
+      "max": 2.0
+    },
+    "sent_ms": {
+      "p50": 1.078,
+      "p95": 2.72,
+      "p99": 2.982,
+      "max": 3.565
+    },
+    "missed_actions": 0,
+    "revision_attempts": 411,
+    "accepted": 411
+  },
+  "on_ready": {
+    "runs": 6,
+    "offered": 600,
+    "processed_including_drain": 598,
+    "dropped": 2,
+    "ready_by_end_of_10s": 598,
+    "ready_per_s": 9.967,
+    "published_after_nominal_ms": {
+      "p50": 0.336,
+      "p95": 0.367,
+      "p99": 0.411,
+      "max": 1.138
+    },
+    "queued_ms": {
+      "p50": 0.557,
+      "p95": 6.44,
+      "p99": 13.843,
+      "max": 34.502
+    },
+    "client_before_post_ms": {
+      "p50": 3.268,
+      "p95": 5.041,
+      "p99": 5.319,
+      "max": 5.62
+    },
+    "server_reported_ms": {
+      "p50": 88.261,
+      "p95": 91.878,
+      "p99": 95.518,
+      "max": 321.718
+    },
+    "encoder_ms": {
+      "p50": 97.134,
+      "p95": 101.612,
+      "p99": 106.39,
+      "max": 332.721
+    },
+    "encoder_le_100ms": 544,
+    "publication_to_ready_ms": {
+      "p50": 97.842,
+      "p95": 106.369,
+      "p99": 113.757,
+      "max": 333.21
+    },
+    "ready_by_next_nominal_tick": 440,
+    "previous_frame_used": 377,
+    "distinct_consumed": 543,
+    "consumed_per_s": 9.05,
+    "per_10s_consumed": [
+      91,
+      88,
+      86,
+      92,
+      93,
+      93
+    ],
+    "age_at_action_ms": {
+      "p50": 168.552,
+      "p95": 269.501,
+      "p99": 270.556,
+      "max": 465.411
+    },
+    "lag_slots": {
+      "p50": 1.0,
+      "p95": 2.0,
+      "p99": 2.0,
+      "max": 4.0
+    },
+    "sent_ms": {
+      "p50": 1.065,
+      "p95": 2.689,
+      "p99": 3.042,
+      "max": 4.103
+    },
+    "missed_actions": 0,
+    "revision_attempts": 379,
+    "accepted": 377
+  }
+}
