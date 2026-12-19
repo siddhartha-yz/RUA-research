@@ -319,3 +319,45 @@ node tail_film.cjs run/film2 run/tail.mp4 run/tail.jpg
 "$LP" tail_contacts.py --film run/butter --butter
 node tail_contrast.cjs run/contrasts run/contrast.mp4 run/contrast.jpg run/butter
 ```
+
+### 黄油第 15 号的事后复查
+
+[案例与结果](butter.md) · [设计](butter_plan.md) · [分支和调度](butter_repeat.py) · [物理检查与计数](butter_check.py)
+
+单独复算汇总表只需要 Python 与 NumPy。从公开的逐拍帧编号、图龄和评分事件重算，无法替代从仿真状态重新判定接触。
+
+```bash
+check=$(mktemp -d)
+python butter_check.py --out "$check/butter_results.json"
+cmp butter_results.json "$check/butter_results.json"
+```
+
+有前文生成的 prepared 和 plan.json 即可核对训练池中的文字重合。按输入侧实际使用的两条字符串逐字比较，不含模糊匹配。在原任务相同的子集内逐元素检查分叉处保存的状态是否完全一样，跳过模拟器时间。
+
+```bash
+python butter_overlap.py --out "$check/butter_overlap.json"
+cmp butter_overlap.json "$check/butter_overlap.json"
+```
+
+从头复做须先完成全程训练和 [96 条主试验](tail.md)，保留 train_tail、live_tail、embeddings 和 prepared。服务端与主试验相同，关闭图像缓存的单帧模式。每次从新的轨迹目录开始，不要同时跑下面两个命令。若复做机器调度不同，保留实际帧号和漏拍情况。第一次生成的 30 条覆盖原调度与固定调度，追加的 20 条只给首拍提前机会。原视频中的两支另从 live_tail 读取。
+
+```bash
+# 服务端使用独立终端
+Q4_HEADLESS_GRAPH_TEST=1 Q4_COMPACT_TRANSPORT=1 Q4_NO_IMAGE_CACHE=1 bash serve.sh breakable
+```
+
+```bash
+mkdir -p run
+export Q4_COMPACT_TRANSPORT=1 Q4_PNG_FILTER_ZERO=1 Q4_NO_IMAGE_CACHE=1
+python butter_repeat.py --model "$Q4" --libero-python "$LP"
+python butter_repeat.py --model "$Q4" --libero-python "$LP" --early-first --out butter_first
+"$LP" butter_check.py --folder butter_trials --first-folder butter_first \
+  --events run/butter_events.json --out run/butter_results.json
+```
+
+侧面机位重放第 0 组的三条改令。字幕依据已报告的实测事件。若本次用图或结局不同，先更新文案并核实事件。影片脚本会拒绝与原事件不匹配的主要时刻、用图计划或末态。导出 6 秒过程加 3 秒末帧停留。原片、训练数据、权重、完整动作和物理状态保留在本地。
+
+```bash
+"$LP" butter_film.py --out run/butter_clip
+node butter_film.cjs run/butter_clip run/butter_events.json run/butter.mp4 run/butter.jpg
+```

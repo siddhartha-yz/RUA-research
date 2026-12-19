@@ -1,0 +1,454 @@
+{
+  "repeats": 50,
+  "control_steps": 3000,
+  "misses": 0,
+  "elapsed_s": 300.00421,
+  "fixed_off_schedule": 0,
+  "fixed_unaffected_trials": 20,
+  "pre_update_equal": 50,
+  "slot1_feature_age_ms": {
+    "first": [
+      100.0,
+      4100.0
+    ],
+    "fixed": [
+      4100.0
+    ],
+    "live": [
+      100.0,
+      4100.0
+    ]
+  },
+  "first_unaffected_trials": 16,
+  "first_missed_opportunity": 4,
+  "earlier_image_only": {
+    "keep": {
+      "exact": 5,
+      "gained": 0,
+      "lost": 0,
+      "checks": [
+        {
+          "exact": true,
+          "before": true,
+          "after": true
+        },
+        {
+          "exact": true,
+          "before": true,
+          "after": true
+        },
+        {
+          "exact": true,
+          "before": true,
+          "after": true
+        },
+        {
+          "exact": true,
+          "before": true,
+          "after": true
+        },
+        {
+          "exact": true,
+          "before": true,
+          "after": true
+        }
+      ]
+    },
+    "change": {
+      "exact": 4,
+      "gained": 3,
+      "lost": 0,
+      "checks": [
+        {
+          "exact": true,
+          "before": false,
+          "after": true
+        },
+        {
+          "exact": false,
+          "before": false,
+          "after": false
+        },
+        {
+          "exact": true,
+          "before": true,
+          "after": true
+        },
+        {
+          "exact": true,
+          "before": false,
+          "after": true
+        },
+        {
+          "exact": true,
+          "before": false,
+          "after": true
+        }
+      ]
+    },
+    "basket": {
+      "exact": 3,
+      "gained": 0,
+      "lost": 0,
+      "checks": [
+        {
+          "exact": false,
+          "before": true,
+          "after": true
+        },
+        {
+          "exact": false,
+          "before": true,
+          "after": true
+        },
+        {
+          "exact": true,
+          "before": true,
+          "after": true
+        },
+        {
+          "exact": true,
+          "before": true,
+          "after": true
+        },
+        {
+          "exact": true,
+          "before": true,
+          "after": true
+        }
+      ]
+    },
+    "floor": {
+      "exact": 4,
+      "gained": 0,
+      "lost": 0,
+      "checks": [
+        {
+          "exact": true,
+          "before": false,
+          "after": false
+        },
+        {
+          "exact": false,
+          "before": false,
+          "after": false
+        },
+        {
+          "exact": true,
+          "before": false,
+          "after": false
+        },
+        {
+          "exact": true,
+          "before": false,
+          "after": false
+        },
+        {
+          "exact": true,
+          "before": false,
+          "after": false
+        }
+      ]
+    }
+  },
+  "observed_keep": {
+    "pairs": 1,
+    "basket_ok": 1,
+    "floor_ok": 1,
+    "both": 1,
+    "strict": 1,
+    "same_versions": 0,
+    "both_new_draws": 0,
+    "rows": [
+      {
+        "draw": 0,
+        "basket_ok": true,
+        "floor_ok": true,
+        "both": true,
+        "strict": true,
+        "identical_frame_slots": false,
+        "correct_fixed_slots": null
+      }
+    ]
+  },
+  "live_keep": {
+    "pairs": 5,
+    "basket_ok": 5,
+    "floor_ok": 5,
+    "both": 5,
+    "strict": 4,
+    "same_versions": 0,
+    "both_new_draws": 4,
+    "rows": [
+      {
+        "draw": 0,
+        "basket_ok": true,
+        "floor_ok": true,
+        "both": true,
+        "strict": true,
+        "identical_frame_slots": false,
+        "correct_fixed_slots": null
+      },
+      {
+        "draw": 1,
+        "basket_ok": true,
+        "floor_ok": true,
+        "both": true,
+        "strict": false,
+        "identical_frame_slots": false,
+        "correct_fixed_slots": null
+      },
+      {
+        "draw": 2,
+        "basket_ok": true,
+        "floor_ok": true,
+        "both": true,
+        "strict": true,
+        "identical_frame_slots": false,
+        "correct_fixed_slots": null
+      },
+      {
+        "draw": 3,
+        "basket_ok": true,
+        "floor_ok": true,
+        "both": true,
+        "strict": true,
+        "identical_frame_slots": false,
+        "correct_fixed_slots": null
+      },
+      {
+        "draw": 4,
+        "basket_ok": true,
+        "floor_ok": true,
+        "both": true,
+        "strict": true,
+        "identical_frame_slots": false,
+        "correct_fixed_slots": null
+      }
+    ]
+  },
+  "fixed_keep": {
+    "pairs": 5,
+    "basket_ok": 5,
+    "floor_ok": 1,
+    "both": 1,
+    "strict": 1,
+    "same_versions": 5,
+    "both_new_draws": 1,
+    "rows": [
+      {
+        "draw": 0,
+        "basket_ok": true,
+        "floor_ok": false,
+        "both": false,
+        "strict": false,
+        "identical_frame_slots": true,
+        "correct_fixed_slots": true
+      },
+      {
+        "draw": 1,
+        "basket_ok": true,
+        "floor_ok": false,
+        "both": false,
+        "strict": false,
+        "identical_frame_slots": true,
+        "correct_fixed_slots": true
+      },
+      {
+        "draw": 2,
+        "basket_ok": true,
+        "floor_ok": true,
+        "both": true,
+        "strict": true,
+        "identical_frame_slots": true,
+        "correct_fixed_slots": true
+      },
+      {
+        "draw": 3,
+        "basket_ok": true,
+        "floor_ok": false,
+        "both": false,
+        "strict": false,
+        "identical_frame_slots": true,
+        "correct_fixed_slots": true
+      },
+      {
+        "draw": 4,
+        "basket_ok": true,
+        "floor_ok": false,
+        "both": false,
+        "strict": false,
+        "identical_frame_slots": true,
+        "correct_fixed_slots": true
+      }
+    ]
+  },
+  "fixed_basket": {
+    "pairs": 5,
+    "basket_ok": 5,
+    "floor_ok": 0,
+    "both": 0,
+    "strict": 0,
+    "same_versions": 5,
+    "both_new_draws": 0,
+    "rows": [
+      {
+        "draw": 0,
+        "basket_ok": true,
+        "floor_ok": false,
+        "both": false,
+        "strict": false,
+        "identical_frame_slots": true,
+        "correct_fixed_slots": true
+      },
+      {
+        "draw": 1,
+        "basket_ok": true,
+        "floor_ok": false,
+        "both": false,
+        "strict": false,
+        "identical_frame_slots": true,
+        "correct_fixed_slots": true
+      },
+      {
+        "draw": 2,
+        "basket_ok": true,
+        "floor_ok": false,
+        "both": false,
+        "strict": false,
+        "identical_frame_slots": true,
+        "correct_fixed_slots": true
+      },
+      {
+        "draw": 3,
+        "basket_ok": true,
+        "floor_ok": false,
+        "both": false,
+        "strict": false,
+        "identical_frame_slots": true,
+        "correct_fixed_slots": true
+      },
+      {
+        "draw": 4,
+        "basket_ok": true,
+        "floor_ok": false,
+        "both": false,
+        "strict": false,
+        "identical_frame_slots": true,
+        "correct_fixed_slots": true
+      }
+    ]
+  },
+  "first_keep": {
+    "pairs": 5,
+    "basket_ok": 5,
+    "floor_ok": 4,
+    "both": 4,
+    "strict": 4,
+    "same_versions": 4,
+    "both_new_draws": 3,
+    "rows": [
+      {
+        "draw": 0,
+        "basket_ok": true,
+        "floor_ok": true,
+        "both": true,
+        "strict": true,
+        "identical_frame_slots": true,
+        "correct_fixed_slots": true
+      },
+      {
+        "draw": 1,
+        "basket_ok": true,
+        "floor_ok": false,
+        "both": false,
+        "strict": false,
+        "identical_frame_slots": false,
+        "correct_fixed_slots": false
+      },
+      {
+        "draw": 2,
+        "basket_ok": true,
+        "floor_ok": true,
+        "both": true,
+        "strict": true,
+        "identical_frame_slots": true,
+        "correct_fixed_slots": true
+      },
+      {
+        "draw": 3,
+        "basket_ok": true,
+        "floor_ok": true,
+        "both": true,
+        "strict": true,
+        "identical_frame_slots": true,
+        "correct_fixed_slots": true
+      },
+      {
+        "draw": 4,
+        "basket_ok": true,
+        "floor_ok": true,
+        "both": true,
+        "strict": true,
+        "identical_frame_slots": true,
+        "correct_fixed_slots": true
+      }
+    ]
+  },
+  "first_basket": {
+    "pairs": 5,
+    "basket_ok": 5,
+    "floor_ok": 0,
+    "both": 0,
+    "strict": 0,
+    "same_versions": 4,
+    "both_new_draws": 0,
+    "rows": [
+      {
+        "draw": 0,
+        "basket_ok": true,
+        "floor_ok": false,
+        "both": false,
+        "strict": false,
+        "identical_frame_slots": false,
+        "correct_fixed_slots": false
+      },
+      {
+        "draw": 1,
+        "basket_ok": true,
+        "floor_ok": false,
+        "both": false,
+        "strict": false,
+        "identical_frame_slots": true,
+        "correct_fixed_slots": false
+      },
+      {
+        "draw": 2,
+        "basket_ok": true,
+        "floor_ok": false,
+        "both": false,
+        "strict": false,
+        "identical_frame_slots": true,
+        "correct_fixed_slots": true
+      },
+      {
+        "draw": 3,
+        "basket_ok": true,
+        "floor_ok": false,
+        "both": false,
+        "strict": false,
+        "identical_frame_slots": true,
+        "correct_fixed_slots": true
+      },
+      {
+        "draw": 4,
+        "basket_ok": true,
+        "floor_ok": false,
+        "both": false,
+        "strict": false,
+        "identical_frame_slots": true,
+        "correct_fixed_slots": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "initial_prior_age_ms": 4000,
+  "train_same_task_demo": 0,
+  "train_same_task_identical_fork_excluding_time": 0,
+  "train": {
+    "pairs": 453,
+    "original_matches": 4,
+    "update_matches": 11,
+    "both_match": 1,
+    "new_prompts_as_updates": [
+      0,
+      0
+    ],
+    "new_prompts_as_originals": [
+      0,
+      0
+    ]
+  },
+  "train_same_task": {
+    "pairs": 19,
+    "original_matches": 4,
+    "update_matches": 2,
+    "both_match": 1,
+    "new_prompts_as_updates": [
+      0,
+      0
+    ],
+    "new_prompts_as_originals": [
+      0,
+      0
+    ]
+  }
+}

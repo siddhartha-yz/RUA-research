@@ -140,7 +140,19 @@ def load_past(args, item):
 
 
 @torch.inference_mode()
-def episode(args, item, name, branch, models, encoder, conn, trace):
+def episode(
+    args,
+    item,
+    name,
+    branch,
+    models,
+    encoder,
+    conn,
+    trace,
+    *,
+    draw_offset=0,
+    new_words=None,
+):
     kind, mode = name.split("/")
     retry = mode.endswith("+late")
     mode = mode.removesuffix("+late")
@@ -155,6 +167,11 @@ def episode(args, item, name, branch, models, encoder, conn, trace):
     s = int.from_bytes(
         hashlib.sha256((key + "/wall-roll").encode()).digest()[:4], "big"
     )
+    # Optional matched repeats. Defaults preserve the original trajectory.
+    s += draw_offset
+    if new_words is not None:
+        assert branch and new_words.strip()
+        row = {**row, "new": new_words}
     noise = noise_bank(1, "cuda", s)
     # Longer timing traces keep the original noise sequence identical in the
     # first ten ticks. No extension is used for the one-second benchmark.
@@ -188,7 +205,7 @@ def episode(args, item, name, branch, models, encoder, conn, trace):
     last_rgb = None
     if stride is not None:
         # A matched-frequency test fixes the first readable slot for all arms.
-        assert not retry and stride in (1, 2, 4, 8) and args.horizon == 10
+        assert not retry and stride in (1, 2, 4, 8) and args.horizon >= 10
     camera = Camera(
         encoder, row["initial"], row["new"] if branch else "", stride is not None
     )
@@ -237,7 +254,10 @@ def episode(args, item, name, branch, models, encoder, conn, trace):
             if i == args.horizon - 1:
                 continue
             j = i + 1
-            block_until = clock + 100 * j - args.lead
+            first_chance = j == 1 and getattr(args, "early_first", False)
+            if first_chance:
+                assert stride == 1 and not retry
+            block_until = clock + 100 * j - (6 if first_chance else args.lead)
             remain = block_until - now()
             if remain > 0:
                 time.sleep(remain * 0.001)
@@ -268,8 +288,9 @@ def episode(args, item, name, branch, models, encoder, conn, trace):
                 if stride is not None:
                     # Hold a just-finished image for at most one extra control
                     # period, never wait for it or use later observations.
+                    ceiling = 0 if first_chance else j - 2
                     shown = next(
-                        (p for p in reversed(camera.recent) if p[0] <= j - 2), None
+                        (p for p in reversed(camera.recent) if p[0] <= ceiling), None
                     )
                 refresh = shown is not None and shown[0] > version
                 update = refresh and version < 0

@@ -1,5 +1,7 @@
 # RUA-Research: Forensic Verification & Oracle-Masking Ablation of Neso (`Neso-4B`) on LIBERO-Spatial
 
+> **2026-12-19 · [黄油改令案例复查](results/qwen4-rolling/butter.md)**　在全程组唯一通过配对检查的初态上，原调度重跑 5 对均通过。限定首图何时可用，或改变措辞，结果随之变化。附 50 条闭环的用图时刻、接触与终态汇总，未增加独立任务数量。
+
 > **2026-12-19 · [Qwen4 完整后段训练与闭环](results/qwen4-rolling/tail.md)**　冻结主干，补全 453 对示范。固定 2,000 步，同状态两条新指令的十步配对胜率从 52.3% 升到 63.7%，首秒控制误差增大。24 个初态共 96 条仿真轨迹中，两组改令各有 3/24 满足新终态。全程组改令后仍有 12/24 满足原目标。[数值与复算](results/qwen4-rolling/REPRODUCE.md) · [对照设计](results/qwen4-rolling/tail_protocol.md)
 
 > **2026-12-19 · 首阶段 [冻结 Qwen4 的连续动作头与改令延迟](results/qwen4-rolling/)**　[校正仿真接管](results/qwen4-rolling/grip.md)后重新测试 24 个起点、384 个一秒窗口。计时、改令、物体运动分开验证。只替换新目标的 306 对诊断中，正确匹配更优占 51.6%，未证明能可靠区分新目标。没有测完整任务成功率。
