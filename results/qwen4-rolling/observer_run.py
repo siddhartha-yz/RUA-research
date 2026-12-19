@@ -47,7 +47,9 @@ def mention(text):
     return "both" if hits else "neither"
 
 
-def request(session, picture, tokenizer, ids, n, pair):
+def request(
+    session, picture, tokenizer, ids, n, pair, *, score_key="floor_minus_basket_logp"
+):
     payload = {
         "image_data": [picture],
         "input_ids": ids,
@@ -89,7 +91,7 @@ def request(session, picture, tokenizer, ids, n, pair):
             scores = {idx: lp for lp, idx, *_ in given[0]}
             delta = scores[pair[0]] - scores[pair[1]]
             assert math.isfinite(delta)
-            result["floor_minus_basket_logp"] = round(delta, 6)
+            result[score_key] = round(delta, 6)
     return result
 
 

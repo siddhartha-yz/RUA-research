@@ -1,0 +1,843 @@
+{
+  "episode_wall_seconds": 2659.194,
+  "outcomes": {
+    "live": {
+      "avoid_old": 12,
+      "both_correct": 1,
+      "neither_switch": 9,
+      "new_indices": [
+        4,
+        9,
+        15
+      ],
+      "new_keep": 2,
+      "new_switch": 3,
+      "old_both": 10,
+      "old_indices": [
+        3,
+        7,
+        8,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "old_keep": 11,
+      "old_switch": 12,
+      "pair_indices": [
+        15
+      ],
+      "switch_only": 1
+    },
+    "now": {
+      "avoid_old": 15,
+      "both_correct": 1,
+      "neither_switch": 11,
+      "new_indices": [
+        4,
+        5,
+        9,
+        15
+      ],
+      "new_keep": 2,
+      "new_switch": 4,
+      "old_both": 9,
+      "old_indices": [
+        7,
+        8,
+        14,
+        16,
+        17,
+        19,
+        20,
+        21,
+        22
+      ],
+      "old_keep": 12,
+      "old_switch": 9,
+      "pair_indices": [
+        15
+      ],
+      "switch_only": 2
+    },
+    "old_now": {
+      "avoid_old": 15,
+      "both_correct": 1,
+      "neither_switch": 10,
+      "new_indices": [
+        4,
+        5,
+        9,
+        11,
+        15
+      ],
+      "new_keep": 1,
+      "new_switch": 5,
+      "old_both": 9,
+      "old_indices": [
+        7,
+        8,
+        13,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22
+      ],
+      "old_keep": 12,
+      "old_switch": 9,
+      "pair_indices": [
+        15
+      ],
+      "switch_only": 4
+    },
+    "one": {
+      "avoid_old": 14,
+      "both_correct": 1,
+      "neither_switch": 10,
+      "new_indices": [
+        4,
+        5,
+        9,
+        15
+      ],
+      "new_keep": 2,
+      "new_switch": 4,
+      "old_both": 9,
+      "old_indices": [
+        7,
+        8,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "old_keep": 12,
+      "old_switch": 10,
+      "pair_indices": [
+        15
+      ],
+      "switch_only": 2
+    },
+    "redo_now": {
+      "avoid_old": 17,
+      "both_correct": 1,
+      "neither_switch": 13,
+      "new_indices": [
+        4,
+        5,
+        9,
+        15
+      ],
+      "new_keep": 2,
+      "new_switch": 4,
+      "old_both": 7,
+      "old_indices": [
+        7,
+        13,
+        14,
+        16,
+        19,
+        20,
+        21
+      ],
+      "old_keep": 12,
+      "old_switch": 7,
+      "pair_indices": [
+        15
+      ],
+      "switch_only": 2
+    },
+    "two": {
+      "avoid_old": 15,
+      "both_correct": 1,
+      "neither_switch": 10,
+      "new_indices": [
+        4,
+        5,
+        9,
+        11,
+        15
+      ],
+      "new_keep": 2,
+      "new_switch": 5,
+      "old_both": 9,
+      "old_indices": [
+        7,
+        8,
+        14,
+        16,
+        17,
+        19,
+        20,
+        21,
+        22
+      ],
+      "old_keep": 12,
+      "old_switch": 9,
+      "pair_indices": [
+        15
+      ],
+      "switch_only": 3
+    }
+  },
+  "paired_changes": [
+    {
+      "avoid_old": {
+        "gained": [
+          18
+        ],
+        "kept_false": 9,
+        "kept_true": 14,
+        "lost": []
+      },
+      "both_correct": {
+        "gained": [],
+        "kept_false": 23,
+        "kept_true": 1,
+        "lost": []
+      },
+      "from": "one",
+      "new_switch": {
+        "gained": [],
+        "kept_false": 20,
+        "kept_true": 4,
+        "lost": []
+      },
+      "to": "now"
+    },
+    {
+      "avoid_old": {
+        "gained": [],
+        "kept_false": 9,
+        "kept_true": 15,
+        "lost": []
+      },
+      "both_correct": {
+        "gained": [],
+        "kept_false": 23,
+        "kept_true": 1,
+        "lost": []
+      },
+      "from": "two",
+      "new_switch": {
+        "gained": [],
+        "kept_false": 19,
+        "kept_true": 4,
+        "lost": [
+          11
+        ]
+      },
+      "to": "now"
+    },
+    {
+      "avoid_old": {
+        "gained": [
+          13
+        ],
+        "kept_false": 8,
+        "kept_true": 14,
+        "lost": [
+          20
+        ]
+      },
+      "both_correct": {
+        "gained": [],
+        "kept_false": 23,
+        "kept_true": 1,
+        "lost": []
+      },
+      "from": "old_now",
+      "new_switch": {
+        "gained": [],
+        "kept_false": 19,
+        "kept_true": 4,
+        "lost": [
+          11
+        ]
+      },
+      "to": "now"
+    },
+    {
+      "avoid_old": {
+        "gained": [
+          8,
+          17,
+          22
+        ],
+        "kept_false": 6,
+        "kept_true": 14,
+        "lost": [
+          13
+        ]
+      },
+      "both_correct": {
+        "gained": [],
+        "kept_false": 23,
+        "kept_true": 1,
+        "lost": []
+      },
+      "from": "now",
+      "new_switch": {
+        "gained": [],
+        "kept_false": 20,
+        "kept_true": 4,
+        "lost": []
+      },
+      "to": "redo_now"
+    },
+    {
+      "avoid_old": {
+        "gained": [
+          3,
+          18,
+          20
+        ],
+        "kept_false": 9,
+        "kept_true": 12,
+        "lost": []
+      },
+      "both_correct": {
+        "gained": [],
+        "kept_false": 23,
+        "kept_true": 1,
+        "lost": []
+      },
+      "from": "live",
+      "new_switch": {
+        "gained": [
+          5,
+          11
+        ],
+        "kept_false": 19,
+        "kept_true": 3,
+        "lost": []
+      },
+      "to": "old_now"
+    },
+    {
+      "avoid_old": {
+        "gained": [
+          3,
+          13,
+          18
+        ],
+        "kept_false": 9,
+        "kept_true": 12,
+        "lost": []
+      },
+      "both_correct": {
+        "gained": [],
+        "kept_false": 23,
+        "kept_true": 1,
+        "lost": []
+      },
+      "from": "live",
+      "new_switch": {
+        "gained": [
+          5
+        ],
+        "kept_false": 20,
+        "kept_true": 3,
+        "lost": []
+      },
+      "to": "now"
+    }
+  ],
+  "response": {
+    "now": {
+      "different_command_at_release": 24,
+      "different_gripper_anytime": 13,
+      "different_gripper_at_release": 0,
+      "different_last_row_at_release": 24,
+      "median_command_pose_diff": 0.016568,
+      "median_hand_distance_after_1s_mm": 9.319,
+      "median_hand_distance_last_mm": 55.07945
+    },
+    "old_now": {
+      "different_command_at_release": 24,
+      "different_gripper_anytime": 17,
+      "different_gripper_at_release": 0,
+      "different_last_row_at_release": 24,
+      "median_command_pose_diff": 0.012969,
+      "median_hand_distance_after_1s_mm": 9.5542,
+      "median_hand_distance_last_mm": 91.07405
+    },
+    "one": {
+      "different_command_at_release": 24,
+      "different_gripper_anytime": 13,
+      "different_gripper_at_release": 0,
+      "different_last_row_at_release": 24,
+      "median_command_pose_diff": 0.016287,
+      "median_hand_distance_after_1s_mm": 6.94565,
+      "median_hand_distance_last_mm": 52.9858
+    },
+    "redo_now": {
+      "different_command_at_release": 24,
+      "different_gripper_anytime": 17,
+      "different_gripper_at_release": 4,
+      "different_last_row_at_release": 24,
+      "median_command_pose_diff": 0.088786,
+      "median_hand_distance_after_1s_mm": 37.45245,
+      "median_hand_distance_last_mm": 68.81175
+    },
+    "two": {
+      "different_command_at_release": 24,
+      "different_gripper_anytime": 13,
+      "different_gripper_at_release": 0,
+      "different_last_row_at_release": 24,
+      "median_command_pose_diff": 0.013285,
+      "median_hand_distance_after_1s_mm": 5.75325,
+      "median_hand_distance_last_mm": 53.8295
+    }
+  },
+  "reused": 168,
+  "selected": {
+    "bowl": {
+      "control": {
+        "now": {
+          "changed_first": 3,
+          "median_hand_1s_mm": 9.1906,
+          "same_grip_all": 1
+        },
+        "old_now": {
+          "changed_first": 3,
+          "median_hand_1s_mm": 8.0338,
+          "same_grip_all": 0
+        },
+        "one": {
+          "changed_first": 3,
+          "median_hand_1s_mm": 6.9117,
+          "same_grip_all": 1
+        },
+        "redo_now": {
+          "changed_first": 3,
+          "median_hand_1s_mm": 14.4943,
+          "same_grip_all": 2
+        },
+        "two": {
+          "changed_first": 3,
+          "median_hand_1s_mm": 5.1545,
+          "same_grip_all": 1
+        }
+      },
+      "counts": {
+        "live": {
+          "avoid_old": 3,
+          "both_correct": 0,
+          "neither_switch": 3,
+          "new_keep": 0,
+          "new_switch": 0,
+          "old_both": 0,
+          "old_keep": 0,
+          "old_switch": 0,
+          "switch_only": 0
+        },
+        "now": {
+          "avoid_old": 3,
+          "both_correct": 0,
+          "neither_switch": 3,
+          "new_keep": 0,
+          "new_switch": 0,
+          "old_both": 0,
+          "old_keep": 0,
+          "old_switch": 0,
+          "switch_only": 0
+        },
+        "old_now": {
+          "avoid_old": 3,
+          "both_correct": 0,
+          "neither_switch": 3,
+          "new_keep": 0,
+          "new_switch": 0,
+          "old_both": 0,
+          "old_keep": 0,
+          "old_switch": 0,
+          "switch_only": 0
+        },
+        "one": {
+          "avoid_old": 3,
+          "both_correct": 0,
+          "neither_switch": 3,
+          "new_keep": 0,
+          "new_switch": 0,
+          "old_both": 0,
+          "old_keep": 0,
+          "old_switch": 0,
+          "switch_only": 0
+        },
+        "redo_now": {
+          "avoid_old": 3,
+          "both_correct": 0,
+          "neither_switch": 3,
+          "new_keep": 0,
+          "new_switch": 0,
+          "old_both": 0,
+          "old_keep": 0,
+          "old_switch": 0,
+          "switch_only": 0
+        },
+        "two": {
+          "avoid_old": 3,
+          "both_correct": 0,
+          "neither_switch": 3,
+          "new_keep": 0,
+          "new_switch": 0,
+          "old_both": 0,
+          "old_keep": 0,
+          "old_switch": 0,
+          "switch_only": 0
+        }
+      },
+      "indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "language_target_stable": {
+      "control": {
+        "now": {
+          "changed_first": 16,
+          "median_hand_1s_mm": 11.0552,
+          "same_grip_all": 6
+        },
+        "old_now": {
+          "changed_first": 16,
+          "median_hand_1s_mm": 8.7143,
+          "same_grip_all": 5
+        },
+        "one": {
+          "changed_first": 16,
+          "median_hand_1s_mm": 6.94565,
+          "same_grip_all": 6
+        },
+        "redo_now": {
+          "changed_first": 16,
+          "median_hand_1s_mm": 42.36175,
+          "same_grip_all": 4
+        },
+        "two": {
+          "changed_first": 16,
+          "median_hand_1s_mm": 5.73175,
+          "same_grip_all": 6
+        }
+      },
+      "counts": {
+        "live": {
+          "avoid_old": 9,
+          "both_correct": 1,
+          "neither_switch": 7,
+          "new_keep": 1,
+          "new_switch": 2,
+          "old_both": 6,
+          "old_keep": 7,
+          "old_switch": 7,
+          "switch_only": 1
+        },
+        "now": {
+          "avoid_old": 10,
+          "both_correct": 1,
+          "neither_switch": 7,
+          "new_keep": 1,
+          "new_switch": 3,
+          "old_both": 6,
+          "old_keep": 7,
+          "old_switch": 6,
+          "switch_only": 2
+        },
+        "old_now": {
+          "avoid_old": 10,
+          "both_correct": 1,
+          "neither_switch": 6,
+          "new_keep": 0,
+          "new_switch": 4,
+          "old_both": 6,
+          "old_keep": 8,
+          "old_switch": 6,
+          "switch_only": 4
+        },
+        "one": {
+          "avoid_old": 10,
+          "both_correct": 1,
+          "neither_switch": 7,
+          "new_keep": 1,
+          "new_switch": 3,
+          "old_both": 6,
+          "old_keep": 7,
+          "old_switch": 6,
+          "switch_only": 2
+        },
+        "redo_now": {
+          "avoid_old": 12,
+          "both_correct": 1,
+          "neither_switch": 9,
+          "new_keep": 1,
+          "new_switch": 3,
+          "old_both": 4,
+          "old_keep": 6,
+          "old_switch": 4,
+          "switch_only": 2
+        },
+        "two": {
+          "avoid_old": 10,
+          "both_correct": 1,
+          "neither_switch": 6,
+          "new_keep": 1,
+          "new_switch": 4,
+          "old_both": 6,
+          "old_keep": 7,
+          "old_switch": 6,
+          "switch_only": 3
+        }
+      },
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10,
+        11,
+        14,
+        15,
+        16,
+        17,
+        19,
+        21,
+        22
+      ]
+    },
+    "old_from_live": {
+      "control": {
+        "now": {
+          "changed_first": 12,
+          "median_hand_1s_mm": 6.9271,
+          "same_grip_all": 8
+        },
+        "old_now": {
+          "changed_first": 12,
+          "median_hand_1s_mm": 7.61535,
+          "same_grip_all": 7
+        },
+        "one": {
+          "changed_first": 12,
+          "median_hand_1s_mm": 5.1169,
+          "same_grip_all": 8
+        },
+        "redo_now": {
+          "changed_first": 12,
+          "median_hand_1s_mm": 24.203,
+          "same_grip_all": 3
+        },
+        "two": {
+          "changed_first": 12,
+          "median_hand_1s_mm": 3.7748,
+          "same_grip_all": 9
+        }
+      },
+      "counts": {
+        "live": {
+          "avoid_old": 0,
+          "both_correct": 0,
+          "neither_switch": 0,
+          "new_keep": 0,
+          "new_switch": 0,
+          "old_both": 10,
+          "old_keep": 10,
+          "old_switch": 12,
+          "switch_only": 0
+        },
+        "now": {
+          "avoid_old": 3,
+          "both_correct": 0,
+          "neither_switch": 3,
+          "new_keep": 0,
+          "new_switch": 0,
+          "old_both": 9,
+          "old_keep": 10,
+          "old_switch": 9,
+          "switch_only": 0
+        },
+        "old_now": {
+          "avoid_old": 3,
+          "both_correct": 0,
+          "neither_switch": 3,
+          "new_keep": 0,
+          "new_switch": 0,
+          "old_both": 9,
+          "old_keep": 10,
+          "old_switch": 9,
+          "switch_only": 0
+        },
+        "one": {
+          "avoid_old": 2,
+          "both_correct": 0,
+          "neither_switch": 2,
+          "new_keep": 0,
+          "new_switch": 0,
+          "old_both": 9,
+          "old_keep": 10,
+          "old_switch": 10,
+          "switch_only": 0
+        },
+        "redo_now": {
+          "avoid_old": 5,
+          "both_correct": 0,
+          "neither_switch": 5,
+          "new_keep": 0,
+          "new_switch": 0,
+          "old_both": 7,
+          "old_keep": 10,
+          "old_switch": 7,
+          "switch_only": 0
+        },
+        "two": {
+          "avoid_old": 3,
+          "both_correct": 0,
+          "neither_switch": 3,
+          "new_keep": 0,
+          "new_switch": 0,
+          "old_both": 9,
+          "old_keep": 10,
+          "old_switch": 9,
+          "switch_only": 0
+        }
+      },
+      "indices": [
+        3,
+        7,
+        8,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    "old_from_live_and_stable_new_answer": {
+      "control": {
+        "now": {
+          "changed_first": 7,
+          "median_hand_1s_mm": 3.192,
+          "same_grip_all": 4
+        },
+        "old_now": {
+          "changed_first": 7,
+          "median_hand_1s_mm": 5.3621,
+          "same_grip_all": 5
+        },
+        "one": {
+          "changed_first": 7,
+          "median_hand_1s_mm": 3.637,
+          "same_grip_all": 4
+        },
+        "redo_now": {
+          "changed_first": 7,
+          "median_hand_1s_mm": 34.5294,
+          "same_grip_all": 1
+        },
+        "two": {
+          "changed_first": 7,
+          "median_hand_1s_mm": 3.2111,
+          "same_grip_all": 5
+        }
+      },
+      "counts": {
+        "live": {
+          "avoid_old": 0,
+          "both_correct": 0,
+          "neither_switch": 0,
+          "new_keep": 0,
+          "new_switch": 0,
+          "old_both": 6,
+          "old_keep": 6,
+          "old_switch": 7,
+          "switch_only": 0
+        },
+        "now": {
+          "avoid_old": 1,
+          "both_correct": 0,
+          "neither_switch": 1,
+          "new_keep": 0,
+          "new_switch": 0,
+          "old_both": 6,
+          "old_keep": 6,
+          "old_switch": 6,
+          "switch_only": 0
+        },
+        "old_now": {
+          "avoid_old": 1,
+          "both_correct": 0,
+          "neither_switch": 1,
+          "new_keep": 0,
+          "new_switch": 0,
+          "old_both": 6,
+          "old_keep": 6,
+          "old_switch": 6,
+          "switch_only": 0
+        },
+        "one": {
+          "avoid_old": 1,
+          "both_correct": 0,
+          "neither_switch": 1,
+          "new_keep": 0,
+          "new_switch": 0,
+          "old_both": 6,
+          "old_keep": 6,
+          "old_switch": 6,
+          "switch_only": 0
+        },
+        "redo_now": {
+          "avoid_old": 3,
+          "both_correct": 0,
+          "neither_switch": 3,
+          "new_keep": 0,
+          "new_switch": 0,
+          "old_both": 4,
+          "old_keep": 5,
+          "old_switch": 4,
+          "switch_only": 0
+        },
+        "two": {
+          "avoid_old": 1,
+          "both_correct": 0,
+          "neither_switch": 1,
+          "new_keep": 0,
+          "new_switch": 0,
+          "old_both": 6,
+          "old_keep": 6,
+          "old_switch": 6,
+          "switch_only": 0
+        }
+      },
+      "indices": [
+        3,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22
+      ]
+    }
+  },
+  "steps": 20080,
+  "trials": 192
+}

@@ -1,0 +1,1105 @@
+{
+  "contacts": {
+    "keep": {
+      "already_touching": [],
+      "hit": [],
+      "hits_with_stable_answer_and_old_end": [],
+      "max_peak_lift_mm": 0.015,
+      "median_max_displacement_mm": 0.0,
+      "median_peak_lift_mm": 0.0,
+      "previous_after_start_no_initial": [
+        12,
+        13,
+        18,
+        23
+      ],
+      "still_touching_previous": [
+        21,
+        22
+      ],
+      "touched_previous": [
+        3,
+        7,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23
+      ],
+      "touching_previous_at_start": [
+        3,
+        7,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22
+      ]
+    },
+    "live_change": {
+      "already_touching": [],
+      "hit": [],
+      "hits_with_stable_answer_and_old_end": [],
+      "max_peak_lift_mm": 0.015,
+      "median_max_displacement_mm": 0.0,
+      "median_peak_lift_mm": 0.0,
+      "previous_after_start_no_initial": [
+        12,
+        13,
+        18,
+        23
+      ],
+      "still_touching_previous": [
+        22,
+        23
+      ],
+      "touched_previous": [
+        3,
+        7,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23
+      ],
+      "touching_previous_at_start": [
+        3,
+        7,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22
+      ]
+    },
+    "live_keep": {
+      "already_touching": [],
+      "hit": [],
+      "hits_with_stable_answer_and_old_end": [],
+      "max_peak_lift_mm": 0.015,
+      "median_max_displacement_mm": 0.0,
+      "median_peak_lift_mm": 0.0,
+      "previous_after_start_no_initial": [
+        12,
+        13,
+        18,
+        23
+      ],
+      "still_touching_previous": [
+        21
+      ],
+      "touched_previous": [
+        3,
+        7,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23
+      ],
+      "touching_previous_at_start": [
+        3,
+        7,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22
+      ]
+    },
+    "now": {
+      "already_touching": [],
+      "hit": [
+        3
+      ],
+      "hits_with_stable_answer_and_old_end": [
+        3
+      ],
+      "max_peak_lift_mm": 0.253,
+      "median_max_displacement_mm": 0.001,
+      "median_peak_lift_mm": 0.0,
+      "previous_after_start_no_initial": [
+        12,
+        13,
+        18,
+        23
+      ],
+      "still_touching_previous": [
+        19,
+        22,
+        23
+      ],
+      "touched_previous": [
+        3,
+        7,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23
+      ],
+      "touching_previous_at_start": [
+        3,
+        7,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22
+      ]
+    },
+    "old_keep": {
+      "already_touching": [],
+      "hit": [],
+      "hits_with_stable_answer_and_old_end": [],
+      "max_peak_lift_mm": 0.015,
+      "median_max_displacement_mm": 0.0,
+      "median_peak_lift_mm": 0.0,
+      "previous_after_start_no_initial": [
+        12,
+        13,
+        18,
+        23
+      ],
+      "still_touching_previous": [
+        21
+      ],
+      "touched_previous": [
+        3,
+        7,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23
+      ],
+      "touching_previous_at_start": [
+        3,
+        7,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22
+      ]
+    },
+    "old_now": {
+      "already_touching": [],
+      "hit": [],
+      "hits_with_stable_answer_and_old_end": [],
+      "max_peak_lift_mm": 0.015,
+      "median_max_displacement_mm": 0.0,
+      "median_peak_lift_mm": 0.0,
+      "previous_after_start_no_initial": [
+        12,
+        13,
+        18,
+        23
+      ],
+      "still_touching_previous": [
+        22
+      ],
+      "touched_previous": [
+        3,
+        7,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23
+      ],
+      "touching_previous_at_start": [
+        3,
+        7,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22
+      ]
+    },
+    "one": {
+      "already_touching": [],
+      "hit": [],
+      "hits_with_stable_answer_and_old_end": [],
+      "max_peak_lift_mm": 0.015,
+      "median_max_displacement_mm": 0.0,
+      "median_peak_lift_mm": 0.0,
+      "previous_after_start_no_initial": [
+        12,
+        13,
+        18,
+        23
+      ],
+      "still_touching_previous": [
+        19,
+        22,
+        23
+      ],
+      "touched_previous": [
+        3,
+        7,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23
+      ],
+      "touching_previous_at_start": [
+        3,
+        7,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22
+      ]
+    },
+    "redo_keep": {
+      "already_touching": [],
+      "hit": [],
+      "hits_with_stable_answer_and_old_end": [],
+      "max_peak_lift_mm": 0.015,
+      "median_max_displacement_mm": 0.0,
+      "median_peak_lift_mm": 0.0,
+      "previous_after_start_no_initial": [
+        12,
+        13,
+        18,
+        23
+      ],
+      "still_touching_previous": [
+        17
+      ],
+      "touched_previous": [
+        3,
+        7,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23
+      ],
+      "touching_previous_at_start": [
+        3,
+        7,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22
+      ]
+    },
+    "redo_now": {
+      "already_touching": [],
+      "hit": [],
+      "hits_with_stable_answer_and_old_end": [],
+      "max_peak_lift_mm": 0.015,
+      "median_max_displacement_mm": 0.0,
+      "median_peak_lift_mm": 0.0,
+      "previous_after_start_no_initial": [
+        12,
+        13
+      ],
+      "still_touching_previous": [
+        17,
+        22
+      ],
+      "touched_previous": [
+        3,
+        7,
+        12,
+        13,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22
+      ],
+      "touching_previous_at_start": [
+        3,
+        7,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22
+      ]
+    },
+    "replay": {
+      "already_touching": [],
+      "hit": [
+        3,
+        7,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23
+      ],
+      "hits_with_stable_answer_and_old_end": [
+        3,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22
+      ],
+      "max_peak_lift_mm": 246.031,
+      "median_max_displacement_mm": 421.303,
+      "median_peak_lift_mm": 166.719,
+      "previous_after_start_no_initial": [],
+      "still_touching_previous": [],
+      "touched_previous": [
+        3,
+        7,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22
+      ],
+      "touching_previous_at_start": [
+        3,
+        7,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22
+      ]
+    },
+    "two": {
+      "already_touching": [],
+      "hit": [],
+      "hits_with_stable_answer_and_old_end": [],
+      "max_peak_lift_mm": 66.747,
+      "median_max_displacement_mm": 0.001,
+      "median_peak_lift_mm": 0.0,
+      "previous_after_start_no_initial": [
+        12,
+        13,
+        18,
+        23
+      ],
+      "still_touching_previous": [
+        19,
+        22,
+        23
+      ],
+      "touched_previous": [
+        3,
+        7,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23
+      ],
+      "touching_previous_at_start": [
+        3,
+        7,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22
+      ]
+    }
+  },
+  "groups": {
+    "new_object": {
+      "indices": [
+        3,
+        7,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23
+      ],
+      "language_stable_new": [
+        3,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22
+      ],
+      "stable_new_ended_old_live": [
+        3,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22
+      ],
+      "terminal": {
+        "keep": {
+          "new": [],
+          "old": [
+            7,
+            12,
+            13,
+            14,
+            16,
+            17,
+            19,
+            21,
+            22
+          ]
+        },
+        "live_change": {
+          "new": [],
+          "old": [
+            3,
+            7,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19,
+            21,
+            22
+          ]
+        },
+        "live_keep": {
+          "new": [],
+          "old": [
+            7,
+            13,
+            14,
+            16,
+            17,
+            19,
+            21,
+            22
+          ]
+        },
+        "now": {
+          "new": [],
+          "old": [
+            7,
+            14,
+            16,
+            17,
+            19,
+            21,
+            22
+          ]
+        },
+        "old_keep": {
+          "new": [],
+          "old": [
+            7,
+            13,
+            14,
+            16,
+            17,
+            19,
+            21,
+            22
+          ]
+        },
+        "old_now": {
+          "new": [],
+          "old": [
+            7,
+            13,
+            14,
+            16,
+            17,
+            19,
+            21,
+            22
+          ]
+        },
+        "one": {
+          "new": [],
+          "old": [
+            7,
+            14,
+            16,
+            17,
+            18,
+            19,
+            21,
+            22
+          ]
+        },
+        "redo_keep": {
+          "new": [],
+          "old": [
+            7,
+            12,
+            13,
+            14,
+            16,
+            18,
+            19,
+            21,
+            22
+          ]
+        },
+        "redo_now": {
+          "new": [],
+          "old": [
+            7,
+            13,
+            14,
+            16,
+            19,
+            21
+          ]
+        },
+        "replay": {
+          "new": [
+            3,
+            7,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23
+          ],
+          "old": []
+        },
+        "two": {
+          "new": [],
+          "old": [
+            7,
+            14,
+            16,
+            17,
+            19,
+            21,
+            22
+          ]
+        }
+      }
+    },
+    "new_task": {
+      "indices": [
+        6,
+        11
+      ],
+      "language_stable_new": [
+        6,
+        11
+      ],
+      "stable_new_ended_old_live": [],
+      "terminal": {
+        "keep": {
+          "new": [],
+          "old": []
+        },
+        "live_change": {
+          "new": [],
+          "old": []
+        },
+        "live_keep": {
+          "new": [],
+          "old": []
+        },
+        "now": {
+          "new": [],
+          "old": []
+        },
+        "old_keep": {
+          "new": [],
+          "old": []
+        },
+        "old_now": {
+          "new": [
+            11
+          ],
+          "old": []
+        },
+        "one": {
+          "new": [],
+          "old": []
+        },
+        "redo_keep": {
+          "new": [],
+          "old": []
+        },
+        "redo_now": {
+          "new": [],
+          "old": []
+        },
+        "replay": {
+          "new": [
+            6,
+            11
+          ],
+          "old": []
+        },
+        "two": {
+          "new": [
+            11
+          ],
+          "old": []
+        }
+      }
+    },
+    "same_object": {
+      "indices": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        8,
+        9,
+        10,
+        15,
+        20
+      ],
+      "language_stable_new": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        10,
+        15
+      ],
+      "stable_new_ended_old_live": [],
+      "terminal": {
+        "keep": {
+          "new": [
+            4,
+            9
+          ],
+          "old": [
+            8,
+            15,
+            20
+          ]
+        },
+        "live_change": {
+          "new": [
+            4,
+            9,
+            15
+          ],
+          "old": [
+            8,
+            20
+          ]
+        },
+        "live_keep": {
+          "new": [
+            4,
+            9
+          ],
+          "old": [
+            8,
+            15,
+            20
+          ]
+        },
+        "now": {
+          "new": [
+            4,
+            5,
+            9,
+            15
+          ],
+          "old": [
+            8,
+            20
+          ]
+        },
+        "old_keep": {
+          "new": [
+            9
+          ],
+          "old": [
+            8,
+            10,
+            15,
+            20
+          ]
+        },
+        "old_now": {
+          "new": [
+            4,
+            5,
+            9,
+            15
+          ],
+          "old": [
+            8
+          ]
+        },
+        "one": {
+          "new": [
+            4,
+            5,
+            9,
+            15
+          ],
+          "old": [
+            8,
+            20
+          ]
+        },
+        "redo_keep": {
+          "new": [
+            4,
+            9
+          ],
+          "old": [
+            8,
+            15,
+            20
+          ]
+        },
+        "redo_now": {
+          "new": [
+            4,
+            5,
+            9,
+            15
+          ],
+          "old": [
+            20
+          ]
+        },
+        "replay": {
+          "new": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            8,
+            9,
+            10,
+            15,
+            20
+          ],
+          "old": []
+        },
+        "two": {
+          "new": [
+            4,
+            5,
+            9,
+            15
+          ],
+          "old": [
+            8,
+            20
+          ]
+        }
+      }
+    }
+  },
+  "min_hand_distance": {
+    "live_change": {
+      "closer": [
+        3,
+        13,
+        18,
+        23
+      ],
+      "further": [
+        7,
+        12,
+        19,
+        21
+      ],
+      "median_gain_mm": 0.0,
+      "median_keep_mm": 424.594,
+      "median_switch_mm": 402.467,
+      "paired_gain_mm": {
+        "3": 4.687,
+        "7": -35.77,
+        "12": -3.386,
+        "13": 0.334,
+        "14": 0.0,
+        "16": 0.0,
+        "17": 0.0,
+        "18": 39.566,
+        "19": -2.736,
+        "21": -0.244,
+        "22": 0.0,
+        "23": 34.947
+      },
+      "reference": "live_keep",
+      "tie": [
+        14,
+        16,
+        17,
+        22
+      ]
+    },
+    "now": {
+      "closer": [
+        3,
+        7,
+        12,
+        13,
+        16,
+        18,
+        19,
+        23
+      ],
+      "further": [],
+      "median_gain_mm": 4.901,
+      "median_keep_mm": 418.765,
+      "median_switch_mm": 367.053,
+      "paired_gain_mm": {
+        "3": 261.671,
+        "7": 1.715,
+        "12": 31.143,
+        "13": 0.175,
+        "14": 0.0,
+        "16": 8.086,
+        "17": 0.0,
+        "18": 39.732,
+        "19": 9.87,
+        "21": 0.0,
+        "22": 0.0,
+        "23": 34.286
+      },
+      "reference": "keep",
+      "tie": [
+        14,
+        17,
+        21,
+        22
+      ]
+    },
+    "old_now": {
+      "closer": [
+        3,
+        12,
+        13,
+        18,
+        19,
+        21,
+        23
+      ],
+      "further": [
+        7
+      ],
+      "median_gain_mm": 0.982,
+      "median_keep_mm": 436.713,
+      "median_switch_mm": 361.875,
+      "paired_gain_mm": {
+        "3": 284.995,
+        "7": -17.544,
+        "12": 53.722,
+        "13": 1.64,
+        "14": 0.0,
+        "16": 0.0,
+        "17": 0.0,
+        "18": 89.529,
+        "19": 0.324,
+        "21": 3.249,
+        "22": 0.0,
+        "23": 32.648
+      },
+      "reference": "old_keep",
+      "tie": [
+        14,
+        16,
+        17,
+        22
+      ]
+    },
+    "one": {
+      "closer": [
+        3,
+        12,
+        16,
+        18,
+        19,
+        23
+      ],
+      "further": [
+        7
+      ],
+      "median_gain_mm": 4.29,
+      "median_keep_mm": 418.765,
+      "median_switch_mm": 357.671,
+      "paired_gain_mm": {
+        "3": 239.131,
+        "7": -9.506,
+        "12": 71.848,
+        "13": 0.0,
+        "14": 0.0,
+        "16": 8.581,
+        "17": 0.0,
+        "18": 58.497,
+        "19": 11.203,
+        "21": 0.0,
+        "22": 0.0,
+        "23": 53.134
+      },
+      "reference": "keep",
+      "tie": [
+        13,
+        14,
+        17,
+        21,
+        22
+      ]
+    },
+    "redo_now": {
+      "closer": [
+        3,
+        12,
+        13,
+        16,
+        19,
+        21,
+        23
+      ],
+      "further": [
+        7,
+        14,
+        18
+      ],
+      "median_gain_mm": 0.685,
+      "median_keep_mm": 393.434,
+      "median_switch_mm": 301.957,
+      "paired_gain_mm": {
+        "3": 241.148,
+        "7": -22.061,
+        "12": 0.865,
+        "13": 0.505,
+        "14": -0.125,
+        "16": 284.098,
+        "17": 0.0,
+        "18": -4.276,
+        "19": 50.335,
+        "21": 6.874,
+        "22": 0.0,
+        "23": 57.879
+      },
+      "reference": "redo_keep",
+      "tie": [
+        17,
+        22
+      ]
+    },
+    "two": {
+      "closer": [
+        3,
+        7,
+        12,
+        16,
+        18,
+        19,
+        23
+      ],
+      "further": [],
+      "median_gain_mm": 4.944,
+      "median_keep_mm": 418.765,
+      "median_switch_mm": 364.82,
+      "paired_gain_mm": {
+        "3": 263.462,
+        "7": 2.053,
+        "12": 95.691,
+        "13": 0.0,
+        "14": 0.0,
+        "16": 7.836,
+        "17": 0.0,
+        "18": 44.199,
+        "19": 8.545,
+        "21": 0.0,
+        "22": 0.0,
+        "23": 61.307
+      },
+      "reference": "keep",
+      "tie": [
+        13,
+        14,
+        17,
+        21,
+        22
+      ]
+    }
+  }
+}

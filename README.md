@@ -1,5 +1,7 @@
 # RUA-Research: Forensic Verification & Oracle-Masking Ablation of Neso (`Neso-4B`) on LIBERO-Spatial
 
+> **2026-12-19 · [早给改令能救回任务吗](results/qwen4-rolling/reaction.md)**　对同一组 24 个初态做 192 段仿真时间对照。实时仍完成旧任务的 12 例，首拍就给新图文，第一条动作全变了，仍无一例达到新终态。另核对全部换物任务的[实际接触](results/qwen4-rolling/object_results.json)和[改写后的语言与动作](results/qwen4-rolling/observer.md)。
+
 > **2026-12-19 · [Qwen4 的语言回答与控制分歧](results/qwen4-rolling/observer.md)**　黄油的三种输入得到相同语言目标，机械臂只在其中一种放到地面。对原实时试验中仍实现旧目标的 12 个初态，另行提供二选一，语言支有 7 个初态在两种顺序下都选新目标。含只读词表投影与可复算记录。
 
 > **2026-12-19 · [黄油改令案例复查](results/qwen4-rolling/butter.md)**　在全程组唯一通过配对检查的初态上，原调度重跑 5 对均通过。限定首图何时可用，或改变措辞，结果随之变化。附 50 条闭环的用图时刻、接触与终态汇总，未增加独立任务数量。

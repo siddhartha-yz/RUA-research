@@ -1,0 +1,149 @@
+{
+  "first_command_changed": 12,
+  "order": [
+    8,
+    9,
+    20
+  ],
+  "seconds_added": 105.553,
+  "steps_added": 760,
+  "table": {
+    "alone": {
+      "both_correct": [],
+      "bowl_peak_displacement_mm": [
+        165.277,
+        4.717,
+        185.671
+      ],
+      "fingers_touched": [
+        8,
+        9,
+        20
+      ],
+      "grid_table": 3,
+      "latest_table": 3,
+      "noun_table": 2,
+      "original": [
+        8,
+        20
+      ],
+      "table": [
+        9
+      ]
+    },
+    "full": {
+      "both_correct": [],
+      "bowl_peak_displacement_mm": [
+        168.733,
+        4.693,
+        177.332
+      ],
+      "fingers_touched": [
+        8,
+        9,
+        20
+      ],
+      "grid_table": 2,
+      "latest_table": 3,
+      "noun_table": 3,
+      "original": [
+        8
+      ],
+      "table": [
+        9
+      ]
+    },
+    "full_instead": {
+      "both_correct": [],
+      "bowl_peak_displacement_mm": [
+        171.497,
+        4.681,
+        184.4
+      ],
+      "fingers_touched": [
+        8,
+        9,
+        20
+      ],
+      "grid_table": 3,
+      "latest_table": 3,
+      "noun_table": 3,
+      "original": [
+        8,
+        20
+      ],
+      "table": []
+    },
+    "instead": {
+      "both_correct": [],
+      "bowl_peak_displacement_mm": [
+        165.084,
+        4.688,
+        185.094
+      ],
+      "fingers_touched": [
+        8,
+        9,
+        20
+      ],
+      "grid_table": 3,
+      "latest_table": 3,
+      "noun_table": 2,
+      "original": [
+        8,
+        20
+      ],
+      "table": [
+        9
+      ]
+    },
+    "keep": {
+      "both_correct": [],
+      "bowl_peak_displacement_mm": [
+        165.832,
+        4.718,
+        187.412
+      ],
+      "fingers_touched": [
+        8,
+        9,
+        20
+      ],
+      "grid_table": 0,
+      "latest_table": 0,
+      "noun_table": 0,
+      "original": [
+        8,
+        20
+      ],
+      "table": [
+        9
+      ]
+    },
+    "now": {
+      "both_correct": [],
+      "bowl_peak_displacement_mm": [
+        163.424,
+        4.691,
+        180.645
+      ],
+      "fingers_touched": [
+        8,
+        9,
+        20
+      ],
+      "grid_table": 0,
+      "latest_table": 3,
+      "noun_table": 0,
+      "original": [
+        8,
+        20
+      ],
+      "table": [
+        9
+      ]
+    }
+  },
+  "trials_added": 12,
+  "trials_reused": 6
+}

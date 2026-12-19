@@ -376,6 +376,14 @@ python reaction_baseline.py --out "$check/reaction_baseline.json"
 cmp reaction_baseline.json "$check/reaction_baseline.json"
 python observer_scores.py --out "$check/observer_results.json"
 cmp observer_results.json "$check/observer_results.json"
+python observer_curve.py --out "$check/observer_timing.json"
+cmp observer_timing.json "$check/observer_timing.json"
+python reaction_scores.py --out "$check/reaction_results.json"
+cmp reaction_results.json "$check/reaction_results.json"
+python clause_scores.py --out "$check/clause_results.json"
+cmp clause_results.json "$check/clause_results.json"
+python object_scores.py --out "$check/object_results.json"
+cmp object_results.json "$check/object_results.json"
 ```
 
 ### 数据准备与控制侧
@@ -391,6 +399,8 @@ python reaction_baseline.py --live live_tail/live.jsonl \
 # 另一个终端运行 Q4_HEADLESS_GRAPH_TEST=1 bash serve.sh breakable
 python reaction_run.py --model "$Q4" --libero-python "$LP"
 "$LP" reaction_measure.py --out run/reaction_events.json
+python reaction_scores.py --source run/reaction_events.json \
+  --table run/reaction_trials.jsonl.gz --out run/reaction_results.json
 "$LP" observer_frame.py --image fork.png
 cmp fork.png observe_frames/015.png
 ```
@@ -427,4 +437,69 @@ python observer_scores.py --private run --rows run/observer_rows.json \
 "$LP" word_film.py --folder run/word_motion --out run/word_clip
 node word_film.cjs run/word_clip run/words_events.json run/words.mp4 \
   run/words.jpg run/responses.json
+```
+
+### 松手前的语言复查
+
+先完成上面的 word_motion.py 和对应的物理判定。控制服务和生成服务可以分时使用同一张 GPU。离线重放 `observer_replay.py` 只需要仿真环境。运行 `observer_series.py` 之前重新启用标准生成服务和对应客户端密钥。图像和自由回答留在自己的实验目录。页面生成器会把图像嵌入输出文件。
+
+```bash
+"$LP" observer_replay.py --folder run/word_motion --out run/observer_replay
+python observer_series.py --model "$Q4" --images run/observer_replay \
+  --folder run/word_motion --private run/trace_language.jsonl
+python observer_curve.py --private run --events run/words_events.json \
+  --rows run/observer_curve.json --out run/observer_timing.json
+node observer_view.cjs run/observer_replay run/observer_curve.json \
+  run/words_events.json run/playback.html
+```
+
+查看器用 Node.js 内置模块，无外部依赖。它校验发布时的三条终态及首次张开命令拍号。若复现时有差别，先查看完整的实测记录，不能沿用原来的视频结论。短回答重复运行时有措辞与停止位置的变化。
+
+### 三个使用同一桌面片语的初态
+
+`clause.py` 使用生成服务。`clause_motion.py` 使用控制服务和之前的 reaction 目录，直接读取其十份历史特征。在对应服务启动时分别运行，原令及数据原句的闭环不重跑。`clause_measure.py` 需要原始记录和仿真环境。`clause_scores.py` 默认使用随文的 24 个起点语言汇总。若自行重做全部实验，传入自己得到的结果。原始二选一共有 12 项需要前后一致，断言失败时应报告复测差异。
+
+```bash
+# 标准语言服务
+python clause.py --model "$Q4" --private run/clauses.jsonl
+# 单帧控制服务
+python clause_motion.py --model "$Q4" --libero-python "$LP"
+# 无须模型服务
+"$LP" clause_measure.py --out run/clause_events.json
+python clause_scores.py --source run/clauses.jsonl --answers run/clause_answers.json \
+  --events run/clause_events.json --baseline run/reaction_trials.jsonl.gz \
+  --observer run/observer_results.json --audit run/clause_overlap.json --out run/clause_results.json
+```
+
+[时间与控制结果](reaction.md) · [语言和逐拍观察](observer.md) · [追加检查的选择过程](observer_protocol.md)
+
+### 第 11 号的判定复查
+
+初次扫描时间对照后发现第 11 号在两种条件下达到新终态。以下检查使用已保存的状态重新计算手指、桌面、盘子接触，每 20 ms 取一次。水平距离用碗和盘子自由关节位置计算。`--film` 为可选参数，只有生成插图和视频时才需要。脚本读取先前重放的专家命令轨迹 `replay_tail/011_replay_1.npz`，不需要运行 Qwen4。录制代码依赖 Node.js、@napi-rs/canvas、Noto CJK 字体和 ffmpeg。使用原片字幕之前须核对下列数值与实际画面。
+
+```bash
+"$LP" plate_replay.py --out run/plate_checks.json --film run/plate_clip
+cmp plate_checks.json run/plate_checks.json
+node plate_film.cjs run/plate_clip run/plate_checks.json run/plate.mp4 run/plate.jpg
+```
+
+[第 11 号的接触与距离](plate_checks.json)保留完整八组和示范重放。主表不因这次事后复查修改分数。
+
+### 换物后夹爪有没有碰到新物体
+
+第 3、7、12、13、14、16、17、18、19、21、22、23 号需要改拿另一物体。每个起点有 2 条原实时、8 条时间干预和 1 条改令示范重放。按之前的 `tail_goals.py` 选择目标物体，沿 20 ms 物理记录逐帧核对。`object_scores.py` 同时检查这 132 条记录和上面 9 条盘子复查，要求原有的终态判定逐条一致。
+
+```bash
+"$LP" object_contact.py --out run/object_events.json
+python object_scores.py --events run/object_events.json --plate run/plate_checks.json \
+  --trials run/reaction_trials.jsonl.gz --observer run/observer_results.json \
+  --out run/object_results.json
+```
+
+核对初次采样时的例外后，对同样的记录加查原物体的首次、最后接触与新旧物体之间的首次接触。已有的新物体接触和终态一致。看过第 16 号后还按 100 ms 本体时间表重算了末端与新物体起点的最小距离、拍号和首末距离。移动中的物体不会改变参考坐标。距离以毫米保留三位小数，差值在此精度计算。`object_contact.py` 生成包含补充项的版本。第 16 号是事后选择的代表性案例，命令重放、立即改令与重算候选从同一物理状态开始。第一帧目标标注为事后添加，只用于说明画面，重绘前要检查镜头与物体。
+
+```bash
+"$LP" object_film.py --out run/object_film --events run/object_events.json
+node object_film.cjs run/object_film run/object_events.json \
+  run/milk.mp4 run/milk.jpg run/observer_results.json
 ```
