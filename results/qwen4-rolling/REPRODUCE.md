@@ -244,3 +244,78 @@ cmp fork_results.json "$check/fork_results.json"
 ```
 
 在线调度会随硬件负载变化。顺序诊断和两拍重放针对固定 24 个初态。每支有三次双帧机会，脚本按实际日志构建比较集合，完整跳过的双帧在 not_used 中列出，本次实际采用了 143 对图。若发生延迟到第二拍才开始采用、采用后不足两拍或一个分支完全没有可用时刻，就不再满足这里的两拍配对设计，脚本会提示检查。不能把两个时序不同的运行当成完全相同的试验。
+
+## 改令后全程训练
+
+[完整设计](tail_protocol.md)和[实验结果](tail.md)分开记录。下列复算直接使用已发布的匿名指标。需要 Python 3.11+ 和 NumPy，建议固定 BLAS 线程数。前两组分别核对主试验和追加的等量补样试验。第三组从仿真结果及相对时间复算，无法单靠汇总表重新判定物体接触。
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+check=$(mktemp -d)
+python tail_history.py
+python tail_matches.py --out "$check/tail_matches.json"
+cmp tail_matches.json "$check/tail_matches.json"
+python tail_history.py --extra --table extra_history.jsonl.gz --scores extra_scores.json
+python tail_matches.py --extra --table extra_pairs.jsonl.gz --scores extra_scores.json --out "$check/extra_matches.json"
+cmp extra_matches.json "$check/extra_matches.json"
+python tail_online.py --out "$check/tail_online.json"
+cmp tail_online.json "$check/tail_online.json"
+```
+
+### 从头生成缓存和数值
+
+在新的工作目录里保留本目录全部脚本和原始 plan.json。需要上述步骤中的 prepared、embeddings、checkpoints、changed、alternatives，尤其是按开发集选出的三份 repair 权重。前 24 份数据分片及固定 manifest.json、shards.json 可放在同一个可写的 `$SHARDS`。脚本核对上游 SHA-256。缓存中保留了文字、原始影像或控制历史，限本地使用。下面从生成缓存到两次训练，概括本次使用的各个阶段。
+
+```bash
+python tail_pack.py --shards "$SHARDS"
+python tail_audit.py --out run/tail_audit.json
+python tail_reference.py --shards "$SHARDS"
+export Q4_COMPACT_TRANSPORT=1 Q4_NO_IMAGE_CACHE=1 Q4_PNG_FILTER_ZERO=1
+unset Q4_TWO_FRAME_PATCH Q4_HEADLESS_GRAPH_TEST
+```
+
+另一个终端继承相同模型、GPU、环回密钥和传输环境变量，运行 `bash serve.sh eager`。客户端运行下列第一条命令，结束后即可释放主干显存。实际记录的编码与前面各分片的解包并行，脚本也接受全部解包完成后顺序运行。后两组脚本只用已有特征，动作头在 CUDA 上训练。追加的两组在本次主闭环开始后才设计，不参与部署筛选。
+
+```bash
+python tail_encode.py --model "$Q4" --jobs 8
+python tail_train.py
+python tail_score.py
+python tail_add.py
+python tail_score.py --extra --train train_extra --out offline_extra
+python tail_matches.py --root . --scores offline_tail/tail_scores.json --table run/tail_pairs.jsonl.gz --out run/tail_matches.json
+python tail_history.py --data prepared --scores offline_tail/tail_scores.json --table run/tail_history.jsonl.gz
+python tail_matches.py --extra --root . --offline offline_extra --scores offline_extra/tail_scores.json --table run/extra_pairs.jsonl.gz --out run/extra_matches.json
+python tail_history.py --extra --data prepared --offline offline_extra --scores offline_extra/tail_scores.json --table run/extra_history.jsonl.gz
+```
+
+### 完整后段实时验证
+
+控制器与仿真器均使用修正后的历史接管。服务端另启 `Q4_HEADLESS_GRAPH_TEST=1 bash serve.sh breakable`，沿用关闭图像缓存、紧凑传输、单帧输入。客户端继承相同传输和 PNG 环境变量，`$LP` 为前文所述 LIBERO 环境的解释器或启动包装。单独执行闭环，避免与训练、模型加载、渲染或其他 GPU 计算争用。每次使用新的输出目录。前述追加训练可放到闭环之后。
+
+```bash
+python tail_live.py --model "$Q4" --libero-python "$LP"
+"$LP" tail_replay.py
+"$LP" tail_measure.py --mode references --out ref_measures.json
+"$LP" tail_measure.py --mode live --out live_measures.json
+python tail_online.py --root . --clocks run/tail_clocks.jsonl.gz --outcomes run/tail_outcomes.jsonl.gz --out run/tail_online.json
+```
+
+模型编号、执行顺序、动作缓冲初始化、模拟器独立时钟、每步提交及可选改写见 [tail_live.py](tail_live.py)、[live.py](live.py) 和 [simulator.py](simulator.py)。评估在记录结束后读取物理状态。[物体与抽屉检查](tail_goals.py)依赖给定 plan.json 顺序，评分器会核对文件摘要。逐次状态可能因仿真、调度和设备版本而异。
+
+第 2 号黑碗影片用同一场景每 20 ms 的状态按实测墙钟重新渲染，模型运行中无视频编码。另需 Node.js、@napi-rs/canvas、Noto Sans CJK 和 FFmpeg。脚本的字幕根据这次的轨迹写成，更换运行记录必须复核字幕中的动作、时刻和终态。输出含 11 秒 1 倍速运动及 3 秒标明的末帧停留。录像和逐帧原图保留在本地。
+
+```bash
+"$LP" tail_film.py --dest run/film2
+node tail_film.cjs run/film2 run/tail.mp4 run/tail.jpg
+```
+
+### 复核终态可能掩盖的掉落
+
+在按上面步骤生成 live_measures.json 后，运行下列脚本。第一条逐一复核两组中符合新终态的所有分支，以及相同初态的改令示范重放。后两次渲染制作试验后挑出的三个案例。第 8 号和第 15 号分别改用侧面机位，两支重绘使用相同视角，避免原视角被柜子和夹爪遮挡。所有模型运行时使用原有相机。重新运行时请先核查物理事件、时刻和字幕是否一致，再编码。
+
+```bash
+"$LP" tail_contacts.py --out run/tail_contacts.json
+"$LP" tail_contacts.py --film run/contrasts
+"$LP" tail_contacts.py --film run/butter --butter
+node tail_contrast.cjs run/contrasts run/contrast.mp4 run/contrast.jpg run/butter
+```

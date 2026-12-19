@@ -1,0 +1,3289 @@
+{
+  "seeds": [
+    20261219,
+    20261220,
+    20261221
+  ],
+  "noise": [
+    18031,
+    62193,
+    72247,
+    91214
+  ],
+  "bootstrap_draws": 5000,
+  "training": {
+    "repeat": [
+      {
+        "seed": 20261219,
+        "steps": 2000,
+        "batch": 128,
+        "peak_lr": 0.0006,
+        "parameters": 1163687,
+        "best_step": 2000,
+        "best_dev": 0.021817734,
+        "elapsed_s": 31.398,
+        "torch_peak_allocated_mib": 862.33,
+        "extra_batch": 128,
+        "last_dev": 0.021817734,
+        "equal_stats": true
+      },
+      {
+        "seed": 20261220,
+        "steps": 2000,
+        "batch": 128,
+        "peak_lr": 0.0006,
+        "parameters": 1163687,
+        "best_step": 2000,
+        "best_dev": 0.021770736,
+        "elapsed_s": 30.973,
+        "torch_peak_allocated_mib": 878.14,
+        "extra_batch": 128,
+        "last_dev": 0.021770736,
+        "equal_stats": true
+      },
+      {
+        "seed": 20261221,
+        "steps": 2000,
+        "batch": 128,
+        "peak_lr": 0.0006,
+        "parameters": 1163687,
+        "best_step": 1750,
+        "best_dev": 0.021851342,
+        "elapsed_s": 29.712,
+        "torch_peak_allocated_mib": 878.14,
+        "extra_batch": 128,
+        "last_dev": 0.0220192,
+        "equal_stats": true
+      }
+    ],
+    "add": [
+      {
+        "seed": 20261219,
+        "steps": 2000,
+        "batch": 128,
+        "peak_lr": 0.0006,
+        "parameters": 1163687,
+        "best_step": 2000,
+        "best_dev": 0.029196907,
+        "elapsed_s": 29.893,
+        "torch_peak_allocated_mib": 878.14,
+        "extra_batch": 128,
+        "last_dev": 0.029196907,
+        "equal_stats": true
+      },
+      {
+        "seed": 20261220,
+        "steps": 2000,
+        "batch": 128,
+        "peak_lr": 0.0006,
+        "parameters": 1163687,
+        "best_step": 2000,
+        "best_dev": 0.028916458,
+        "elapsed_s": 29.542,
+        "torch_peak_allocated_mib": 878.14,
+        "extra_batch": 128,
+        "last_dev": 0.028916458,
+        "equal_stats": true
+      },
+      {
+        "seed": 20261221,
+        "steps": 2000,
+        "batch": 128,
+        "peak_lr": 0.0006,
+        "parameters": 1163687,
+        "best_step": 2000,
+        "best_dev": 0.024119809,
+        "elapsed_s": 30.36,
+        "torch_peak_allocated_mib": 878.14,
+        "extra_batch": 128,
+        "last_dev": 0.024119809,
+        "equal_stats": true
+      }
+    ]
+  },
+  "assignment": {
+    "unseen_source": {
+      "pairs": 306,
+      "sources": 99,
+      "archived": {
+        "correct_mse": 0.10550319,
+        "swapped_mse": 0.10578506,
+        "swapped_minus_correct": {
+          "value": 0.00028188,
+          "interval": [
+            -0.00080749,
+            0.00139612
+          ]
+        },
+        "assignment_win": {
+          "value": 0.51633987,
+          "interval": [
+            0.45512821,
+            0.5784487
+          ]
+        },
+        "ties": 0,
+        "contrast_skill": {
+          "value": -0.1189578,
+          "interval": [
+            -0.16406759,
+            -0.08096107
+          ]
+        },
+        "rms_expert_difference": 0.2914021,
+        "rms_model_difference": 0.1032718,
+        "advantage_by_training_seed": [
+          0.00052528,
+          0.00071062,
+          -0.00039027
+        ]
+      },
+      "repeat": {
+        "correct_mse": 0.10490607,
+        "swapped_mse": 0.10409167,
+        "swapped_minus_correct": {
+          "value": -0.0008144,
+          "interval": [
+            -0.00190314,
+            0.00026395
+          ]
+        },
+        "assignment_win": {
+          "value": 0.48366013,
+          "interval": [
+            0.42244224,
+            0.54716981
+          ]
+        },
+        "ties": 0,
+        "contrast_skill": {
+          "value": -0.16251913,
+          "interval": [
+            -0.2115746,
+            -0.1217505
+          ]
+        },
+        "rms_expert_difference": 0.2914021,
+        "rms_model_difference": 0.1103247,
+        "advantage_by_training_seed": [
+          -0.00131641,
+          -0.00074153,
+          -0.00038527
+        ]
+      },
+      "add": {
+        "correct_mse": 0.09516478,
+        "swapped_mse": 0.097322,
+        "swapped_minus_correct": {
+          "value": 0.00215723,
+          "interval": [
+            0.00074893,
+            0.00356443
+          ]
+        },
+        "assignment_win": {
+          "value": 0.62418301,
+          "interval": [
+            0.56435644,
+            0.67961482
+          ]
+        },
+        "ties": 0,
+        "contrast_skill": {
+          "value": -0.2101655,
+          "interval": [
+            -0.30865171,
+            -0.12963511
+          ]
+        },
+        "rms_expert_difference": 0.2914021,
+        "rms_model_difference": 0.1488647,
+        "advantage_by_training_seed": [
+          0.00197269,
+          0.0023438,
+          0.00215519
+        ]
+      },
+      "paired_win": {
+        "archived": {
+          "value": 0.516339869,
+          "interval": [
+            0.455128205,
+            0.578448703
+          ]
+        },
+        "repeat": {
+          "value": 0.483660131,
+          "interval": [
+            0.422442244,
+            0.547169811
+          ]
+        },
+        "add": {
+          "value": 0.624183007,
+          "interval": [
+            0.564356436,
+            0.679614823
+          ]
+        },
+        "archived_minus_repeat": {
+          "value": 0.032679739,
+          "interval": [
+            -0.02,
+            0.085808581
+          ]
+        },
+        "add_minus_repeat": {
+          "value": 0.140522876,
+          "interval": [
+            0.063333333,
+            0.212698413
+          ]
+        }
+      },
+      "paired_cost_advantage": {
+        "archived": {
+          "value": 0.000281876,
+          "interval": [
+            -0.000807493,
+            0.001396121
+          ]
+        },
+        "repeat": {
+          "value": -0.000814404,
+          "interval": [
+            -0.001903139,
+            0.000263949
+          ]
+        },
+        "add": {
+          "value": 0.002157226,
+          "interval": [
+            0.000748934,
+            0.003564428
+          ]
+        },
+        "archived_minus_repeat": {
+          "value": 0.001096281,
+          "interval": [
+            0.00041115,
+            0.001809799
+          ]
+        },
+        "add_minus_repeat": {
+          "value": 0.00297163,
+          "interval": [
+            0.001494935,
+            0.004472989
+          ]
+        }
+      }
+    },
+    "after_first_second": {
+      "pairs": 257,
+      "sources": 86,
+      "archived": {
+        "correct_mse": 0.10157287,
+        "swapped_mse": 0.10157201,
+        "swapped_minus_correct": {
+          "value": -8.5e-07,
+          "interval": [
+            -0.00128725,
+            0.00134039
+          ]
+        },
+        "assignment_win": {
+          "value": 0.47470817,
+          "interval": [
+            0.4085523,
+            0.54166667
+          ]
+        },
+        "ties": 0,
+        "contrast_skill": {
+          "value": -0.13102002,
+          "interval": [
+            -0.18067303,
+            -0.08800208
+          ]
+        },
+        "rms_expert_difference": 0.2993614,
+        "rms_model_difference": 0.1083511,
+        "advantage_by_training_seed": [
+          0.00030291,
+          0.00025684,
+          -0.0005623
+        ]
+      },
+      "repeat": {
+        "correct_mse": 0.10303561,
+        "swapped_mse": 0.10167678,
+        "swapped_minus_correct": {
+          "value": -0.00135883,
+          "interval": [
+            -0.0025875,
+            -8.184e-05
+          ]
+        },
+        "assignment_win": {
+          "value": 0.43579767,
+          "interval": [
+            0.37301587,
+            0.49641595
+          ]
+        },
+        "ties": 0,
+        "contrast_skill": {
+          "value": -0.18051721,
+          "interval": [
+            -0.23339522,
+            -0.13480753
+          ]
+        },
+        "rms_expert_difference": 0.2993614,
+        "rms_model_difference": 0.1160163,
+        "advantage_by_training_seed": [
+          -0.00184555,
+          -0.00130941,
+          -0.00092153
+        ]
+      },
+      "add": {
+        "correct_mse": 0.0826233,
+        "swapped_mse": 0.08504663,
+        "swapped_minus_correct": {
+          "value": 0.00242333,
+          "interval": [
+            0.00072624,
+            0.00412737
+          ]
+        },
+        "assignment_win": {
+          "value": 0.63035019,
+          "interval": [
+            0.56639338,
+            0.69291339
+          ]
+        },
+        "ties": 0,
+        "contrast_skill": {
+          "value": -0.21739553,
+          "interval": [
+            -0.32418365,
+            -0.12654104
+          ]
+        },
+        "rms_expert_difference": 0.2993614,
+        "rms_model_difference": 0.1559777,
+        "advantage_by_training_seed": [
+          0.00230742,
+          0.00253978,
+          0.00242279
+        ]
+      },
+      "paired_win": {
+        "archived": {
+          "value": 0.474708171,
+          "interval": [
+            0.408552296,
+            0.541666667
+          ]
+        },
+        "repeat": {
+          "value": 0.435797665,
+          "interval": [
+            0.373015873,
+            0.496415951
+          ]
+        },
+        "add": {
+          "value": 0.630350195,
+          "interval": [
+            0.566393381,
+            0.692913386
+          ]
+        },
+        "archived_minus_repeat": {
+          "value": 0.038910506,
+          "interval": [
+            -0.021361984,
+            0.097165992
+          ]
+        },
+        "add_minus_repeat": {
+          "value": 0.194552529,
+          "interval": [
+            0.116930385,
+            0.26996696
+          ]
+        }
+      },
+      "paired_cost_advantage": {
+        "archived": {
+          "value": -8.52e-07,
+          "interval": [
+            -0.001287247,
+            0.001340386
+          ]
+        },
+        "repeat": {
+          "value": -0.001358833,
+          "interval": [
+            -0.002587502,
+            -8.1839e-05
+          ]
+        },
+        "add": {
+          "value": 0.00242333,
+          "interval": [
+            0.000726238,
+            0.004127366
+          ]
+        },
+        "archived_minus_repeat": {
+          "value": 0.00135798,
+          "interval": [
+            0.000544205,
+            0.002221196
+          ]
+        },
+        "add_minus_repeat": {
+          "value": 0.003782163,
+          "interval": [
+            0.00206891,
+            0.005562333
+          ]
+        }
+      }
+    },
+    "held_out_task": {
+      "pairs": 45,
+      "sources": 15,
+      "archived": {
+        "correct_mse": 0.1438281,
+        "swapped_mse": 0.1445237,
+        "swapped_minus_correct": {
+          "value": 0.00069561,
+          "interval": [
+            -0.00276667,
+            0.00381464
+          ]
+        },
+        "assignment_win": {
+          "value": 0.57777778,
+          "interval": [
+            0.4,
+            0.73333333
+          ]
+        },
+        "ties": 0,
+        "contrast_skill": {
+          "value": -0.0466023,
+          "interval": [
+            -0.14339913,
+            0.02308009
+          ]
+        },
+        "rms_expert_difference": 0.3009267,
+        "rms_model_difference": 0.0749091,
+        "advantage_by_training_seed": [
+          0.00043481,
+          0.00227685,
+          -0.00062484
+        ]
+      },
+      "repeat": {
+        "correct_mse": 0.13311344,
+        "swapped_mse": 0.13405849,
+        "swapped_minus_correct": {
+          "value": 0.00094505,
+          "interval": [
+            -0.00282847,
+            0.00407589
+          ]
+        },
+        "assignment_win": {
+          "value": 0.64444444,
+          "interval": [
+            0.48888889,
+            0.8
+          ]
+        },
+        "ties": 0,
+        "contrast_skill": {
+          "value": -0.04602715,
+          "interval": [
+            -0.14623896,
+            0.02871762
+          ]
+        },
+        "rms_expert_difference": 0.3009267,
+        "rms_model_difference": 0.0778343,
+        "advantage_by_training_seed": [
+          0.00165422,
+          0.00023103,
+          0.00094991
+        ]
+      },
+      "add": {
+        "correct_mse": 0.16003771,
+        "swapped_mse": 0.15894424,
+        "swapped_minus_correct": {
+          "value": -0.00109347,
+          "interval": [
+            -0.00570481,
+            0.00196332
+          ]
+        },
+        "assignment_win": {
+          "value": 0.48888889,
+          "interval": [
+            0.35555556,
+            0.62222222
+          ]
+        },
+        "ties": 0,
+        "contrast_skill": {
+          "value": -0.12947677,
+          "interval": [
+            -0.31743001,
+            -0.02688137
+          ]
+        },
+        "rms_expert_difference": 0.3009267,
+        "rms_model_difference": 0.0976631,
+        "advantage_by_training_seed": [
+          -0.00048276,
+          -0.00110715,
+          -0.0016905
+        ]
+      },
+      "paired_win": {
+        "archived": {
+          "value": 0.577777778,
+          "interval": [
+            0.4,
+            0.733333333
+          ]
+        },
+        "repeat": {
+          "value": 0.644444444,
+          "interval": [
+            0.488888889,
+            0.8
+          ]
+        },
+        "add": {
+          "value": 0.488888889,
+          "interval": [
+            0.355555556,
+            0.622222222
+          ]
+        },
+        "archived_minus_repeat": {
+          "value": -0.066666667,
+          "interval": [
+            -0.155555556,
+            0.022222222
+          ]
+        },
+        "add_minus_repeat": {
+          "value": -0.155555556,
+          "interval": [
+            -0.288888889,
+            -0.044444444
+          ]
+        }
+      },
+      "paired_cost_advantage": {
+        "archived": {
+          "value": 0.000695606,
+          "interval": [
+            -0.002766674,
+            0.003814642
+          ]
+        },
+        "repeat": {
+          "value": 0.000945055,
+          "interval": [
+            -0.002828469,
+            0.00407589
+          ]
+        },
+        "add": {
+          "value": -0.001093468,
+          "interval": [
+            -0.005704805,
+            0.001963317
+          ]
+        },
+        "archived_minus_repeat": {
+          "value": -0.000249449,
+          "interval": [
+            -0.001113717,
+            0.000559367
+          ]
+        },
+        "add_minus_repeat": {
+          "value": -0.002038522,
+          "interval": [
+            -0.004718724,
+            0.000591223
+          ]
+        }
+      }
+    }
+  },
+  "test": {
+    "keep": {
+      "first10": {
+        "pairs": 130,
+        "ticks": 1300,
+        "sources": 104,
+        "mse7": {
+          "repeat": {
+            "value": 0.034222205,
+            "interval": [
+              0.028528602,
+              0.040155936
+            ]
+          },
+          "add": {
+            "value": 0.039880441,
+            "interval": [
+              0.033185247,
+              0.046944614
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.005658236,
+            "interval": [
+              0.001503783,
+              0.009903059
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.031511448,
+              0.036900878,
+              0.034254288
+            ],
+            "add": [
+              0.044359668,
+              0.040713692,
+              0.034567964
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.002901884,
+            "interval": [
+              0.002254819,
+              0.003681971
+            ]
+          },
+          "add": {
+            "value": 0.004681632,
+            "interval": [
+              0.00292062,
+              0.007335205
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.001779748,
+            "interval": [
+              0.000583005,
+              0.003747127
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.002899924,
+              0.002915693,
+              0.002890035
+            ],
+            "add": [
+              0.005004144,
+              0.004955359,
+              0.004085394
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.058141026,
+            "interval": [
+              0.047384391,
+              0.069385021
+            ]
+          },
+          "add": {
+            "value": 0.073076923,
+            "interval": [
+              0.059021622,
+              0.08809614
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.014935897,
+            "interval": [
+              0.006089286,
+              0.02419371
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.053653846,
+              0.064423077,
+              0.056346154
+            ],
+            "add": [
+              0.081346154,
+              0.0775,
+              0.060384615
+            ]
+          }
+        }
+      },
+      "after19": {
+        "pairs": 130,
+        "ticks": 9510,
+        "sources": 104,
+        "mse7": {
+          "repeat": {
+            "value": 0.077449836,
+            "interval": [
+              0.059888799,
+              0.096346066
+            ]
+          },
+          "add": {
+            "value": 0.007669542,
+            "interval": [
+              0.005828377,
+              0.009642586
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.069780294,
+            "interval": [
+              -0.088531519,
+              -0.052156669
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.052217168,
+              0.110497001,
+              0.069635338
+            ],
+            "add": [
+              0.008955914,
+              0.006709399,
+              0.007343313
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.003231647,
+            "interval": [
+              0.002286644,
+              0.004325564
+            ]
+          },
+          "add": {
+            "value": 0.001687866,
+            "interval": [
+              0.001135536,
+              0.002325816
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.001543781,
+            "interval": [
+              -0.002069139,
+              -0.001100643
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.003174124,
+              0.003139582,
+              0.003381235
+            ],
+            "add": [
+              0.001837154,
+              0.001578043,
+              0.001648401
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.189202903,
+            "interval": [
+              0.148220488,
+              0.231168037
+            ]
+          },
+          "add": {
+            "value": 0.030865261,
+            "interval": [
+              0.017378996,
+              0.046740754
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.158337642,
+            "interval": [
+              -0.200694967,
+              -0.118487992
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.140055788,
+              0.238325913,
+              0.189227008
+            ],
+            "add": [
+              0.032804077,
+              0.029492687,
+              0.030299018
+            ]
+          }
+        }
+      },
+      "after19_active": {
+        "pairs": 77,
+        "ticks": 2710,
+        "sources": 69,
+        "mse7": {
+          "repeat": {
+            "value": 0.047724757,
+            "interval": [
+              0.03903828,
+              0.056088659
+            ]
+          },
+          "add": {
+            "value": 0.031961049,
+            "interval": [
+              0.026226062,
+              0.037948947
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.015763708,
+            "interval": [
+              -0.022248987,
+              -0.009240605
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.044748223,
+              0.051898807,
+              0.046527239
+            ],
+            "add": [
+              0.035381555,
+              0.028863968,
+              0.031637624
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.0061939,
+            "interval": [
+              0.004480117,
+              0.008087706
+            ]
+          },
+          "add": {
+            "value": 0.004533781,
+            "interval": [
+              0.003129812,
+              0.006217592
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.001660119,
+            "interval": [
+              -0.003021122,
+              -8.144e-05
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.006487135,
+              0.006033354,
+              0.006061212
+            ],
+            "add": [
+              0.0049598,
+              0.004380029,
+              0.004261515
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.104807611,
+            "interval": [
+              0.084649001,
+              0.124458506
+            ]
+          },
+          "add": {
+            "value": 0.072030192,
+            "interval": [
+              0.056453715,
+              0.089488901
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.032777418,
+            "interval": [
+              -0.047476605,
+              -0.01880471
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.095663121,
+              0.11516897,
+              0.103590742
+            ],
+            "add": [
+              0.077047803,
+              0.067671763,
+              0.071371011
+            ]
+          }
+        }
+      },
+      "after19_flip": {
+        "pairs": 70,
+        "ticks": 127,
+        "sources": 62,
+        "mse7": {
+          "repeat": {
+            "value": 0.361448142,
+            "interval": [
+              0.311817769,
+              0.408258347
+            ]
+          },
+          "add": {
+            "value": 0.177431645,
+            "interval": [
+              0.138172599,
+              0.222593731
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.184016497,
+            "interval": [
+              -0.23267747,
+              -0.13697431
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.354630903,
+              0.326040564,
+              0.403672959
+            ],
+            "add": [
+              0.152168191,
+              0.214136954,
+              0.16598979
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.004769089,
+            "interval": [
+              0.003183497,
+              0.007120628
+            ]
+          },
+          "add": {
+            "value": 0.004880906,
+            "interval": [
+              0.00238212,
+              0.008743475
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.000111816,
+            "interval": [
+              -0.001337834,
+              0.002012282
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.004761252,
+              0.004174611,
+              0.005371406
+            ],
+            "add": [
+              0.003910445,
+              0.005235238,
+              0.005497035
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.703174603,
+            "interval": [
+              0.614044581,
+              0.784319246
+            ]
+          },
+          "add": {
+            "value": 0.349404762,
+            "interval": [
+              0.277584739,
+              0.428246787
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.353769841,
+            "interval": [
+              -0.439414688,
+              -0.268803419
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.705357143,
+              0.626190476,
+              0.77797619
+            ],
+            "add": [
+              0.304761905,
+              0.416666667,
+              0.326785714
+            ]
+          }
+        }
+      },
+      "after19_no_flip": {
+        "pairs": 130,
+        "ticks": 9383,
+        "sources": 104,
+        "mse7": {
+          "repeat": {
+            "value": 0.074155754,
+            "interval": [
+              0.056612718,
+              0.093224072
+            ]
+          },
+          "add": {
+            "value": 0.005738506,
+            "interval": [
+              0.004194331,
+              0.007429927
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.068417248,
+            "interval": [
+              -0.08721261,
+              -0.050852035
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.048802495,
+              0.107963044,
+              0.065701723
+            ],
+            "add": [
+              0.007396047,
+              0.004312078,
+              0.005507394
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.00325172,
+            "interval": [
+              0.002297162,
+              0.004348427
+            ]
+          },
+          "add": {
+            "value": 0.001665655,
+            "interval": [
+              0.001115742,
+              0.002296908
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.001586064,
+            "interval": [
+              -0.00213412,
+              -0.001124225
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.003193007,
+              0.003168521,
+              0.003393631
+            ],
+            "add": [
+              0.00183299,
+              0.001544376,
+              0.0016196
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.1831624,
+            "interval": [
+              0.14236543,
+              0.224685326
+            ]
+          },
+          "add": {
+            "value": 0.027430116,
+            "interval": [
+              0.01412835,
+              0.042877722
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.155732284,
+            "interval": [
+              -0.198818991,
+              -0.115716247
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.133650888,
+              0.233648651,
+              0.182187659
+            ],
+            "add": [
+              0.030031989,
+              0.025242346,
+              0.027016012
+            ]
+          }
+        }
+      },
+      "all": {
+        "pairs": 130,
+        "ticks": 11980,
+        "sources": 104,
+        "mse7": {
+          "repeat": {
+            "value": 0.06473498,
+            "interval": [
+              0.051449605,
+              0.078650436
+            ]
+          },
+          "add": {
+            "value": 0.01264091,
+            "interval": [
+              0.010941119,
+              0.01448194
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.052094069,
+            "interval": [
+              -0.065949701,
+              -0.038967146
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.044786532,
+              0.090343326,
+              0.059075082
+            ],
+            "add": [
+              0.014325229,
+              0.011831762,
+              0.01176574
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.003330982,
+            "interval": [
+              0.002481716,
+              0.004325167
+            ]
+          },
+          "add": {
+            "value": 0.002243332,
+            "interval": [
+              0.001623429,
+              0.002972212
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.00108765,
+            "interval": [
+              -0.00146134,
+              -0.000768434
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.003258172,
+              0.003289805,
+              0.003444969
+            ],
+            "add": [
+              0.002399475,
+              0.002200287,
+              0.002130233
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.155106049,
+            "interval": [
+              0.123841692,
+              0.186946168
+            ]
+          },
+          "add": {
+            "value": 0.037549538,
+            "interval": [
+              0.025867533,
+              0.051344858
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.117556511,
+            "interval": [
+              -0.148990737,
+              -0.087616288
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.11555874,
+              0.194090509,
+              0.155668897
+            ],
+            "add": [
+              0.040273794,
+              0.036853481,
+              0.035521338
+            ]
+          }
+        }
+      }
+    },
+    "switch": {
+      "first10": {
+        "pairs": 130,
+        "ticks": 1300,
+        "sources": 104,
+        "mse7": {
+          "repeat": {
+            "value": 0.010719782,
+            "interval": [
+              0.008361546,
+              0.01330845
+            ]
+          },
+          "add": {
+            "value": 0.019342061,
+            "interval": [
+              0.014880715,
+              0.024472404
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.008622279,
+            "interval": [
+              0.005837192,
+              0.011816891
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.011196777,
+              0.010727942,
+              0.010234626
+            ],
+            "add": [
+              0.018839607,
+              0.020579896,
+              0.018606679
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.011331423,
+            "interval": [
+              0.008811363,
+              0.01417142
+            ]
+          },
+          "add": {
+            "value": 0.018549771,
+            "interval": [
+              0.014032811,
+              0.023830206
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.007218348,
+            "interval": [
+              0.004390004,
+              0.010483237
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.011671886,
+              0.011258969,
+              0.011063415
+            ],
+            "add": [
+              0.017477994,
+              0.020192056,
+              0.017979263
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.001410256,
+            "interval": [
+              0.0,
+              0.00314978
+            ]
+          },
+          "add": {
+            "value": 0.006410256,
+            "interval": [
+              0.003005198,
+              0.010290778
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.005,
+            "interval": [
+              0.00223873,
+              0.008203175
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.002307692,
+              0.001538462,
+              0.000384615
+            ],
+            "add": [
+              0.007115385,
+              0.005769231,
+              0.006346154
+            ]
+          }
+        }
+      },
+      "after19": {
+        "pairs": 130,
+        "ticks": 9510,
+        "sources": 104,
+        "mse7": {
+          "repeat": {
+            "value": 0.045210072,
+            "interval": [
+              0.041877418,
+              0.048489375
+            ]
+          },
+          "add": {
+            "value": 0.024172219,
+            "interval": [
+              0.021612796,
+              0.026818721
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.021037853,
+            "interval": [
+              -0.024420636,
+              -0.017661106
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.042271074,
+              0.048315444,
+              0.045043698
+            ],
+            "add": [
+              0.024753856,
+              0.024901951,
+              0.02286085
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.031198264,
+            "interval": [
+              0.027935208,
+              0.034515719
+            ]
+          },
+          "add": {
+            "value": 0.005817981,
+            "interval": [
+              0.00480852,
+              0.006925903
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.025380284,
+            "interval": [
+              -0.028279514,
+              -0.02255391
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.030091595,
+              0.031596779,
+              0.03190642
+            ],
+            "add": [
+              0.005455246,
+              0.006334097,
+              0.005664599
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.078203323,
+            "interval": [
+              0.047224791,
+              0.114750212
+            ]
+          },
+          "add": {
+            "value": 0.086767423,
+            "interval": [
+              0.056597673,
+              0.122274105
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.0085641,
+            "interval": [
+              0.004225354,
+              0.013162701
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.075445105,
+              0.083853856,
+              0.075311007
+            ],
+            "add": [
+              0.087640924,
+              0.088942666,
+              0.083718678
+            ]
+          }
+        }
+      },
+      "after19_active": {
+        "pairs": 127,
+        "ticks": 6715,
+        "sources": 103,
+        "mse7": {
+          "repeat": {
+            "value": 0.062543293,
+            "interval": [
+              0.058116983,
+              0.066985748
+            ]
+          },
+          "add": {
+            "value": 0.03579316,
+            "interval": [
+              0.032565223,
+              0.03926237
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.026750133,
+            "interval": [
+              -0.031541551,
+              -0.021760953
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.059106694,
+              0.067798838,
+              0.060724346
+            ],
+            "add": [
+              0.037180113,
+              0.036169287,
+              0.03403008
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.039113363,
+            "interval": [
+              0.035292729,
+              0.042898327
+            ]
+          },
+          "add": {
+            "value": 0.008189221,
+            "interval": [
+              0.006768991,
+              0.009775514
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.030924142,
+            "interval": [
+              -0.034268004,
+              -0.027675061
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.038814926,
+              0.039506883,
+              0.03901828
+            ],
+            "add": [
+              0.007906143,
+              0.008744775,
+              0.007916745
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.06226314,
+            "interval": [
+              0.050333653,
+              0.076053247
+            ]
+          },
+          "add": {
+            "value": 0.071420848,
+            "interval": [
+              0.060890746,
+              0.083374102
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.009157709,
+            "interval": [
+              0.000715328,
+              0.017019393
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.056889763,
+              0.073012515,
+              0.056887141
+            ],
+            "add": [
+              0.073573008,
+              0.073509612,
+              0.067179924
+            ]
+          }
+        }
+      },
+      "after19_flip": {
+        "pairs": 123,
+        "ticks": 248,
+        "sources": 99,
+        "mse7": {
+          "repeat": {
+            "value": 0.541328394,
+            "interval": [
+              0.530721146,
+              0.550954841
+            ]
+          },
+          "add": {
+            "value": 0.19714355,
+            "interval": [
+              0.168882044,
+              0.226066436
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.344184844,
+            "interval": [
+              -0.374043415,
+              -0.314256242
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.543018912,
+              0.54048584,
+              0.54048043
+            ],
+            "add": [
+              0.177479809,
+              0.220476549,
+              0.19347429
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.017504044,
+            "interval": [
+              0.015967903,
+              0.019074233
+            ]
+          },
+          "add": {
+            "value": 0.004891274,
+            "interval": [
+              0.003554127,
+              0.006395861
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.01261277,
+            "interval": [
+              -0.014455817,
+              -0.010779322
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.017882048,
+              0.017359577,
+              0.017270508
+            ],
+            "add": [
+              0.004235067,
+              0.005409088,
+              0.005029668
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.989408311,
+            "interval": [
+              0.979492223,
+              0.996938104
+            ]
+          },
+          "add": {
+            "value": 0.380103884,
+            "interval": [
+              0.327433285,
+              0.434856069
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.609304426,
+            "interval": [
+              -0.663388657,
+              -0.554187764
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.989430894,
+              0.986517615,
+              0.992276423
+            ],
+            "add": [
+              0.344512195,
+              0.423780488,
+              0.37201897
+            ]
+          }
+        }
+      },
+      "after19_no_flip": {
+        "pairs": 130,
+        "ticks": 9262,
+        "sources": 104,
+        "mse7": {
+          "repeat": {
+            "value": 0.031910597,
+            "interval": [
+              0.028995335,
+              0.034888874
+            ]
+          },
+          "add": {
+            "value": 0.019511237,
+            "interval": [
+              0.01687512,
+              0.022268917
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.012399361,
+            "interval": [
+              -0.015995843,
+              -0.008753805
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.028849239,
+              0.035153149,
+              0.031729405
+            ],
+            "add": [
+              0.020561183,
+              0.019650404,
+              0.018322123
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.031593368,
+            "interval": [
+              0.028269297,
+              0.03498666
+            ]
+          },
+          "add": {
+            "value": 0.005861706,
+            "interval": [
+              0.004842024,
+              0.006971236
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.025731662,
+            "interval": [
+              -0.028694468,
+              -0.022847236
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.030449192,
+              0.032000373,
+              0.032330538
+            ],
+            "add": [
+              0.005502399,
+              0.00637676,
+              0.005705958
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.053744686,
+            "interval": [
+              0.021912389,
+              0.090875266
+            ]
+          },
+          "add": {
+            "value": 0.078820925,
+            "interval": [
+              0.048322689,
+              0.114941687
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.025076239,
+            "interval": [
+              0.020282157,
+              0.030165734
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.050855707,
+              0.059703408,
+              0.050674942
+            ],
+            "add": [
+              0.080454471,
+              0.079985381,
+              0.076022922
+            ]
+          }
+        }
+      },
+      "all": {
+        "pairs": 130,
+        "ticks": 11980,
+        "sources": 104,
+        "mse7": {
+          "repeat": {
+            "value": 0.040994845,
+            "interval": [
+              0.038409122,
+              0.043583076
+            ]
+          },
+          "add": {
+            "value": 0.025414635,
+            "interval": [
+              0.022846791,
+              0.028198937
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.01558021,
+            "interval": [
+              -0.018451372,
+              -0.01262549
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.038927571,
+              0.043178355,
+              0.040878609
+            ],
+            "add": [
+              0.026197536,
+              0.025981204,
+              0.024065166
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.028820378,
+            "interval": [
+              0.026095021,
+              0.031607869
+            ]
+          },
+          "add": {
+            "value": 0.008108101,
+            "interval": [
+              0.006894145,
+              0.009390426
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.020712276,
+            "interval": [
+              -0.023025481,
+              -0.018488469
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.028128315,
+              0.029068695,
+              0.029264124
+            ],
+            "add": [
+              0.007758315,
+              0.008761823,
+              0.007804167
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.068113466,
+            "interval": [
+              0.041271068,
+              0.099367502
+            ]
+          },
+          "add": {
+            "value": 0.078649418,
+            "interval": [
+              0.052662555,
+              0.109252411
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.010535952,
+            "interval": [
+              0.006795513,
+              0.014710305
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.066365409,
+              0.072007565,
+              0.065967425
+            ],
+            "add": [
+              0.080100575,
+              0.079888263,
+              0.075959417
+            ]
+          }
+        }
+      }
+    }
+  },
+  "novel": {
+    "keep": {
+      "first10": {
+        "pairs": 118,
+        "ticks": 1180,
+        "sources": 106,
+        "mse7": {
+          "repeat": {
+            "value": 0.034407837,
+            "interval": [
+              0.028780599,
+              0.040193596
+            ]
+          },
+          "add": {
+            "value": 0.04951509,
+            "interval": [
+              0.040393638,
+              0.059759775
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.015107254,
+            "interval": [
+              0.008222848,
+              0.023086995
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.034009894,
+              0.035178627,
+              0.034034988
+            ],
+            "add": [
+              0.052430317,
+              0.045733178,
+              0.050381775
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.00546371,
+            "interval": [
+              0.004474609,
+              0.006553764
+            ]
+          },
+          "add": {
+            "value": 0.006948866,
+            "interval": [
+              0.005683016,
+              0.008408161
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.001485155,
+            "interval": [
+              0.000801512,
+              0.002202169
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.005467224,
+              0.005411969,
+              0.005511937
+            ],
+            "add": [
+              0.00725443,
+              0.006482257,
+              0.00710991
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.051271186,
+            "interval": [
+              0.041299623,
+              0.061425571
+            ]
+          },
+          "add": {
+            "value": 0.090254237,
+            "interval": [
+              0.070311153,
+              0.112746033
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.038983051,
+            "interval": [
+              0.024065472,
+              0.056029927
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.049576271,
+              0.054872881,
+              0.049364407
+            ],
+            "add": [
+              0.091101695,
+              0.084745763,
+              0.094915254
+            ]
+          }
+        }
+      },
+      "after19": {
+        "pairs": 118,
+        "ticks": 9098,
+        "sources": 106,
+        "mse7": {
+          "repeat": {
+            "value": 0.055200125,
+            "interval": [
+              0.040968671,
+              0.070666051
+            ]
+          },
+          "add": {
+            "value": 0.018592306,
+            "interval": [
+              0.010121711,
+              0.028030254
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.036607819,
+            "interval": [
+              -0.054542177,
+              -0.019257476
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.058907079,
+              0.067183312,
+              0.039509985
+            ],
+            "add": [
+              0.03104258,
+              0.011095096,
+              0.013639241
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.004340401,
+            "interval": [
+              0.003229984,
+              0.005587333
+            ]
+          },
+          "add": {
+            "value": 0.004742657,
+            "interval": [
+              0.003197654,
+              0.006512187
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.000402256,
+            "interval": [
+              -9.2401e-05,
+              0.000959095
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.004918491,
+              0.004266384,
+              0.003836328
+            ],
+            "add": [
+              0.004193058,
+              0.005241737,
+              0.004793177
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.125701856,
+            "interval": [
+              0.091717925,
+              0.162207346
+            ]
+          },
+          "add": {
+            "value": 0.03452137,
+            "interval": [
+              0.016156724,
+              0.055153344
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.091180486,
+            "interval": [
+              -0.131597273,
+              -0.052167605
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.140459172,
+              0.137486742,
+              0.099159655
+            ],
+            "add": [
+              0.059605253,
+              0.018682912,
+              0.025275947
+            ]
+          }
+        }
+      },
+      "after19_active": {
+        "pairs": 87,
+        "ticks": 2462,
+        "sources": 79,
+        "mse7": {
+          "repeat": {
+            "value": 0.029235964,
+            "interval": [
+              0.023663692,
+              0.035215024
+            ]
+          },
+          "add": {
+            "value": 0.039161663,
+            "interval": [
+              0.028939305,
+              0.051232194
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.009925699,
+            "interval": [
+              0.001240271,
+              0.01982584
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.029583561,
+              0.031209926,
+              0.026914405
+            ],
+            "add": [
+              0.055167222,
+              0.030455461,
+              0.031862306
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.008720768,
+            "interval": [
+              0.007139298,
+              0.010467915
+            ]
+          },
+          "add": {
+            "value": 0.010332057,
+            "interval": [
+              0.008215925,
+              0.012645945
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.001611289,
+            "interval": [
+              0.000864374,
+              0.002387204
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.010400895,
+              0.008092766,
+              0.007668645
+            ],
+            "add": [
+              0.010036341,
+              0.010440906,
+              0.010518925
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.048014921,
+            "interval": [
+              0.034649674,
+              0.062207095
+            ]
+          },
+          "add": {
+            "value": 0.067611408,
+            "interval": [
+              0.043736972,
+              0.095254925
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.019596487,
+            "interval": [
+              0.002093953,
+              0.038952679
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.045709469,
+              0.055435848,
+              0.042899446
+            ],
+            "add": [
+              0.100359948,
+              0.049647553,
+              0.052826723
+            ]
+          }
+        }
+      },
+      "after19_flip": {
+        "pairs": 42,
+        "ticks": 48,
+        "sources": 39,
+        "mse7": {
+          "repeat": {
+            "value": 0.409605414,
+            "interval": [
+              0.342496678,
+              0.471067086
+            ]
+          },
+          "add": {
+            "value": 0.288801652,
+            "interval": [
+              0.230439361,
+              0.351432359
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.120803762,
+            "interval": [
+              -0.180793165,
+              -0.060393427
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.426001142,
+              0.386936221,
+              0.415878878
+            ],
+            "add": [
+              0.296070054,
+              0.27856087,
+              0.291774032
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.013383068,
+            "interval": [
+              0.008323272,
+              0.019237065
+            ]
+          },
+          "add": {
+            "value": 0.005762767,
+            "interval": [
+              0.003841898,
+              0.008009838
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.007620301,
+            "interval": [
+              -0.012407577,
+              -0.003468003
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.012519655,
+              0.01324089,
+              0.014388658
+            ],
+            "add": [
+              0.003703743,
+              0.00739302,
+              0.006191539
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.71494709,
+            "interval": [
+              0.586705623,
+              0.830186237
+            ]
+          },
+          "add": {
+            "value": 0.621031746,
+            "interval": [
+              0.508393161,
+              0.736111111
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.093915344,
+            "interval": [
+              -0.251322751,
+              0.065718157
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.755952381,
+              0.678571429,
+              0.71031746
+            ],
+            "add": [
+              0.638888889,
+              0.601190476,
+              0.623015873
+            ]
+          }
+        }
+      },
+      "after19_no_flip": {
+        "pairs": 118,
+        "ticks": 9050,
+        "sources": 106,
+        "mse7": {
+          "repeat": {
+            "value": 0.053180554,
+            "interval": [
+              0.038963267,
+              0.068647692
+            ]
+          },
+          "add": {
+            "value": 0.017186723,
+            "interval": [
+              0.008661458,
+              0.026752265
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.035993831,
+            "interval": [
+              -0.054016756,
+              -0.018534512
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.056742651,
+              0.065424929,
+              0.037374082
+            ],
+            "add": [
+              0.029701508,
+              0.009649282,
+              0.01220938
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.004316561,
+            "interval": [
+              0.003208941,
+              0.005564195
+            ]
+          },
+          "add": {
+            "value": 0.00476563,
+            "interval": [
+              0.003203865,
+              0.006559661
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.000449069,
+            "interval": [
+              -6.392e-05,
+              0.001028278
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.004900903,
+              0.004247397,
+              0.003801382
+            ],
+            "add": [
+              0.004214875,
+              0.005265338,
+              0.004816677
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.12221825,
+            "interval": [
+              0.08823633,
+              0.158694491
+            ]
+          },
+          "add": {
+            "value": 0.031483504,
+            "interval": [
+              0.013391851,
+              0.051716531
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.090734747,
+            "interval": [
+              -0.131027144,
+              -0.051698364
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.13663565,
+              0.134427308,
+              0.095591793
+            ],
+            "add": [
+              0.056723677,
+              0.015531458,
+              0.022195376
+            ]
+          }
+        }
+      },
+      "all": {
+        "pairs": 118,
+        "ticks": 11340,
+        "sources": 106,
+        "mse7": {
+          "repeat": {
+            "value": 0.050530241,
+            "interval": [
+              0.039408935,
+              0.062647538
+            ]
+          },
+          "add": {
+            "value": 0.024102172,
+            "interval": [
+              0.016784845,
+              0.03207454
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.026428069,
+            "interval": [
+              -0.040325536,
+              -0.012731851
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.053432063,
+              0.060453466,
+              0.037705194
+            ],
+            "add": [
+              0.034879403,
+              0.016810959,
+              0.020616155
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.004771526,
+            "interval": [
+              0.003713319,
+              0.00600169
+            ]
+          },
+          "add": {
+            "value": 0.00565739,
+            "interval": [
+              0.004170545,
+              0.007370532
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.000885864,
+            "interval": [
+              0.000409554,
+              0.001428699
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.005335292,
+              0.00464581,
+              0.004333477
+            ],
+            "add": [
+              0.005276321,
+              0.005838042,
+              0.005857808
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.111942013,
+            "interval": [
+              0.084573291,
+              0.140465141
+            ]
+          },
+          "add": {
+            "value": 0.044797808,
+            "interval": [
+              0.02835085,
+              0.062749019
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.067144205,
+            "interval": [
+              -0.099403631,
+              -0.03606573
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.123013651,
+              0.122903579,
+              0.089908809
+            ],
+            "add": [
+              0.065862228,
+              0.030130176,
+              0.038401019
+            ]
+          }
+        }
+      }
+    },
+    "switch": {
+      "first10": {
+        "pairs": 118,
+        "ticks": 1180,
+        "sources": 106,
+        "mse7": {
+          "repeat": {
+            "value": 0.032509685,
+            "interval": [
+              0.027217413,
+              0.038406319
+            ]
+          },
+          "add": {
+            "value": 0.050252506,
+            "interval": [
+              0.043203087,
+              0.057969571
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.017742821,
+            "interval": [
+              0.013532604,
+              0.022144735
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.033015199,
+              0.031638247,
+              0.032875609
+            ],
+            "add": [
+              0.050410595,
+              0.047071685,
+              0.053275238
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.023191785,
+            "interval": [
+              0.017395406,
+              0.029355469
+            ]
+          },
+          "add": {
+            "value": 0.032071491,
+            "interval": [
+              0.025327282,
+              0.03924464
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.008879706,
+            "interval": [
+              0.005791112,
+              0.011902226
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.02354538,
+              0.021845728,
+              0.024184248
+            ],
+            "add": [
+              0.033717403,
+              0.032109251,
+              0.030387819
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.024576271,
+            "interval": [
+              0.016949153,
+              0.032758983
+            ]
+          },
+          "add": {
+            "value": 0.043573446,
+            "interval": [
+              0.03185896,
+              0.056355932
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.018997175,
+            "interval": [
+              0.011554218,
+              0.028024398
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.024576271,
+              0.024576271,
+              0.024576271
+            ],
+            "add": [
+              0.041737288,
+              0.034957627,
+              0.054025424
+            ]
+          }
+        }
+      },
+      "after19": {
+        "pairs": 118,
+        "ticks": 9098,
+        "sources": 106,
+        "mse7": {
+          "repeat": {
+            "value": 0.048328464,
+            "interval": [
+              0.045234251,
+              0.051349428
+            ]
+          },
+          "add": {
+            "value": 0.037990531,
+            "interval": [
+              0.034557645,
+              0.041680246
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.010337934,
+            "interval": [
+              -0.013877943,
+              -0.006531228
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.045294194,
+              0.050326402,
+              0.049364798
+            ],
+            "add": [
+              0.040682903,
+              0.034890846,
+              0.038397843
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.035026439,
+            "interval": [
+              0.031660657,
+              0.038355078
+            ]
+          },
+          "add": {
+            "value": 0.011818592,
+            "interval": [
+              0.00966488,
+              0.01416706
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.023207847,
+            "interval": [
+              -0.025620847,
+              -0.020878324
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.033823014,
+              0.034000585,
+              0.037255717
+            ],
+            "add": [
+              0.011237275,
+              0.011862606,
+              0.012355893
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.040360436,
+            "interval": [
+              0.034939641,
+              0.046108724
+            ]
+          },
+          "add": {
+            "value": 0.066439491,
+            "interval": [
+              0.059054092,
+              0.074022921
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.026079054,
+            "interval": [
+              0.019588922,
+              0.032929436
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.037290788,
+              0.046669065,
+              0.037121455
+            ],
+            "add": [
+              0.07313693,
+              0.061363951,
+              0.06481759
+            ]
+          }
+        }
+      },
+      "after19_active": {
+        "pairs": 110,
+        "ticks": 6652,
+        "sources": 98,
+        "mse7": {
+          "repeat": {
+            "value": 0.063627021,
+            "interval": [
+              0.05939229,
+              0.067963475
+            ]
+          },
+          "add": {
+            "value": 0.05119152,
+            "interval": [
+              0.046025498,
+              0.056757162
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.012435502,
+            "interval": [
+              -0.017406388,
+              -0.007201525
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.059937368,
+              0.067421121,
+              0.063522575
+            ],
+            "add": [
+              0.056202072,
+              0.047219931,
+              0.050152556
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.04363852,
+            "interval": [
+              0.038952053,
+              0.048617493
+            ]
+          },
+          "add": {
+            "value": 0.015046321,
+            "interval": [
+              0.011553893,
+              0.018948462
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.028592199,
+            "interval": [
+              -0.031468566,
+              -0.025686659
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.042356126,
+              0.04310885,
+              0.045450586
+            ],
+            "add": [
+              0.014645885,
+              0.0150701,
+              0.015422978
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.05632444,
+            "interval": [
+              0.049987096,
+              0.062814392
+            ]
+          },
+          "add": {
+            "value": 0.088836886,
+            "interval": [
+              0.080106529,
+              0.097900744
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.032512445,
+            "interval": [
+              0.023495351,
+              0.041946501
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.052117719,
+              0.065796667,
+              0.051058935
+            ],
+            "add": [
+              0.100393347,
+              0.082465814,
+              0.083651495
+            ]
+          }
+        }
+      },
+      "after19_flip": {
+        "pairs": 108,
+        "ticks": 245,
+        "sources": 97,
+        "mse7": {
+          "repeat": {
+            "value": 0.515282089,
+            "interval": [
+              0.498436562,
+              0.530811354
+            ]
+          },
+          "add": {
+            "value": 0.285990015,
+            "interval": [
+              0.254929507,
+              0.31607602
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.229292073,
+            "interval": [
+              -0.26438491,
+              -0.19547139
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.523868853,
+              0.519913655,
+              0.502063758
+            ],
+            "add": [
+              0.285220179,
+              0.302954992,
+              0.269794875
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.018751021,
+            "interval": [
+              0.016922967,
+              0.020614113
+            ]
+          },
+          "add": {
+            "value": 0.006658373,
+            "interval": [
+              0.00518982,
+              0.008309934
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.012092648,
+            "interval": [
+              -0.014599502,
+              -0.009528967
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.019080108,
+              0.020383216,
+              0.016789739
+            ],
+            "add": [
+              0.007409495,
+              0.006918949,
+              0.005646675
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.945047031,
+            "interval": [
+              0.921577776,
+              0.965147192
+            ]
+          },
+          "add": {
+            "value": 0.529308128,
+            "interval": [
+              0.473647367,
+              0.584350327
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.415738904,
+            "interval": [
+              -0.477427237,
+              -0.355751705
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.96140873,
+              0.940178571,
+              0.933553792
+            ],
+            "add": [
+              0.524063051,
+              0.559121473,
+              0.504739859
+            ]
+          }
+        }
+      },
+      "after19_no_flip": {
+        "pairs": 118,
+        "ticks": 8853,
+        "sources": 106,
+        "mse7": {
+          "repeat": {
+            "value": 0.036107573,
+            "interval": [
+              0.033178914,
+              0.039005866
+            ]
+          },
+          "add": {
+            "value": 0.03152918,
+            "interval": [
+              0.027817757,
+              0.035558999
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.004578393,
+            "interval": [
+              -0.008377481,
+              -0.000568178
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.032770073,
+              0.038071156,
+              0.037481489
+            ],
+            "add": [
+              0.034373262,
+              0.027922508,
+              0.032291769
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.035519594,
+            "interval": [
+              0.032061413,
+              0.038910853
+            ]
+          },
+          "add": {
+            "value": 0.011948337,
+            "interval": [
+              0.009748868,
+              0.014334512
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.023571257,
+            "interval": [
+              -0.026026079,
+              -0.021191193
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.034271152,
+              0.034424193,
+              0.037863437
+            ],
+            "add": [
+              0.01133893,
+              0.011995709,
+              0.012510371
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.016408988,
+            "interval": [
+              0.011643728,
+              0.021594826
+            ]
+          },
+          "add": {
+            "value": 0.054236889,
+            "interval": [
+              0.046793933,
+              0.061949784
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.037827901,
+            "interval": [
+              0.030577623,
+              0.045092304
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.012717295,
+              0.023140296,
+              0.013369371
+            ],
+            "add": [
+              0.061366951,
+              0.048275733,
+              0.053067983
+            ]
+          }
+        }
+      },
+      "all": {
+        "pairs": 118,
+        "ticks": 11340,
+        "sources": 106,
+        "mse7": {
+          "repeat": {
+            "value": 0.045450236,
+            "interval": [
+              0.042707331,
+              0.048103788
+            ]
+          },
+          "add": {
+            "value": 0.038576396,
+            "interval": [
+              0.03538482,
+              0.04195314
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.006873839,
+            "interval": [
+              -0.009929948,
+              -0.003614827
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.043349412,
+              0.046633858,
+              0.046367437
+            ],
+            "add": [
+              0.040741432,
+              0.035629809,
+              0.039357947
+            ]
+          }
+        },
+        "mse6": {
+          "repeat": {
+            "value": 0.034245559,
+            "interval": [
+              0.031064371,
+              0.037395599
+            ]
+          },
+          "add": {
+            "value": 0.015733364,
+            "interval": [
+              0.013373641,
+              0.018319301
+            ]
+          },
+          "add_minus_repeat": {
+            "value": -0.018512195,
+            "interval": [
+              -0.020711113,
+              -0.016445705
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.033606884,
+              0.033075853,
+              0.03605394
+            ],
+            "add": [
+              0.015626192,
+              0.015540014,
+              0.016033887
+            ]
+          }
+        },
+        "wrong_sign": {
+          "repeat": {
+            "value": 0.035732039,
+            "interval": [
+              0.031285859,
+              0.040518199
+            ]
+          },
+          "add": {
+            "value": 0.059243583,
+            "interval": [
+              0.052600772,
+              0.066204005
+            ]
+          },
+          "add_minus_repeat": {
+            "value": 0.023511544,
+            "interval": [
+              0.018141428,
+              0.029243272
+            ]
+          },
+          "by_training_seed": {
+            "repeat": [
+              0.033372234,
+              0.040578223,
+              0.033245659
+            ],
+            "add": [
+              0.064142015,
+              0.054467228,
+              0.059121506
+            ]
+          }
+        }
+      }
+    }
+  }
+}

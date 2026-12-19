@@ -34,6 +34,9 @@ def fit(args, train, dev, seed, variant):
         "dev": len(dev),
         "history": [],
     }
+    if hasattr(train, "supplement"):
+        book["extra_batch"] = args.batch
+        book["extra_type"] = train.arm
     directory = args.out / f"{variant}-{seed}"
     directory.mkdir(parents=True, exist_ok=False)
     best = math.inf
@@ -49,6 +52,8 @@ def fit(args, train, dev, seed, variant):
         optim.zero_grad(set_to_none=True)
         with torch.autocast("cuda", torch.bfloat16):
             loss = model.loss(*x)
+            if hasattr(train, "supplement"):
+                loss = 0.5 * (loss + train.supplement(model, args.batch))
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         optim.step()
@@ -79,6 +84,8 @@ def fit(args, train, dev, seed, variant):
                 round(time.perf_counter() - start, 2),
                 flush=True,
             )
+    if getattr(args, "save_last", False):
+        torch.save(model.state_dict(), directory / "last.pt")
     torch.cuda.synchronize()
     book["elapsed_s"] = round(time.perf_counter() - start, 3)
     book["torch_peak_allocated_mib"] = round(

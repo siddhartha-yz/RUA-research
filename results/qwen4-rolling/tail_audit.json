@@ -1,0 +1,202 @@
+{
+  "pairs": 759,
+  "new_frame_pairs": 12558,
+  "splits": {
+    "train": {
+      "pairs": 453,
+      "distinct_task_demo": 357,
+      "first_commands_differ": 453,
+      "unchanged_old_predicates": 453,
+      "expert_executed_sign_mismatch_ticks": 0,
+      "keep": {
+        "branches": 453,
+        "length_ticks_min_median_max": [
+          40.0,
+          100.0,
+          170.0
+        ],
+        "ticks": 41990,
+        "old_unique": 8607,
+        "extra_ticks": 33383,
+        "old_starts": 4530,
+        "new_starts": 37913,
+        "expected_first_ten_fraction_full": 0.14521607816734383,
+        "explicit_hold_ticks": 25167,
+        "old_goal_positive": 453,
+        "old_gripper_flip_trajectories": 383,
+        "old_gripper_flip_ticks": 383,
+        "extra_gripper_flip_trajectories": 227,
+        "extra_gripper_flip_ticks": 372,
+        "first_flip_after_old_window": 70
+      },
+      "switch": {
+        "branches": 453,
+        "length_ticks_min_median_max": [
+          40.0,
+          100.0,
+          170.0
+        ],
+        "ticks": 41990,
+        "old_unique": 8607,
+        "extra_ticks": 33383,
+        "old_starts": 4530,
+        "new_starts": 37913,
+        "expected_first_ten_fraction_full": 0.14521607816734383,
+        "explicit_hold_ticks": 10164,
+        "old_goal_positive": 0,
+        "old_gripper_flip_trajectories": 122,
+        "old_gripper_flip_ticks": 122,
+        "extra_gripper_flip_trajectories": 432,
+        "extra_gripper_flip_ticks": 853,
+        "first_flip_after_old_window": 331
+      }
+    },
+    "dev": {
+      "pairs": 58,
+      "distinct_task_demo": 47,
+      "first_commands_differ": 58,
+      "unchanged_old_predicates": 58,
+      "expert_executed_sign_mismatch_ticks": 0,
+      "keep": {
+        "branches": 58,
+        "length_ticks_min_median_max": [
+          40.0,
+          85.0,
+          150.0
+        ],
+        "ticks": 5070,
+        "old_unique": 1102,
+        "extra_ticks": 3968,
+        "old_starts": 580,
+        "new_starts": 4548,
+        "expected_first_ten_fraction_full": 0.15350685619188886,
+        "explicit_hold_ticks": 3195,
+        "old_goal_positive": 58,
+        "old_gripper_flip_trajectories": 48,
+        "old_gripper_flip_ticks": 48,
+        "extra_gripper_flip_trajectories": 30,
+        "extra_gripper_flip_ticks": 41,
+        "first_flip_after_old_window": 10
+      },
+      "switch": {
+        "branches": 58,
+        "length_ticks_min_median_max": [
+          40.0,
+          85.0,
+          150.0
+        ],
+        "ticks": 5070,
+        "old_unique": 1102,
+        "extra_ticks": 3968,
+        "old_starts": 580,
+        "new_starts": 4548,
+        "expected_first_ten_fraction_full": 0.15350685619188886,
+        "explicit_hold_ticks": 1121,
+        "old_goal_positive": 0,
+        "old_gripper_flip_trajectories": 17,
+        "old_gripper_flip_ticks": 17,
+        "extra_gripper_flip_trajectories": 57,
+        "extra_gripper_flip_ticks": 102,
+        "first_flip_after_old_window": 41
+      }
+    },
+    "test": {
+      "pairs": 130,
+      "distinct_task_demo": 104,
+      "first_commands_differ": 130,
+      "unchanged_old_predicates": 130,
+      "expert_executed_sign_mismatch_ticks": 0,
+      "keep": {
+        "branches": 130,
+        "length_ticks_min_median_max": [
+          40.0,
+          100.0,
+          150.0
+        ],
+        "ticks": 11980,
+        "old_unique": 2470,
+        "extra_ticks": 9510,
+        "old_starts": 1300,
+        "new_starts": 10810,
+        "expected_first_ten_fraction_full": 0.14576492514927158,
+        "explicit_hold_ticks": 7069,
+        "old_goal_positive": 130,
+        "old_gripper_flip_trajectories": 112,
+        "old_gripper_flip_ticks": 112,
+        "extra_gripper_flip_trajectories": 70,
+        "extra_gripper_flip_ticks": 127,
+        "first_flip_after_old_window": 18
+      },
+      "switch": {
+        "branches": 130,
+        "length_ticks_min_median_max": [
+          40.0,
+          100.0,
+          150.0
+        ],
+        "ticks": 11980,
+        "old_unique": 2470,
+        "extra_ticks": 9510,
+        "old_starts": 1300,
+        "new_starts": 10810,
+        "expected_first_ten_fraction_full": 0.14576492514927158,
+        "explicit_hold_ticks": 2798,
+        "old_goal_positive": 0,
+        "old_gripper_flip_trajectories": 35,
+        "old_gripper_flip_ticks": 35,
+        "extra_gripper_flip_trajectories": 123,
+        "extra_gripper_flip_ticks": 248,
+        "first_flip_after_old_window": 95
+      }
+    },
+    "novel": {
+      "pairs": 118,
+      "distinct_task_demo": 106,
+      "first_commands_differ": 118,
+      "unchanged_old_predicates": 118,
+      "expert_executed_sign_mismatch_ticks": 0,
+      "keep": {
+        "branches": 118,
+        "length_ticks_min_median_max": [
+          40.0,
+          100.0,
+          170.0
+        ],
+        "ticks": 11340,
+        "old_unique": 2242,
+        "extra_ticks": 9098,
+        "old_starts": 1180,
+        "new_starts": 10278,
+        "expected_first_ten_fraction_full": 0.13389449299217565,
+        "explicit_hold_ticks": 6797,
+        "old_goal_positive": 118,
+        "old_gripper_flip_trajectories": 95,
+        "old_gripper_flip_ticks": 100,
+        "extra_gripper_flip_trajectories": 42,
+        "extra_gripper_flip_ticks": 48,
+        "first_flip_after_old_window": 23
+      },
+      "switch": {
+        "branches": 118,
+        "length_ticks_min_median_max": [
+          40.0,
+          100.0,
+          170.0
+        ],
+        "ticks": 11340,
+        "old_unique": 2242,
+        "extra_ticks": 9098,
+        "old_starts": 1180,
+        "new_starts": 10278,
+        "expected_first_ten_fraction_full": 0.13389449299217565,
+        "explicit_hold_ticks": 2479,
+        "old_goal_positive": 13,
+        "old_gripper_flip_trajectories": 41,
+        "old_gripper_flip_ticks": 41,
+        "extra_gripper_flip_trajectories": 108,
+        "extra_gripper_flip_ticks": 245,
+        "first_flip_after_old_window": 77
+      }
+    }
+  }
+}

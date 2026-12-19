@@ -1,6 +1,8 @@
 # RUA-Research: Forensic Verification & Oracle-Masking Ablation of Neso (`Neso-4B`) on LIBERO-Spatial
 
-> **2026-12-19 · [冻结 Qwen4 的连续动作头与改令延迟](results/qwen4-rolling/)**　[校正仿真接管](results/qwen4-rolling/grip.md)后重新测试 24 个起点、384 个一秒窗口。计时、改令、物体运动分开验证。只替换新目标的 306 对诊断中，正确匹配更优占 51.6%，未证明能可靠区分新目标。没有测完整任务成功率。
+> **2026-12-19 · [Qwen4 完整后段训练与闭环](results/qwen4-rolling/tail.md)**　冻结主干，补全 453 对示范。固定 2,000 步，同状态两条新指令的十步配对胜率从 52.3% 升到 63.7%，首秒控制误差增大。24 个初态共 96 条仿真轨迹中，两组改令各有 3/24 满足新终态。全程组改令后仍有 12/24 满足原目标。[数值与复算](results/qwen4-rolling/REPRODUCE.md) · [对照设计](results/qwen4-rolling/tail_protocol.md)
+
+> **2026-12-19 · 首阶段 [冻结 Qwen4 的连续动作头与改令延迟](results/qwen4-rolling/)**　[校正仿真接管](results/qwen4-rolling/grip.md)后重新测试 24 个起点、384 个一秒窗口。计时、改令、物体运动分开验证。只替换新目标的 306 对诊断中，正确匹配更优占 51.6%，未证明能可靠区分新目标。没有测完整任务成功率。
 
 > **[连续读图](results/qwen4-rolling/refresh.md) 与 [双帧压缩](results/qwen4-rolling/compression.md)**　单卡 10 Hz 控制。5 Hz 双帧相对 10 Hz 单帧，编码线程累计忙时均值从 708 降至 388 ms，改令一秒末手部误差从 96.3 增至 99.7 mm。相同 5 Hz 下，双帧没有显示出优于只读当前帧的效果。只换先后顺序，143 次更新中手部两拍后的位置相差中位 1.34 mm。[物理重放](results/qwen4-rolling/fork_results.json)未显示正序更准。
 
