@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1050" width="1240" height="1050" role="img" aria-labelledby="title desc">
+<title id="title">给不给改令，一秒后手部位置相差多少？</title>
+<desc id="desc">每组各比较两次自主控制和两支示范的一秒末手部间距，单位毫米。第 1 组牛奶的手部间距分别为 1.0 和 152.9 毫米。</desc>
+<g font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Noto Sans CJK JP,sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="1240" height="1050" rx="0" fill="#fff"/>
+<text x="40" y="52" font-size="34" font-weight="700" text-anchor="start" fill="#173342">给不给改令，一秒后手部位置相差多少？</text>
+<text x="40" y="91" font-size="21" font-weight="400" text-anchor="start" fill="#4b646f">从同一状态出发，一次只给原令，一次再给改令。量两次运行在同一时刻手臂末端的直线距离。</text>
+<circle cx="46" cy="128" r="5.7" fill="#007669"/>
+<text x="64" y="135" font-size="19" font-weight="700" text-anchor="start" fill="#007669">两次自主控制</text>
+<rect x="255" y="123" width="10" height="10" rx="1" fill="#647797"/>
+<text x="278" y="135" font-size="19" font-weight="700" text-anchor="start" fill="#647797">两支示范</text>
+<text x="1200" y="135" font-size="18" font-weight="400" text-anchor="end" fill="#4b646f">仿真时间 1 秒　 /　 距离单位为毫米</text>
+<rect x="30" y="160" width="578" height="793" rx="12" fill="#f6f9f9"/>
+<text x="50" y="202" font-size="24" font-weight="700" text-anchor="start" fill="#173342">还要换物体　13 组</text>
+<text x="50" y="239" font-size="19" font-weight="400" text-anchor="start" fill="#4b646f">中位数　自主控制 6.8　　示范 230.3</text>
+<rect x="115.0" y="300" width="1" height="614" rx="0" fill="#d8e3e4"/>
+<text x="115.0" y="286" font-size="16" font-weight="400" text-anchor="middle" fill="#4b646f">0</text>
+<rect x="209.0" y="300" width="1" height="614" rx="0" fill="#d8e3e4"/>
+<text x="209.0" y="286" font-size="16" font-weight="400" text-anchor="middle" fill="#4b646f">100</text>
+<rect x="303.0" y="300" width="1" height="614" rx="0" fill="#d8e3e4"/>
+<text x="303.0" y="286" font-size="16" font-weight="400" text-anchor="middle" fill="#4b646f">200</text>
+<rect x="397.0" y="300" width="1" height="614" rx="0" fill="#d8e3e4"/>
+<text x="397.0" y="286" font-size="16" font-weight="400" text-anchor="middle" fill="#4b646f">300</text>
+<text x="49" y="286" font-size="16" font-weight="700" text-anchor="start" fill="#4b646f">组号</text>
+<text x="457" y="286" font-size="16" font-weight="700" text-anchor="end" fill="#4b646f">实测</text>
+<text x="522" y="286" font-size="16" font-weight="700" text-anchor="end" fill="#4b646f">示范</text>
+<text x="588" y="286" font-size="16" font-weight="700" text-anchor="end" fill="#4b646f">落点</text>
+<rect x="39" y="311" width="558" height="40" rx="6" fill="#e1f1ec"/>
+<text x="49" y="337" font-size="17" font-weight="700" text-anchor="start" fill="#173342">01</text>
+<rect x="115.94" y="330" width="142.76999999999998" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="253.70999999999998" y="326" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="115.94" cy="331" r="5.7" fill="#007669"/>
+<text x="457" y="337" font-size="18" font-weight="700" text-anchor="end" fill="#007669">1.0</text>
+<text x="522" y="337" font-size="18" font-weight="400" text-anchor="end" fill="#647797">152.9</text>
+<text x="588" y="337" font-size="17" font-weight="400" text-anchor="end" fill="#173342">篮内</text>
+<text x="49" y="383" font-size="17" font-weight="400" text-anchor="start" fill="#173342">02</text>
+<rect x="128.03" y="376" width="203.44000000000003" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="326.47" y="372" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="128.03" cy="377" r="5.7" fill="#007669"/>
+<text x="457" y="383" font-size="18" font-weight="700" text-anchor="end" fill="#007669">13.9</text>
+<text x="522" y="383" font-size="18" font-weight="400" text-anchor="end" fill="#647797">230.3</text>
+<text x="588" y="383" font-size="17" font-weight="400" text-anchor="end" fill="#173342">篮内</text>
+<text x="49" y="429" font-size="17" font-weight="400" text-anchor="start" fill="#173342">03</text>
+<rect x="117.62" y="422" width="190.98000000000002" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="303.6" y="418" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="117.62" cy="423" r="5.7" fill="#007669"/>
+<text x="457" y="429" font-size="18" font-weight="700" text-anchor="end" fill="#007669">2.8</text>
+<text x="522" y="429" font-size="18" font-weight="400" text-anchor="end" fill="#647797">206.0</text>
+<text x="588" y="429" font-size="17" font-weight="400" text-anchor="end" fill="#173342">篮内</text>
+<text x="49" y="475" font-size="17" font-weight="400" text-anchor="start" fill="#173342">06</text>
+<rect x="121.3" y="468" width="136.64999999999998" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="252.95" y="464" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="121.3" cy="469" r="5.7" fill="#007669"/>
+<text x="457" y="475" font-size="18" font-weight="700" text-anchor="end" fill="#007669">6.7</text>
+<text x="522" y="475" font-size="18" font-weight="400" text-anchor="end" fill="#647797">152.1</text>
+<text x="588" y="475" font-size="17" font-weight="400" text-anchor="end" fill="#173342">篮内</text>
+<text x="49" y="521" font-size="17" font-weight="400" text-anchor="start" fill="#173342">07</text>
+<rect x="118.83" y="514" width="202.92000000000002" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="316.75" y="510" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="118.83" cy="515" r="5.7" fill="#007669"/>
+<text x="457" y="521" font-size="18" font-weight="700" text-anchor="end" fill="#007669">4.1</text>
+<text x="522" y="521" font-size="18" font-weight="400" text-anchor="end" fill="#647797">219.9</text>
+<text x="588" y="521" font-size="17" font-weight="400" text-anchor="end" fill="#173342">篮内</text>
+<text x="49" y="567" font-size="17" font-weight="400" text-anchor="start" fill="#173342">11</text>
+<rect x="127.62" y="560" width="220.39" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="343.01" y="556" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="127.62" cy="561" r="5.7" fill="#007669"/>
+<text x="457" y="567" font-size="18" font-weight="700" text-anchor="end" fill="#007669">13.4</text>
+<text x="522" y="567" font-size="18" font-weight="400" text-anchor="end" fill="#647797">247.9</text>
+<text x="588" y="567" font-size="17" font-weight="400" text-anchor="end" fill="#173342">篮内</text>
+<text x="49" y="613" font-size="17" font-weight="400" text-anchor="start" fill="#173342">12</text>
+<rect x="119.72" y="606" width="217.98999999999998" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="332.71" y="602" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="119.72" cy="607" r="5.7" fill="#007669"/>
+<text x="457" y="613" font-size="18" font-weight="700" text-anchor="end" fill="#007669">5.0</text>
+<text x="522" y="613" font-size="18" font-weight="400" text-anchor="end" fill="#647797">236.9</text>
+<text x="588" y="613" font-size="17" font-weight="400" text-anchor="end" fill="#173342">篮内</text>
+<text x="49" y="659" font-size="17" font-weight="400" text-anchor="start" fill="#173342">14</text>
+<rect x="120.21" y="652" width="143.53000000000003" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="258.74" y="648" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="120.21" cy="653" r="5.7" fill="#007669"/>
+<text x="457" y="659" font-size="18" font-weight="700" text-anchor="end" fill="#007669">5.5</text>
+<text x="522" y="659" font-size="18" font-weight="400" text-anchor="end" fill="#647797">158.2</text>
+<text x="588" y="659" font-size="17" font-weight="400" text-anchor="end" fill="#173342">篮内</text>
+<text x="49" y="705" font-size="17" font-weight="400" text-anchor="start" fill="#173342">15</text>
+<rect x="124.1" y="698" width="217.79999999999998" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="336.9" y="694" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="124.1" cy="699" r="5.7" fill="#007669"/>
+<text x="457" y="705" font-size="18" font-weight="700" text-anchor="end" fill="#007669">9.7</text>
+<text x="522" y="705" font-size="18" font-weight="400" text-anchor="end" fill="#647797">241.4</text>
+<text x="588" y="705" font-size="17" font-weight="400" text-anchor="end" fill="#173342">篮内</text>
+<text x="49" y="751" font-size="17" font-weight="400" text-anchor="start" fill="#173342">18</text>
+<rect x="149.34" y="744" width="227.9" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="372.24" y="740" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="149.34" cy="745" r="5.7" fill="#007669"/>
+<text x="457" y="751" font-size="18" font-weight="700" text-anchor="end" fill="#007669">36.5</text>
+<text x="522" y="751" font-size="18" font-weight="400" text-anchor="end" fill="#647797">279.0</text>
+<text x="588" y="751" font-size="17" font-weight="400" text-anchor="end" fill="#173342">篮内</text>
+<text x="49" y="797" font-size="17" font-weight="400" text-anchor="start" fill="#173342">21</text>
+<rect x="127.46" y="790" width="201.10000000000002" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="323.56" y="786" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="127.46" cy="791" r="5.7" fill="#007669"/>
+<text x="457" y="797" font-size="18" font-weight="700" text-anchor="end" fill="#007669">13.3</text>
+<text x="522" y="797" font-size="18" font-weight="400" text-anchor="end" fill="#647797">227.2</text>
+<text x="588" y="797" font-size="17" font-weight="400" text-anchor="end" fill="#173342">篮内</text>
+<text x="49" y="843" font-size="17" font-weight="400" text-anchor="start" fill="#173342">22</text>
+<rect x="124.61" y="836" width="229.76999999999998" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="349.38" y="832" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="124.61" cy="837" r="5.7" fill="#007669"/>
+<text x="457" y="843" font-size="18" font-weight="700" text-anchor="end" fill="#007669">10.2</text>
+<text x="522" y="843" font-size="18" font-weight="400" text-anchor="end" fill="#647797">254.7</text>
+<text x="588" y="843" font-size="17" font-weight="400" text-anchor="end" fill="#173342">篮内</text>
+<text x="49" y="889" font-size="17" font-weight="400" text-anchor="start" fill="#173342">23</text>
+<rect x="121.38" y="882" width="244.99" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="361.37" y="878" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="121.38" cy="883" r="5.7" fill="#007669"/>
+<text x="457" y="889" font-size="18" font-weight="700" text-anchor="end" fill="#007669">6.8</text>
+<text x="522" y="889" font-size="18" font-weight="400" text-anchor="end" fill="#647797">267.4</text>
+<text x="588" y="889" font-size="17" font-weight="400" text-anchor="end" fill="#173342">篮内</text>
+<rect x="632" y="160" width="578" height="793" rx="12" fill="#f6f9f9"/>
+<text x="652" y="202" font-size="24" font-weight="700" text-anchor="start" fill="#173342">只换放置位置　10 组</text>
+<text x="652" y="239" font-size="19" font-weight="400" text-anchor="start" fill="#4b646f">中位数　自主控制 34.5　　示范 181.9</text>
+<rect x="717.0" y="300" width="1" height="476" rx="0" fill="#d8e3e4"/>
+<text x="717.0" y="286" font-size="16" font-weight="400" text-anchor="middle" fill="#4b646f">0</text>
+<rect x="811.0" y="300" width="1" height="476" rx="0" fill="#d8e3e4"/>
+<text x="811.0" y="286" font-size="16" font-weight="400" text-anchor="middle" fill="#4b646f">100</text>
+<rect x="905.0" y="300" width="1" height="476" rx="0" fill="#d8e3e4"/>
+<text x="905.0" y="286" font-size="16" font-weight="400" text-anchor="middle" fill="#4b646f">200</text>
+<rect x="999.0" y="300" width="1" height="476" rx="0" fill="#d8e3e4"/>
+<text x="999.0" y="286" font-size="16" font-weight="400" text-anchor="middle" fill="#4b646f">300</text>
+<text x="651" y="286" font-size="16" font-weight="700" text-anchor="start" fill="#4b646f">组号</text>
+<text x="1059" y="286" font-size="16" font-weight="700" text-anchor="end" fill="#4b646f">实测</text>
+<text x="1124" y="286" font-size="16" font-weight="700" text-anchor="end" fill="#4b646f">示范</text>
+<text x="1190" y="286" font-size="16" font-weight="700" text-anchor="end" fill="#4b646f">落点</text>
+<text x="651" y="337" font-size="17" font-weight="400" text-anchor="start" fill="#173342">04</text>
+<rect x="777.32" y="330" width="182.5" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="954.82" y="326" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="777.32" cy="331" r="5.7" fill="#007669"/>
+<text x="1059" y="337" font-size="18" font-weight="700" text-anchor="end" fill="#007669">64.2</text>
+<text x="1124" y="337" font-size="18" font-weight="400" text-anchor="end" fill="#647797">258.3</text>
+<text x="1190" y="337" font-size="17" font-weight="700" text-anchor="end" fill="#007669">篮外</text>
+<text x="651" y="383" font-size="17" font-weight="400" text-anchor="start" fill="#173342">05</text>
+<rect x="773.68" y="376" width="91.38" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="860.06" y="372" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="773.68" cy="377" r="5.7" fill="#007669"/>
+<text x="1059" y="383" font-size="18" font-weight="700" text-anchor="end" fill="#007669">60.3</text>
+<text x="1124" y="383" font-size="18" font-weight="400" text-anchor="end" fill="#647797">157.5</text>
+<text x="1190" y="383" font-size="17" font-weight="700" text-anchor="end" fill="#007669">篮外</text>
+<text x="651" y="429" font-size="17" font-weight="400" text-anchor="start" fill="#173342">08</text>
+<rect x="810.41" y="422" width="97.19000000000005" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="902.6" y="418" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="810.41" cy="423" r="5.7" fill="#007669"/>
+<text x="1059" y="429" font-size="18" font-weight="700" text-anchor="end" fill="#007669">99.4</text>
+<text x="1124" y="429" font-size="18" font-weight="400" text-anchor="end" fill="#647797">202.8</text>
+<text x="1190" y="429" font-size="17" font-weight="700" text-anchor="end" fill="#94512b">未定</text>
+<text x="651" y="475" font-size="17" font-weight="400" text-anchor="start" fill="#173342">09</text>
+<rect x="891.18" y="468" width="82.08000000000004" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="968.26" y="464" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="891.18" cy="469" r="5.7" fill="#007669"/>
+<text x="1059" y="475" font-size="18" font-weight="700" text-anchor="end" fill="#007669">185.3</text>
+<text x="1124" y="475" font-size="18" font-weight="400" text-anchor="end" fill="#647797">272.6</text>
+<text x="1190" y="475" font-size="17" font-weight="700" text-anchor="end" fill="#007669">篮外</text>
+<text x="651" y="521" font-size="17" font-weight="400" text-anchor="start" fill="#173342">10</text>
+<rect x="727.1" y="514" width="149.78999999999996" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="871.89" y="510" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="727.1" cy="515" r="5.7" fill="#007669"/>
+<text x="1059" y="521" font-size="18" font-weight="700" text-anchor="end" fill="#007669">10.7</text>
+<text x="1124" y="521" font-size="18" font-weight="400" text-anchor="end" fill="#647797">170.1</text>
+<text x="1190" y="521" font-size="17" font-weight="400" text-anchor="end" fill="#173342">篮内</text>
+<text x="651" y="567" font-size="17" font-weight="400" text-anchor="start" fill="#173342">13</text>
+<rect x="752.64" y="560" width="111.24000000000001" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="858.88" y="556" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="752.64" cy="561" r="5.7" fill="#007669"/>
+<text x="1059" y="567" font-size="18" font-weight="700" text-anchor="end" fill="#007669">37.9</text>
+<text x="1124" y="567" font-size="18" font-weight="400" text-anchor="end" fill="#647797">156.3</text>
+<text x="1190" y="567" font-size="17" font-weight="400" text-anchor="end" fill="#173342">篮内</text>
+<text x="651" y="613" font-size="17" font-weight="400" text-anchor="start" fill="#173342">16</text>
+<rect x="746.24" y="606" width="157.98000000000002" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="899.22" y="602" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="746.24" cy="607" r="5.7" fill="#007669"/>
+<text x="1059" y="613" font-size="18" font-weight="700" text-anchor="end" fill="#007669">31.1</text>
+<text x="1124" y="613" font-size="18" font-weight="400" text-anchor="end" fill="#647797">199.2</text>
+<text x="1190" y="613" font-size="17" font-weight="400" text-anchor="end" fill="#173342">篮内</text>
+<text x="651" y="659" font-size="17" font-weight="400" text-anchor="start" fill="#173342">17</text>
+<rect x="728.15" y="652" width="135.73000000000002" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="858.88" y="648" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="728.15" cy="653" r="5.7" fill="#007669"/>
+<text x="1059" y="659" font-size="18" font-weight="700" text-anchor="end" fill="#007669">11.9</text>
+<text x="1124" y="659" font-size="18" font-weight="400" text-anchor="end" fill="#647797">156.3</text>
+<text x="1190" y="659" font-size="17" font-weight="400" text-anchor="end" fill="#173342">篮内</text>
+<text x="651" y="705" font-size="17" font-weight="400" text-anchor="start" fill="#173342">19</text>
+<rect x="730.72" y="698" width="143.26" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="868.98" y="694" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="730.72" cy="699" r="5.7" fill="#007669"/>
+<text x="1059" y="705" font-size="18" font-weight="700" text-anchor="end" fill="#007669">14.6</text>
+<text x="1124" y="705" font-size="18" font-weight="400" text-anchor="end" fill="#647797">167.0</text>
+<text x="1190" y="705" font-size="17" font-weight="400" text-anchor="end" fill="#173342">篮内</text>
+<text x="651" y="751" font-size="17" font-weight="400" text-anchor="start" fill="#173342">20</text>
+<rect x="741.68" y="744" width="157.4000000000001" height="2" rx="0" fill="#bdcdd1"/>
+<rect x="894.08" y="740" width="10" height="10" rx="1" fill="#647797"/>
+<circle cx="741.68" cy="745" r="5.7" fill="#007669"/>
+<text x="1059" y="751" font-size="18" font-weight="700" text-anchor="end" fill="#007669">26.3</text>
+<text x="1124" y="751" font-size="18" font-weight="400" text-anchor="end" fill="#647797">193.7</text>
+<text x="1190" y="751" font-size="17" font-weight="400" text-anchor="end" fill="#173342">篮内</text>
+<text x="652" y="819" font-size="18" font-weight="700" text-anchor="start" fill="#173342">这里的落点按仿真 6 秒末判定。</text>
+<text x="652" y="856" font-size="18" font-weight="400" text-anchor="start" fill="#4b646f">只看改令后最初抓住的物体。手与物体可能</text>
+<text x="652" y="887" font-size="18" font-weight="400" text-anchor="start" fill="#4b646f">已经分开，手部间距不能当作搬运距离。</text>
+<text x="40" y="993" font-size="19" font-weight="400" text-anchor="start" fill="#4b646f">组号与逐组复核页一致。第 1 组是牛奶改拿奶油奶酪。第 13、17 组共用同一个物理起点。</text>
+<text x="40" y="1026" font-size="17" font-weight="400" text-anchor="start" fill="#4b646f">Qwen4-35B-A3B-FP8   /   LIBERO-Object     ·     23 组测试，22 个不同物理起点，21 个示范来源</text>
+</g>
+</svg>

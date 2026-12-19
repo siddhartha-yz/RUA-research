@@ -1,5 +1,7 @@
 # 复算说明
 
+[松手、落点、命令历史与语言监测的完整复算步骤](grip_reproduce.md)包括独立的匿名数值与 HTML 查看器。在当前目录运行 `python grip_stats.py` 即可重算汇总并核对已有数字。
+
 [旧候选、共同起点与输入一致性复查](switch_reproduction.md)另有独立的统计量和运行步骤。
 
 在本目录操作，旁边需要有 [omniduplex-audit/pairs.py](https://github.com/siddhartha-yz/RUA-research/blob/cce683bebb6fa86247e898086a579e6fce5bb224/results/omniduplex-audit/pairs.py)。本地研究目录中也可以使用同级的 `dataset/pairs.py`。统计报告和脚本随仓库发布，原始数据、模型权重、特征、控制历史和服务配置保留在本机。所有命令使用新输出目录以免覆盖归档结果。解释器不要加 `-O`。不同版本的模型内核、图像渲染和调度抖动可能导致结果差异。

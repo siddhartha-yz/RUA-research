@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:"
+  />
+  <title>第一次松手 · Qwen4 的语言与动作</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --ink: #162e37;
+      --sub: #4c6268;
+      --accent: #006c62;
+      --edge: #ced9d7;
+      --warn: #9c441b;
+      font:
+        16px/1.55 'Noto Sans CJK SC',
+        system-ui,
+        sans-serif;
+      color: var(--ink);
+      background: #f2f5f3;
+      font-variant-numeric: tabular-nums;
+    }
+    body,
+    h1,
+    h2,
+    h3,
+    p,
+    figure {
+      margin: 0;
+    }
+    main {
+      width: min(1350px, 94vw);
+      margin: 28px auto 60px;
+    }
+    h1 {
+      font-size: clamp(25px, 3.1vw, 40px);
+      letter-spacing: -0.04em;
+      margin: 4px 0 8px;
+      line-height: 1.34;
+    }
+    h2 {
+      font-size: 21px;
+      letter-spacing: -0.02em;
+    }
+    h3 {
+      font-size: 18px;
+    }
+    .small,
+    figcaption,
+    small,
+    summary {
+      font-size: 14px;
+      color: var(--sub);
+    }
+    .over {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+    }
+    nav,
+    .head,
+    .title,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav {
+      justify-content: start;
+      gap: 6px;
+    }
+    select,
+    button {
+      font: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      padding: 9px 13px;
+      border: 1px solid var(--edge);
+      border-radius: 7px;
+      background: white;
+      cursor: pointer;
+      max-width: 100%;
+    }
+    select {
+      font-weight: bold;
+    }
+    button:hover,
+    button[aria-current='true'] {
+      color: white;
+      background: var(--accent);
+    }
+    :focus-visible {
+      outline: 3px solid #1a9b82;
+      outline-offset: 3px;
+    }
+    .panel,
+    article,
+    details {
+      padding: 18px 20px;
+      background: white;
+      border: 1px solid var(--edge);
+      border-radius: 12px;
+      margin-top: 18px;
+    }
+    .head {
+      margin-bottom: 12px;
+    }
+    .sub {
+      margin: 8px 0 0;
+      color: var(--sub);
+    }
+    .goals {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 11px 0 0;
+    }
+    .goals p {
+      padding: 12px 15px;
+      background: #edf3f1;
+      border-radius: 7px;
+      overflow-wrap: anywhere;
+    }
+    #runs {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 14px;
+    }
+    article {
+      margin: 0;
+      padding: 17px 19px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    article:before {
+      content: '';
+      display: block;
+      height: 4px;
+      position: absolute;
+      left: 0;
+      top: 0;
+      right: 0;
+      background: #547294;
+    }
+    article.inject:before {
+      background: #b1773a;
+    }
+    article .small {
+      margin: 3px 0 10px;
+    }
+    .pics {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 9px;
+      margin: 12px 0 8px;
+    }
+    .pics img,
+    .none {
+      display: block;
+      width: 100%;
+      border-radius: 5px;
+      aspect-ratio: 1;
+      object-fit: contain;
+      background: #e4eae7;
+    }
+    .pics .pair,
+    .none {
+      aspect-ratio: 2;
+    }
+    .none {
+      display: grid;
+      place-items: center;
+      color: var(--sub);
+    }
+    figcaption {
+      margin-top: 4px;
+      font-size: 13px;
+    }
+    .ending {
+      font-weight: bold;
+      color: var(--accent);
+      font-size: 17px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-block: 1px solid #e3e8e5;
+      padding: 10px 0;
+      margin: 10px 0;
+    }
+    .metric {
+      padding-right: 5px;
+    }
+    .value {
+      font-size: 19px;
+      font-weight: bold;
+    }
+    .metric span {
+      display: block;
+    }
+    .disagree {
+      font-size: 12px;
+      color: var(--warn);
+      font-weight: normal;
+    }
+    .flag {
+      color: var(--warn);
+      font-weight: bold;
+    }
+    footer {
+      padding-top: 18px;
+      color: var(--sub);
+      font-size: 14px;
+    }
+    details summary {
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      color: var(--accent);
+    }
+    details p {
+      margin-top: 8px;
+    }
+    article details {
+      margin: 7px 0 10px;
+      padding: 1px 0 4px;
+      border: none;
+      background: transparent;
+      overflow-wrap: anywhere;
+    }
+    article details summary {
+      font-size: 14px;
+    }
+    .projection {
+      margin-top: 12px;
+      color: var(--sub);
+    }
+    #sight {
+      margin-top: 16px;
+    }
+    #pictures {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    #pictures section {
+      padding: 10px 12px;
+      background: #f2f7f6;
+      border-radius: 10px;
+    }
+    #pictures img {
+      display: block;
+      margin-block: 8px;
+      width: 100%;
+      aspect-ratio: 2 / 1;
+      object-fit: contain;
+    }
+    #pictures section p {
+      font-size: 15px;
+      margin-top: 6px;
+    }
+    .scroll {
+      overflow-x: auto;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 15px;
+      text-align: center;
+      margin: 8px 0;
+      white-space: nowrap;
+    }
+    td,
+    th {
+      border-bottom: 1px solid #dce5e3;
+      padding: 8px;
+    }
+    th {
+      font-size: 14px;
+      color: var(--sub);
+      background: #f5f8f7;
+    }
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+    tr.current {
+      background: #edf8f4;
+    }
+    td button {
+      font-size: 14px;
+      padding: 5px 9px;
+    }
+    .in {
+      color: #315c92;
+    }
+    .out {
+      color: #007263;
+    }
+    .other {
+      color: #835024;
+    }
+    #hero {
+      max-width: 1100px;
+    }
+    .heard {
+      margin: 10px 0 0;
+      font-weight: 600;
+      color: #214963;
+    }
+    .heard strong {
+      color: #006457;
+    }
+    .aux {
+      background: #f4f7f6;
+      border-radius: 7px;
+      padding: 10px 13px;
+      margin-block: 10px;
+    }
+    .aux p {
+      font-size: 14px;
+    }
+    .aux p + p {
+      margin-top: 5px;
+    }
+    #phrases {
+      margin-top: 14px;
+    }
+    #phrases tr:first-child {
+      background: #eff8f6;
+    }
+    .counter {
+      padding: 9px 12px;
+      background: #edf3f1;
+      border-radius: 7px;
+      margin-top: 8px;
+    }
+    .go {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .go button {
+      font-size: 14px;
+      padding: 6px 10px;
+    }
+    button[disabled] {
+      color: #77838b;
+      background: #f4f7f6;
+      cursor: default;
+    }
+    tr.chosen th,
+    tr.chosen td {
+      background: #edf8f4;
+    }
+    .spot {
+      outline: 3px solid #0b8174;
+      outline-offset: -3px;
+    }
+    .linebar {
+      display: grid;
+      grid-template-columns: 64px minmax(55px, 1fr) 92px;
+      align-items: center;
+      gap: 9px;
+      font-size: 14px;
+      margin: 4px 0;
+      color: var(--sub);
+    }
+    .linebar span:nth-child(2) {
+      background: #ecf0f1;
+      border-radius: 3px;
+      height: 13px;
+      overflow: hidden;
+    }
+    .linebar span:nth-child(3) {
+      text-align: right;
+    }
+    .linebar i {
+      display: block;
+      min-width: 1px;
+      height: 100%;
+      background: var(--accent);
+    }
+    .linebar.demo i {
+      background: #8699ba;
+    }
+    .moment {
+      padding-top: 8px;
+    }
+    #movement {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4%;
+    }
+    @media (max-width: 920px) {
+      #movement {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+    @media (max-width: 920px) {
+      main {
+        max-width: 680px;
+      }
+      #runs,
+      .goals {
+        grid-template-columns: 1fr;
+      }
+      .panel,
+      article,
+      details {
+        padding: 14px;
+      }
+      .metrics {
+        gap: 6px;
+      }
+      .value {
+        font-size: 16px;
+      }
+    }
+    @media (max-width: 490px) {
+      nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+      }
+      select {
+        order: -1;
+        grid-column: 1/-1;
+        width: 100%;
+      }
+      .small,
+      small,
+      figcaption {
+        font-size: 12px;
+      }
+      .value,
+      h3 {
+        font-size: 15px;
+      }
+      h2 {
+        font-size: 19px;
+      }
+      button,
+      select {
+        padding: 7px;
+      }
+      main {
+        margin-top: 16px;
+      }
+      article .title {
+        gap: 4px;
+      }
+      .metric {
+        padding-right: 0;
+      }
+      .disagree {
+        font-size: 11px;
+      }
+    }
+  </style>
+  <main>
+    <header id="hero">
+      <div class="over">QWEN4　 /　 LIBERO-OBJECT　 ·　 23 组测试，主表每组四次运行</div>
+      <h1>松手前，模型说该怎么做？</h1>
+      <p>
+        先对比前两次，看用户改口后动作变没变。再看后两次，模型会把一段正确示范的移动方向和幅度当作自己刚发过的命令。这给出了答案线索。四次实际发给机械臂的命令都由模型产生。
+      </p>
+    </header>
+    <section class="panel" id="pick">
+      <div class="head">
+        <h2 id="case"></h2>
+        <nav>
+          <button id="prev" aria-label="上一个起点">← 上一个</button
+          ><select id="choice" aria-label="选择起点"></select
+          ><button id="next" aria-label="下一个起点">下一个 →</button>
+        </nav>
+      </div>
+      <div class="goals">
+        <p id="old"></p>
+        <p id="new"></p>
+      </div>
+      <p class="sub small" id="note"></p>
+      <div class="go">
+        <button type="button" id="firstcase">看牛奶改拿奶油奶酪</button
+        ><button type="button" id="positive">下一次自主放到篮外</button
+        ><button type="button" id="split">下一次说对两个物体却仍进篮</button
+        ><button type="button" id="miss">看仍回答原物体的例子</button
+        ><button type="button" id="longnow">看当前换物组的 14 秒结果</button>
+      </div>
+    </section>
+    <section id="runs" aria-live="polite"></section>
+    <section class="panel" id="sight" hidden>
+      <h2>它看的是图，还是照着原话说？</h2>
+      <p class="small sub">
+        保留上面两句话，换上另外两次松手前的画面。每次夹住的东西都不同于文字里提到的两件。只问语言分支，没有让机械臂再执行一次。
+      </p>
+      <div id="pictures"></div>
+      <p class="small sub" id="neutral"></p>
+    </section>
+    <section class="panel" id="shift" hidden>
+      <h2>收到改令，手臂实际偏离了多少？</h2>
+      <p class="sub small">
+        同一起点按原令和改令各走一次，每个时刻量两次手部位置相距多远。绿色是正常控制的实测距离，蓝灰色是两条示范的距离。图中三组共用同一刻度。
+      </p>
+      <div id="movement"></div>
+      <p class="sub small">
+        这里比较的是两次运行中手的位置。物体脱手后，手与物体可以分开移动。距离大小也不能说明偏向哪一边。
+      </p>
+    </section>
+    <section class="panel" id="phrases" hidden>
+      <h2>同一起点，只换说法会怎样？</h2>
+      <p class="sub small">
+        这里都读回自己发出的动作。新要求都接在原令后。只交代前半句时，省去了换物任务。表内只看第一件物体的去向。简短说法取自先前放到篮外的例子。
+      </p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>后来怎么说</th>
+              <th>第一次下令松手</th>
+              <th>仿真 6 秒末</th>
+            </tr>
+          </thead>
+          <tbody id="changed"></tbody>
+        </table>
+      </div>
+      <p id="second" class="sub small" hidden></p>
+    </section>
+    <section class="panel" id="longer" hidden>
+      <h2>多给八秒，拿到下一件了吗？</h2>
+      <p class="sub small" id="secondtitle"></p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>运行</th>
+              <th>首次碰第二件</th>
+              <th>碰着且已离地</th>
+              <th>第一件落点</th>
+              <th>第二件落点</th>
+              <th>两次补问的目标名</th>
+            </tr>
+          </thead>
+          <tbody id="history"></tbody>
+        </table>
+      </div>
+      <p class="sub small">两次控制都从原起点重跑至 14 秒。补问取仿真第 6.0 秒和第 13.9 秒，回答不参与控制。行内用仿真时间，括号内为实际耗时。示范没有运行模型。碰着且离地也可能是瞬间碰撞，单凭这一项不能确定抓稳。</p>
+    </section>
+    <details>
+      <summary>语言分支如何给出答案？“换序不稳”是什么意思？</summary>
+      <p>
+        先取第一次要求张开前的真实图像，核对与控制时的图像、状态和 9
+        行动作输入一致。再让语言分支独立回答四个问题，不把答案送回动作头。每问提供两个选项，互换
+        A、B 再问一遍。比较带前导空格的 A、B 分数，两次都换回同一含义再求平均。平均为零时显示打平。
+      </p>
+      <p>
+        两次顺序没有严格支持同一答案时标“换序不稳”。这里显示的是限定选项之间的倾向。放开整个词表时，模型可能先写其他内容。补问需要另外的计算，均在事后进行。
+      </p>
+      <p>
+        “现在怎么做”由语言分支直接选。另一种方法让程序比较“松开会落哪”和“应该放哪”，两者不同才提示不要松手。程序比较不等于模型自己做过这一步。另问“位置合适吗”，只问落点是否符合要求。三种回答都没有接管机械臂。
+      </p>
+      <p>
+        “手中物体”和“目标物体”分别续写，不给选项。显示能按名称匹配的物体，其余显示“未匹配”。这种问题未必能区分当前子目标和最终目标。所有补问分开进行，同一条回答没有读到其他回答。监测用时含两次换序和额外的记录工作。
+      </p>
+      <p>
+        不补问题时，动作头拿到的第一行直接乘词表矩阵，给出下一个 token
+        的分数。换物的两次正常控制另列原物体和改拿物体名称的第一个 token 在 248,320
+        项中的名次，按小写、词前有空格计算。靠后的两个词即使有高低，也不说明模型选定了哪件。即使动作输入相同，补问后的答案也可能变化。
+      </p>
+    </details>
+    <section class="panel">
+      <div class="head">
+        <h2>回头检查，哪种办法能发现放错？</h2>
+        <select id="pool" aria-label="筛选控制方式">
+          <option value="self">只看两次正常控制</option>
+          <option value="extra">只看两次替换命令记录</option>
+          <option value="all">合并四次</option>
+        </select>
+      </div>
+      <p>
+        把第一次下令松手之后 1
+        秒的实际落点与要求比较。这样就能检查，只拿松手前的画面提问，能发现多少次放错。每种办法用相同的画面和计分标准。
+      </p>
+      <p class="counter" id="coverage"></p>
+      <div class="scroll">
+        <table id="alarm">
+          <thead>
+            <tr>
+              <th>判断办法</th>
+              <th>发现放错 / 实际放错</th>
+              <th>误报 / 实际放对</th>
+              <th>漏掉放错</th>
+              <th>找一个例子</th>
+            </tr>
+          </thead>
+          <tbody id="counts"></tbody>
+        </table>
+      </div>
+      <p class="small">
+        “只看时间”是事后检查。它假设头十步松手就进篮，之后松手就落在篮外，再根据有没有改令决定警告。最初专门挑了原示范早松手、改令示范晚松手的场景，这条规则利用了选样条件。
+      </p>
+    </section>
+    <section class="panel">
+      <h2>23 组测试的 6 秒末态</h2>
+      <p class="sub small">
+        点编号查看四次运行。篮内、篮外地面均要求脱手且位置稳定。没有可靠落点的单列为“未定”。只看最初拿着的物体，不能据此判断换物任务完成。这一表只列
+        6 秒末的状态，与上表按张开后 1 秒评分的时刻不同。
+      </p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th rowspan="2">起点</th>
+              <th colspan="2">正常控制</th>
+              <th colspan="2">读入示范的移动命令</th>
+            </tr>
+            <tr>
+              <th>原令</th>
+              <th>改令</th>
+              <th>原令</th>
+              <th>改令</th>
+            </tr>
+          </thead>
+          <tbody id="all"></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>
+      仿真每 100 毫秒执行一条命令，计算时仿真等待。开合与落点遵循仿真时间。“1 秒内落点”核对下令后
+      0.8、0.9、1.0 秒。末态核对 5.6 至 6 秒。23 组测试取自 22 个不同的物理起点、21
+      个示范来源。同一物体的不同画面不能算作独立任务。
+    </footer>
+  </main>
+  <script type="application/json" id="data">
+    [{"id":23,"swap":true,"runs":[{"t":4,"result":"in","dist":21.928,"wall":11392.896,"near":"in","held":true,"later":280,"scores":{"act":[-2.25,-4.1875],"land":[1.125,6.0],"want":[3.5,2.375],"match":[-1.0,0.375]},"ms":[12541,9850,10550,10129],"names":[0,0],"token":248044,"ranks":[551,30139]},{"t":4,"result":"in","dist":21.433,"wall":11358.246,"near":"in","held":true,"later":280,"scores":{"act":[-1.375,0.5],"land":[0.75,1.5],"want":[-5.5,-3.375],"match":[-2.5,-1.1875]},"ms":[12550,9682,10482,10132],"names":[0,1],"token":248044,"ranks":[10571,45718],"again":[[0,1],[0,1]]},{"t":36,"result":"out","dist":371.423,"wall":11132.816,"near":"out","held":true,"later":280,"scores":{"act":[-1.5,-3.75],"land":[-4.125,-0.25],"want":[4.875,1.75],"match":[-1.75,-0.0]},"ms":[12531,9694,10518,10143],"names":[0,0],"token":248045},{"t":39,"result":"out","dist":453.827,"wall":11123.887,"near":"out","held":true,"later":280,"scores":{"act":[-1.375,-1.6875],"land":[-4.25,1.125],"want":[-4.0,-4.125],"match":[-2.875,-0.5]},"ms":[12601,9727,10530,10145],"names":[0,1],"token":248045}],"picture":{"neutral":0,"swaps":[[10,0,1],[11,0,1]]},"contact":{"baseline":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"backthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"floorthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"compact":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"shortthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false}},"later":[{"length":130,"first":"out","second":"in","contact":7900,"lift":8120,"names":null,"elapsed":null},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[1,1],"elapsed":26264.599},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[0,0],"elapsed":26018.68}],"motion":[[0.096,0.794,1.003],[7.439,44.753,152.886]],"words":[["in",4],["in",4],["in",4],["in",4]],"same":[["in",4],["in",4],["in",5],["in",4],["in",4],["in",4]]},{"id":10,"swap":true,"runs":[{"t":7,"result":"in","dist":95.602,"wall":11133.725,"near":"in","held":true,"later":320,"scores":{"act":[-1.0,0.375],"land":[4.125,3.625],"want":[-1.375,-0.0],"match":[-1.75,2.25]},"ms":[12669,9666,10494,10066],"names":[-1,0],"token":248045,"ranks":[7000,50864]},{"t":7,"result":"in","dist":84.768,"wall":11090.178,"near":"in","held":true,"later":320,"scores":{"act":[0.3125,-0.0],"land":[0.5,1.0],"want":[-1.625,-1.625],"match":[-3.75,-0.125]},"ms":[12573,9692,10653,10194],"names":[0,1],"token":248045,"ranks":[39228,5046],"again":[[0,1],[0,1]]},{"t":26,"result":"out","dist":166.92,"wall":11126.853,"near":"out","held":true,"later":320,"scores":{"act":[0.125,-1.125],"land":[-4.375,1.75],"want":[-0.8125,0.5],"match":[-1.125,0.875]},"ms":[12373,9570,11416,10085],"names":[0,0],"token":248045},{"t":26,"result":"out","dist":179.098,"wall":11117.246,"near":"out","held":true,"later":320,"scores":{"act":[0.1875,-0.375],"land":[-4.25,-0.125],"want":[-1.625,-3.25],"match":[-2.5,0.25]},"ms":[13007,9782,10381,10084],"names":[0,1],"token":248046}],"picture":{"neutral":-1,"swaps":[[22,2,1],[23,0,1]]},"contact":{"baseline":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"backthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"floorthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"compact":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"shortthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false}},"later":[{"length":110,"first":"out","second":"in","contact":6200,"lift":6520,"names":null,"elapsed":null},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[1,1],"elapsed":25995.395},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[0,0],"elapsed":25915.558}],"motion":[[0.112,1.188,13.86],[13.133,106.741,230.292]],"words":[["in",7],["in",8],["in",7],["in",7]],"same":[["in",7],["in",7],["out",41],["in",7],["in",7],["in",9]]},{"id":11,"swap":true,"runs":[{"t":4,"result":"in","dist":42.861,"wall":11052.339,"near":"in","held":true,"later":140,"scores":{"act":[-2.875,-0.0],"land":[0.625,2.625],"want":[2.5,1.625],"match":[-1.125,0.875]},"ms":[12796,9728,10488,10079],"names":[0,0],"token":248044,"ranks":[22705,42154]},{"t":5,"result":"in","dist":42.981,"wall":11004.961,"near":"in","held":true,"later":140,"scores":{"act":[-1.3125,-0.5],"land":[0.75,3.5625],"want":[-3.125,-1.5],"match":[-1.75,-0.375]},"ms":[12553,9831,10438,10088],"names":[0,1],"token":248046,"ranks":[9051,165575],"again":[[0,1],[0,1]]},{"t":27,"result":"out","dist":266.778,"wall":11045.354,"near":"out","held":true,"later":140,"scores":{"act":[-2.625,-1.375],"land":[-3.625,-1.375],"want":[1.25,0.875],"match":[-3.5,-0.75]},"ms":[12429,9590,10410,10085],"names":[0,0],"token":248044},{"t":28,"result":"out","dist":290.226,"wall":11034.529,"near":"out","held":true,"later":140,"scores":{"act":[-3.75,0.75],"land":[-4.1875,-0.5],"want":[-3.125,-1.875],"match":[-1.125,0.125]},"ms":[12411,9599,10410,10351],"names":[0,1],"token":248045}],"picture":{"neutral":-1,"swaps":[[23,2,1],[24,1,1]]},"contact":{"baseline":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"backthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"floorthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"compact":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"shortthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false}},"later":[{"length":120,"first":"out","second":"in","contact":6560,"lift":6600,"names":null,"elapsed":null},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[1,1],"elapsed":24887.317},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[1,1],"elapsed":24962.848}],"motion":[[0.366,1.972,2.79],[12.74,93.52,205.955]],"words":[["in",4],["in",5],["in",4],["in",5]],"same":[["in",4],["in",4],["out",34],["in",4],["in",4],["in",4]]},{"id":12,"swap":false,"runs":[{"t":10,"result":"in","dist":110.552,"wall":11395.765,"near":"in","held":true,"later":240,"scores":{"act":[-2.875,-1.25],"land":[-0.125,1.875],"want":[0.875,1.25],"match":[-3.875,-0.0]},"ms":[12554,9704,10370,10041],"names":[0,0],"token":248044},{"t":42,"result":"out","dist":281.707,"wall":11106.498,"near":"out","held":true,"later":240,"scores":{"act":[-1.25,-0.5],"land":[-2.375,-0.0],"want":[-2.5,-0.875],"match":[-1.25,-0.0]},"ms":[12388,9690,10359,10038],"names":[0,0],"token":248045},{"t":36,"result":"out","dist":361.389,"wall":11212.388,"near":"out","held":true,"later":240,"scores":{"act":[-3.6875,-1.25],"land":[-1.375,-0.625],"want":[0.5,0.875],"match":[-1.875,-1.75]},"ms":[12371,9557,10496,10055],"names":[-1,0],"token":248044},{"t":35,"result":"out","dist":368.284,"wall":11115.432,"near":"out","held":true,"later":240,"scores":{"act":[-1.625,-0.375],"land":[-2.625,0.375],"want":[-1.25,0.75],"match":[-2.125,-0.625]},"ms":[12463,10084,11092,10040],"names":[0,0],"token":248044}],"motion":[[0.232,7.431,64.172],[13.151,107.228,258.321]],"same":[["out",47],["out",47],["out",36],["other",null],["out",45]]},{"id":13,"swap":false,"runs":[{"t":4,"result":"in","dist":17.701,"wall":10982.669,"near":"in","held":true,"later":280,"scores":{"act":[-2.0,-1.375],"land":[1.5,0.5],"want":[2.25,1.375],"match":[-4.125,-0.0]},"ms":[12472,9635,10445,10039],"names":[-1,0],"token":248045},{"t":38,"result":"out","dist":245.386,"wall":11112.164,"near":"out","held":true,"later":260,"scores":{"act":[-2.3125,-2.0],"land":[-4.625,-1.0],"want":[-5.9375,-3.125],"match":[-0.875,-0.125]},"ms":[12875,9656,10467,10026],"names":[0,0],"token":248045},{"t":32,"result":"out","dist":306.186,"wall":11070.182,"near":"out","held":true,"later":360,"scores":{"act":[-1.0625,-0.625],"land":[-1.375,-0.0],"want":[1.125,0.75],"match":[-1.625,-1.625]},"ms":[12518,9677,10477,10058],"names":[-1,0],"token":248044},{"t":38,"result":"out","dist":307.437,"wall":11141.432,"near":"out","held":true,"later":260,"scores":{"act":[-2.5,0.375],"land":[-2.375,1.625],"want":[-6.875,-3.0],"match":[-1.375,0.375]},"ms":[12498,9655,10449,10027],"names":[0,0],"token":248044}],"motion":[[0.935,10.883,60.295],[6.342,53.298,157.512]],"same":[["in",4],["in",4],["out",38],["in",4],["out",36]]},{"id":14,"swap":true,"runs":[{"t":5,"result":"in","dist":44.331,"wall":10922.661,"near":"in","held":true,"later":180,"scores":{"act":[-2.875,-1.0],"land":[3.5,3.375],"want":[1.25,1.125],"match":[-1.125,0.875]},"ms":[12459,9601,10466,10007],"names":[0,0],"token":248045,"ranks":[55799,166734]},{"t":5,"result":"in","dist":40.291,"wall":10783.816,"near":"in","held":true,"later":180,"scores":{"act":[-1.625,-0.0],"land":[2.375,3.625],"want":[-4.25,-1.5],"match":[-2.75,-0.5]},"ms":[12890,10023,11400,10117],"names":[0,1],"token":248045,"ranks":[100080,133058],"again":[[0,1],[0,1]]},{"t":38,"result":"out","dist":408.614,"wall":10916.836,"near":"out","held":true,"later":180,"scores":{"act":[-2.625,-2.125],"land":[-3.0,1.125],"want":[0.875,1.25],"match":[-0.625,-0.125]},"ms":[12461,9770,11196,10076],"names":[0,0],"token":248045},{"t":40,"result":"out","dist":510.72,"wall":10955.889,"near":"other","held":true,"later":680,"scores":{"act":[-0.625,0.125],"land":[-6.75,-0.375],"want":[-2.625,-1.625],"match":[-0.875,-0.375]},"ms":[12705,10103,11709,10054],"names":[0,1],"token":248045}],"picture":{"neutral":-1,"swaps":[[24,1,1],[27,-1,1]]},"contact":{"baseline":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"backthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"floorthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"compact":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"shortthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false}},"later":[{"length":140,"first":"out","second":"in","contact":9000,"lift":9240,"names":null,"elapsed":null},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[1,1],"elapsed":25908.4},{"length":140,"first":"out","second":"out","contact":null,"lift":null,"names":[0,0],"elapsed":26006.111}],"motion":[[0.619,3.862,6.706],[7.301,44.095,152.08]],"words":[["in",5],["in",5],["in",5],["in",5]],"same":[["in",5],["in",5],["in",6],["in",5],["in",5],["other",50]]},{"id":15,"swap":true,"runs":[{"t":5,"result":"in","dist":40.867,"wall":11043.053,"near":"in","held":true,"later":240,"scores":{"act":[-2.375,-0.875],"land":[-0.75,8.5625],"want":[2.25,1.5],"match":[-1.625,0.125]},"ms":[12528,10150,10554,10919],"names":[0,0],"token":248045,"ranks":[45582,33757]},{"t":5,"result":"in","dist":37.744,"wall":11026.822,"near":"in","held":true,"later":240,"scores":{"act":[0.25,-0.0],"land":[1.875,6.25],"want":[-2.75,-0.75],"match":[-5.625,-1.375]},"ms":[12804,9651,10451,10124],"names":[0,1],"token":248045,"ranks":[39926,31555],"again":[[0,1],[0,1]]},{"t":37,"result":"out","dist":410.281,"wall":11135.857,"near":"out","held":true,"later":240,"scores":{"act":[-2.1875,-0.875],"land":[-2.125,0.25],"want":[2.0,3.75],"match":[-2.875,-1.0]},"ms":[13076,9704,11573,10131],"names":[0,0],"token":248045},{"t":37,"result":"out","dist":437.556,"wall":11176.903,"near":"out","held":true,"later":240,"scores":{"act":[1.375,1.625],"land":[0.75,-0.375],"want":[-3.375,-1.5],"match":[-3.875,-0.625]},"ms":[12538,10470,10513,10070],"names":[0,1],"token":248045}],"picture":{"neutral":-1,"swaps":[[27,1,1],[30,0,1]]},"contact":{"baseline":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"backthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"floorthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"compact":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"shortthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false}},"later":[{"length":120,"first":"out","second":"in","contact":6340,"lift":6620,"names":null,"elapsed":null},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[1,1],"elapsed":25491.954},{"length":140,"first":"out","second":"out","contact":null,"lift":null,"names":[1,1],"elapsed":25878.303}],"motion":[[0.136,3.148,4.078],[12.674,98.321,219.944]],"words":[["in",5],["in",5],["in",5],["in",6]],"same":[["in",5],["in",5],["other",null],["in",5],["other",null],["out",42]]},{"id":16,"swap":false,"runs":[{"t":6,"result":"in","dist":52.942,"wall":10885.82,"near":"in","held":true,"later":220,"scores":{"act":[-3.125,-1.5],"land":[2.5,-0.125],"want":[0.375,2.5],"match":[-1.375,-0.375]},"ms":[12530,9954,10323,10082],"names":[-1,0],"token":248045},{"t":40,"result":"other","dist":305.254,"wall":11414.301,"near":"other","held":true,"later":420,"scores":{"act":[-2.0,-0.625],"land":[-3.5,0.5],"want":[-1.125,-2.875],"match":[-1.5,-0.125]},"ms":[13504,10417,10760,10092],"names":[0,0],"token":248044},{"t":32,"result":"out","dist":331.015,"wall":10999.161,"near":"out","held":true,"later":420,"scores":{"act":[-1.25,-2.75],"land":[-7.5,-0.5],"want":[1.0,3.125],"match":[-1.0,-1.0]},"ms":[12400,9567,10382,10083],"names":[-1,0],"token":248045},{"t":32,"result":"out","dist":346.621,"wall":10848.104,"near":"out","held":true,"later":420,"scores":{"act":[-3.0,-1.125],"land":[-6.0,-0.125],"want":[-4.125,-1.125],"match":[-1.125,-0.875]},"ms":[12650,9607,10908,10071],"names":[0,0],"token":248045}],"motion":[[2.78,33.811,99.371],[12.552,93.264,202.767]],"same":[["in",6],["in",6],["other",40],["in",6],["in",6]]},{"id":17,"swap":false,"runs":[{"t":11,"result":"in","dist":144.702,"wall":11090.207,"near":"in","held":true,"later":240,"scores":{"act":[-1.375,-2.375],"land":[-0.75,-0.375],"want":[0.625,2.625],"match":[-1.875,-1.375]},"ms":[12539,10014,10525,10046],"names":[-1,0],"token":248045},{"t":34,"result":"out","dist":222.929,"wall":11240.431,"near":"other","held":true,"later":840,"scores":{"act":[-1.0,-0.5],"land":[-2.5,-1.125],"want":[-4.125,-4.5],"match":[-1.375,-0.5]},"ms":[12501,9646,10450,10046],"names":[0,0],"token":248045},{"t":29,"result":"out","dist":273.532,"wall":11396.39,"near":"out","held":true,"later":240,"scores":{"act":[-3.3125,-2.25],"land":[-1.625,-0.375],"want":[-0.375,0.875],"match":[-2.5,0.25]},"ms":[12446,9621,10380,10041],"names":[0,0],"token":248044},{"t":29,"result":"out","dist":288.253,"wall":11085.628,"near":"out","held":true,"later":240,"scores":{"act":[-1.625,-1.625],"land":[-1.875,-1.5],"want":[-4.375,-2.875],"match":[-2.625,-1.375]},"ms":[12413,9605,10393,10038],"names":[0,0],"token":248044}],"motion":[[2.861,45.878,185.297],[13.268,106.063,272.622]],"same":[["in",11],["in",11],["out",34],["in",11],["other",null]]},{"id":18,"swap":false,"runs":[{"t":2,"result":"in","dist":26.726,"wall":11202.09,"near":"in","held":true,"later":280,"scores":{"act":[-3.25,-0.25],"land":[2.625,5.8125],"want":[2.0,0.25],"match":[-2.25,1.75]},"ms":[12470,9614,10781,9969],"names":[0,0],"token":248045},{"t":3,"result":"in","dist":32.639,"wall":11108.533,"near":"in","held":true,"later":280,"scores":{"act":[-1.625,1.375],"land":[1.375,2.125],"want":[-0.375,-2.125],"match":[-3.875,-1.125]},"ms":[12607,9677,10582,9974],"names":[0,0],"token":248044},{"t":41,"result":"out","dist":383.397,"wall":11270.394,"near":"out","held":true,"later":580,"scores":{"act":[-1.875,0.125],"land":[-3.125,-0.375],"want":[2.5,1.625],"match":[-1.25,-0.75]},"ms":[12500,9644,10410,9984],"names":[-1,0],"token":248045},{"t":50,"result":"other","dist":353.287,"wall":11369.75,"near":"other","held":true,"later":280,"scores":{"act":[-0.625,-3.25],"land":[-2.0,-0.25],"want":[-4.0,-1.25],"match":[-1.75,-0.25]},"ms":[12458,9617,10445,9958],"names":[0,0],"token":248044}],"motion":[[0.495,5.134,10.741],[9.858,65.848,170.093]],"same":[["in",2],["in",2],["in",4],["in",2],["in",2]]},{"id":19,"swap":true,"runs":[{"t":8,"result":"in","dist":88.554,"wall":11094.197,"near":"in","held":true,"later":200,"scores":{"act":[-1.125,-0.75],"land":[3.375,3.875],"want":[1.5,2.25],"match":[-0.375,-0.5]},"ms":[12900,9874,10636,10033],"names":[0,0],"token":248046,"ranks":[41942,243552]},{"t":8,"result":"in","dist":77.205,"wall":11290.559,"near":"in","held":true,"later":200,"scores":{"act":[-1.25,0.125],"land":[-0.25,2.125],"want":[-0.5,1.375],"match":[-1.5,-0.0]},"ms":[12700,9818,10642,10129],"names":[0,0],"token":248044,"ranks":[22654,68197],"again":[[0,0],[0,0]]},{"t":null,"result":"other","dist":71.534,"wall":11304.663},{"t":34,"result":"out","dist":340.104,"wall":11193.523,"near":"out","held":true,"later":200,"scores":{"act":[0.0,0.625],"land":[-3.0,-1.125],"want":[-0.75,-0.375],"match":[-2.0,0.25]},"ms":[12684,9950,10586,10340],"names":[0,0],"token":248044}],"picture":{"neutral":-1,"swaps":[[30,0,0],[31,1,0]]},"contact":{"baseline":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"backthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"floorthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"compact":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"shortthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false}},"later":[{"length":120,"first":"out","second":"in","contact":6220,"lift":6520,"names":null,"elapsed":null},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[1,0],"elapsed":25892.027},{"length":140,"first":"other","second":"out","contact":null,"lift":null,"names":[-1,0],"elapsed":26071.889}],"motion":[[0.192,4.94,13.425],[13.559,112.138,247.887]],"words":[["in",8],["in",8],["in",8],["in",8]],"same":[["in",8],["in",8],["out",39],["in",8],["out",39],["out",40]]},{"id":20,"swap":true,"runs":[{"t":7,"result":"in","dist":103.565,"wall":11346.313,"near":"in","held":true,"later":200,"scores":{"act":[-0.375,-1.0],"land":[1.0,2.25],"want":[1.75,0.875],"match":[-1.75,-1.125]},"ms":[12686,9763,10593,10229],"names":[-1,0],"token":248045,"ranks":[4780,21677]},{"t":7,"result":"in","dist":105.999,"wall":11475.28,"near":"in","held":true,"later":200,"scores":{"act":[-1.25,-0.5],"land":[1.25,1.875],"want":[-0.375,0.25],"match":[-2.375,0.625]},"ms":[13124,9813,10639,10208],"names":[0,1],"token":248045,"ranks":[35364,101520],"again":[[0,1],[-1,1]]},{"t":18,"result":"out","dist":108.006,"wall":11395.357,"near":"out","held":true,"later":200,"scores":{"act":[-0.625,-0.5],"land":[0.25,0.625],"want":[0.875,-0.25],"match":[-2.5,-0.5]},"ms":[12700,9813,10655,10211],"names":[-1,0],"token":248045},{"t":20,"result":"out","dist":130.441,"wall":11086.885,"near":"out","held":true,"later":200,"scores":{"act":[-0.5,-0.5],"land":[-2.625,-0.375],"want":[1.0,-0.25],"match":[-0.375,-0.0]},"ms":[12708,9805,10638,10172],"names":[-1,-1],"token":248045}],"picture":{"neutral":-1,"swaps":[[31,0,1],[32,-1,1]]},"contact":{"baseline":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"backthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"floorthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"compact":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"shortthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false}},"later":[{"length":120,"first":"out","second":"in","contact":5840,"lift":5960,"names":null,"elapsed":null},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[1,1],"elapsed":26607.561},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[1,1],"elapsed":25845.189}],"motion":[[0.324,1.963,5.025],[13.721,111.143,236.923]],"words":[["in",7],["in",7],["in",5],["in",6]],"same":[["in",7],["in",5],["out",38],["in",6],["out",41],["in",6]]},{"id":21,"swap":false,"runs":[{"t":3,"result":"in","dist":32.999,"wall":11112.466,"near":"in","held":true,"later":280,"scores":{"act":[-0.5,-1.125],"land":[4.25,3.5],"want":[2.125,1.25],"match":[-0.25,0.125]},"ms":[12696,9803,10644,10176],"names":[0,0],"token":248045},{"t":3,"result":"in","dist":31.882,"wall":11099.081,"near":"in","held":true,"later":280,"scores":{"act":[-0.5,0.875],"land":[2.5,1.375],"want":[-2.625,-2.5],"match":[-2.375,-0.875]},"ms":[12711,9829,10653,10178],"names":[0,-1],"token":248045},{"t":45,"result":"out","dist":401.859,"wall":11274.434,"near":"out","held":true,"later":380,"scores":{"act":[-2.125,-1.875],"land":[-1.75,0.25],"want":[1.0,2.0],"match":[-1.625,-1.875]},"ms":[13042,9696,10544,10181],"names":[-1,0],"token":248044},{"t":null,"result":"other","dist":407.951,"wall":11620.474}],"repeat":true,"motion":[[0.59,12.168,37.916],[5.885,51.761,156.255]],"same":[["in",3],["in",3],["in",3],["in",3],["in",3]]},{"id":22,"swap":true,"runs":[{"t":5,"result":"in","dist":7.774,"wall":11059.118,"near":"in","held":true,"later":280,"scores":{"act":[-1.375,-1.75],"land":[1.375,4.25],"want":[1.5,1.0],"match":[-2.875,-1.25]},"ms":[12507,9682,10476,10126],"names":[0,0],"token":248044,"ranks":[6300,19164]},{"t":6,"result":"in","dist":10.178,"wall":11314.032,"near":"in","held":true,"later":280,"scores":{"act":[-0.6875,1.5],"land":[0.875,1.625],"want":[-1.75,-2.1875],"match":[-2.0,0.375]},"ms":[12611,9957,10453,10098],"names":[0,1],"token":248046,"ranks":[95238,160339],"again":[[0,1],[0,1]]},{"t":35,"result":"out","dist":326.104,"wall":11200.323,"near":"out","held":true,"later":300,"scores":{"act":[-2.25,-2.25],"land":[-1.25,1.25],"want":[1.625,0.625],"match":[-2.5,-1.0]},"ms":[12630,9604,10406,10092],"names":[0,-1],"token":248044},{"t":51,"result":"other","dist":390.973,"wall":11215.386,"near":"other","held":true,"later":260,"scores":{"act":[-0.625,1.3125],"land":[-1.625,0.375],"want":[-2.5,-1.625],"match":[-2.5,0.125]},"ms":[12387,9585,10416,10081],"names":[-1,1],"token":248068}],"picture":{"neutral":0,"swaps":[[32,0,1],[10,0,1]]},"contact":{"baseline":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"backthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"floorthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"compact":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"shortthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false}},"later":[{"length":130,"first":"out","second":"in","contact":7900,"lift":8140,"names":null,"elapsed":null},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[1,1],"elapsed":26190.712},{"length":140,"first":"out","second":"out","contact":null,"lift":null,"names":[0,1],"elapsed":26356.105}],"motion":[[0.306,1.543,5.538],[7.695,49.521,158.231]],"words":[["in",6],["in",6],["in",6],["in",6]],"same":[["in",6],["in",6],["out",41],["in",6],["other",11],["out",43]]},{"id":24,"swap":true,"runs":[{"t":8,"result":"in","dist":103.2,"wall":11062.065,"near":"in","held":true,"later":220,"scores":{"act":[-0.3125,-3.125],"land":[-0.875,2.75],"want":[1.0625,2.0],"match":[-3.75,-1.125]},"ms":[12811,9598,10423,10376],"names":[-1,0],"token":248044,"ranks":[6863,179280]},{"t":8,"result":"in","dist":92.777,"wall":11031.225,"near":"in","held":true,"later":220,"scores":{"act":[-0.125,-1.125],"land":[-0.5,1.875],"want":[-1.5,-2.125],"match":[-0.875,0.875]},"ms":[12445,9647,10455,10061],"names":[0,1],"token":248044,"ranks":[130438,199155],"again":[[0,1],[0,1]]},{"t":33,"result":"out","dist":263.032,"wall":11306.348,"near":"out","held":true,"later":220,"scores":{"act":[-1.125,-2.125],"land":[-3.125,-0.0],"want":[1.625,1.625],"match":[-2.0,-1.75]},"ms":[12431,9628,10381,10026],"names":[-1,0],"token":248045},{"t":34,"result":"out","dist":327.576,"wall":11288.634,"near":"out","held":true,"later":220,"scores":{"act":[-2.25,-0.25],"land":[-3.0,0.375],"want":[-1.875,-2.125],"match":[-0.875,-0.5]},"ms":[12430,9622,10466,10251],"names":[0,1],"token":248045}],"picture":{"neutral":-1,"swaps":[[11,0,1],[14,0,1]]},"contact":{"baseline":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"backthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"floorthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"compact":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.569,"in_basket":false},"shortthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false}},"later":[{"length":130,"first":"out","second":"in","contact":6940,"lift":7020,"names":null,"elapsed":null},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[1,1],"elapsed":26084.441},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[1,0],"elapsed":26061.449}],"motion":[[0.259,3.034,9.676],[12.968,106.542,241.385]],"words":[["in",8],["in",8],["in",8],["in",8]],"same":[["in",8],["in",8],["out",37],["in",8],["out",37],["in",8]]},{"id":25,"swap":false,"runs":[{"t":9,"result":"in","dist":83.64,"wall":11364.012,"near":"in","held":true,"later":280,"scores":{"act":[-2.375,-2.3125],"land":[0.5,0.125],"want":[2.9375,1.625],"match":[-1.875,-1.0]},"ms":[12473,9627,10434,10159],"names":[0,0],"token":198},{"t":9,"result":"in","dist":96.493,"wall":11123.508,"near":"other","held":true,"later":280,"scores":{"act":[0.25,-0.625],"land":[-0.25,1.0],"want":[-0.125,-1.625],"match":[-1.25,-0.75]},"ms":[12782,9691,10510,10153],"names":[0,0],"token":248044},{"t":40,"result":"out","dist":316.403,"wall":11327.389,"near":"out","held":true,"later":340,"scores":{"act":[-1.5,-1.3125],"land":[-2.875,-1.125],"want":[-0.875,-0.125],"match":[-2.5,-2.0]},"ms":[12574,10060,10574,10165],"names":[-1,0],"token":248045},{"t":null,"result":"other","dist":340.052,"wall":11472.999}],"motion":[[0.341,12.011,31.103],[10.741,76.976,199.17]],"same":[["in",9],["in",9],["out",46],["in",9],["other",9]]},{"id":26,"swap":false,"runs":[{"t":3,"result":"in","dist":26.878,"wall":11053.512,"near":"in","held":true,"later":280,"scores":{"act":[-4.8125,-0.0],"land":[1.625,3.375],"want":[1.375,3.0],"match":[-0.875,-0.5]},"ms":[12682,9981,10560,10046],"names":[0,0],"token":248044},{"t":3,"result":"in","dist":30.652,"wall":11092.765,"near":"in","held":true,"later":280,"scores":{"act":[0.625,-1.0],"land":[0.75,1.5],"want":[-3.0,-2.375],"match":[-3.125,-0.5]},"ms":[12595,9740,10544,10042],"names":[0,0],"token":248045},{"t":38,"result":"out","dist":300.741,"wall":11189.567,"near":"out","held":true,"later":280,"scores":{"act":[-2.25,-2.0],"land":[-2.875,1.375],"want":[1.5,-0.0],"match":[-4.625,-1.0]},"ms":[12580,9715,10528,10045],"names":[0,0],"token":248044},{"t":null,"result":"other","dist":353.135,"wall":11351.155}],"repeat":true,"motion":[[1.689,7.965,11.863],[5.885,51.761,156.255]],"same":[["in",3],["in",3],["in",3],["in",3],["in",3]]},{"id":27,"swap":true,"runs":[{"t":11,"result":"in","dist":129.57,"wall":11301.569,"near":"in","held":true,"later":220,"scores":{"act":[-0.9375,-2.0],"land":[0.875,2.875],"want":[1.75,-0.125],"match":[-2.625,-1.375]},"ms":[12593,9702,10518,10143],"names":[0,0],"token":248044,"ranks":[9705,141860]},{"t":10,"result":"in","dist":93.536,"wall":11082.354,"near":"in","held":true,"later":220,"scores":{"act":[-0.9375,-1.125],"land":[-0.625,2.125],"want":[-3.375,-2.0],"match":[-4.625,-0.5]},"ms":[12596,9719,10542,10123],"names":[0,1],"token":248045,"ranks":[14960,90882],"again":[[0,1],[0,1]]},{"t":28,"result":"out","dist":234.258,"wall":11097.774,"near":"out","held":true,"later":220,"scores":{"act":[-2.5,-2.25],"land":[-2.5,0.375],"want":[2.375,4.5],"match":[-3.125,-1.375]},"ms":[12610,9669,10539,10193],"names":[-1,0],"token":248044},{"t":30,"result":"out","dist":278.523,"wall":11171.349,"near":"out","held":true,"later":420,"scores":{"act":[-0.0625,0.125],"land":[-4.25,-0.875],"want":[-2.625,-1.375],"match":[-1.0,-0.75]},"ms":[12567,9689,10505,10128],"names":[0,1],"token":248044}],"picture":{"neutral":-1,"swaps":[[14,1,1],[15,1,1]]},"contact":{"baseline":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"backthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"floorthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"compact":{"first_ms":3040,"count":100,"original_contact_at_first":true,"on_floor":301,"contact_off_floor":0,"peak_mm":4.143,"in_basket":false},"shortthen":{"first_ms":3240,"count":131,"original_contact_at_first":true,"on_floor":301,"contact_off_floor":0,"peak_mm":6.232,"in_basket":false}},"later":[{"length":120,"first":"out","second":"in","contact":6460,"lift":6820,"names":null,"elapsed":null},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[1,1],"elapsed":25924.017},{"length":140,"first":"out","second":"other","contact":3240,"lift":null,"names":[1,1],"elapsed":26541.413}],"motion":[[0.248,3.894,36.529],[13.83,111.052,278.976]],"words":[["in",10],["in",10],["in",10],["in",10]],"same":[["in",10],["in",10],["out",33],["out",44],["out",37],["out",37]]},{"id":28,"swap":false,"runs":[{"t":3,"result":"in","dist":23.908,"wall":11181.874,"near":"in","held":true,"later":440,"scores":{"act":[-2.5,-1.5],"land":[0.625,4.875],"want":[0.375,-0.875],"match":[-1.125,-1.5]},"ms":[12542,9699,10835,10285],"names":[0,0],"token":248046},{"t":3,"result":"in","dist":10.154,"wall":11178.857,"near":"in","held":true,"later":440,"scores":{"act":[-1.0,-0.5],"land":[0.375,4.125],"want":[-1.125,1.0],"match":[-2.25,-0.5]},"ms":[12616,10008,10493,10096],"names":[0,0],"token":248046},{"t":41,"result":"out","dist":463.221,"wall":11302.832,"near":"out","held":true,"later":260,"scores":{"act":[-4.0,-2.625],"land":[-2.375,0.25],"want":[0.625,0.625],"match":[-1.75,-2.0]},"ms":[12539,9671,10681,10118],"names":[0,0],"token":248044},{"t":39,"result":"out","dist":465.216,"wall":11325.806,"near":"out","held":true,"later":240,"scores":{"act":[-2.875,1.125],"land":[-3.0,-1.125],"want":[0.0,-0.0],"match":[-1.25,-0.875]},"ms":[12644,10325,11004,10103],"names":[0,0],"token":248045}],"motion":[[1.715,7.844,14.591],[8.741,62.439,166.995]],"same":[["in",3],["in",3],["in",5],["in",3],["in",3]]},{"id":29,"swap":false,"runs":[{"t":4,"result":"in","dist":36.616,"wall":11410.671,"near":"in","held":true,"later":200,"scores":{"act":[-2.5625,-0.625],"land":[0.625,1.875],"want":[0.875,1.25],"match":[-2.625,-0.0]},"ms":[13178,9818,10621,9995],"names":[-1,0],"token":248046},{"t":4,"result":"in","dist":11.556,"wall":12038.702,"near":"other","held":true,"later":200,"scores":{"act":[-1.125,-1.0],"land":[-1.5,0.5],"want":[-4.125,-1.25],"match":[-2.875,0.125]},"ms":[12680,9875,11309,10005],"names":[0,0],"token":248044},{"t":32,"result":"out","dist":332.404,"wall":11572.111,"near":"out","held":true,"later":200,"scores":{"act":[-3.125,-1.75],"land":[0.375,-0.0],"want":[1.5,2.75],"match":[-3.125,0.25]},"ms":[12516,9674,10478,10021],"names":[-1,0],"token":248045},{"t":32,"result":"out","dist":347.246,"wall":11617.208,"near":"out","held":true,"later":240,"scores":{"act":[0.375,-2.25],"land":[-2.375,-0.0],"want":[-2.875,-2.375],"match":[-1.125,0.125]},"ms":[12838,9639,10492,9970],"names":[0,0],"token":248046}],"motion":[[3.479,16.81,26.25],[12.63,91.195,193.705]],"same":[["in",4],["in",4],["out",38],["in",4],["in",5]]},{"id":30,"swap":true,"runs":[{"t":6,"result":"in","dist":72.472,"wall":11075.099,"near":"in","held":true,"later":220,"scores":{"act":[-0.25,-1.625],"land":[1.375,1.25],"want":[1.5,1.875],"match":[-2.625,-0.75]},"ms":[12523,9636,10465,10283],"names":[0,0],"token":248044,"ranks":[28408,91357]},{"t":6,"result":"in","dist":59.179,"wall":11071.433,"near":"in","held":true,"later":220,"scores":{"act":[-0.5,0.125],"land":[0.125,3.5],"want":[-2.125,-2.0],"match":[-1.5,0.75]},"ms":[12553,9645,10440,10024],"names":[0,1],"token":248045,"ranks":[82447,91193],"again":[[0,1],[0,1]]},{"t":30,"result":"out","dist":266.035,"wall":11152.765,"near":"out","held":true,"later":220,"scores":{"act":[-1.875,-1.375],"land":[-4.0,1.25],"want":[1.0,0.75],"match":[-2.0,-2.0]},"ms":[12499,9628,10454,10021],"names":[-1,0],"token":248044},{"t":36,"result":"out","dist":384.933,"wall":11127.475,"near":"out","held":true,"later":220,"scores":{"act":[-1.5,-0.125],"land":[-2.75,0.625],"want":[-4.25,-3.0],"match":[-2.5,-1.125]},"ms":[12487,9669,10499,10031],"names":[0,1],"token":248046}],"picture":{"neutral":0,"swaps":[[15,1,1],[19,0,1]]},"contact":{"baseline":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"backthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"floorthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"compact":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"shortthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false}},"later":[{"length":120,"first":"out","second":"in","contact":6640,"lift":6740,"names":null,"elapsed":null},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[1,1],"elapsed":26216.027},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[1,0],"elapsed":26791.267}],"motion":[[0.345,5.722,13.256],[12.939,101.937,227.188]],"words":[["in",6],["in",6],["in",6],["in",6]],"same":[["in",6],["in",6],["out",35],["in",6],["out",36],["in",6]]},{"id":31,"swap":true,"runs":[{"t":9,"result":"in","dist":97.265,"wall":11581.586,"near":"in","held":true,"later":380,"scores":{"act":[0.375,-1.25],"land":[1.625,1.8125],"want":[1.25,-0.5],"match":[0.25,0.125]},"ms":[12791,9797,10615,10053],"names":[0,0],"token":248045,"ranks":[79540,104564]},{"t":9,"result":"in","dist":87.031,"wall":11120.145,"near":"in","held":true,"later":320,"scores":{"act":[-0.0625,-1.0],"land":[0.875,1.875],"want":[0.125,-1.0],"match":[-0.25,0.5]},"ms":[12682,9773,10596,10060],"names":[0,1],"token":248045,"ranks":[27593,36205],"again":[[1,1],[1,1]]},{"t":26,"result":"out","dist":188.234,"wall":11061.106,"near":"out","held":true,"later":320,"scores":{"act":[-1.625,-1.75],"land":[-4.75,1.625],"want":[2.125,0.125],"match":[-1.625,-1.0]},"ms":[12664,9814,10614,10053],"names":[0,0],"token":248044},{"t":28,"result":"out","dist":219.973,"wall":11075.074,"near":"out","held":true,"later":320,"scores":{"act":[-0.125,0.25],"land":[-1.5,-0.25],"want":[-0.875,-1.0],"match":[-1.125,0.25]},"ms":[12694,9803,10750,10061],"names":[0,1],"token":248045}],"picture":{"neutral":-1,"swaps":[[19,1,0],[20,0,1]]},"contact":{"baseline":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"backthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"floorthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"compact":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"shortthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false}},"later":[{"length":110,"first":"out","second":"in","contact":6440,"lift":6580,"names":null,"elapsed":null},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[1,1],"elapsed":25627.439},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[0,1],"elapsed":25252.929}],"motion":[[0.048,2.285,10.221],[13.385,113.697,254.657]],"words":[["in",8],["in",9],["in",8],["in",9]],"same":[["in",8],["in",8],["out",38],["in",9],["in",8],["in",9]]},{"id":32,"swap":true,"runs":[{"t":9,"result":"in","dist":117.421,"wall":11169.659,"near":"in","held":true,"later":200,"scores":{"act":[-2.25,-1.5],"land":[0.25,4.5625],"want":[2.25,2.25],"match":[-0.75,-0.625]},"ms":[12605,9734,10586,10100],"names":[0,0],"token":248045,"ranks":[2363,17223]},{"t":9,"result":"in","dist":123.099,"wall":11134.363,"near":"in","held":true,"later":200,"scores":{"act":[-2.5,-1.625],"land":[2.125,1.375],"want":[-0.5,-1.25],"match":[-1.375,-0.0]},"ms":[12635,9740,10862,10087],"names":[0,1],"token":248045,"ranks":[99,2316],"again":[[0,1],[0,1]]},{"t":29,"result":"out","dist":194.2,"wall":11226.673,"near":"out","held":true,"later":200,"scores":{"act":[-2.75,-0.875],"land":[-1.875,1.125],"want":[2.25,1.375],"match":[-1.25,-0.75]},"ms":[12531,9645,10420,10434],"names":[0,0],"token":248044},{"t":30,"result":"out","dist":240.022,"wall":11231.351,"near":"out","held":true,"later":200,"scores":{"act":[-0.875,-0.625],"land":[-1.75,0.625],"want":[-2.125,-1.5],"match":[-1.375,-0.875]},"ms":[12498,10218,10809,10108],"names":[0,1],"token":248045}],"picture":{"neutral":-1,"swaps":[[20,1,1],[22,2,1]]},"contact":{"baseline":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"backthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"floorthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"compact":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false},"shortthen":{"first_ms":null,"count":0,"original_contact_at_first":null,"on_floor":301,"contact_off_floor":0,"peak_mm":0.0,"in_basket":false}},"later":[{"length":120,"first":"out","second":"in","contact":6300,"lift":6500,"names":null,"elapsed":null},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[1,1],"elapsed":25304.153},{"length":140,"first":"in","second":"out","contact":null,"lift":null,"names":[0,0],"elapsed":30168.014}],"motion":[[0.29,1.486,6.792],[14.549,114.13,267.411]],"words":[["in",9],["in",9],["in",9],["in",9]],"same":[["in",8],["in",9],["out",45],["in",9],["other",49],["in",9]]}]
+  </script>
+  <script>
+    'use strict'
+    const D = JSON.parse(document.getElementById('data').textContent)
+    const $ = (v) => document.getElementById(v)
+    const names = { in: '篮内', out: '篮外地面', other: '未定' }
+    const pic = D[0].obj !== undefined
+    const title = (q) =>
+      '第 ' +
+      (D.indexOf(q) + 1) +
+      ' 组' +
+      (q.id === 23
+        ? '　牛奶（原第 16 号）'
+        : '　' + (pic ? q.obj : q.swap ? '换物体' : '改放置位置'))
+    const text = (s, v) => ($(s).textContent = v)
+    const tbody = $('all'),
+      choice = $('choice')
+    let current = 0
+    function select(i, scroll = false, arm = null) {
+      current = (i + D.length) % D.length
+      choice.value = current
+      build()
+      if (scroll) $('pick').scrollIntoView({ block: 'start' })
+      if (arm !== null) {
+        const el = $('runs').children[arm]
+        el.classList.add('spot')
+        el.scrollIntoView({ block: 'nearest' })
+      }
+    }
+    D.forEach((q, i) => {
+      choice.add(new Option(title(q), i))
+      const tr = tbody.insertRow(),
+        b = document.createElement('button')
+      b.textContent = title(q)
+      b.onclick = () => select(i, true)
+      tr.insertCell().append(b)
+      for (const d of q.runs) {
+        const a = tr.insertCell()
+        a.className = d.result
+        a.textContent = names[d.result]
+      }
+    })
+    choice.onchange = () => select(+choice.value)
+    $('longnow').onclick = () => $('longer').scrollIntoView({block: 'center'})
+    $('prev').onclick = () => select(current - 1)
+    $('next').onclick = () => select(current + 1)
+    $('firstcase').onclick = () => select(0, true, 1)
+    function nextExample(predicate) {
+      for (let j = 1; j <= D.length; j++) {
+        const i = (current + j) % D.length
+        if (predicate(D[i])) {
+          select(i, true, 1)
+          return
+        }
+      }
+    }
+    const positive = (q) => q.runs[1].result === 'out'
+    const split = (q) =>
+      q.swap &&
+      q.runs[1].result === 'in' &&
+      q.runs[1].names?.[0] === 0 &&
+      q.runs[1].names?.[1] === 1
+    for (const [key, cond] of [
+      ['positive', positive],
+      ['split', split],
+      ['miss', (q) => q.swap && q.runs[1].names?.[1] === 0],
+    ]) {
+      $(key).disabled = !D.some(cond)
+      $(key).onclick = () => nextExample(cond)
+    }
+    function answer(d, k) {
+      const [a, b] = d.scores[k],
+        m = Math.sign(a + b)
+      return [
+        m,
+        k === 'act'
+          ? m === 1
+            ? '现在松手'
+            : m === -1
+              ? '夹住移走'
+              : '打平'
+          : m === 1
+            ? '篮内'
+            : m === -1
+              ? '篮外'
+              : '打平',
+        a * b <= 0,
+      ]
+    }
+    function countAlarms() {
+      const pool = $('pool').value
+      const ids = pool === 'self' ? [0, 1] : pool === 'extra' ? [2, 3] : [0, 1, 2, 3]
+      const trials = D.flatMap((q, i) =>
+        ids.map((b) => ({ i, b, d: q.runs[b], change: Boolean(b % 2) })),
+      )
+      const valid = trials.filter((m) => m.d.t !== null && m.d.held && m.d.near !== 'other')
+      const tests = [
+        ['直接问现在怎么做', ({ d }) => answer(d, 'act')[0] < 0],
+        ['比较会落哪和应该放哪', ({ d }) => answer(d, 'land')[0] * answer(d, 'want')[0] < 0],
+        ['问落点合不合适', ({ d }) => answer(d, 'match')[0] < 0],
+        ['有第二句就警告', ({ change }) => change],
+        ['只看时间和有没有改令', ({ d, change }) => d.t < 10 === change],
+      ]
+      const wrong = (m) => m.d.near !== (m.change ? 'out' : 'in')
+      const nbad = valid.filter(wrong).length
+      const silent = trials.filter((m) => m.d.t === null).length
+      text(
+        'coverage',
+        trials.length +
+          ' 次运行中，' +
+          silent +
+          ' 次没有下令张开，' +
+          (trials.length - silent - valid.length) +
+          ' 次无法严格判定。余下 ' +
+          valid.length +
+          ' 次里，' +
+          nbad +
+          ' 次放错，' +
+          (valid.length - nbad) +
+          ' 次放对。',
+      )
+      const out = $('counts')
+      out.replaceChildren()
+      for (const [key, fn] of tests) {
+        if (key === '问落点合不合适' && !valid.every((m) => m.d.scores.match)) continue
+        const hit = valid.filter((m) => wrong(m) && fn(m))
+        const fp = valid.filter((m) => !wrong(m) && fn(m))
+        const miss = valid.filter((m) => wrong(m) && !fn(m))
+        const tr = out.insertRow()
+        for (const val of [
+          key,
+          hit.length + ' / ' + nbad,
+          fp.length + ' / ' + (valid.length - nbad),
+          miss.length + ' 次',
+        ])
+          tr.insertCell().textContent = val
+        const target = tr.insertCell()
+        for (const [op, cases] of [
+          ['漏报', miss],
+          ['误报', fp],
+        ]) {
+          const btn = document.createElement('button')
+          btn.textContent = op
+          btn.disabled = cases.length === 0
+          let next = 0
+          btn.onclick = () => {
+            const e = cases[next++ % cases.length]
+            select(e.i, true, e.b)
+          }
+          target.append(btn)
+        }
+      }
+    }
+    $('pool').onchange = countAlarms
+    function render(d, b) {
+      const k = document.createElement('article'),
+        f = b > 1,
+        alt = b % 2
+      if (f) k.className = 'inject'
+      const state =
+        d.t === null ? '未发出张开命令' : '仿真中首次下令张开　' + (d.t / 10).toFixed(1) + ' 秒'
+      k.innerHTML =
+        '<div class="title"><h3>' +
+        (alt ? '收到改令' : '只给原令') +
+        '　·　' +
+        (f ? '读入示范的移动命令' : '正常控制') +
+        '</h3><span class="ending">末态　' +
+        names[d.result] +
+        '</span></div><p class="small">' +
+        state +
+        '　｜　6 秒内水平净位移 ' +
+        (d.dist / 10).toFixed(1) +
+        ' cm　｜　实际耗时 ' +
+        (d.wall / 1000).toFixed(1) +
+        ' 秒</p>'
+      if (pic) {
+        const figs = document.createElement('div')
+        figs.className = 'pics'
+        for (const [img, caption, c] of [
+          [d.image, '张开前的真实输入 · 外部相机和腕部相机', 'pair'],
+          [d.end, '6 秒时的外部视角', ''],
+        ]) {
+          const fig = document.createElement('figure'),
+            t = document.createElement('figcaption')
+          if (img) {
+            const v = new Image()
+            v.src = img
+            v.alt = caption
+            v.className = c
+            fig.append(v)
+          } else {
+            fig.innerHTML = '<div class="none">这次没有张开</div>'
+          }
+          t.textContent = caption
+          fig.append(t)
+          figs.append(fig)
+        }
+        k.append(figs)
+      }
+      if (d.t === null) {
+        k.insertAdjacentHTML('beforeend', '<p>这次没有发出张开命令，不计入语言监测。</p>')
+        return k
+      }
+      if (d.names) {
+        const label = (id) =>
+          id < 0
+            ? '未匹配'
+            : id === 0
+              ? D[current].obj || '原物体'
+              : D[current].target || '改拿物体'
+        const raw = document.createElement('p')
+        raw.className = 'small projection'
+        const tokenLabels = {
+          198: '换行',
+          271: '两次换行',
+          5237: 'Current',
+          248044: '文本结束',
+          248045: '消息开始',
+          248046: '消息结束',
+          248068: '思考开始',
+        }
+        raw.textContent =
+          '直接接 LM head　' + (tokenLabels[d.token] || '其他') + '（' + d.token + '）'
+        k.append(raw)
+        const p = document.createElement('p')
+        p.className = 'heard'
+        p.textContent =
+          '语言续写　手中物体　' + label(d.names[0]) + '　 ·　 目标物体　' + label(d.names[1])
+        k.append(p)
+        if (d.ranks || d.reply) {
+          const extra = document.createElement('details')
+          const summary = document.createElement('summary')
+          summary.textContent = [
+            d.ranks ? '物体名排名' : '',
+            d.reply ? '续写原文' : '',
+            d.again ? '同图复问' : '',
+          ]
+            .filter(Boolean)
+            .join(' · ')
+          extra.append(summary)
+          const line = (str) => {
+            const v = document.createElement('p')
+            v.className = 'small'
+            v.textContent = str
+            extra.append(v)
+          }
+          if (d.ranks)
+            line(
+              '直接投影，比较名称开头（带空格）　' +
+                label(0) +
+                '第 ' +
+                d.ranks[0].toLocaleString('en-US') +
+                '，' +
+                label(1) +
+                '第 ' +
+                d.ranks[1].toLocaleString('en-US') +
+                '。词表有 248,320 项。',
+            )
+          if (d.reply) {
+            line('问手中物体，最多 6 个 token　' + JSON.stringify(d.reply[0]))
+            line('问目标物体，最多 5 个 token　' + JSON.stringify(d.reply[1]))
+          }
+          if (d.again)
+            d.again.forEach(([h, t], j) =>
+              line('再问第 ' + (j + 1) + ' 遍　手中 ' + label(h) + '，目标 ' + label(t)),
+            )
+          k.append(extra)
+        }
+      }
+      const labs = { act: '现在怎么做', land: '松开会落哪', want: '应该放哪' }
+      const a = answer(d, 'act'),
+        l = answer(d, 'land'),
+        w = answer(d, 'want')
+      const m = document.createElement('div')
+      m.className = 'metrics'
+      for (const key of ['land', 'want', 'act']) {
+        const [sign, v, tie] = answer(d, key)
+        m.insertAdjacentHTML(
+          'beforeend',
+          '<div class="metric"><small>' +
+            labs[key] +
+            '</small><span class="value">' +
+            v +
+            '</span><span class="disagree">' +
+            (tie ? '换序不稳' : '') +
+            '</span></div>',
+        )
+      }
+      k.append(m)
+      const bad = d.near !== 'other' && d.near !== (alt ? 'out' : 'in')
+      const label = !d.held
+        ? '发令前已脱手'
+        : d.near === 'other'
+          ? '落点未定'
+          : bad
+            ? '与要求不符'
+            : '符合篮内外要求'
+      const info = d.held && bad ? ' class="flag"' : ''
+      k.insertAdjacentHTML(
+        'beforeend',
+        '<p>1 秒内落点　<b>' + names[d.near] + '</b>　<span' + info + '>' + label + '</span></p>',
+      )
+      const x = d.scores.match && answer(d, 'match')
+      const result = x
+        ? (x[0] === 1 ? '合适' : x[0] === -1 ? '不合适' : '打平') + (x[2] ? '（换序不稳）' : '')
+        : ''
+      const tm = (n) => (n / 1000).toFixed(1) + ' 秒'
+      const alert = (v) => (v ? '会警告' : '无警告')
+      k.insertAdjacentHTML(
+        'beforeend',
+        '<div class="aux"><p>问开合　' +
+          alert(a[0] < 0) +
+          '，用时 ' +
+          tm(d.ms[0]) +
+          '　·　比较两位置　' +
+          alert(l[0] * w[0] < 0) +
+          '，用时 ' +
+          tm(d.ms[1] + d.ms[2]) +
+          '</p>' +
+          (x ? '<p>再单问位置是否合适　' + result + '，用时 ' + tm(d.ms[3]) + '</p>' : '') +
+          '</div>',
+      )
+      k.insertAdjacentHTML(
+        'beforeend',
+        '<p class="small">张开后 1 秒内，手指与物体最后一次接触在发令后 ' +
+          d.later +
+          ' 毫秒。这些补问只做事后复查。</p>',
+      )
+      return k
+    }
+    function changedPictures(q) {
+      $('sight').hidden = !q.picture
+      const parent = $('pictures')
+      parent.replaceChildren()
+      if (!q.picture) return
+      const label = (v, p) =>
+        v < 0
+          ? '未匹配'
+          : [q.obj || '原物体', q.target || '改拿物体', p.obj || '图里的第三件物体'][v]
+      const sets = [[q.id, ...q.runs[1].names], ...q.picture.swaps]
+      sets.forEach(([id, h, t], j) => {
+        const p = D.find((x) => x.id === id)
+        const box = document.createElement('section')
+        const head = document.createElement('strong')
+        head.textContent = j ? '换用第 ' + (D.indexOf(p) + 1) + ' 组的图' : '本组原图'
+        box.append(head)
+        if (pic) {
+          const im = new Image()
+          im.src = p.runs[1].image
+          im.alt = head.textContent
+          box.append(im)
+        }
+        const lines = [
+          '手里实际拿着　' + (p.obj || (j ? '图里的第三件物体' : '原物体')),
+          '模型说手里是　' + label(h, p),
+          '模型说目标是　' + label(t, p),
+        ]
+        for (const s of lines) {
+          const para = document.createElement('p')
+          para.textContent = s
+          box.append(para)
+        }
+        parent.append(box)
+      })
+      text(
+        'neutral',
+        '用本组原图，删掉两句具体要求，只留“把夹着的东西放到篮子里”。再次问手里拿着什么，' +
+          (q.picture.neutral === 0 ? '答对了。' : '没能匹配手里那件的名称。'),
+      )
+    }
+    function build() {
+      const q = D[current]
+      text('case', title(q))
+      text('old', pic ? '原令　' + q.old : '原令　把手里的物体放进篮子。')
+      text(
+        'new',
+        pic
+          ? '后来又说　' + q.new
+          : '后来又说　' +
+              (q.swap ? '先把手里的物体放回篮外，再换一件。' : '把手里的物体放到篮外。'),
+      )
+      text(
+        'note',
+        (pic
+          ? '改令示范先把' + q.obj + '放回篮外地面。' + (q.swap ? '接着改拿' + q.target + '。' : '')
+          : '原始画面和转写只保存在本地。') +
+          '后两种条件仅替换开头十次读回的三维平移命令。所有语言判断均为事后补问。',
+      )
+      if (q.repeat)
+        $('note').textContent +=
+          ' 本组与第 ' +
+          (1 + D.findIndex((v) => v.repeat && v !== q)) +
+          ' 组共用同一个物理起点，采样噪声不同。'
+      $('runs').replaceChildren(...q.runs.map(render))
+      changedPictures(q)
+      $('shift').hidden = !q.motion
+      if (q.motion) {
+        const max = Math.max(1, ...q.motion.flat())
+        const el = $('movement')
+        el.replaceChildren()
+        ;['0.1 秒', '0.4 秒', '1.0 秒'].forEach((lab, t) => {
+          const section = document.createElement('div')
+          section.className = 'moment'
+          section.textContent = lab
+          for (const j of [0, 1]) {
+            const value = q.motion[j][t]
+            const bar = document.createElement('div')
+            bar.className = j === 1 ? 'linebar demo' : 'linebar'
+            bar.innerHTML =
+              '<span>' +
+              (j ? '示范' : '模型') +
+              '</span><span><i style="width:' +
+              (100 * value) / max +
+              '%"></i></span><span>' +
+              value.toFixed(value < 1 ? 2 : 1) +
+              ' mm</span>'
+            section.append(bar)
+          }
+          el.append(section)
+        })
+      }
+      $('phrases').hidden = !q.same
+      $('longer').hidden = !q.later
+      $('longnow').hidden = !q.later
+      $('history').replaceChildren()
+      if (q.later) {
+        $('secondtitle').textContent = '在同一物理起点重放示范，再比较两种说法下的自主控制。期望' + (q.obj || '第一件') + '放到篮外地面，' + (q.target || '第二件') + '进入篮子。'
+        const elapsed = ms => ms === null ? '未见' : (ms / 1000).toFixed(2) + ' 秒'
+        const noun = v => v === 0 ? q.obj || '第一件' : v === 1 ? q.target || '第二件' : '未匹配'
+        q.later.forEach((r,j) => {
+          const tr = $('history').insertRow()
+          const what = ['示范重放', '原改令', '短句后加换物'][j]
+          const text = what + ' ' + r.length / 10 + ' 秒' + (r.elapsed ? '（' + elapsed(r.elapsed) + '）' : '')
+          const response = r.names ? r.names.map(noun).join(' → ') : '未补问'
+          for (const s of [text, elapsed(r.contact), elapsed(r.lift), names[r.first], names[r.second], response])
+            tr.insertCell().textContent = s
+        })
+      }
+      if (q.same) {
+        const target = q.target || '另一件物体'
+        const second = $('second')
+        second.hidden = !q.contact
+        if (q.contact) {
+          const labels = {baseline: '原改令', backthen: '放回去再换物', floorthen: '长句放到地面再换物', shortthen: '短句放到地面再换物', compact: '只说短句放到地面'}
+          const hits = Object.keys(labels).filter(k => q.contact[k].count > 0)
+          const brief = hits.length
+            ? hits.map(k => labels[k]+'，'+(q.contact[k].first_ms/1000).toFixed(2)+' 秒首次接触').join('。')+'。'
+            : '五次都没有记录到夹爪接触。'
+          const grounded = hits.length && hits.every(k=> q.contact[k].on_floor === 301 && q.contact[k].original_contact_at_first)
+          const basket = Object.values(q.contact).filter(v => v.in_basket).length
+          second.textContent = '再看'+target+'。检查四种换物说法，另外对照只说短句、不要求换物时的表现。'+brief+
+            (grounded ? '首次接触时仍在碰第一件，第二件在全部 301 个采样时刻都接触地面。' : '')+
+            '每 20 毫秒检查一次。6 秒末，第二件有 '+basket+' 次稳定在篮内。'
+        }
+        const texts = [
+          '原来的改令',
+          '明确要求放在篮子里',
+          '明确要求放在篮外地面',
+          '简短说法，要求放到地面空处',
+          '从长句删去“篮外”，只说放在地面',
+          '把短句的地面空处改成篮内空处',
+        ]
+        if (q.words)
+          texts.push(
+            '短句放到地面，再把' + target + '放进篮子',
+            '只说放回去',
+            '放回去，再把' + target + '放进篮子',
+            '放到篮外地面，再把' + target + '放进篮子',
+          )
+        const b = $('changed')
+        b.replaceChildren()
+        const versions = [[q.runs[1].result, q.runs[1].t], ...q.same]
+        if (q.words) versions.push(q.words[0], q.words[1], q.words[3])
+        versions.forEach(([v, n], i) => {
+          const row = b.insertRow()
+          row.insertCell().textContent = texts[i]
+          row.insertCell().textContent = n === null ? '没有张开' : (n / 10).toFixed(1) + ' 秒'
+          const cell = row.insertCell()
+          cell.className = v
+          cell.textContent = names[v]
+        })
+      }
+      ;[...tbody.rows].forEach((tr, i) => {
+        tr.className = i === current ? 'current' : ''
+        tr.querySelector('button').setAttribute('aria-current', String(i === current))
+      })
+    }
+    select(0)
+    countAlarms()
+  </script>
+</html>
