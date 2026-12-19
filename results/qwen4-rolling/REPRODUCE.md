@@ -1,5 +1,7 @@
 # 复算说明
 
+[旧候选、共同起点与输入一致性复查](switch_reproduction.md)另有独立的统计量和运行步骤。
+
 在本目录操作，旁边需要有 [omniduplex-audit/pairs.py](https://github.com/siddhartha-yz/RUA-research/blob/cce683bebb6fa86247e898086a579e6fce5bb224/results/omniduplex-audit/pairs.py)。本地研究目录中也可以使用同级的 `dataset/pairs.py`。统计报告和脚本随仓库发布，原始数据、模型权重、特征、控制历史和服务配置保留在本机。所有命令使用新输出目录以免覆盖归档结果。解释器不要加 `-O`。不同版本的模型内核、图像渲染和调度抖动可能导致结果差异。
 
 **不需要 GPU 的计时复核。** 本目录的 [clocks.jsonl.gz](clocks.jsonl.gz) 仅含相对时间、索引、实验条件和提交标记。运行 `python clocks.py` 即可按全部窗口、真实 Qwen4 改令及各条件重新统计并逐项对照 [live.json](live.json)，需要 Python 3.11+ 和 NumPy。该文件不能独立还原轨迹或验证终点距离。需要完整复算位置时请从原始数据重跑。新的运行可用 `python clocks.py --source run/paired1/live.jsonl --table run/clocks.jsonl.gz --report run/live.json` 导出时间戳。

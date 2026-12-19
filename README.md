@@ -1,5 +1,7 @@
 # RUA-Research: Forensic Verification & Oracle-Masking Ablation of Neso (`Neso-4B`) on LIBERO-Spatial
 
+> **2026-12-19 · [Qwen4 切换指令后，旧候选如何影响新动作](results/qwen4-rolling/switch.md)**　固定画面、本体和计算量，共同旧候选收到两种不同的新要求。全程训练头的首命令配对从 163/306 到 179/306，差值区间含零。另有同图同文重编码、候选分量交换及 248 对示范历史重放。[公开复算](results/qwen4-rolling/switch_reproduction.md)
+
 > **2026-12-19 · [早给改令能救回任务吗](results/qwen4-rolling/reaction.md)**　对同一组 24 个初态做 192 段仿真时间对照。实时仍完成旧任务的 12 例，首拍就给新图文，第一条动作全变了，仍无一例达到新终态。另核对全部换物任务的[实际接触](results/qwen4-rolling/object_results.json)和[改写后的语言与动作](results/qwen4-rolling/observer.md)。
 
 > **2026-12-19 · [Qwen4 的语言回答与控制分歧](results/qwen4-rolling/observer.md)**　黄油的三种输入得到相同语言目标，机械臂只在其中一种放到地面。对原实时试验中仍实现旧目标的 12 个初态，另行提供二选一，语言支有 7 个初态在两种顺序下都选新目标。含只读词表投影与可复算记录。
