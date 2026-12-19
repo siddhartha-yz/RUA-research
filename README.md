@@ -1,5 +1,7 @@
 # RUA-Research: Forensic Verification & Oracle-Masking Ablation of Neso (`Neso-4B`) on LIBERO-Spatial
 
+> **2026-12-19 · [同一次 Qwen4 前向，语言和动作分别做了什么](results/qwen4-rolling/same_h.md)**　牛奶改令的单条闭环中，直接接 LM head 没有一步以物体名为最高分。只给语言端补上固定开头，130 次续写都说奶油奶酪。接入监测前后 130 条动作完全相同，夹爪从没碰到奶油奶酪。仿真等待计算。[逐项数值与复算](results/qwen4-rolling/same_h_reproduction.md)
+
 > **2026-12-19 · [Qwen4 切换指令后，旧候选如何影响新动作](results/qwen4-rolling/switch.md)**　固定画面、本体和计算量，共同旧候选收到两种不同的新要求。全程训练头的首命令配对从 163/306 到 179/306，差值区间含零。另有同图同文重编码、候选分量交换及 248 对示范历史重放。[公开复算](results/qwen4-rolling/switch_reproduction.md)
 
 > **2026-12-19 · [早给改令能救回任务吗](results/qwen4-rolling/reaction.md)**　对同一组 24 个初态做 192 段仿真时间对照。实时仍完成旧任务的 12 例，首拍就给新图文，第一条动作全变了，仍无一例达到新终态。另核对全部换物任务的[实际接触](results/qwen4-rolling/object_results.json)和[改写后的语言与动作](results/qwen4-rolling/observer.md)。
