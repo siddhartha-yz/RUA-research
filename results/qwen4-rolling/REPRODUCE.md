@@ -361,3 +361,70 @@ python butter_repeat.py --model "$Q4" --libero-python "$LP" --early-first --out 
 "$LP" butter_film.py --out run/butter_clip
 node butter_film.cjs run/butter_clip run/butter_events.json run/butter.mp4 run/butter.jpg
 ```
+
+## 语言观察与改令时机
+
+[语言与控制对照](observer.md) · [语言检查的设计和范围](observer_protocol.md) · [允许仿真等待的时间实验](reaction_protocol.md)
+
+### 用公开记录核算
+
+只需 Python、NumPy。表格可从命令差异发生的拍号、物理事件和回答分类重算。核对原始措辞、图像、回答全文、逐步动作或从头判定接触，需要私有文件或从冻结版本重新生成数据。
+
+```bash
+check=$(mktemp -d)
+python reaction_baseline.py --out "$check/reaction_baseline.json"
+cmp reaction_baseline.json "$check/reaction_baseline.json"
+python observer_scores.py --out "$check/observer_results.json"
+cmp observer_results.json "$check/observer_results.json"
+```
+
+### 数据准备与控制侧
+
+沿用前文 train_tail/full/repair-20261219/last.pt、plan.json、prepared、pack、embeddings 及 live_tail。对照不更新权重。使用同一个单帧、关图像缓存的动作服务和客户端设置。不同服务应绑定各自的空闲显卡和独立凭据。以下可串行运行，结束一个服务后再为下一个服务使用该卡。如果像本次实验那样另用一个专门的控制服务做黄油措辞检查，可以把端口改为 19386，在 word_motion.py 和 word_swap.py 中追加 `--url http://127.0.0.1:19386/encode`。不需要把地址暴露到本地环回接口之外。
+
+```bash
+mkdir -p run
+export Q4_COMPACT_TRANSPORT=1 Q4_PNG_FILTER_ZERO=1 Q4_NO_IMAGE_CACHE=1
+python reaction_baseline.py --live live_tail/live.jsonl \
+  --rows run/reaction_start.json --out run/reaction_baseline.json
+"$LP" observer_images.py --out observe_frames
+# 另一个终端运行 Q4_HEADLESS_GRAPH_TEST=1 bash serve.sh breakable
+python reaction_run.py --model "$Q4" --libero-python "$LP"
+"$LP" reaction_measure.py --out run/reaction_events.json
+"$LP" observer_frame.py --image fork.png
+cmp fork.png observe_frames/015.png
+```
+
+[控制程序](reaction_run.py)与[等待命令的仿真进程](reaction_world.py)用本地进程间连接通信。按相同输入字节、相同话语在单个起点内复用干净的特征，不跨场景混用。用 `--indices 15` 可在全新目录只复核黄油一项，评分时同样指定 `--indices 15`。所有初始图像都需匹配预先还原的像素摘要。物理分叉点、原噪声、首条新条件前的每一条动作与画面相同等断言失败时应先检查渲染、物理或权重差异。
+
+### 只读词表投影与独立回答
+
+先单独运行原生生成服务 [observer_serve.sh](observer_serve.sh)，默认监听 127.0.0.1 上的 19385 端口。在前文环境和本地密钥设置下运行 `bash observer_serve.sh`。其客户端应与该服务使用相同的 SGLANG_API_KEY。语言分支的回答仅单独记录，不进入控制器。以下命令的输出文件放在新目录，避免覆盖公共记录。
+
+```bash
+export Q4_PNG_FILTER_ZERO=1
+python observer_run.py --model "$Q4" --image fork.png --private run/responses.json
+python observer_grid.py --model "$Q4" --images observe_frames --private run/grid.jsonl
+```
+
+停止原生生成服务，恢复上面的控制侧环境与相应密钥，另启单帧动作服务。最初的轻量观测只使用已保存的末位置特征和原词表矩阵，无须运行语言模型服务。word_motion.py 需要在控制侧额外装入约 0.95 GiB 的原生词表参数。观察记录的“最高分词”仅指原始末位置投影。两个关闭观察的复跑不计为新的独立初态。
+
+```bash
+python observer_logits.py --model "$Q4" --out run/observer_logits.json
+python word_motion.py --model "$Q4" --libero-python "$LP" --out run/word_motion
+python word_swap.py --model "$Q4" --libero-python "$LP" \
+  --ref run/word_motion --out run/word_swap
+"$LP" reaction_measure.py --words --folder run/word_motion --out run/words_events.json
+"$LP" reaction_measure.py --swap --folder run/word_swap --out run/word_swap_events.json
+python observer_scores.py --private run --rows run/observer_rows.json \
+  --words run/words_events.json --swap run/word_swap_events.json \
+  --logits run/observer_logits.json --out run/observer_results.json
+```
+
+黄油的语言和控制对照片使用录制的物理状态。重跑后先核实语义、接触时刻和镜头，再使用原字幕脚本。验证字幕的断言只检查部分必要条件，不能代替阅读真实回答。
+
+```bash
+"$LP" word_film.py --folder run/word_motion --out run/word_clip
+node word_film.cjs run/word_clip run/words_events.json run/words.mp4 \
+  run/words.jpg run/responses.json
+```

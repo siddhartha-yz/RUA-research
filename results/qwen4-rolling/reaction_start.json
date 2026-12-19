@@ -1,0 +1,389 @@
+{
+  "indices": [
+    {
+      "index": 0,
+      "same_update_train": 0,
+      "both_train": 0,
+      "prior_tick": 60,
+      "fork_tick": 100,
+      "fold": "novel",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 30
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 30
+      }
+    },
+    {
+      "index": 1,
+      "same_update_train": 0,
+      "both_train": 0,
+      "prior_tick": 80,
+      "fork_tick": 120,
+      "fold": "novel",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 113
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 25
+      }
+    },
+    {
+      "index": 2,
+      "same_update_train": 0,
+      "both_train": 0,
+      "prior_tick": 90,
+      "fork_tick": 130,
+      "fold": "novel",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 32
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 27
+      }
+    },
+    {
+      "index": 3,
+      "same_update_train": 6,
+      "both_train": 2,
+      "prior_tick": 60,
+      "fork_tick": 120,
+      "fold": "test",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 4
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": null
+      }
+    },
+    {
+      "index": 4,
+      "same_update_train": 6,
+      "both_train": 0,
+      "prior_tick": 60,
+      "fork_tick": 110,
+      "fold": "test",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 26
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 36
+      }
+    },
+    {
+      "index": 5,
+      "same_update_train": 5,
+      "both_train": 1,
+      "prior_tick": 60,
+      "fork_tick": 120,
+      "fold": "test",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 33
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 38
+      }
+    },
+    {
+      "index": 6,
+      "same_update_train": 0,
+      "both_train": 0,
+      "prior_tick": 30,
+      "fork_tick": 70,
+      "fold": "test",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 29
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": null
+      }
+    },
+    {
+      "index": 7,
+      "same_update_train": 1,
+      "both_train": 0,
+      "prior_tick": 50,
+      "fork_tick": 90,
+      "fold": "test",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 6
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": null
+      }
+    },
+    {
+      "index": 8,
+      "same_update_train": 8,
+      "both_train": 0,
+      "prior_tick": 130,
+      "fork_tick": 170,
+      "fold": "novel",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 14
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": null
+      }
+    },
+    {
+      "index": 9,
+      "same_update_train": 8,
+      "both_train": 0,
+      "prior_tick": 90,
+      "fork_tick": 140,
+      "fold": "novel",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 25
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 14
+      }
+    },
+    {
+      "index": 10,
+      "same_update_train": 22,
+      "both_train": 0,
+      "prior_tick": 40,
+      "fork_tick": 80,
+      "fold": "test",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 12
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": null
+      }
+    },
+    {
+      "index": 11,
+      "same_update_train": 2,
+      "both_train": 0,
+      "prior_tick": 30,
+      "fork_tick": 70,
+      "fold": "novel",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 67
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 66
+      }
+    },
+    {
+      "index": 12,
+      "same_update_train": 1,
+      "both_train": 0,
+      "prior_tick": 40,
+      "fork_tick": 60,
+      "fold": "test",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 3
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 8
+      }
+    },
+    {
+      "index": 13,
+      "same_update_train": 0,
+      "both_train": 0,
+      "prior_tick": 40,
+      "fork_tick": 60,
+      "fold": "test",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 2
+      },
+      "full": {
+        "first_command_diff": 2,
+        "first_grip_sign_diff": null
+      }
+    },
+    {
+      "index": 14,
+      "same_update_train": 1,
+      "both_train": 0,
+      "prior_tick": 40,
+      "fork_tick": 90,
+      "fold": "novel",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 9
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": null
+      }
+    },
+    {
+      "index": 15,
+      "same_update_train": 11,
+      "both_train": 1,
+      "prior_tick": 60,
+      "fork_tick": 100,
+      "fold": "test",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 12
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 10
+      }
+    },
+    {
+      "index": 16,
+      "same_update_train": 0,
+      "both_train": 0,
+      "prior_tick": 40,
+      "fork_tick": 100,
+      "fold": "novel",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 4
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": null
+      }
+    },
+    {
+      "index": 17,
+      "same_update_train": 0,
+      "both_train": 0,
+      "prior_tick": 50,
+      "fork_tick": 90,
+      "fold": "novel",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 14
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 13
+      }
+    },
+    {
+      "index": 18,
+      "same_update_train": 2,
+      "both_train": 0,
+      "prior_tick": 50,
+      "fork_tick": 80,
+      "fold": "test",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 2
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 34
+      }
+    },
+    {
+      "index": 19,
+      "same_update_train": 2,
+      "both_train": 0,
+      "prior_tick": 50,
+      "fork_tick": 110,
+      "fold": "novel",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 2
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": null
+      }
+    },
+    {
+      "index": 20,
+      "same_update_train": 8,
+      "both_train": 0,
+      "prior_tick": 80,
+      "fork_tick": 120,
+      "fold": "test",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 14
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": null
+      }
+    },
+    {
+      "index": 21,
+      "same_update_train": 0,
+      "both_train": 0,
+      "prior_tick": 50,
+      "fork_tick": 120,
+      "fold": "novel",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 10
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": null
+      }
+    },
+    {
+      "index": 22,
+      "same_update_train": 7,
+      "both_train": 0,
+      "prior_tick": 50,
+      "fork_tick": 100,
+      "fold": "novel",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 11
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": null
+      }
+    },
+    {
+      "index": 23,
+      "same_update_train": 5,
+      "both_train": 0,
+      "prior_tick": 50,
+      "fork_tick": 80,
+      "fold": "test",
+      "early": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 4
+      },
+      "full": {
+        "first_command_diff": 1,
+        "first_grip_sign_diff": 14
+      }
+    }
+  ],
+  "train_updates_with_floor": 33
+}

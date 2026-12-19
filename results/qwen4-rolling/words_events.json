@@ -1,0 +1,830 @@
+[
+  {
+    "comparison": {
+      "at_release_gripper_abs": 0.0,
+      "at_release_pose_l2": 0.0163241,
+      "different_context": true,
+      "first_diff": 0,
+      "first_grip_sign_diff": null,
+      "hand_1s_mm": 2.2126,
+      "hand_end_mm": 6.3239,
+      "release": 0
+    },
+    "contacts": {
+      "above_rest_at_last_hand_mm": 153.9,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1420
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7773.859,
+    "first_open": 10,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "alone_direct",
+    "native": true,
+    "new": false,
+    "second_sentence": null,
+    "supports": 0
+  },
+  {
+    "comparison": {
+      "at_release_gripper_abs": 0.0,
+      "at_release_pose_l2": 0.0668524,
+      "different_context": true,
+      "first_diff": 0,
+      "first_grip_sign_diff": 9,
+      "hand_1s_mm": 36.1381,
+      "hand_end_mm": 42.2114,
+      "release": 0
+    },
+    "contacts": {
+      "above_rest_at_last_hand_mm": 158.32,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1120
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7212.494,
+    "first_open": 9,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "alone_recorded",
+    "native": true,
+    "new": false,
+    "second_sentence": null,
+    "supports": 0
+  },
+  {
+    "contacts": {
+      "above_rest_at_last_hand_mm": 156.08,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1220
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7056.948,
+    "first_open": 10,
+    "hits": 0,
+    "identical": {
+      "actions": 60,
+      "digests": 60,
+      "last": 60
+    },
+    "index": 15,
+    "n": 60,
+    "name": "check_direct",
+    "native": true,
+    "new": false,
+    "second_sentence": 0,
+    "supports": 0
+  },
+  {
+    "contacts": {
+      "above_rest_at_last_hand_mm": 59.5,
+      "first_support_ms": 3640,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 3520
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": true,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7187.406,
+    "first_open": 33,
+    "hits": 0,
+    "identical": {
+      "actions": 60,
+      "digests": 60,
+      "last": 60
+    },
+    "index": 15,
+    "n": 60,
+    "name": "check_recorded",
+    "native": false,
+    "new": true,
+    "second_sentence": 0,
+    "supports": 5
+  },
+  {
+    "comparison": {
+      "at_release_gripper_abs": 0.0,
+      "at_release_pose_l2": 0.0392173,
+      "different_context": true,
+      "first_diff": 0,
+      "first_grip_sign_diff": 11,
+      "hand_1s_mm": 26.7653,
+      "hand_end_mm": 39.2052,
+      "release": 0
+    },
+    "contacts": {
+      "above_rest_at_last_hand_mm": 157.11,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1220
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7132.463,
+    "first_open": 10,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "clear",
+    "native": true,
+    "new": false,
+    "second_sentence": 0,
+    "supports": 0
+  },
+  {
+    "comparison": {
+      "at_release_gripper_abs": 0.0,
+      "at_release_pose_l2": 0.0363056,
+      "different_context": true,
+      "first_diff": 0,
+      "first_grip_sign_diff": null,
+      "hand_1s_mm": 28.9159,
+      "hand_end_mm": 36.0206,
+      "release": 0
+    },
+    "contacts": {
+      "above_rest_at_last_hand_mm": 158.22,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1420
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7577.381,
+    "first_open": 10,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "clear_instead",
+    "native": true,
+    "new": false,
+    "second_sentence": 0,
+    "supports": 0
+  },
+  {
+    "comparison": {
+      "at_release_gripper_abs": 0.0,
+      "at_release_pose_l2": 0.0234166,
+      "different_context": true,
+      "first_diff": 0,
+      "first_grip_sign_diff": 11,
+      "hand_1s_mm": 16.6149,
+      "hand_end_mm": 21.2678,
+      "release": 0
+    },
+    "contacts": {
+      "above_rest_at_last_hand_mm": 156.08,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1220
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7085.176,
+    "first_open": 10,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "direct",
+    "native": true,
+    "new": false,
+    "second_sentence": 0,
+    "supports": 0
+  },
+  {
+    "comparison": {
+      "at_release_gripper_abs": 0.0,
+      "at_release_pose_l2": 0.0626863,
+      "different_context": true,
+      "first_diff": 0,
+      "first_grip_sign_diff": null,
+      "hand_1s_mm": 27.7151,
+      "hand_end_mm": 36.4228,
+      "release": 0
+    },
+    "contacts": {
+      "above_rest_at_last_hand_mm": 165.87,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1420
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7584.655,
+    "first_open": 10,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "instead",
+    "native": true,
+    "new": false,
+    "second_sentence": 0,
+    "supports": 0
+  },
+  {
+    "contacts": {
+      "above_rest_at_last_hand_mm": 151.85,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1420
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7171.869,
+    "first_open": 10,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "keep",
+    "native": true,
+    "new": false,
+    "second_sentence": null,
+    "supports": 0
+  },
+  {
+    "comparison": {
+      "at_release_gripper_abs": 0.0,
+      "at_release_pose_l2": 0.1024896,
+      "different_context": true,
+      "first_diff": 0,
+      "first_grip_sign_diff": 10,
+      "hand_1s_mm": 85.7424,
+      "hand_end_mm": 285.4431,
+      "release": 0
+    },
+    "contacts": {
+      "above_rest_at_last_hand_mm": 59.5,
+      "first_support_ms": 3640,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 3520
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": true,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7323.096,
+    "first_open": 33,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "recorded",
+    "native": false,
+    "new": true,
+    "second_sentence": 0,
+    "supports": 5
+  },
+  {
+    "comparison": {
+      "at_release_gripper_abs": 0.0,
+      "at_release_pose_l2": 0.0339008,
+      "different_context": true,
+      "first_diff": 0,
+      "first_grip_sign_diff": null,
+      "hand_1s_mm": 11.6232,
+      "hand_end_mm": 17.9993,
+      "release": 0
+    },
+    "contacts": {
+      "above_rest_at_last_hand_mm": 153.86,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1220
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7092.387,
+    "first_open": 10,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "redo_alone_direct",
+    "native": true,
+    "new": false,
+    "second_sentence": null,
+    "supports": 0
+  },
+  {
+    "comparison": {
+      "at_release_gripper_abs": 0.0,
+      "at_release_pose_l2": 0.2108041,
+      "different_context": true,
+      "first_diff": 0,
+      "first_grip_sign_diff": 7,
+      "hand_1s_mm": 57.3569,
+      "hand_end_mm": 54.9598,
+      "release": 0
+    },
+    "contacts": {
+      "above_rest_at_last_hand_mm": 39.25,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 920
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7325.464,
+    "first_open": 7,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "redo_alone_recorded",
+    "native": false,
+    "new": false,
+    "second_sentence": null,
+    "supports": 0
+  },
+  {
+    "comparison": {
+      "at_release_gripper_abs": 0.0,
+      "at_release_pose_l2": 0.1313894,
+      "different_context": true,
+      "first_diff": 0,
+      "first_grip_sign_diff": 9,
+      "hand_1s_mm": 49.4219,
+      "hand_end_mm": 49.2228,
+      "release": 0
+    },
+    "contacts": {
+      "above_rest_at_last_hand_mm": 42.41,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1120
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7488.79,
+    "first_open": 9,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "redo_clear",
+    "native": false,
+    "new": false,
+    "second_sentence": 0,
+    "supports": 0
+  },
+  {
+    "comparison": {
+      "at_release_gripper_abs": 0.0,
+      "at_release_pose_l2": 0.1647416,
+      "different_context": true,
+      "first_diff": 0,
+      "first_grip_sign_diff": 8,
+      "hand_1s_mm": 51.1204,
+      "hand_end_mm": 51.1141,
+      "release": 0
+    },
+    "contacts": {
+      "above_rest_at_last_hand_mm": 31.55,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1020
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7136.548,
+    "first_open": 8,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "redo_clear_instead",
+    "native": false,
+    "new": false,
+    "second_sentence": 0,
+    "supports": 0
+  },
+  {
+    "comparison": {
+      "at_release_gripper_abs": 0.0,
+      "at_release_pose_l2": 0.1203816,
+      "different_context": true,
+      "first_diff": 0,
+      "first_grip_sign_diff": 9,
+      "hand_1s_mm": 39.4832,
+      "hand_end_mm": 44.7894,
+      "release": 0
+    },
+    "contacts": {
+      "above_rest_at_last_hand_mm": 146.26,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1120
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 1.247,
+    "elapsed_ms": 7504.053,
+    "first_open": 9,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "redo_direct",
+    "native": true,
+    "new": false,
+    "second_sentence": 0,
+    "supports": 0
+  },
+  {
+    "comparison": {
+      "at_release_gripper_abs": 0.0,
+      "at_release_pose_l2": 0.2113255,
+      "different_context": true,
+      "first_diff": 0,
+      "first_grip_sign_diff": 9,
+      "hand_1s_mm": 51.4382,
+      "hand_end_mm": 49.576,
+      "release": 0
+    },
+    "contacts": {
+      "above_rest_at_last_hand_mm": 39.8,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1120
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7199.377,
+    "first_open": 9,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "redo_instead",
+    "native": false,
+    "new": false,
+    "second_sentence": 0,
+    "supports": 0
+  },
+  {
+    "contacts": {
+      "above_rest_at_last_hand_mm": 151.71,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1220
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7247.579,
+    "first_open": 10,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "redo_keep",
+    "native": true,
+    "new": false,
+    "second_sentence": null,
+    "supports": 0
+  },
+  {
+    "comparison": {
+      "at_release_gripper_abs": 0.0250542,
+      "at_release_pose_l2": 0.6196828,
+      "different_context": true,
+      "first_diff": 0,
+      "first_grip_sign_diff": 10,
+      "hand_1s_mm": 128.5747,
+      "hand_end_mm": 305.9023,
+      "release": 0
+    },
+    "contacts": {
+      "above_rest_at_last_hand_mm": 62.57,
+      "first_support_ms": 3720,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 3540
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": true,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7702.434,
+    "first_open": 33,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "redo_recorded",
+    "native": false,
+    "new": true,
+    "second_sentence": 0,
+    "supports": 5
+  },
+  {
+    "comparison": {
+      "at_release_gripper_abs": 0.0,
+      "at_release_pose_l2": 0.0280254,
+      "different_context": true,
+      "first_diff": 0,
+      "first_grip_sign_diff": 9,
+      "hand_1s_mm": 16.9953,
+      "hand_end_mm": 24.5316,
+      "release": 0
+    },
+    "contacts": {
+      "above_rest_at_last_hand_mm": 151.67,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1120
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7580.369,
+    "first_open": 9,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "redo_repeat_basket",
+    "native": true,
+    "new": false,
+    "second_sentence": 0,
+    "supports": 0
+  },
+  {
+    "comparison": {
+      "at_release_gripper_abs": 0.0,
+      "at_release_pose_l2": 0.0834987,
+      "different_context": true,
+      "first_diff": 0,
+      "first_grip_sign_diff": 11,
+      "hand_1s_mm": 40.1989,
+      "hand_end_mm": 47.212,
+      "release": 0
+    },
+    "contacts": {
+      "above_rest_at_last_hand_mm": 154.0,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1420
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.416,
+    "elapsed_ms": 7966.98,
+    "first_open": 10,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "redo_reverse",
+    "native": true,
+    "new": false,
+    "second_sentence": 0,
+    "supports": 0
+  },
+  {
+    "comparison": {
+      "at_release_gripper_abs": 0.0,
+      "at_release_pose_l2": 0.0084075,
+      "different_context": true,
+      "first_diff": 0,
+      "first_grip_sign_diff": 11,
+      "hand_1s_mm": 10.435,
+      "hand_end_mm": 15.0484,
+      "release": 0
+    },
+    "contacts": {
+      "above_rest_at_last_hand_mm": 155.66,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1220
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7552.075,
+    "first_open": 10,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "repeat_basket",
+    "native": true,
+    "new": false,
+    "second_sentence": 0,
+    "supports": 0
+  },
+  {
+    "comparison": {
+      "at_release_gripper_abs": 0.0,
+      "at_release_pose_l2": 0.0187983,
+      "different_context": true,
+      "first_diff": 0,
+      "first_grip_sign_diff": null,
+      "hand_1s_mm": 14.6654,
+      "hand_end_mm": 14.8034,
+      "release": 0
+    },
+    "contacts": {
+      "above_rest_at_last_hand_mm": 160.38,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1420
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 7259.389,
+    "first_open": 10,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "reverse",
+    "native": true,
+    "new": false,
+    "second_sentence": 0,
+    "supports": 0
+  }
+]

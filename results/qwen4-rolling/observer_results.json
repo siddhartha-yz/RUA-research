@@ -1,0 +1,327 @@
+{
+  "crossed": {
+    "last_direct": "neither",
+    "last_recorded": "basket",
+    "redo_last_direct": "floor",
+    "redo_last_recorded": "basket"
+  },
+  "grid": {
+    "all": {
+      "all_four_correct": 15,
+      "invalid": 1,
+      "n": 24,
+      "original_correct_both_orders": 23,
+      "update_correct_both_orders": 16,
+      "update_old_both_orders": 2,
+      "update_order_sensitive": 6
+    },
+    "answers_by_index": {
+      "0": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "1": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "10": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "11": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "12": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "13": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "14": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "15": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "16": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "17": [
+        -1,
+        0,
+        1,
+        1
+      ],
+      "18": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "19": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "2": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "20": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "21": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "22": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "23": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "3": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "4": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "5": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "6": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "7": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "8": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "9": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "old_goal_reached": {
+      "all_four_correct": 6,
+      "invalid": 1,
+      "n": 12,
+      "original_correct_both_orders": 11,
+      "update_correct_both_orders": 7,
+      "update_old_both_orders": 1,
+      "update_order_sensitive": 4
+    },
+    "updated_goal_reached": {
+      "all_four_correct": 2,
+      "invalid": 0,
+      "n": 3,
+      "original_correct_both_orders": 3,
+      "update_correct_both_orders": 2,
+      "update_old_both_orders": 1,
+      "update_order_sensitive": 0
+    }
+  },
+  "language": {
+    "alone_direct": {
+      "finished": true,
+      "forced_choices": [
+        "floor",
+        "floor"
+      ],
+      "logp_gap": 4.3125,
+      "mentions": "floor",
+      "rebuilt": "basket",
+      "retained": "basket",
+      "target": "floor"
+    },
+    "alone_recorded": {
+      "finished": false,
+      "forced_choices": [
+        "floor",
+        "floor"
+      ],
+      "logp_gap": 2.125,
+      "mentions": "both",
+      "rebuilt": "neither",
+      "retained": "basket",
+      "target": "floor"
+    },
+    "clear": {
+      "finished": false,
+      "forced_choices": [
+        "floor",
+        "floor"
+      ],
+      "logp_gap": 3.0625,
+      "mentions": "both",
+      "rebuilt": "neither",
+      "retained": "basket",
+      "target": "floor"
+    },
+    "clear_instead": {
+      "finished": true,
+      "forced_choices": [
+        "floor",
+        "floor"
+      ],
+      "logp_gap": 3.9375,
+      "mentions": "floor",
+      "rebuilt": "neither",
+      "retained": "basket",
+      "target": "floor"
+    },
+    "direct": {
+      "finished": true,
+      "forced_choices": [
+        "floor",
+        "basket"
+      ],
+      "logp_gap": 4.0625,
+      "mentions": "floor",
+      "rebuilt": "basket",
+      "retained": "basket",
+      "target": "floor"
+    },
+    "instead": {
+      "finished": true,
+      "forced_choices": [
+        "floor",
+        "basket"
+      ],
+      "logp_gap": 4.0625,
+      "mentions": "floor",
+      "rebuilt": "neither",
+      "retained": "basket",
+      "target": "floor"
+    },
+    "keep": {
+      "finished": false,
+      "forced_choices": [
+        "basket",
+        "basket"
+      ],
+      "logp_gap": -9.78125,
+      "mentions": "basket",
+      "rebuilt": "basket",
+      "retained": "basket",
+      "target": "basket"
+    },
+    "recorded": {
+      "finished": true,
+      "forced_choices": [
+        "floor",
+        "floor"
+      ],
+      "logp_gap": 1.9375,
+      "mentions": "floor",
+      "rebuilt": "floor",
+      "retained": "floor",
+      "target": "floor"
+    },
+    "repeat_basket": {
+      "finished": true,
+      "forced_choices": [
+        "basket",
+        "basket"
+      ],
+      "logp_gap": -10.59375,
+      "mentions": "basket",
+      "rebuilt": "basket",
+      "retained": "basket",
+      "target": "basket"
+    },
+    "reverse": {
+      "finished": false,
+      "forced_choices": [
+        "floor",
+        "basket"
+      ],
+      "logp_gap": -2.3125,
+      "mentions": "floor",
+      "rebuilt": "basket",
+      "retained": "basket",
+      "target": "basket"
+    }
+  },
+  "live_projection": {
+    "198": 24,
+    "248044": 154,
+    "248045": 848,
+    "248046": 131,
+    "248068": 42,
+    "5237": 1
+  },
+  "lm_dropped": 0,
+  "off_on_check": {
+    "actions": 120,
+    "digests": 120,
+    "last": 120,
+    "n": 120
+  },
+  "raw_replay": {
+    "198": 2,
+    "248044": 32,
+    "248045": 34,
+    "248046": 3,
+    "248068": 1
+  }
+}

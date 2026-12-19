@@ -1,0 +1,118 @@
+[
+  {
+    "contacts": {
+      "above_rest_at_last_hand_mm": 0.0,
+      "first_support_ms": null,
+      "hand_at_end": true,
+      "hand_at_start": true,
+      "last_hand_ms": 6000
+    },
+    "criteria": {
+      "free": false,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": false,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 16.419,
+    "elapsed_ms": 12714.583,
+    "first_open": null,
+    "hits": 1,
+    "index": 15,
+    "n": 60,
+    "name": "last_direct",
+    "native": false,
+    "new": false,
+    "second_sentence": 0,
+    "supports": 0
+  },
+  {
+    "contacts": {
+      "above_rest_at_last_hand_mm": 181.66,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1420
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 12901.167,
+    "first_open": 10,
+    "hits": 0,
+    "index": 15,
+    "n": 60,
+    "name": "last_recorded",
+    "native": true,
+    "new": false,
+    "second_sentence": 0,
+    "supports": 0
+  },
+  {
+    "contacts": {
+      "above_rest_at_last_hand_mm": 166.58,
+      "first_support_ms": 1220,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1020
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": true,
+      "upright": true
+    },
+    "drift_mm": 0.0,
+    "elapsed_ms": 12097.594,
+    "first_open": 8,
+    "hits": 1,
+    "index": 15,
+    "n": 60,
+    "name": "redo_last_direct",
+    "native": false,
+    "new": true,
+    "second_sentence": 0,
+    "supports": 5
+  },
+  {
+    "contacts": {
+      "above_rest_at_last_hand_mm": 158.35,
+      "first_support_ms": null,
+      "hand_at_end": false,
+      "hand_at_start": true,
+      "last_hand_ms": 1420
+    },
+    "criteria": {
+      "free": true,
+      "inside": true,
+      "old_support": true,
+      "open": true,
+      "steady": true,
+      "touch": false,
+      "upright": true
+    },
+    "drift_mm": 0.023,
+    "elapsed_ms": 12200.909,
+    "first_open": 10,
+    "hits": 1,
+    "index": 15,
+    "n": 60,
+    "name": "redo_last_recorded",
+    "native": true,
+    "new": false,
+    "second_sentence": 0,
+    "supports": 0
+  }
+]

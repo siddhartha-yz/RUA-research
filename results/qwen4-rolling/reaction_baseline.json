@@ -1,0 +1,129 @@
+{
+  "timing": {
+    "n_before_update": 116,
+    "before_range": [
+      2000,
+      7000
+    ],
+    "n_after_update": 9923,
+    "after_age_median_p95_max": [
+      167.033,
+      268.376,
+      969.33
+    ]
+  },
+  "early": {
+    "all": {
+      "n": 24,
+      "old": 0,
+      "new": 3,
+      "pair": 1,
+      "one_tick": 20,
+      "same_first": 15,
+      "diff_first": 24,
+      "same_grip": 0,
+      "new_words": 8
+    },
+    "reached_old": {
+      "n": 0,
+      "old": 0,
+      "new": 0,
+      "pair": 0,
+      "one_tick": 0,
+      "same_first": 0,
+      "diff_first": 0,
+      "same_grip": 0,
+      "new_words": 0
+    },
+    "both_read_frame0_at_100ms": {
+      "n": 15,
+      "old": 0,
+      "new": 2,
+      "pair": 0,
+      "one_tick": 15,
+      "same_first": 15,
+      "diff_first": 15,
+      "same_grip": 0,
+      "new_words": 5
+    },
+    "literal_seen": {
+      "n": 16,
+      "old": 0,
+      "new": 3,
+      "pair": 1,
+      "one_tick": 14,
+      "same_first": 10,
+      "diff_first": 16,
+      "same_grip": 0,
+      "new_words": 0
+    },
+    "literal_unseen": {
+      "n": 8,
+      "old": 0,
+      "new": 0,
+      "pair": 0,
+      "one_tick": 6,
+      "same_first": 5,
+      "diff_first": 8,
+      "same_grip": 0,
+      "new_words": 8
+    }
+  },
+  "full": {
+    "all": {
+      "n": 24,
+      "old": 12,
+      "new": 3,
+      "pair": 1,
+      "one_tick": 19,
+      "same_first": 14,
+      "diff_first": 23,
+      "same_grip": 12,
+      "new_words": 8
+    },
+    "reached_old": {
+      "n": 12,
+      "old": 12,
+      "new": 0,
+      "pair": 0,
+      "one_tick": 10,
+      "same_first": 7,
+      "diff_first": 11,
+      "same_grip": 10,
+      "new_words": 4
+    },
+    "both_read_frame0_at_100ms": {
+      "n": 14,
+      "old": 7,
+      "new": 1,
+      "pair": 0,
+      "one_tick": 14,
+      "same_first": 14,
+      "diff_first": 14,
+      "same_grip": 6,
+      "new_words": 6
+    },
+    "literal_seen": {
+      "n": 16,
+      "old": 8,
+      "new": 3,
+      "pair": 1,
+      "one_tick": 12,
+      "same_first": 8,
+      "diff_first": 16,
+      "same_grip": 8,
+      "new_words": 0
+    },
+    "literal_unseen": {
+      "n": 8,
+      "old": 4,
+      "new": 0,
+      "pair": 0,
+      "one_tick": 7,
+      "same_first": 6,
+      "diff_first": 7,
+      "same_grip": 4,
+      "new_words": 8
+    }
+  }
+}
