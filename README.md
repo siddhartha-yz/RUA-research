@@ -1,5 +1,7 @@
 # RUA-Research: Forensic Verification & Oracle-Masking Ablation of Neso (`Neso-4B`) on LIBERO-Spatial
 
+> **2026-12-20 · [罐子换了位置，机械臂还往哪儿伸](results/qwen4-rolling/coverage_butter.md)**　冻结 Qwen4，训练 116 万参数的动作头。要求先放回黄油，再拿番茄酱罐。把罐子跟别的物品交换位置后，每秒看新图，36 次中有 22 次碰到原位置的新物品，0 次碰到移走的罐子。将改口前的十张图也改成新摆法，仍有 19 次碰到原位置的新物品，0 次碰到罐子。三个留出起点各用三次训练、四种换位，仿真等待计算。[完整排查](results/qwen4-rolling/coverage_study.md) · [逐条查看，下载 HTML 后打开](results/qwen4-rolling/coverage_view.html) · [论文与独立复算](results/qwen4-rolling/coverage_literature.md) · [数据和复现](results/qwen4-rolling/coverage_reproduce.md)
+
 > **2026-12-19 · [Qwen4 在松手前说要拿什么](results/qwen4-rolling/grip_decision.md)**　13 组换物测试中，语言分支按松手前的图文独立续写，第一次检查有 12 组能分别说对手上和改拿的物体。原改令下，13 组都把手上的物体放进了原来的篮子。延长到 14 秒，也没有一次碰到第二件。同一起点重放改令示范，13 组都能把第二件放进篮子。直接接回词表、补问与动作头的区别见[逐组复核页](results/qwen4-rolling/grip_view.html)和[动作输入的干预试验](results/qwen4-rolling/grip_mechanism.md)。[数据与复算](results/qwen4-rolling/grip_reproduce.md)
 
 > **2026-12-19 · [同一次 Qwen4 前向，语言和动作分别做了什么](results/qwen4-rolling/same_h.md)**　牛奶改令的单条闭环中，直接接 LM head 没有一步以物体名为最高分。只给语言端补上固定开头，130 次续写都说奶油奶酪。接入监测前后 130 条动作完全相同，夹爪从没碰到奶油奶酪。仿真等待计算。[逐项数值与复算](results/qwen4-rolling/same_h_reproduction.md)

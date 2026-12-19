@@ -1,5 +1,7 @@
 # 复算说明
 
+[换物、示范接管、输入对齐与物品换位](coverage_reproduce.md)有独立的匿名记录。在本目录运行 `python coverage_stats.py --check` 即可复核该轮全部汇总，需 NumPy。[报告](coverage_study.md) · [交互查看](coverage_view.html)
+
 [松手、落点、命令历史与语言监测的完整复算步骤](grip_reproduce.md)包括独立的匿名数值与 HTML 查看器。在当前目录运行 `python grip_stats.py` 即可重算汇总并核对已有数字。
 
 [旧候选、共同起点与输入一致性复查](switch_reproduction.md)另有独立的统计量和运行步骤。

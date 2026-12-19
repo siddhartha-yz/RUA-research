@@ -73,14 +73,57 @@ def intervene(t, mode, limit, pred, demo):
 
 
 @torch.inference_mode()
-def run(a, conn, row=None, reused=None, alternatives=None):
+def run(
+    a,
+    conn,
+    row=None,
+    reused=None,
+    alternatives=None,
+    *,
+    series_steps=None,
+    take=0,
+    common=None,
+    after_take=None,
+    linear_png=False,
+    image_every=1,
+    partial_reach=None,
+    schedule="roll",
+    history_dir=None,
+    fixed_context=None,
+    elapsed=False,
+    time_factor=1.0,
+):
     torch.backends.cuda.matmul.allow_tf32 = True
+    if time_factor != 1:
+        assert elapsed and fixed_context is not None and time_factor in (0.5, 1.5)
     series = row is not None
     extended = series and getattr(a, "extended", False)
     n = (140 if extended else 60) if series else N
     if extended:
         assert alternatives is not None and set(a.names) == {"baseline", "shortthen"}
+    if series_steps is not None:
+        assert series and not extended and alternatives is not None
+        assert series_steps in (60, 140)
+        n = series_steps
+    if take:
+        assert series_steps == 140 and 0 < take < n and common is not None
+        assert after_take is None or (isinstance(after_take, str) and after_take)
+    else:
+        assert common is None and after_take is None
+    if partial_reach is not None:
+        finish_reach, part = partial_reach
+        assert 0 < take < finish_reach < n and part in ("xyz", "other")
+        assert after_take is None and not linear_png and image_every == 1
+        selected = slice(0, 3) if part == "xyz" else slice(3, 7)
+    if schedule != "roll":
+        assert schedule in ("first", "block") and linear_png and image_every == K
+        assert not take and n % K == 0
     prefix = f"grid{row['i']:03d}_" if series else "run_"
+    if linear_png:
+        assert series and not take and series_steps and image_every in (1, 10)
+        prefix = f"linear{row['i']:03d}_"
+    else:
+        assert image_every == 1
     row = (
         row
         if series
@@ -91,7 +134,10 @@ def run(a, conn, row=None, reused=None, alternatives=None):
         )
     )
     assert series or (row["ticks"] == [4, 39] and row["object"] == "milk_1")
-    obs = Observe(a.model, a.capture)
+    if fixed_context is not None or elapsed:
+        assert series and linear_png and image_every == K and history_dir is not None
+        assert not take and len(a.names) == 1 and schedule == "roll"
+    obs = Observe(a.model, a.capture) if fixed_context is None else None
     with np.load(a.inp / "pairs" / f"{row['i']:03d}.npz", allow_pickle=False) as z:
         poses, pre, demo = z["hist"], z["pre"], z["a1"]
         initial = a.dest / "init.npz"
@@ -109,8 +155,11 @@ def run(a, conn, row=None, reused=None, alternatives=None):
         past = []
         for k, raw in enumerate(images):
             tag = prefix + f"past{k}"
-            f = a.capture / (tag + ".npy")
+            f = (a.capture if history_dir is None else history_dir) / (tag + ".npy")
+            if history_dir is not None:
+                assert f.is_file() and linear_png and image_every == K
             if not f.exists():
+                assert obs is not None
                 rgb = Image.frombuffer("RGB", (400, 200), raw, "raw", "RGB", 0, 1)
                 obs.request(tag, pack_unfiltered(rgb), row["initial"], "")
             v = np.load(f, allow_pickle=False)
@@ -151,16 +200,32 @@ def run(a, conn, row=None, reused=None, alternatives=None):
                 change = alternatives[name]
             mode, limit = recipe.split("_") if "_" in recipe else (recipe, 0)
             limit = int(limit)
+            if take:
+                assert change == row["new"] and name.endswith("go")
+                assert 0 < take < len(demo)
+                mode, limit = "demo", take
+                with (folder / "forced.json").open("x") as log:
+                    spec = {"steps": take}
+                    if partial_reach is not None:
+                        assert finish_reach < len(demo)
+                        spec = {
+                            "steps": finish_reach,
+                            "full_steps": take,
+                            "partial": part,
+                        }
+                    json.dump(spec, log)
             buf, depth = (v.clone() for v in init)
             cmd = pre[-1]
             previous = poses[-2]
             actions = []
+            proposals = []
             raw_predictions = []
             states = []
             digests = []
             last = []
             ticks = []
             opened = clock()
+            h = None
             conn.send(("run", row["task"], str(initial), n, str(folder / "sim.npz")))
             for t in range(n):
                 op, j, raw, state = conn.recv()
@@ -171,22 +236,74 @@ def run(a, conn, row=None, reused=None, alternatives=None):
                 if extended and t in (60, 139):
                     rgb.save(folder / f"view{t}.png")
                 tag = f"{prefix}{name}_{t:03d}"
-                rec = obs.request(tag, pack_unfiltered(rgb), row["initial"], change)
-                h = np.load(a.capture / (tag + ".npy"), allow_pickle=False)
-                assert h.shape == (9, 2048) and np.isfinite(h).all() and rec["n"] >= 75
+                initial_words, current_words = row["initial"], change
+                if after_take is not None and t >= take:
+                    initial_words, current_words = after_take, ""
+                if take and t <= take:
+                    # Exact same observed prefix up to the takeover, including its first frame.
+                    key = (
+                        row["id"],
+                        initial_words,
+                        current_words,
+                        t,
+                        hashlib.sha256(raw).digest(),
+                    )
+                    if t == 0 and not (a.dest / "start.png").exists():
+                        rgb.save(a.dest / "start.png")
+                else:
+                    key = None
+                if fixed_context is not None:
+                    # A separate control which receives no post-fork images.
+                    if not t:
+                        h, digest = fixed_context
+                        assert hashlib.sha256(raw).hexdigest() == digest
+                elif t % image_every:
+                    assert linear_png and image_every == 10
+                    # Hold the most recent actually observed image and its language input.
+                    # The current arm pose and the previous command still update every tick.
+                    assert h is not None
+                elif key is not None and key in common:
+                    h = common[key]
+                else:
+                    rec = obs.request(
+                        tag, pack_unfiltered(rgb), initial_words, current_words
+                    )
+                    h = np.load(a.capture / (tag + ".npy"), allow_pickle=False)
+                    assert rec["n"] >= 75
+                    if key is not None:
+                        common[key] = h
+                assert h.shape == (9, 2048) and np.isfinite(h).all()
                 read = feedback(t, mode, limit, pre, cmd, demo)
                 ready = clock()
                 local = cuda(local_inputs(current, previous, read))[None]
-                action, buf, depth = net.step(
-                    project(net, h),
-                    local,
-                    age,
-                    buf,
-                    depth,
-                    noise[:, 2 * K + t : 2 * K + t + 1],
-                )
+                image_age = age if image_every == 1 else cuda([(t % image_every) / K])
+                if elapsed:
+                    image_age = cuda([time_factor * t / K])
+                if schedule == "roll":
+                    action, buf, depth = net.step(
+                        project(net, h),
+                        local,
+                        image_age,
+                        buf,
+                        depth,
+                        noise[:, 2 * K + t : 2 * K + t + 1],
+                    )
+                else:
+                    if schedule == "first" or t % K == 0:
+                        # Slot K+t is the initial noise of the action due at t.
+                        proposals.append(
+                            net.full(
+                                project(net, h),
+                                local,
+                                image_age,
+                                noise[:, K + t : 2 * K + t],
+                            )
+                        )
+                    action = proposals[-1][:, 0 if schedule == "first" else t % K]
                 pred = action[0].cpu().numpy().copy()
                 cmd = intervene(t, mode, limit, pred, demo)
+                if partial_reach is not None and take <= t < finish_reach:
+                    cmd[selected] = demo[t, selected]
                 conn.send(("command", t, cmd.tolist()))
                 sent = clock()
                 actions.append(cmd)
@@ -198,6 +315,11 @@ def run(a, conn, row=None, reused=None, alternatives=None):
                 previous = current
             assert conn.recv() == ("done", n * 50)
             finish = clock()
+            if schedule != "roll":
+                plans = torch.cat(proposals).cpu().numpy()
+                issued = plans[:, 0] if schedule == "first" else plans.reshape(-1, 7)
+                assert np.array_equal(issued, actions)
+                np.save(folder / "proposals.npy", plans, allow_pickle=False)
             if not series and mode == "baseline":
                 with np.load(
                     a.reference / "live" / "policy.npz", allow_pickle=False
@@ -252,7 +374,8 @@ def run(a, conn, row=None, reused=None, alternatives=None):
                 json.dump(info, f, allow_nan=False)
             print(info, flush=True)
     finally:
-        obs.s.close()
+        if obs is not None:
+            obs.s.close()
 
 
 def main(a):

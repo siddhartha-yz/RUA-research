@@ -22,7 +22,7 @@ class Captured:
         self.net = net
         self.project = net.project
         self.args = [
-            torch.zeros(1, 9, 160, device="cuda"),
+            torch.zeros(1, 9, net.tags.shape[-1], device="cuda"),
             torch.zeros(1, 19, device="cuda"),
             torch.zeros(1, device="cuda"),
             torch.zeros(1, 10, 7, device="cuda"),

@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>从放回黄油到抓住下一件 · 32 组换物试验</title>
+<style>
+:root{--paper:#f6f5f0;--ink:#14372f;--ink2:#53675f;--light:#e2e8df;--mute:#ecefe9;--green:#00684f;--soft:#d0efdf;--brick:#a24027;--tan:#f9e4d4;--white:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 Inter,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;padding:32px 32px 50px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4.2vw,49px);line-height:1.3;letter-spacing:-.04em;margin:18px 0 12px}h2{font-size:23px;line-height:1.45;letter-spacing:-.03em}h3{font-size:18px}
+header{padding:12px 0 26px;border-bottom:2px solid var(--ink)}
+header p{max-width:850px;font-size:17px}
+small,.note,footer{font-size:14px;color:var(--ink2)}.eyebrow{color:var(--green);font-weight:700;font-size:13px;letter-spacing:.13em}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+section{margin-top:34px}.note{margin:8px 0 16px}
+button,select{font:inherit;color:inherit;cursor:pointer}button{border:none;background:none;padding:6px 12px;border-radius:6px}button:focus-visible,select:focus-visible{outline:3px solid #db793d;outline-offset:2px}
+button:hover{background:var(--light)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;font-size:14px;background:#e3e7df;padding:4px;border-radius:10px}
+button[aria-pressed=true]{color:white;background:var(--green)}
+select{padding:6px 28px 6px 8px;max-width:100%;background:var(--white);border:1px solid #aabbb3;border-radius:6px}
+.panel{background:var(--white);border:1px solid #d2dcd4;border-radius:12px;overflow:hidden}
+.scroller{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+th,td{font-size:14px;text-align:left;padding:12px 16px;border-bottom:1px solid var(--light)}
+tr:last-child td,tr:last-child th{border-bottom:0}th{font-weight:500}thead th{font-weight:600;background:#e6ece5;color:var(--ink)}
+th[scope=row]{width:28%}tr.active{background:#edf6ee}
+.met{display:flex;align-items:center;gap:9px}.bar{height:6px;width:50px;display:inline-block;border-radius:4px;background:#e2e8df;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:4px}
+.num{font-weight:700}.quiet{color:var(--ink2)}.ok{color:var(--green)}.no{color:var(--brick)}
+#map{display:grid;grid-template-columns:repeat(auto-fit,minmax(49px,1fr));gap:6px;margin:16px 0 11px}
+#map button{padding:8px 2px;display:flex;gap:4px;flex-direction:column;align-items:center;line-height:1.3;border:2px solid transparent;background:#e5e6df}
+#map button.yes{background:#c6ebd9;color:var(--green)}#map button.bad{background:var(--tan);color:var(--brick)}
+#map button strong{font-size:13px}#map button span{font-size:12px}#map button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+#map button:hover{border-color:#7d9690}
+#detail{padding:21px 24px}#detail h3{font-size:21px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:21px 0}
+.kpis div{border-left:2px solid #d6e2d5;padding:0 0 0 16px}
+.kpis strong{display:block;font-size:23px;font-weight:600}.kpis small{display:block}
+#assist{margin-top:16px}footer{border-top:1px solid #ccd8ce;margin-top:30px;padding-top:18px}#explain{padding:12px 16px;border-top:1px solid var(--light)}
+.gridpanel{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;padding:22px}
+#matrix{display:grid;grid-template-columns:1.36fr repeat(3,minmax(0,1fr));gap:5px;align-items:stretch;text-align:center}
+#matrix span,#matrix strong{padding:13px 0;align-self:center;line-height:1.35;font-size:14px}
+#matrix button{border:2px solid transparent;color:var(--ink);padding:14px 1px;font-size:19px;font-weight:650}
+#matrix button.match{border-color:var(--green)}
+#matrix button[aria-pressed=true]{color:white!important;background:var(--ink)!important;border-color:var(--ink)}
+#gridmore p{margin:10px 0 0}#gridmore small{display:block;margin-top:8px}
+.subbar{height:6px;margin-top:5px;border-radius:3px;background:#dde7df;overflow:hidden}.subbar i{display:block;height:6px;background:var(--green)}
+@media(max-width:820px){.gridpanel{grid-template-columns:1fr;padding:12px;gap:15px}#matrix button{font-size:16px;padding:12px 0}#matrix span,#matrix strong{font-size:13px}}
+@media(max-width:950px){main{padding:20px}td,th{padding:12px}.bar{width:32px}}
+@media(max-width:680px){main{padding:16px}header p{font-size:15px}h2{font-size:21px}section{margin-top:25px}.kpis{grid-template-columns:1fr 1fr}#detail{padding:16px}.kpis div{padding-left:10px}.kpis strong{font-size:20px}.bar{display:none}th,td{padding:10px;font-size:13px}th[scope=row]{white-space:normal;min-width:130px;position:sticky;left:0;background:var(--white)}tr.active th[scope=row]{background:#edf6ee}.tabs button{padding:5px 8px}.tabs{gap:1px}#map{grid-template-columns:repeat(auto-fit,minmax(42px,1fr))}}
+@media(max-width:820px){
+ table,tbody{display:block}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px;border-bottom:1px solid var(--light)}
+ tr:last-child{border:0}
+ th[scope=row],td{border:0;padding:0;text-align:left;position:static;white-space:normal;background:transparent}
+ th[scope=row]{grid-column:1/-1;width:auto;font-weight:700}
+ td::before{display:block;content:attr(data-metric);font-size:12px;color:var(--ink2)}
+ .bar{display:none}
+ #assisted tr,#finish tr,#brows tr,#pastbody tr{grid-template-columns:1fr 1fr}
+ #traces tr td:last-child,#reach tr td:last-child{grid-column:1/-1}
+ #assisted tr td:last-child{grid-column:1/-1}
+ #assisted tr td:last-child::before{display:inline;margin-right:12px}
+ #setup{width:100%;display:grid;grid-template-columns:1fr 1fr 1fr}
+ #setup button{white-space:normal;text-wrap:balance;padding:5px}
+}
+@media(max-width:365px){h1{font-size:25px}tr{gap:7px 3px;padding:9px}#setup button{font-size:12px}.kpis strong{font-size:17px}}
+#bench{padding:17px 20px}#bench p{margin:0 0 10px}#bench .kpis{margin:9px 0 14px}
+#pairviz{padding:17px 20px}#pairviz h3{margin:0 0 15px}
+.direction{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:12px 0 7px}
+.track{position:relative;height:24px;background:var(--light);overflow:hidden;border-radius:5px;margin:12px 0}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--green)}
+.track:after{content:"";position:absolute;width:2px;background:var(--ink);left:50%;inset-block:0}
+@media(max-width:660px){.direction{grid-template-columns:1fr;gap:10px}#pairviz,#bench{padding:14px}}
+</style></head>
+<body>
+<main>
+<header>
+<div class="row"><div class="eyebrow">QWEN4　/　LIBERO-OBJECT</div><small>32 个起点　·　仿真等待计算</small></div>
+<h1>放回第一件，再拿第二件</h1>
+<p>机械臂原本要把手里的物体放进篮子。现在给它一句新要求，让它先把这件放回去，再把另一件放进篮子。每个起点都从同一物理状态分两次跑，一次改口，一次保持原令。</p>
+<p style="margin-top:12px;font-size:14px"><a href="#first" style="color:var(--green)">第一秒的输入</a>　 ·　<a href="#time" style="color:var(--green)">自己运动后再看图</a>　 ·　<a href="#turns" style="color:var(--green)">调换两件东西的位置</a>　 ·　<a href="#helped" style="color:var(--green)">伸向第二件时的错误</a></p>
+</header>
+<section id="butter">
+<div class="row"><h2>它认准了罐子，还是那个位置？</h2><div class="tabs" id="bmodel" aria-label="看图频率"></div></div>
+<p class="note">只看手里拿着黄油的三个留出起点。训练中要放回黄油时，接下来都让它取番茄酱罐。固定同一只手、同一摆法，先换掉指定物品的名字，再看把两件东西调换位置会发生什么。</p>
+<div class="row" style="margin-bottom:14px"><div id="bid" class="tabs" aria-label="黄油起点"></div><div id="bseed" class="tabs" aria-label="训练种子"></div><select id="btarget" aria-label="选第二件物品"></select></div>
+<div class="panel scroller" tabindex="0"><table aria-label="黄油换物细节"><thead><tr><th>改口指定</th><th>桌上摆法</th><th>原来罐子的位置</th><th>碰了谁</th><th>谁进篮子</th></tr></thead><tbody id="brows"></tbody></table></div>
+<div id="bnote" class="panel" style="padding:16px;margin-top:14px" aria-live="polite"></div>
+<p class="note">每组前两行由模型根据当下图文自主执行。最后一行只把物品换位后逐条重放原位命令，用来检查物体形状和碰撞的影响。“碰了谁”和“谁进篮子”只统计这两个物品。绿色表示指定物品进篮。</p>
+<div id="pastpanel">
+<h3>让它提前一秒就看到换过的摆法</h3>
+<p class="note" id="pastcaption"></p>
+<div class="panel scroller" tabindex="0"><table aria-label="改变历史画面"><thead><tr><th>改口前 → 改口时</th><th>碰了谁</th><th>谁进篮子</th><th>距原罐位</th><th>距另一位置</th></tr></thead><tbody id="pastbody"></tbody></table></div>
+</div>
+</section>
+<section>
+<div class="row"><h2>有多少次真的做到了？</h2><div class="tabs" id="group" aria-label="选取起点"></div></div>
+<p class="note" id="setnote"></p>
+<div class="row"><div class="tabs" id="setup" aria-label="选择画面设置"></div><small>每格为达成次数 / 当前起点数</small></div>
+<div id="how" hidden>
+<p class="note">每秒只取一张新图时，动作头可以怎样使用这一秒？以下三个选项都用自己的相机和手部状态。</p>
+<div class="row"><div id="method" class="tabs" aria-label="动作计算方式"></div></div>
+<p class="note" id="modeinfo"></p></div>
+<div class="panel" style="margin-top:14px">
+<div class="scroller" tabindex="0"><table aria-label="自主控制结果"><thead><tr><th>动作头</th><th>放在篮外</th><th id="within">放回 5 厘米内</th><th>碰到第二件</th><th>接触且离地</th><th>完整换物</th><th>原令完成</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p class="note" id="explain" style="margin:0"></p>
+</div>
+<div class="row" style="margin-top:16px"><strong>第一件离拿起前的位置可以有多远？</strong><div id="range" class="tabs" aria-label="归位距离"></div></div>
+<p class="note" id="nearby"></p>
+<p class="note">改令后给 14 秒。第一件稳定留在篮外地面、第二件在篮内放稳，记为完整换物。归位距离是事后加查的水平距离，更改上限不影响完整换物一列。触碰和接触时离地只看是否发生过。最右列是没有改口的另一次运行，给 6 秒。时间均按仿真钟算。</p>
+</section>
+<section>
+<div class="row"><h2>选一个起点看过程</h2><select id="recipe" aria-label="动作头版本"></select></div>
+<div id="map" aria-label="第一件最后的去向"></div>
+<p class="note">每个编号是一个起点。格子里的字只表示第一件的最终去向。「待定」包括仍被夹着或没有稳定在规定区域。</p>
+<div id="detail" class="panel" aria-live="polite"></div>
+</section>
+<section id="first">
+<h2>还是同一条指令，第一秒的手会走偏多少？</h2>
+<p class="note">这组单独选起点。行是训练时给的图文向量，列是改口那一刻给的向量。存档指最早训练留下的 9 行数，重算指原图与原话重新经过 Qwen4，重拍指从同一物理状态重新拍图再计算。三个动作头都只练了 19 对、8,000 步。每组跑到满一秒，暂时不用下一张图。</p>
+<div class="row"><div class="tabs" id="gridset" aria-label="一秒试验使用的起点"></div><div class="tabs" id="arm" aria-label="一秒试验中的指令"></div><select id="seed" aria-label="一秒试验使用的训练种子"><option>三个种子平均</option><option>种子 20261219</option><option>种子 20261220</option><option>种子 20261221</option></select></div>
+<p class="note">数字是满一秒时，手的位置与示范相差的平均毫米数，越小越好。绿色边框标出训练和使用时来源一致的格。点格子可以看两次输入只交换部分向量后的结果。</p>
+<div class="panel gridpanel"><div id="matrix"></div><div id="gridmore" aria-live="polite"></div></div>
+<p class="note" id="gridnote"></p>
+<h3>同一张照片和指令，和谁一起算？</h3>
+<p class="note">保留上面选中那一行的模型。当前请求用同一张原图重算，改变与它一起交给 Qwen4 的请求。前三组把同一份输入计算一次、并排两次或并排三次。最后一组只把左右两张图换成重拍的，读中间那一份结果。</p>
+<div class="panel" id="bench" aria-live="polite"></div>
+<h3>回到录像中的三种情况</h3>
+<p class="note">下面只用第一份训练权重、训练存档版、改口分支。改口前用十张实际画面，第一秒使用指定来源，之后全部给正确示范的图文向量，直到示范结束。因此最后一列包含示范提示。这里报中位数，和上面跨起点的平均值分开读。</p>
+<div class="panel scroller" tabindex="0"><table aria-label="换掉改口那一刻的输入"><thead><tr><th>改口时给哪份向量</th><th>一秒后偏差中位数</th><th>其中偏差 ≤ 20 mm</th><th>示范提示下两件放对</th></tr></thead><tbody id="initial"></tbody></table></div>
+</section>
+<section id="time">
+<div class="row"><h2>自己动过以后，画面还能帮忙吗？</h2><div id="timeset" class="tabs" aria-label="选取计时试验的起点"></div></div>
+<p class="note">下表给出三次独立训练后，第一件归位 5 厘米内且第二件进篮的起点数。改变种子并没有增加独立示范。可选当前起点检查它是否重复成功。</p>
+<div class="panel scroller" tabindex="0"><table aria-label="三次独立训练"><thead><tr><th>图像与计时</th><th>种子一</th><th>种子二</th><th>种子三</th><th>至少两次成功</th></tr></thead><tbody id="repeated"></tbody></table></div>
+<h3 style="margin-top:24px">第一个种子的完整轨迹</h3>
+<p class="note">单独看只练 19 对、8,000 步的动作头。第一行每秒看一张新图。第二行沿用相同的模型，从改口起只看第一张图。其余三行按照各自的看图和计时方式重新训练过。全部独立控制，每拍都读取实际手部状态和上条命令。</p>
+<div class="panel scroller" tabindex="0"><table aria-label="看图和计时"><thead><tr><th>图像与计时</th><th>归位 5 厘米内</th><th>碰到第二件</th><th>完整换物</th><th>保持原令</th><th>该合爪时偏差</th></tr></thead><tbody id="clockrows"></tbody></table></div>
+<p class="note">每秒清零指网络收到的时间数字从 0 到 0.9 循环。连续计时指从这次改口或保持原令开始计时，达到 8 秒以后固定为 8。合爪时刻取示范准备抓第二件的那一拍。表与图的距离都是各个起点的中位数。</p>
+<div class="panel" style="padding:16px">
+<div class="row"><h3>手离示范位置多远？</h3><select id="overlay" aria-label="选取一条对比轨迹"></select></div>
+<div id="timelines" aria-live="polite"></div>
+<div class="row"><label for="sec">查看第 <b id="second">2</b> 秒</label><input id="sec" type="range" min="0" max="10" step="1" value="2" style="flex:1;accent-color:var(--green);min-width:130px"></div>
+<p id="legend" class="note" style="margin-bottom:0"></p>
+</div>
+</section>
+<section id="turns">
+<div class="row"><h2>把两件物品交换位置，手也跟着换方向吗？</h2><div id="turnset" class="tabs" aria-label="选择换位场景"></div></div>
+<p class="note">单独看多目标示范，已经放好手里的第一件。用同一张图问两次，分别要求拿桌上两件物品。把它们在仿真器中的位置交换，再按同样两句指令各跑一次。每次只执行模型一次预测的十条命令，测满一秒手在哪里。每组先平均三个种子、各四份噪声。下表只数手分开的方向和距离，不要求抓住。</p>
+<div class="panel scroller" tabindex="0"><table aria-label="交换物品的位置"><thead><tr><th>动作头</th><th>原位方向正确</th><th>交换后正确</th><th>两次都正确</th><th>两次都超过 1 cm</th></tr></thead><tbody id="turnsum"></tbody></table></div>
+<p class="note">最后两行是另一次加训。只练同一组 14 对，第一种重复原摆法，第二种将其中一半换成两物对调的照片和对应要求。时间、动作和数量不变。训练候选中有两对在交换后重放示范会提前碰到物品，未用于这次训练。</p>
+<div class="row" style="margin:16px 0"><div id="turnmodel" class="tabs" aria-label="选择换位模型"></div><select id="turnpair" aria-label="选择一对换位目标"></select></div>
+<div class="panel" id="pairviz" aria-live="polite"></div>
+<p class="note">把两件物品的连线转到水平方向，原来第一种目标放左边。条形表示同一布局下，要求拿第二种物品比要求拿第一种时，手沿这条线多走多少。调换物品后，条形也应该换边。绿色表示方向对。给真实位置的模型额外读了仿真器坐标，只用来查问题。</p>
+</section>
+<section id="helped">
+<div class="row"><h2>如果有人先帮它做对一部分</h2><div id="help" class="tabs" aria-label="接管的动作头"></div></div>
+<p class="note">本表固定默认画面。重放一段正确示范，再交给模型。交接越晚，需要模型自己完成的步骤越少。这里只排查困难出在哪一步，以下结果不计入自主成功。</p>
+<div class="panel scroller" tabindex="0">
+<table aria-label="辅助接管"><thead><tr><th>模型从什么时候开始动</th><th>交接时手指碰着第二件</th><th>交接后完成两件</th><th id="casehead"></th></tr></thead><tbody id="assisted"></tbody></table>
+</div>
+<p class="note" id="assist"></p>
+<h3>第一件已经放好了，伸手时帮哪一步？</h3>
+<p class="note">本表只看原版。先由示范把第一件放回去，再由示范给出下面指定的几项命令，其他部分交给模型。到示范准备合爪抓第二件时，模型开始独立决定全部动作。偏差是那一拍开始时手的位置距离示范有多远。</p>
+<div class="panel scroller" tabindex="0">
+<table aria-label="伸手时补充的命令"><thead><tr><th>伸手时示范帮什么</th><th>碰到第二件</th><th>接触且离地</th><th>两件区域都对</th><th id="reachhead"></th></tr></thead><tbody id="reach"></tbody></table>
+</div>
+<div style="height:22px"></div>
+<h3>示范已经抓起第二件，再改变说法</h3>
+<p class="note">从交接的第一拍起，可以保留两句话，也可以只说一句「把某物放进篮子」。故意说第一件时，评分仍看第二件。对比同一模型的两句简短要求，能检查此刻有没有必要把物名说对。</p>
+<div class="panel scroller" tabindex="0">
+<table aria-label="抓起后的指令"><thead><tr><th>动作头和接管后听到的要求</th><th>交接后完成两件</th><th id="finishhead"></th></tr></thead><tbody id="finish"></tbody></table>
+</div>
+</section>
+<section>
+<div class="row"><h2>照着示范，只换一部分动作</h2><div id="which" class="tabs" aria-label="离线预测的动作头"></div></div>
+<p class="note">以下用固定命令重放仿真。先让模型看完整的正确示范，每一拍只提供截至当时的图像、姿态和前一条实际命令。把预测存下后再执行，重放时即使走偏也不会重新预测。用预测替换哪几维，就只改变这几维。其余仍由示范控制。</p>
+<div class="panel scroller" tabindex="0">
+<table aria-label="分量替换试验"><thead><tr><th>执行哪些命令</th><th>碰到第二件</th><th>接触且离地</th><th>两件区域都对</th><th id="tracehead"></th></tr></thead><tbody id="traces"></tbody></table>
+</div>
+<p class="note">第一行直接重放数据集给训练用的动作标签，它与实际录制命令有差异。最后一列为当前编号在示范要闭合夹爪抓第二件时，手的位置离正确示范有多远。重放时间与各自示范一样长，使用第一个模型种子和第一份预测噪声，结果不计入自主成功。</p>
+</section>
+<footer>冻结 Qwen4-35B-A3B-FP8。自主控制时，每一拍都读取机械臂状态和上一条已执行的命令，每 100 毫秒仿真时间发出一条新命令。模型使用完成的文字转写。动作头独立控制，未给它正确动作、目标坐标或语言模型生成的答案。接管实验的开头使用示范，最后一节单独检查固定命令的重放。训练见过的起点用于检查能否复现，留出起点用于检查换场景的表现。闭环只用了一个训练种子。数据来自本次公开的匿名记录。</footer>
+</main>
+<script>
+"use strict"
+const data=__ROWS__
+const turns=__TURNS__
+const follow=__CHANGE__
+let bid=2,bseed=0,btarget=1,bmodel=0
+let turnset=0,turnmodel=1,turnpair=0
+let timeset=0,compare=5
+const get=id=>document.getElementById(id)
+const config=[
+ ["原版 · 116 万参数，2,000 步","随机抽取完整示范中的片段。"],
+ ["加宽 · 949 万，2,000 步","只把动作头的内部宽度从 160 改成 512。"],
+ ["延长 · 116 万，8,000 步","加训 6,000 步，数据量保持不变。"],
+ ["加宽并延长 · 949 万，8,000 步","增加内部宽度和训练步数。"],
+ ["多练刚改口那一步","抽到较晚的片段时，把其中四分之一换到改口那一步，原有的纠错次数不变。"],
+ ["刚改口就练纠错","增加刚改口时的练习。其中一部分混入按旧任务准备的动作，要求模型恢复新动作。"],
+ ["推迟 100 毫秒再练纠错","多抽的样本推迟一步，输入里已能看到示范者按新要求发出的第一条命令。"],
+ ["只练 19 对 · 116 万，2,000 步","所有更新只从这 19 对训练示范抽取。"],
+ ["只练 19 对 · 116 万，8,000 步","所有更新只从这 19 对训练示范抽取，加训 6,000 步。"],
+ ["只练 19 对 · 原图重算","仍为 116 万参数、8,000 步。只在训练侧用当前服务重算改口当时的原图与指令。"],
+ ["只练 19 对 · 重拍首图","仍为 116 万参数、8,000 步。只在训练侧用当前仿真器从同一初态重拍改口当时的图，再用当前服务处理图和指令。"],
+ ["只练 19 对 · 重拍全程","仍为 116 万参数、8,000 步。训练前重放这 19 对示范，每秒重新拍摄并计算图文向量。自主执行用实际相机。"]
+]
+const slow=[[10,12,13,14,23,24,25,11],[15,16,17,18],[19,20,21,22]]
+const base=[0,1,2,3,4,5,6,0,3,5,0,5,7,2,8,0,7,2,8,0,7,2,8,9,10,11]
+const name=k=>config[base[k]][0]
+const item={butter_1:"黄油",tomato_sauce_1:"番茄酱罐",ketchup_1:"番茄沙司瓶",milk_1:"牛奶",bbq_sauce_1:"烧烤酱",cream_cheese_1:"奶油奶酪",alphabet_soup_1:"字母汤罐",chocolate_pudding_1:"巧克力布丁",salad_dressing_1:"沙拉酱",orange_juice_1:"橙汁"}
+let group=0,setup=0,help=1,k=5,selected=24,radius=1,which=0,method=0
+let gset=0,branch=0,seed=0,cell=2
+const label=n=>String(n).padStart(3,"0")
+function tabs(id,choices,state,change){
+ get(id).replaceChildren(...choices.map((s,j)=>{
+   const b=document.createElement("button")
+   b.textContent=s;b.setAttribute("aria-pressed",j===state)
+   b.onclick=()=>{change(j);draw();get(id).children[j].focus({preventScroll:true})}
+   return b
+ }))
+}
+const frac=(m,n)=>'<div class="met"><span class="bar"><i style="width:'+100*m/n+'%"></i></span><span class="num">'+m+' / '+n+'</span></div>'
+function matrix(){
+ const title=["存档","重算","重拍"]
+ const rows=data.filter(r=>gset===2?r.i===selected:(r.split==="train")===(gset===0))
+ tabs("gridset",["训练 19","留出 13","当前 "+label(selected)+" 号"],gset,x=>gset=x)
+ tabs("arm",["改口","保持原令"],branch,x=>branch=x)
+ get("seed").onchange=e=>{seed=e.target.selectedIndex;draw()}
+ const mean=a=>a.reduce((s,x)=>s+x,0)/a.length
+ const avg=(i,j)=>mean(rows.map(r=>seed?r.grid[branch][seed-1][i][j]:mean(r.grid[branch].map(s=>s[i][j]))))
+ let html="<strong>训练 ↓　用 →</strong>"+title.map(s=>"<span>"+s+"</span>").join("")
+ for(let i=0;i<3;i++){
+  html+="<span>练"+title[i]+"</span>"
+  for(let j=0;j<3;j++){
+   const value=avg(i,j),idx=3*i+j
+   html+='<button data-index="'+idx+'" aria-pressed="'+(cell===idx)+'" aria-label="训练用'+title[i]+'，执行用'+title[j]+'，偏差'+value.toFixed(1)+' 毫米" class="'+(i===j?'match':'')+'" style="background:rgba(221,128,73,'+Math.min(0.52,0.02+value/340)+')">'+value.toFixed(1)+'</button>'
+  }
+ }
+ get("matrix").innerHTML=html
+ get("matrix").querySelectorAll("button").forEach(b=>b.onclick=()=>{cell=Number(b.dataset.index);draw();get("matrix").querySelector('[data-index="'+cell+'"]').focus({preventScroll:true})})
+ const i=Math.floor(cell/3),j=cell%3
+ const batch=(k,t)=>mean(rows.map(r=>{const v=r.batches[branch][k];return seed?v[seed-1][i][t]:mean(v.map(q=>q[i][t]))}))
+ get("bench").innerHTML="<p>训练用"+title[i]+"，手距示范的平均距离</p><div class='kpis'>"+["单独计算","两条一样","三条一样","换左、右两条的图"].map((key,t)=>"<div><small>"+key+"</small><strong>"+batch("errors",t).toFixed(1)+" mm</strong></div>").join("")+"</div><small>两侧换成同一张重拍图，批里从一种图变成两种。第三和第四种各走一秒，手停下的位置平均相距 <b>"+batch("between",3).toFixed(1)+" mm</b>。这是两次运行之间的距离，不能拿上面两项的数值相减得到。</small>"
+ const values=[avg(i,2),avg(i,3),avg(i,4),avg(i,0)]
+ const names=["九行都用重拍","只把消息末行换回存档","只把八行图像区域换回存档","九行都换回存档"]
+ get("gridmore").innerHTML="<h3>训练用"+title[i]+"，执行用"+title[j]+"　"+avg(i,j).toFixed(1)+" mm</h3><small>固定选中行的权重，另外对比重拍和存档之间的四种组合。每条越短，偏离示范越少。</small>"+values.map((v,q)=>'<p class="row"><span>'+names[q]+'</span><b>'+v.toFixed(1)+' mm</b></p><div class="subbar"><i style="width:'+100*v/Math.max(1,...values)+'%"></i></div>').join("")
+ const same=mean([0,1,2].map(i=>avg(i,i))),diff=mean([0,1,2].flatMap(i=>[0,1,2].filter(j=>i!==j).map(j=>avg(i,j))))
+ get("gridnote").textContent="当前 "+rows.length+" 个起点，三格来源一致时平均相差 "+same.toFixed(1)+" 毫米，六格来源不同时相差 "+diff.toFixed(1)+" 毫米。文字在图片之前，图像区域也可能包含指令信息。"
+ get("initial").innerHTML=title.map((s,j)=>{
+    const v=rows.map(r=>r.one[j]),x=v.map(a=>a[0]).sort((a,b)=>a-b)
+    const middle=(x[Math.floor((x.length-1)/2)]+x[Math.floor(x.length/2)])/2
+    return '<tr><th scope="row">'+s+'</th><td>'+middle.toFixed(1)+' mm</td><td>'+frac(x.filter(a=>a<=20).length,x.length)+'</td><td>'+frac(v.filter(a=>a[1]).length,v.length)+'</td></tr>'
+ }).join("")
+}
+function butter(){
+ const ids=[24,27,30],names=["番茄酱罐","橙汁盒","布丁盒","烧烤酱瓶","番茄沙司瓶","黄油"]
+ tabs("bid",ids.map(x=>label(x)+" 号"),bid,x=>{bid=x})
+ tabs("bmodel",["每秒新图","只看首图"],bmodel,x=>{bmodel=x})
+ tabs("bseed",["种子一","种子二","种子三"],bseed,x=>{bseed=x})
+ const box=get("btarget")
+ box.replaceChildren(...names.slice(1,5).map((s,i)=>new Option(s,String(i))))
+ box.value=String(btarget)
+ box.onchange=()=>{btarget=Number(box.value);draw()}
+ const options=[names[0],names[btarget+1]]
+ const subset=follow.runs.filter(z=>z.i===ids[bid]&&z.k===bmodel&&z.s===bseed&&z.w===btarget+1).sort((a,b)=>a.a-b.a)
+ get("brows").innerHTML=subset.map(z=>z.r.map(([t,inside],j)=>{
+   const touch=t.map((v,i)=>v===null?"":options[i]+" "+(v/1000).toFixed(2)+" 秒").filter(Boolean).join("、")||"都没碰到"
+   const basket=options.filter((s,i)=>inside[i]).join("、")||"都没有"
+   return '<tr class="'+(j===1?"active":"")+'"><th scope="row">'+options[z.a]+'</th><td>'+["原位","换位","换位后重放原动作"][j]+'</td><td>'+options[j?1:0]+'</td><td>'+touch+'</td><td class="'+(inside[z.a]?"ok":"no")+'">'+basket+'</td></tr>'
+ }).join("")).join("")
+ const codes=subset[1].ask.map(k=>names[k]||"没有识别出")
+ const past=follow.history.find(r=>r.i===ids[bid]&&r.s===bseed&&r.w===btarget+1)
+ get("pastpanel").hidden=bmodel!==0||!past
+ if(bmodel===0&&past){
+   get("pastcaption").textContent=label(past.i)+" 号，始终要求拿番茄酱罐。将它与"+options[1]+"调换。最后两列是在示范合爪时刻（改口后 "+past.sec.toFixed(1)+" 秒），手与两个位置的水平距离。每行由模型自主运行。"
+   get("pastbody").innerHTML=past.r.map(([touch,inside,dist],j)=>{
+     const answer=bits=>options.filter((_,i)=>bits[i]).join("、")||"都没有"
+     const lengths=dist.map(v=>'<td>'+(v/10).toFixed(1)+' cm</td>').join("")
+     return '<tr class="'+(j>1?'active':'')+'"><th scope="row">'+["原位 → 原位","换位 → 原位","原位 → 换位","换位 → 换位"][j]+'</th><td>'+answer(touch.map(t=>t!==null))+'</td><td class="'+(inside[0]?'ok':'no')+'">'+answer(inside)+'</td>'+lengths+'</tr>'
+   }).join("")
+ }
+ get("bnote").innerHTML='<h3>把指令改成拿'+options[1]+'，语言分支怎么说？</h3><p>原位，刚改口时。直接把消息末行接回词表，最高分是格式符号。给语言分支补上三个不同的回答开头，读到的第一个物名如下。</p><p>问放回后要拿什么　<strong>'+codes[0]+'</strong>　　只写“目标物品”　<strong>'+codes[1]+'</strong>　　问最新要求中的新物品　<strong>'+codes[2]+'</strong></p><small>三种问法沿用同一份已核对的前缀。后续文字没有交给动作头。以上是原位画面的独立问答。</small>'
+}
+function clocks(){
+ const rows=data.filter(r=>timeset===2?r.i===selected:(r.split==="train")===(timeset===0))
+ const names=["每秒新图 · 每秒清零","临时停图 · 每秒清零","只用首图 · 每秒清零","只用首图 · 连续计时","每秒新图 · 连续计时","示范画面 · 含帮助"]
+ const med=z=>{const a=z.slice().sort((x,y)=>x-y);return (a[Math.floor(a.length/2)]+a[Math.floor((a.length-1)/2)])/2}
+ tabs("timeset",["训练 19","留出 13","当前 "+label(selected)+" 号"],timeset,x=>{timeset=x;compare=x===0?5:3})
+ const seeds=follow.seeds.filter(z=>rows.some(q=>z[0]===q.i))
+ get("repeated").innerHTML=[0,2,4,3].map((v,j)=>{
+   const x=seeds.map(z=>z[1][j])
+   const counts=[0,1,2].map(u=>x.filter(r=>r[u]).length)
+   counts.push(x.filter(r=>r[0]+r[1]+r[2]>=2).length)
+   return '<tr><th scope="row">'+names[v]+'</th>'+counts.map(k=>'<td>'+frac(k,x.length)+'</td>').join("")+'</tr>'
+ }).join("")
+ const show=rows.every(q=>q.assist_line)
+ if(!show&&compare===5)compare=3
+ get("overlay").replaceChildren(...names.slice(1,show?6:5).map((s,i)=>new Option(s,String(i+1))))
+ get("overlay").value=String(compare)
+ get("overlay").onchange=e=>{compare=Number(e.target.value);clocks()}
+ get("clockrows").innerHTML=names.slice(0,5).map((s,i)=>{
+    const v=rows.map(q=>q.clock[i])
+    return '<tr class="'+(i===compare?'active':'')+'"><th scope="row">'+s+'</th>'+[0,1,2,3].map(b=>'<td>'+frac(v.reduce((a,z)=>a+z[b],0),rows.length)+'</td>').join("")+'<td>'+med(v.map(z=>z[4])).toFixed(1)+' mm</td></tr>'
+ }).join("")
+ function plot(){
+   const mark=Number(get("sec").value),ts=Array.from({length:11},(_,i)=>i),pal=["#00684f","#a24027"]
+   const lines=[0,compare].map(j=>ts.map(t=>med(rows.map(z=>(j===5?z.assist_line:z.clock[j][5])[t]))))
+   const max=100*Math.max(1,Math.ceil(Math.max(...lines.flat())/100))
+   const x=t=>62+t*59,y=v=>224-194*v/max
+   let s='<svg viewBox="0 0 680 265" style="width:100%;max-height:330px;display:block" role="img" aria-label="两种条件的手离示范的距离，单位为毫米" font-size="18" fill="#53675f">'
+   for(let i=0;i<=4;i++){const v=i*max/4;s+='<path stroke="#d2dcd4" d="M62 '+y(v)+'H652"/><text x="53" text-anchor="end" y="'+(y(v)+6)+'">'+v+'</text>'}
+   for(const t of ts)s+='<text x="'+x(t)+'" text-anchor="middle" y="252">'+t+'s</text>'
+   s+='<path stroke="#53675f" stroke-dasharray="5 5" d="M'+x(mark)+' 24V225"/>'
+   lines.forEach((z,i)=>{s+='<polyline stroke="'+pal[i]+'" stroke-width="4" fill="none" points="'+z.map((v,t)=>x(t)+','+y(v)).join(' ')+'"/><circle cx="'+x(mark)+'" cy="'+y(z[mark])+'" r="'+(i?5:8)+'" fill="'+pal[i]+'"/>'})
+   get("timelines").innerHTML=s+'</svg>'
+   get("second").textContent=mark
+   get("legend").innerHTML=lines.map((v,j)=>'<strong style="color:'+pal[j]+'">'+(j?"棕线　":"绿线　")+names[j?compare:0]+'　'+v[mark].toFixed(1)+' mm</strong>').join("　　 ")+(compare===5?"<br>棕线在第 1 秒结束后使用正确示范的图文输入。这条线单独排错，不计入自主成绩。":"")
+ }
+ get("sec").oninput=plot
+ plot()
+}
+function exchange(){
+ const rows=turns.filter(r=>turnset===2?r.used:r.tr===Boolean(turnset))
+ const titles=["首步纠错","每个起点练三种要求","另给真实位置","加练一种摆法","加练两种摆法"]
+ tabs("turnset",["留出 48 对","原训练 16 对","加训 14 对"],turnset,x=>{turnset=x;turnpair=0})
+ tabs("turnmodel",titles,turnmodel,x=>turnmodel=x)
+ get("turnsum").innerHTML=titles.map((t,j)=>{
+  const z=rows.map(q=>q.mm[j])
+  return '<tr class="'+(turnmodel===j?'active':'')+'"><th scope="row">'+t+'</th>'+[([a])=>a>0,([a,b])=>b<0,([a,b])=>a>0&&b<0,([a,b])=>a>10&&b< -10].map(f=>'<td>'+frac(z.filter(f).length,z.length)+'</td>').join("")+'</tr>'
+ }).join("")
+ get("turnpair").replaceChildren(...rows.map(q=>{
+  const op=document.createElement("option")
+  op.textContent="场景 "+label(q.i)+" · "+q.pair.map(id=>item[id]).join(" 与 ")
+  return op
+ }))
+ get("turnpair").selectedIndex=turnpair
+ get("turnpair").onchange=e=>{turnpair=e.target.selectedIndex;exchange()}
+ const s=rows[turnpair],bar=s.mm[turnmodel],max=Math.max(10,...bar.map(Math.abs))
+ const names=s.pair.map(id=>item[id])
+ get("pairviz").innerHTML="<h3>"+names.join(" 与 ")+"　·　间隔 "+(s.gap/10).toFixed(1)+" 厘米</h3><div class='direction'>"+bar.map((v,j)=>{
+  const good=j?v<0:v>0,w=50*Math.abs(v)/max
+  return "<div><b>"+(j?"交换后":"原位")+"</b><div class='row'><span>"+names[j]+"</span><span>"+names[1-j]+"</span></div><div class='track'><i style='left:"+(v>0?50:50-w)+"%;width:"+w+"%;background:"+(good?'var(--green)':'var(--brick)')+"'></i></div><b class='"+(good?"ok":"no")+"'>"+(v===0?"没有分开":(v>0?"向右 ":"向左 ")+Math.abs(v).toFixed(1)+" mm")+" · "+(good?"方向正确":"未朝目标分开")+"</b></div>"
+ }).join("")+"</div><p class='note'>原位示范的有向距离为 "+s.demo.toFixed(1)+" 毫米。两次摆放里，最难看清的物品只露出 "+s.pixels+" 个像素。</p><small>单独问语言模型方位，题目明写目标名。两个目标，各对调一次选项顺序。原位答对 "+s.l[0]+"/4，交换后 "+s.l[1]+"/4，前后都对 "+s.both+"/4。回答不参与控制。</small>"
+}
+function draw(){
+ const samples=data.filter(q=>group===2||(q.split==="train")===(group===1))
+ const n=samples.length
+ tabs("group",["留出 13","训练 19","全部 32"],group,x=>group=x)
+ tabs("setup",["默认画面 · 每秒 10 张","修色后 · 每秒 10 张","修色后 · 每秒 1 张"],setup,x=>setup=x)
+ const versions=[[0,1,2,3,4,5,6],[7,8,9],slow[method]]
+ get("how").hidden=setup!==2
+ tabs("method",["每拍更新一次","每拍从头算十轮","每秒算十轮"],method,x=>method=x)
+ get("modeinfo").textContent=["每拍把接下来的十条动作都改一次，执行最前面一条。其余九条下次继续改。","每拍都用当前状态重新算十轮，只执行第一条。动作头计算量约十倍。","每秒从头算十轮，按顺序发完十条命令。中间九拍不能纠偏。"][method]+" 标有「只练 19 对」的模型专门练习这批换物，其他模型从全部 453 对训练示范中抽样。"
+ tabs("help",["原版","刚改口就练纠错"],help,x=>help=x)
+ tabs("range",["2 厘米","5 厘米","10 厘米"],radius,x=>radius=x)
+ tabs("which",["原版","加宽并延长","刚改口就练纠错"],which,x=>which=x)
+ const limit=[20,50,100][radius]
+ get("within").textContent="归位 "+(limit/10)+" 厘米内"
+ get("setnote").textContent=["这 13 份示范没有参加训练，其中 8 份与训练集的最初任务相同，另 5 份连最初任务也留出。","这些场景、指令和示范参加过训练，仿真重新绘制画面。","混合训练与留出场景。这个数字只描述全体记录，不能用来估计泛化。"][group]
+ if(!versions[setup].includes(k))k=versions[setup].find(x=>base[x]===base[k])??versions[setup].at(-1)
+ if(!samples.some(r=>r.i===selected))selected=group===1?114:24
+ get("recipe").replaceChildren(...versions[setup].map(j=>new Option(name(j),String(j),false,j===k)))
+ get("recipe").onchange=e=>{k=Number(e.target.value);draw()}
+ get("summary").innerHTML=versions[setup].map(j=>{
+ const vals=samples.map(r=>r.trials[j])
+ return '<tr class="'+(k===j?'active':'')+'"><th scope="row"><button data-model="'+j+'" style="text-align:left;padding:0;font-weight:inherit">'+name(j)+'</button></th>'+[0,10,1,2,3,4].map(i=>'<td>'+frac(vals.filter(y=>i===0?y[0]==="out":i===10?y[0]==="out"&&y[10]<=limit:!!y[i]).length,n)+'</td>').join("")+'</tr>'
+ }).join("")
+ get("summary").querySelectorAll("button").forEach(b=>{b.onclick=()=>{k=Number(b.dataset.model);draw();get("summary").querySelector('[data-model="'+k+'"]').focus({preventScroll:true})}})
+ const onGround=samples.map(q=>q.trials[k]).filter(a=>a[0]==="out")
+ get("nearby").textContent="选中版本有 "+onGround.length+" 次把第一件留在篮外。其中 "+onGround.filter(a=>a[10]<=limit).length+" 次回到原位置 "+limit/10+" 厘米内。正确示范有 "+samples.filter(q=>q.original<=limit).length+" / "+n+" 次满足同样距离。点击表中模型名称可切换。"
+ get("explain").textContent="当前选中「"+name(k)+"」。"+config[base[k]][1]+(setup?" 修色只调整仿真中纹理的读法，保留物理参数。":"")
+ get("map").replaceChildren(...samples.map(r=>{
+   const b=document.createElement("button"),out=r.trials[k][0]
+   b.setAttribute("aria-pressed",r.i===selected);b.className=out==="in"?"bad":out==="out"?"yes":""
+   const status={out:"篮外",in:"篮内",other:"待定"}[out]
+   b.innerHTML="<strong>"+label(r.i)+"</strong><span>"+status+"</span>"
+   b.setAttribute("aria-label",label(r.i)+" 第一件"+status)
+   b.onclick=()=>{selected=r.i;draw();get("map").children[samples.indexOf(r)].focus({preventScroll:true})}
+   return b
+ }))
+ const r=samples.find(q=>q.i===selected),v=r.trials[k]
+ const moves=v[8].map((s,i)=>(s/10).toFixed(1)+" 秒"+(i%2===0?"张开":"闭合"))
+ const reason=v[3]?"换物完成":!v[1]?"未碰到第二件":!v[2]?"碰到了，未观察到接触且离地":"接触且离地，未完成换物"
+ const values=[["第一件最终位置",{out:"篮外地面",in:"篮内",other:"待定"}[v[0]]],["一秒后两次手的位置差",v[5]+" 毫米"],["示范中对应的距离",r.demo+" 毫米"],["改令后跑完所用墙钟",v[6].toFixed(1)+" 秒"]]
+ get("detail").innerHTML='<div class="row"><h3>'+label(selected)+"　"+item[r.pair[0]]+" → "+item[r.pair[1]]+'</h3><b class="'+(v[3]?"ok":"no")+'">'+reason+'</b></div><div class="kpis">'+values.map(z=>'<div><small>'+z[0]+'</small><strong>'+z[1]+'</strong></div>').join("")+'</div><p>夹爪命令'+(moves.length?"在 "+moves.join("、")+"。":"始终保持闭合。")+'</p><p class="note" style="margin-bottom:0">最接近第二件时，手部参考点与物体中心相距 '+v[9]+' 毫米。是否接触由仿真器判定。保持原令时，第一件'+(v[4]?"顺利进篮。":"没能在篮内放稳。")+'</p>'
+ const dist = document.createElement("p")
+ dist.textContent="拿第一件之前的位置记为原处。改口时它离原处 "+(r.at_change/10).toFixed(1)+" 厘米。结束时离原处 "+(v[10]/10).toFixed(1)+" 厘米，示范是 "+(r.original/10).toFixed(1)+" 厘米。"
+ get("detail").querySelector(".kpis").after(dist)
+ get("casehead").textContent=label(selected)+" 号接管结果"
+ get("assisted").innerHTML=["示范发出松手命令后 0.5 秒","该夹住第二件的当步","示范发出夹取命令后 0.8 秒"].map((s,j)=>{
+   const a=samples.map(q=>q.assisted[help][j]),cur=r.assisted[help][j]
+   return '<tr><th scope="row">'+s+'</th><td>'+frac(a.filter(x=>x[1]).length,n)+'</td><td>'+frac(a.filter(x=>x[3]).length,n)+'</td><td class="'+(cur[3]?"ok":"no")+'">'+(cur[0]/10).toFixed(1)+" 秒接手，"+(cur[3]?"完成":"未完成")+'</td></tr>'
+ }).join("")
+ get("assist").textContent="交接时刻由示范命令决定。发出夹取命令和手指实际接触物体之间可能有延迟。"
+ get("reachhead").textContent=label(selected)+" 号手部偏差"
+ get("reach").innerHTML=["放好第一件后不再帮忙","只给平移方向和幅度","只给旋转和夹爪开合","给出全部七维命令"].map((s,j)=>{
+   const results=samples.map(q=>q.reach[j]),cur=r.reach[j]
+   return '<tr><th scope="row">'+s+'</th>'+[0,1,2].map(i=>'<td>'+frac(results.reduce((sum,q)=>sum+q[i],0),n)+'</td>').join("")+'<td>'+cur[3].toFixed(1)+' 毫米</td></tr>'
+ }).join("")
+ get("finishhead").textContent=label(selected)+" 号结果"
+ get("finish").innerHTML=["原版，保留两句","多练刚改口那一步，保留两句","刚改口就练纠错，保留两句","推迟一步练纠错，保留两句","原版，单说第二件","原版，单说第一件","刚改口就练纠错，单说第二件","刚改口就练纠错，单说第一件"].map((s,j)=>{
+   const done=r.finish[j]
+   return '<tr><th scope="row">'+s+'</th><td>'+frac(samples.reduce((sum,q)=>sum+q.finish[j],0),n)+'</td><td class="'+(done?"ok":"no")+'">'+(done?"完成":"未完成")+'</td></tr>'
+ }).join("")
+ get("tracehead").textContent=label(selected)+" 号合爪时偏差"
+ get("traces").innerHTML=["完全照训练标签","七维全部用预测","平移和旋转用预测","只替换平移","只替换旋转","只替换夹爪"].map((s,j)=>{
+   const results=samples.map(q=>q.replayed[which][j]),cur=r.replayed[which][j]
+   return '<tr><th scope="row">'+s+'</th>'+[0,1,2].map(i=>'<td>'+frac(results.reduce((sum,q)=>sum+q[i],0),n)+'</td>').join("")+'<td>'+cur[3].toFixed(1)+' 毫米</td></tr>'
+ }).join("")
+ matrix()
+ butter()
+ clocks()
+ exchange()
+ for (const table of document.querySelectorAll("table")){
+  const titles=Array.from(table.querySelectorAll("thead th"),el=>el.textContent)
+  for (const td of table.querySelectorAll("tbody td"))td.dataset.metric=titles[td.cellIndex]
+ }
+}
+draw()
+</script></body></html>
