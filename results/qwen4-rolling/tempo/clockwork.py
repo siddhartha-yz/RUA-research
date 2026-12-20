@@ -46,6 +46,21 @@ def spec(a):
 
 
 def initial(table, q, spread=0.0):
+    if "world" in q:
+        assert not spread
+        k = int(q["layout"])
+        if q["world"] == "libero1":
+            from libero.libero import benchmark
+            from scene import native_starts
+
+            assert 10 <= k < 50
+            if not hasattr(table, "additional_starts"):
+                table.additional_starts = native_starts(
+                    benchmark.get_benchmark_dict()["libero_goal"](), 1
+                )
+            return table.additional_starts[k].copy(), 7623341 + k * 313
+        assert q["world"] == "reset" and 10000 <= k < 10040
+        return table.train_start(k), 7623341 + k * 313
     j = q["case"]
     if q["split"] == "test":
         assert 0 <= j < 20 and not spread

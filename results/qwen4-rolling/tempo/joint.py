@@ -46,10 +46,10 @@ class Readout:
 
 
 class Stream:
-    def __init__(self, cut):
+    def __init__(self, cut, style=None):
         self.remote = Remote(
             "respond.py",
-            ["--cut", cut],
+            ["--cut", cut] + (["--style", style] if style else []),
             os.environ["QLM_PY"],
             os.environ["PYTHONPATH"],
             {"CUDA_VISIBLE_DEVICES": ""},
@@ -108,6 +108,9 @@ class Shared:
         self.frames = [] if os.getenv("TEMPO_SAVE_INPUTS") == "1" else None
         assert not self.motor.busy and not self.stream.live
 
+    def accept(self, stage, score):
+        return stage == "dest" or self.mode not in ("wait", "off")
+
     def inputs(self, t, clock, drain=False):
         for event in self.stream.read(drain):
             if event[0] == "end":
@@ -115,7 +118,7 @@ class Shared:
                 continue
             stage, ts, n, h = event
             vector, score = self.readout(stage, h)
-            accepted = stage == "dest" or self.mode not in ("wait", "off")
+            accepted = self.accept(stage, score)
             self.events.append(
                 {
                     "stage": stage,

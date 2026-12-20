@@ -1,5 +1,7 @@
 # 冻结 Qwen4，直接让动作头控制 LIBERO
 
+**[为什么想对了还是会抓错东西](tempo/arm.md)**　改变训练时的起手姿势，固定语言决定复测三个种子，分别多做成 23、23、20 道。现场重新跑同一批 80 题，放稳从 58 增至 68。失败计满，总耗时平均仍比提前知道正确目标的 π0.5 慢 1.15 秒。[两道题原速录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-arm-2026-12-20) · [瓶子拿起来才给去向](tempo/lift.md)
+
 **[首轮正式结果，目的地选对 77/80，实际放稳 58/80](tempo/main.md)**　40 个起点各两种相反要求。Qwen4 在想完前动手，关思考只完成 20 次。原版 π0.5 完整题做成 28 次，提前告诉正确目标做成 78 次。与后者共同成功时的用时中位比为 1.083，计入失败后平均仍慢 2.18 秒。含 Ora 共同动作端、交换语言状态的结果与限制。[逐次数据和复算](tempo/main_reproduce.md) · [新图片插入未结束推理的录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-camera-2026-12-20)
 
 **[手能不能先拿酒瓶，边走边想放在哪里](tempo/README.md)**　同桌换单开发题，已知目标的 RLinf π0.5 完成 20/20，失败计满 12 秒时平均用时 6.00 秒。Qwen4 读完整订单、推理期间提前动作，改进版完成 18/20，平均 6.82 秒。换掉提供去向的语言向量，原题成功只剩 1/20。读出的目的地限五种。正式留出评测单列。[复算和重跑](tempo/reproduce.md) · [三段对照录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-dev-2026-12-20)

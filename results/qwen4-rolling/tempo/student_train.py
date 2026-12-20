@@ -135,6 +135,14 @@ def resumed_sources(a):
 def data(a):
     rows, alternate = sources(a)
     shared = {}
+    if getattr(a, "add", None):
+        assert not a.shared_with and a.add.resolve() != a.root.resolve()
+        other = copy.copy(a)
+        other.root = a.add
+        second, cnt = sources(other)
+        shared["subsets"] = [len(rows), len(second)]
+        rows += second
+        alternate += cnt
     if a.shared_with:
         from scene import frozen
 
@@ -391,5 +399,6 @@ if __name__ == "__main__":
     p.add_argument("--route-limit", type=int, default=3)
     p.add_argument("--only-pairs", action="store_true")
     p.add_argument("--shared-with", type=Path)
+    p.add_argument("--add", type=Path)
     p.add_argument("--intersection", action="store_true")
     train(p.parse_args())

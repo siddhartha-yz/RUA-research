@@ -47,8 +47,10 @@ def play(t, stem, after, frames, size, record_pixels=False, overview=False):
         from demos import pixels
 
         live = {int(x[0]): k for k, x in enumerate(z["calls"])}
-        original_rgb = z["motor_rgb"]
-        turn = z["seen"]
+        original_rgb = z.get("motor_rgb")
+        turn = z.get("seen")
+        if "palette" in r:
+            assert original_rgb is not None and turn is not None
     obs = t.reset(init)
     if "start" in r:
         assert frozen(t.snapshot()) == r["start"]
@@ -64,13 +66,15 @@ def play(t, stem, after, frames, size, record_pixels=False, overview=False):
                 np.stack((obs["agentview_image"], obs["robot0_eye_in_hand_image"]))
             )
             if record_pixels:
-                if i in (0, r["when"]):
+                if i == 0:
+                    assert img == framesig[i], (stem, i)
+                if turn is not None and i in (0, r["when"]):
                     np.testing.assert_array_equal(
                         np.concatenate(pixels(obs), axis=1), turn[int(i > 0)]
                     )
                 if img != framesig[i]:
                     delta.append(i)
-                if i in live:
+                if i in live and original_rgb is not None:
                     diff = np.abs(
                         np.int16(pixels(obs)) - np.int16(original_rgb[live[i]])
                     )
@@ -106,7 +110,10 @@ def play(t, stem, after, frames, size, record_pixels=False, overview=False):
             drift.append(np.linalg.norm(pos - t.xyz()[int(g >= 3)]))
     return {
         **(
-            {"camera_differences": delta, "motor_differences": inputs}
+            {
+                "camera_differences": delta,
+                "motor_differences": inputs if "motor_rgb" in z else None,
+            }
             if record_pixels
             else {}
         ),

@@ -94,6 +94,12 @@ def trial(file, readout):
     assert len({tuple(a) for a in use}) == len(use)
     assert np.all(np.diff(c[:, 0]) > 0)
     framelag = (t[busy, 3] - t[c[rows, 0], 2]) / 1e6
+    latent = r.get("project") == "hidden"
+    if latent:
+        from motor_map import Latent
+
+        decoder = Latent(readout, r["scale"], r["factor"])
+        assert decoder.style == r["prompt"] and decoder.cut == r["read_at"]
     if s:
         generation = np.full(n, -1)
         assert len(s) == len(z["activations"])
@@ -104,12 +110,28 @@ def trial(file, readout):
                 assert idx < n and t[idx, 3] / 1e6 + 0.001 >= evt["received"]
                 generation[idx:] = j
             code = evt["value"]
+            if latent:
+                predicted, gap = decoder(evt["stage"], h)
+                np.testing.assert_allclose(predicted, code, rtol=2e-4, atol=2e-4)
+                assert abs(gap - evt["score"]) < 1e-4
+                if evt["stage"] == "pick":
+                    assert evt["token"] == decoder.cut
+                    d["picked_live"] = evt["active"]
+                    d["pick_margin"] = evt["score"]
+                else:
+                    assert evt["token"] == r["language"]["decision_at"]
+                    assert evt["token"] >= r["language"]["thinking"] + 1
+                    if decoder.width == 2048:
+                        assert evt["token"] == r["language"]["thinking"] + 1
+                    d["max_condition"] = round(float(max(code[2:])), 6)
             if evt["stage"] == "dest":
                 target = int(np.argmax(code[2:]))
-                scores = (readout["head"] @ h).reshape(5, 2).max(1)
-                assert (
-                    target == np.argmax(scores) or scores.max() - scores[target] < 1e-4
-                )
+                if not latent:
+                    scores = (readout["head"] @ h).reshape(5, 2).max(1)
+                    assert (
+                        target == np.argmax(scores)
+                        or scores.max() - scores[target] < 1e-4
+                    )
                 d.update(
                     choice=target,
                     choice_live=bool(
@@ -122,13 +144,22 @@ def trial(file, readout):
                 )
             elif evt["stage"] == "pick":
                 pickup = int(np.argmax(code[:2]))
-                assert pickup == int(readout["weight"] @ h + readout["bias"] > 0)
+                if not latent:
+                    assert pickup == int(readout["weight"] @ h + readout["bias"] > 0)
                 d.update(pick=pickup, pick_ms=evt["ms"], pick_tick=idx)
             else:
                 raise ValueError(evt["stage"])
         assert np.all(generation[busy] == c[rows, 2])
     if "language" in r:
         m = r["language"]
+        if latent:
+            d.update(
+                place_monitor=m["place_monitor"],
+                project="hidden",
+                factor=r["factor"],
+                scale=r["scale"],
+                minimum=r["minimum"],
+            )
         d.update(
             formatted=m["formatted"],
             thinking=m["thinking"],
@@ -241,8 +272,11 @@ def export(root, dirs, head="read48.npz", require_audit=False, *, check_twins=Tr
                 stemmap[key] = sig
                 d["prefix"] = sig[:16]
             elif "kind" in r:
-                with np.load(root / head) as h:
-                    d = trial(f, h)
+                if r.get("project") == "hidden":
+                    d = trial(f, root / head)
+                else:
+                    with np.load(root / head) as h:
+                        d = trial(f, h)
             else:
                 raise ValueError("unexpected result")
             audit = root / "audit" / f.relative_to(root)

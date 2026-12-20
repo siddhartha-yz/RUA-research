@@ -140,7 +140,9 @@ def run(t, net, head, stem, mode):
         checks.append(bits)
         if mode == "identical" or (mode in ("flip", "mute") and i < change):
             np.testing.assert_array_equal(z[-1], states[i + 1])
-        if mode != "identical" and (t.end >= 0).any():
+        if mode == "replace" and t.end[g] > 0:
+            break
+        if mode not in ("identical", "replace") and (t.end >= 0).any():
             break
     if mode == "identical":
         assert t.end.tolist() == inp["stable"]
@@ -182,7 +184,14 @@ def run(t, net, head, stem, mode):
 
 def main(a):
     net = Infer(a.weights)
-    readout = Readout(a.readout)
+    if a.hidden:
+        from motor_map import Latent
+
+        first = read(next(iter(sorted(a.source.glob("*/*/*.json")))))
+        assert first["project"] == "hidden"
+        readout = Latent(a.readout, first["scale"], first["factor"])
+    else:
+        readout = Readout(a.readout)
     if a.signal:
         from beacon import Signal
 
@@ -195,7 +204,7 @@ def main(a):
                 continue
             stem = path.with_suffix("")
             for mode in a.modes.split(","):
-                assert mode in ("identical", "flip", "wait", "mute")
+                assert mode in ("identical", "flip", "wait", "mute", "replace")
                 out = a.dest / mode / stem.relative_to(a.source)
                 if out.with_suffix(".json").exists():
                     continue
@@ -226,6 +235,7 @@ if __name__ == "__main__":
     p.add_argument("readout", type=Path)
     p.add_argument("--modes", default="identical,flip,wait,mute")
     p.add_argument("--signal", action="store_true")
+    p.add_argument("--hidden", action="store_true")
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--rank", type=int, default=0)
     main(p.parse_args())

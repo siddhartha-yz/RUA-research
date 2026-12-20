@@ -44,11 +44,14 @@ def answer(client, image, problem, effort, limit, cut, emit):
             emit("dest", now, n, h)
     end = time.perf_counter_ns()
     code = -1
+    watched = -1
     if stop is not None:
         response = client.encoder.tok.decode(
             tok[stop:], skip_special_tokens=True
         ).strip()
-        if len(response) == 1 and response in CODES:
+        if hasattr(client, "check_text"):
+            watched = client.check_text(response)
+        elif len(response) == 1 and response in CODES:
             code = CODES.index(response)
     assert seen == n
     return {
@@ -60,6 +63,7 @@ def answer(client, image, problem, effort, limit, cut, emit):
         "words": n,
         "thinking": stop if stop is not None else n,
         "formatted": code,
+        "place_monitor": watched,
         "decision_at": answer_at,
         "partial": picked,
     }
@@ -68,7 +72,12 @@ def answer(client, image, problem, effort, limit, cut, emit):
 def serve(a):
     conn = Connection(a.sock)
     try:
-        client = Talk()
+        if a.style:
+            from ground import Natural
+
+            client = Natural(a.style)
+        else:
+            client = Talk()
         # Only a neutral dummy is used before the first measured question.
         answer(
             client,
@@ -111,4 +120,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--sock", type=int, required=True)
     p.add_argument("--cut", type=int, required=True)
+    p.add_argument("--style")
     serve(p.parse_args())
