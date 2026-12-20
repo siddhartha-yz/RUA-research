@@ -57,6 +57,8 @@ class Clip:
             assert len({m["init"] for m in self.meta}) == 1
         elif all("case" in m for m in self.meta):
             assert len({m["case"] for m in self.meta}) == 1
+        elif all("layout" in m for m in self.meta):
+            assert len({(m["layout"], m["initial"]) for m in self.meta}) == 1
         else:
             assert len({(m["idx"], m["initial"]) for m in self.meta}) == 1
         assert all(

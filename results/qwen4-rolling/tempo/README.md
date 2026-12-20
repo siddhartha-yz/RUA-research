@@ -1,5 +1,7 @@
 # 能不能先拿起酒瓶，边走边想放在哪里
 
+**[伸手时把黄油挪动 3 厘米](slip.md)**　沿 Y 轴挪，照旧执行做成 4/48，持续更新做成 38/48。换方向和时机会得到很不一样的答案。[三栏视频](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-shift-2026-12-21) · [纠偏与并行推理的论文、代码及复现争议](feedback_work.md)
+
 **[一边想一边动手，改令之后的 1,008 次实测](amend.md)**　保留上下文比重读平均省 0.92 秒，最终成功数没有增加。已知答案的 π0.5 也会伸向旧物。另有 1,142 次[重放](effect.json)检查动作会不会跟着语言决定改变。[34.7 秒原速录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-change-2026-12-21)
 
 **[1.6 秒改向，三组训练复测](late.md)**　同起点各测 160 次，重做纠偏示范后从 13、13、12 次提高到 154、155、153 次。这里直接交付目标。另查 2.5 秒，发现柜顶放酒瓶后夹爪容易再次碰到瓶子。[36 秒原速录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-late-2026-12-20)

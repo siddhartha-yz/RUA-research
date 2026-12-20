@@ -1,5 +1,7 @@
 # 冻结 Qwen4，直接让动作头控制 LIBERO
 
+**[伸手时把黄油挪动 3 厘米](tempo/slip.md)**　同一批 24 个起点。第 1.20 秒沿 Y 轴挪，照旧发命令成功 4/48，更新动作成功 38/48。沿 X 轴挪，照旧也成功 41/48。直接给目标，单测动作端。[三栏视频](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-shift-2026-12-21)
+
 **[手已经伸出去，改令时保留前面想过的内容有用吗](tempo/amend.md)**　144 次完整任务，保留旧思考做成 95 次，重读 96 次，前者平均快 0.92 秒。另一个只算短前段并用投机解码的对照做成 114 次。交换两条改令的最后一份隐状态后，完成对方要求从 6/134 变成 90/134。[34.7 秒录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-change-2026-12-21)
 
 **[伸错手 1.6 秒后改向](tempo/late.md)**　在同一批 32 个新起点上，重做纠偏示范后，三组训练分别从 13、13、12 次提高到 154、155、153 次，每组 160 次。直接给正确目标，只测动作端。改令前还没抬起旧物品。[36 秒三栏原速录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-late-2026-12-20)

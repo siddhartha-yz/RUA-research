@@ -1,0 +1,970 @@
+{
+ "24": {
+  "all": {
+   "action_change_step": 4.0,
+   "blind": {
+    "all_directions": 0,
+    "charged_sec": 8.1932,
+    "extra": 0,
+    "held": 45,
+    "lifted": 45,
+    "median_sec": 6.0,
+    "n": 96,
+    "success": 45
+   },
+   "blind_hand_mm": 0.0,
+   "clean_blind": 45,
+   "clean_correct": 83,
+   "effect": [
+    0.39583,
+    0.3125,
+    0.46875
+   ],
+   "gained": 38,
+   "hand_mm": 18.7786,
+   "lost": 0,
+   "n": 96,
+   "no_contact": 96,
+   "overlap": 0,
+   "policy": {
+    "all_directions": 16,
+    "charged_sec": 6.5073,
+    "extra": 0,
+    "held": 83,
+    "lifted": 84,
+    "median_sec": 5.8,
+    "n": 96,
+    "success": 83
+   },
+   "positions": 96,
+   "refreshed_step": 4.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  },
+  "negative_y": {
+   "action_change_step": 4.0,
+   "blind": {
+    "all_directions": 2,
+    "charged_sec": 9.6271,
+    "extra": 0,
+    "held": 2,
+    "lifted": 2,
+    "median_sec": 5.525,
+    "n": 24,
+    "success": 2
+   },
+   "blind_hand_mm": -0.5429,
+   "clean_blind": 2,
+   "clean_correct": 20,
+   "effect": [
+    0.75,
+    0.58333,
+    0.91667
+   ],
+   "gained": 18,
+   "hand_mm": 20.9038,
+   "lost": 0,
+   "n": 24,
+   "no_contact": 24,
+   "overlap": 0,
+   "policy": {
+    "all_directions": 20,
+    "charged_sec": 6.6646,
+    "extra": 0,
+    "held": 20,
+    "lifted": 21,
+    "median_sec": 6.0,
+    "n": 24,
+    "success": 20
+   },
+   "positions": 24,
+   "refreshed_step": 4.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  },
+  "positive_y": {
+   "action_change_step": 4.0,
+   "blind": {
+    "all_directions": 2,
+    "charged_sec": 9.6646,
+    "extra": 0,
+    "held": 2,
+    "lifted": 2,
+    "median_sec": 5.975,
+    "n": 24,
+    "success": 2
+   },
+   "blind_hand_mm": 1.4189,
+   "clean_blind": 2,
+   "clean_correct": 18,
+   "effect": [
+    0.66667,
+    0.45833,
+    0.83333
+   ],
+   "gained": 16,
+   "hand_mm": 16.0257,
+   "lost": 0,
+   "n": 24,
+   "no_contact": 24,
+   "overlap": 0,
+   "policy": {
+    "all_directions": 18,
+    "charged_sec": 6.8854,
+    "extra": 0,
+    "held": 18,
+    "lifted": 18,
+    "median_sec": 5.65,
+    "n": 24,
+    "success": 18
+   },
+   "positions": 24,
+   "refreshed_step": 4.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  },
+  "x": {
+   "action_change_step": 4.0,
+   "blind": {
+    "all_directions": 20,
+    "charged_sec": 6.7406,
+    "extra": 0,
+    "held": 41,
+    "lifted": 41,
+    "median_sec": 6.1,
+    "n": 48,
+    "success": 41
+   },
+   "blind_hand_mm": 0.0,
+   "clean_blind": 41,
+   "clean_correct": 45,
+   "effect": [
+    0.08333,
+    0.0,
+    0.1875
+   ],
+   "gained": 4,
+   "hand_mm": 18.1366,
+   "lost": 0,
+   "n": 48,
+   "no_contact": 48,
+   "overlap": 0,
+   "policy": {
+    "all_directions": 22,
+    "charged_sec": 6.2396,
+    "extra": 0,
+    "held": 45,
+    "lifted": 45,
+    "median_sec": 5.8,
+    "n": 48,
+    "success": 45
+   },
+   "positions": 48,
+   "refreshed_step": 4.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  },
+  "y": {
+   "action_change_step": 4.0,
+   "blind": {
+    "all_directions": 0,
+    "charged_sec": 9.6458,
+    "extra": 0,
+    "held": 4,
+    "lifted": 4,
+    "median_sec": 5.725,
+    "n": 48,
+    "success": 4
+   },
+   "blind_hand_mm": 0.2268,
+   "clean_blind": 4,
+   "clean_correct": 38,
+   "effect": [
+    0.70833,
+    0.54167,
+    0.85417
+   ],
+   "gained": 34,
+   "hand_mm": 18.9577,
+   "lost": 0,
+   "n": 48,
+   "no_contact": 48,
+   "overlap": 0,
+   "policy": {
+    "all_directions": 16,
+    "charged_sec": 6.775,
+    "extra": 0,
+    "held": 38,
+    "lifted": 39,
+    "median_sec": 5.825,
+    "n": 48,
+    "success": 38
+   },
+   "positions": 48,
+   "refreshed_step": 4.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  }
+ },
+ "32": {
+  "all": {
+   "action_change_step": 4.0,
+   "blind": {
+    "all_directions": 0,
+    "charged_sec": 8.1932,
+    "extra": 0,
+    "held": 45,
+    "lifted": 45,
+    "median_sec": 6.0,
+    "n": 96,
+    "success": 45
+   },
+   "blind_hand_mm": 0.0,
+   "clean_blind": 45,
+   "clean_correct": 71,
+   "effect": [
+    0.27083,
+    0.19792,
+    0.34375
+   ],
+   "gained": 26,
+   "hand_mm": 10.2928,
+   "lost": 0,
+   "n": 96,
+   "no_contact": 96,
+   "overlap": 0,
+   "policy": {
+    "all_directions": 7,
+    "charged_sec": 7.1057,
+    "extra": 0,
+    "held": 71,
+    "lifted": 73,
+    "median_sec": 5.9,
+    "n": 96,
+    "success": 71
+   },
+   "positions": 96,
+   "refreshed_step": 4.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  },
+  "negative_y": {
+   "action_change_step": 4.0,
+   "blind": {
+    "all_directions": 2,
+    "charged_sec": 9.6271,
+    "extra": 0,
+    "held": 2,
+    "lifted": 2,
+    "median_sec": 5.525,
+    "n": 24,
+    "success": 2
+   },
+   "blind_hand_mm": -0.5429,
+   "clean_blind": 2,
+   "clean_correct": 17,
+   "effect": [
+    0.625,
+    0.41667,
+    0.79167
+   ],
+   "gained": 15,
+   "hand_mm": 10.217,
+   "lost": 0,
+   "n": 24,
+   "no_contact": 24,
+   "overlap": 0,
+   "policy": {
+    "all_directions": 17,
+    "charged_sec": 7.1813,
+    "extra": 0,
+    "held": 17,
+    "lifted": 18,
+    "median_sec": 5.95,
+    "n": 24,
+    "success": 17
+   },
+   "positions": 24,
+   "refreshed_step": 4.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  },
+  "positive_y": {
+   "action_change_step": 4.0,
+   "blind": {
+    "all_directions": 2,
+    "charged_sec": 9.6646,
+    "extra": 0,
+    "held": 2,
+    "lifted": 2,
+    "median_sec": 5.975,
+    "n": 24,
+    "success": 2
+   },
+   "blind_hand_mm": 1.4189,
+   "clean_blind": 2,
+   "clean_correct": 10,
+   "effect": [
+    0.33333,
+    0.16667,
+    0.54167
+   ],
+   "gained": 8,
+   "hand_mm": 9.961,
+   "lost": 0,
+   "n": 24,
+   "no_contact": 24,
+   "overlap": 0,
+   "policy": {
+    "all_directions": 10,
+    "charged_sec": 8.3333,
+    "extra": 0,
+    "held": 10,
+    "lifted": 11,
+    "median_sec": 5.7,
+    "n": 24,
+    "success": 10
+   },
+   "positions": 24,
+   "refreshed_step": 4.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  },
+  "x": {
+   "action_change_step": 4.0,
+   "blind": {
+    "all_directions": 20,
+    "charged_sec": 6.7406,
+    "extra": 0,
+    "held": 41,
+    "lifted": 41,
+    "median_sec": 6.1,
+    "n": 48,
+    "success": 41
+   },
+   "blind_hand_mm": 0.0,
+   "clean_blind": 41,
+   "clean_correct": 44,
+   "effect": [
+    0.0625,
+    0.0,
+    0.16667
+   ],
+   "gained": 3,
+   "hand_mm": 11.7423,
+   "lost": 0,
+   "n": 48,
+   "no_contact": 48,
+   "overlap": 0,
+   "policy": {
+    "all_directions": 22,
+    "charged_sec": 6.4542,
+    "extra": 0,
+    "held": 44,
+    "lifted": 44,
+    "median_sec": 5.95,
+    "n": 48,
+    "success": 44
+   },
+   "positions": 48,
+   "refreshed_step": 4.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  },
+  "y": {
+   "action_change_step": 4.0,
+   "blind": {
+    "all_directions": 0,
+    "charged_sec": 9.6458,
+    "extra": 0,
+    "held": 4,
+    "lifted": 4,
+    "median_sec": 5.725,
+    "n": 48,
+    "success": 4
+   },
+   "blind_hand_mm": 0.2268,
+   "clean_blind": 4,
+   "clean_correct": 27,
+   "effect": [
+    0.47917,
+    0.33333,
+    0.64583
+   ],
+   "gained": 23,
+   "hand_mm": 10.007,
+   "lost": 0,
+   "n": 48,
+   "no_contact": 48,
+   "overlap": 0,
+   "policy": {
+    "all_directions": 7,
+    "charged_sec": 7.7573,
+    "extra": 0,
+    "held": 27,
+    "lifted": 29,
+    "median_sec": 5.85,
+    "n": 48,
+    "success": 27
+   },
+   "positions": 48,
+   "refreshed_step": 4.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  }
+ },
+ "39": {
+  "all": {
+   "action_change_step": 5.0,
+   "blind": {
+    "all_directions": 0,
+    "charged_sec": 8.1932,
+    "extra": 0,
+    "held": 45,
+    "lifted": 45,
+    "median_sec": 6.0,
+    "n": 96,
+    "success": 45
+   },
+   "blind_hand_mm": 0.0,
+   "clean_blind": 45,
+   "clean_correct": 63,
+   "effect": [
+    0.1875,
+    0.09375,
+    0.28125
+   ],
+   "gained": 19,
+   "hand_mm": 0.072,
+   "lost": 1,
+   "n": 96,
+   "no_contact": 92,
+   "overlap": 4,
+   "policy": {
+    "all_directions": 7,
+    "charged_sec": 7.7547,
+    "extra": 0,
+    "held": 63,
+    "lifted": 66,
+    "median_sec": 6.15,
+    "n": 96,
+    "success": 63
+   },
+   "positions": 96,
+   "refreshed_step": 5.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  },
+  "negative_y": {
+   "action_change_step": 5.0,
+   "blind": {
+    "all_directions": 2,
+    "charged_sec": 9.6271,
+    "extra": 0,
+    "held": 2,
+    "lifted": 2,
+    "median_sec": 5.525,
+    "n": 24,
+    "success": 2
+   },
+   "blind_hand_mm": -0.5429,
+   "clean_blind": 2,
+   "clean_correct": 11,
+   "effect": [
+    0.375,
+    0.20833,
+    0.58333
+   ],
+   "gained": 9,
+   "hand_mm": -0.0734,
+   "lost": 0,
+   "n": 24,
+   "no_contact": 22,
+   "overlap": 2,
+   "policy": {
+    "all_directions": 11,
+    "charged_sec": 8.7417,
+    "extra": 0,
+    "held": 11,
+    "lifted": 11,
+    "median_sec": 7.5,
+    "n": 24,
+    "success": 11
+   },
+   "positions": 24,
+   "refreshed_step": 5.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  },
+  "positive_y": {
+   "action_change_step": 5.0,
+   "blind": {
+    "all_directions": 2,
+    "charged_sec": 9.6646,
+    "extra": 0,
+    "held": 2,
+    "lifted": 2,
+    "median_sec": 5.975,
+    "n": 24,
+    "success": 2
+   },
+   "blind_hand_mm": 1.4189,
+   "clean_blind": 2,
+   "clean_correct": 11,
+   "effect": [
+    0.375,
+    0.20833,
+    0.58333
+   ],
+   "gained": 9,
+   "hand_mm": 1.3759,
+   "lost": 0,
+   "n": 24,
+   "no_contact": 22,
+   "overlap": 2,
+   "policy": {
+    "all_directions": 11,
+    "charged_sec": 8.9229,
+    "extra": 0,
+    "held": 11,
+    "lifted": 12,
+    "median_sec": 7.8,
+    "n": 24,
+    "success": 11
+   },
+   "positions": 24,
+   "refreshed_step": 5.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  },
+  "x": {
+   "action_change_step": 5.0,
+   "blind": {
+    "all_directions": 20,
+    "charged_sec": 6.7406,
+    "extra": 0,
+    "held": 41,
+    "lifted": 41,
+    "median_sec": 6.1,
+    "n": 48,
+    "success": 41
+   },
+   "blind_hand_mm": 0.0,
+   "clean_blind": 41,
+   "clean_correct": 41,
+   "effect": [
+    0.0,
+    -0.0625,
+    0.0625
+   ],
+   "gained": 1,
+   "hand_mm": 0.0042,
+   "lost": 1,
+   "n": 48,
+   "no_contact": 48,
+   "overlap": 0,
+   "policy": {
+    "all_directions": 19,
+    "charged_sec": 6.6771,
+    "extra": 0,
+    "held": 41,
+    "lifted": 43,
+    "median_sec": 5.95,
+    "n": 48,
+    "success": 41
+   },
+   "positions": 48,
+   "refreshed_step": 5.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  },
+  "y": {
+   "action_change_step": 5.0,
+   "blind": {
+    "all_directions": 0,
+    "charged_sec": 9.6458,
+    "extra": 0,
+    "held": 4,
+    "lifted": 4,
+    "median_sec": 5.725,
+    "n": 48,
+    "success": 4
+   },
+   "blind_hand_mm": 0.2336,
+   "clean_blind": 4,
+   "clean_correct": 22,
+   "effect": [
+    0.375,
+    0.20833,
+    0.5625
+   ],
+   "gained": 18,
+   "hand_mm": 1.0508,
+   "lost": 0,
+   "n": 48,
+   "no_contact": 44,
+   "overlap": 4,
+   "policy": {
+    "all_directions": 7,
+    "charged_sec": 8.8323,
+    "extra": 0,
+    "held": 22,
+    "lifted": 23,
+    "median_sec": 7.775,
+    "n": 48,
+    "success": 22
+   },
+   "positions": 48,
+   "refreshed_step": 5.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  }
+ },
+ "43": {
+  "all": {
+   "action_change_step": 5.0,
+   "blind": {
+    "all_directions": 3,
+    "charged_sec": 7.6719,
+    "extra": 0,
+    "held": 57,
+    "lifted": 57,
+    "median_sec": 5.95,
+    "n": 96,
+    "success": 57
+   },
+   "blind_hand_mm": 0.0,
+   "clean_blind": 42,
+   "clean_correct": 44,
+   "effect": [
+    0.09375,
+    0.04167,
+    0.15625
+   ],
+   "gained": 10,
+   "hand_mm": 0.0,
+   "lost": 1,
+   "n": 96,
+   "no_contact": 57,
+   "overlap": 39,
+   "policy": {
+    "all_directions": 6,
+    "charged_sec": 7.3745,
+    "extra": 0,
+    "held": 66,
+    "lifted": 68,
+    "median_sec": 5.925,
+    "n": 96,
+    "success": 66
+   },
+   "positions": 96,
+   "refreshed_step": 5.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  },
+  "negative_y": {
+   "action_change_step": 5.0,
+   "blind": {
+    "all_directions": 11,
+    "charged_sec": 8.0813,
+    "extra": 0,
+    "held": 11,
+    "lifted": 11,
+    "median_sec": 5.75,
+    "n": 24,
+    "success": 11
+   },
+   "blind_hand_mm": 0.0,
+   "clean_blind": 1,
+   "clean_correct": 2,
+   "effect": [
+    0.16667,
+    0.04167,
+    0.33333
+   ],
+   "gained": 4,
+   "hand_mm": 0.0003,
+   "lost": 0,
+   "n": 24,
+   "no_contact": 5,
+   "overlap": 19,
+   "policy": {
+    "all_directions": 15,
+    "charged_sec": 7.5875,
+    "extra": 0,
+    "held": 15,
+    "lifted": 15,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 15
+   },
+   "positions": 24,
+   "refreshed_step": 5.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  },
+  "positive_y": {
+   "action_change_step": 5.0,
+   "blind": {
+    "all_directions": 5,
+    "charged_sec": 9.125,
+    "extra": 0,
+    "held": 5,
+    "lifted": 5,
+    "median_sec": 5.95,
+    "n": 24,
+    "success": 5
+   },
+   "blind_hand_mm": 1.5104,
+   "clean_blind": 0,
+   "clean_correct": 1,
+   "effect": [
+    0.20833,
+    0.04167,
+    0.375
+   ],
+   "gained": 5,
+   "hand_mm": 1.7082,
+   "lost": 0,
+   "n": 24,
+   "no_contact": 4,
+   "overlap": 20,
+   "policy": {
+    "all_directions": 10,
+    "charged_sec": 8.6417,
+    "extra": 0,
+    "held": 10,
+    "lifted": 11,
+    "median_sec": 6.525,
+    "n": 24,
+    "success": 10
+   },
+   "positions": 24,
+   "refreshed_step": 5.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  },
+  "x": {
+   "action_change_step": 5.0,
+   "blind": {
+    "all_directions": 20,
+    "charged_sec": 6.7406,
+    "extra": 0,
+    "held": 41,
+    "lifted": 41,
+    "median_sec": 6.1,
+    "n": 48,
+    "success": 41
+   },
+   "blind_hand_mm": 0.0,
+   "clean_blind": 41,
+   "clean_correct": 41,
+   "effect": [
+    0.0,
+    -0.0625,
+    0.0625
+   ],
+   "gained": 1,
+   "hand_mm": 0.0,
+   "lost": 1,
+   "n": 48,
+   "no_contact": 48,
+   "overlap": 0,
+   "policy": {
+    "all_directions": 19,
+    "charged_sec": 6.6344,
+    "extra": 0,
+    "held": 41,
+    "lifted": 42,
+    "median_sec": 5.9,
+    "n": 48,
+    "success": 41
+   },
+   "positions": 48,
+   "refreshed_step": 5.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  },
+  "y": {
+   "action_change_step": 5.0,
+   "blind": {
+    "all_directions": 3,
+    "charged_sec": 8.6031,
+    "extra": 0,
+    "held": 16,
+    "lifted": 16,
+    "median_sec": 5.85,
+    "n": 48,
+    "success": 16
+   },
+   "blind_hand_mm": 0.0576,
+   "clean_blind": 1,
+   "clean_correct": 3,
+   "effect": [
+    0.1875,
+    0.10417,
+    0.29167
+   ],
+   "gained": 9,
+   "hand_mm": 0.6066,
+   "lost": 0,
+   "n": 48,
+   "no_contact": 9,
+   "overlap": 39,
+   "policy": {
+    "all_directions": 6,
+    "charged_sec": 8.1146,
+    "extra": 0,
+    "held": 25,
+    "lifted": 26,
+    "median_sec": 5.95,
+    "n": 48,
+    "success": 25
+   },
+   "positions": 48,
+   "refreshed_step": 5.0,
+   "stationary": {
+    "charged_sec": 6.3417,
+    "extra": 0,
+    "held": 21,
+    "lifted": 21,
+    "median_sec": 5.8,
+    "n": 24,
+    "success": 21
+   }
+  }
+ }
+}
