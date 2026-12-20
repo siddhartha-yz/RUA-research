@@ -143,7 +143,7 @@ class Talk:
                 rows.append((raw.astype("<u4") << 16).view("<f4"))
         return np.stack(rows)
 
-    def stream(self, ids, image, cap, **options):
+    def stream(self, ids, image, cap, *, measure=None, **options):
         data = {
             "input_ids": ids,
             "return_prompt_token_ids": True,
@@ -177,6 +177,11 @@ class Talk:
                     continue
                 meta = msg["meta_info"]
                 assert n == meta["completion_tokens"] and n <= cap
+                if measure is not None:
+                    measure.update(
+                        prompt=int(meta["prompt_tokens"]),
+                        cached=int(meta.get("cached_tokens", 0)),
+                    )
                 h = np.array(meta["hidden_states"], dtype=np.float32)
                 assert h.shape == (self.width,) and np.isfinite(h).all()
                 if last == 0:

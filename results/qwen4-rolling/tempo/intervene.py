@@ -66,6 +66,8 @@ def run(t, net, head, stem, mode):
     differences = []
     assert np.all(calls[:, 1] - calls[:, 0] >= 1)
     delay = {i: int(j - i) for i, j in calls[:, :2]}
+    if "palette" in inp:
+        t.schedule(inp["when"], inp["pair"], inp["palette"])
     obs = t.reset(case)
     steps = inp["steps"] if mode == "identical" else inp["limit"]
     g = inp["goal"]
@@ -166,6 +168,8 @@ def run(t, net, head, stem, mode):
         changed=int(different[0]) if len(different) else -1,
         hit=next((j for j, v in enumerate(t.end) if v > 0), -1),
     )
+    if "palette" in inp:
+        result.update(palette=inp["palette"], when=inp["when"])
     return result, {
         "initial": case,
         "states": z,
@@ -179,7 +183,12 @@ def run(t, net, head, stem, mode):
 def main(a):
     net = Infer(a.weights)
     readout = Readout(a.readout)
-    t = Table()
+    if a.signal:
+        from beacon import Signal
+
+        t = Signal()
+    else:
+        t = Table()
     try:
         for j, path in enumerate(sorted(a.source.glob("*/*/*.json"))):
             if j % a.workers != a.rank:
@@ -216,6 +225,7 @@ if __name__ == "__main__":
     p.add_argument("weights", type=Path)
     p.add_argument("readout", type=Path)
     p.add_argument("--modes", default="identical,flip,wait,mute")
+    p.add_argument("--signal", action="store_true")
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--rank", type=int, default=0)
     main(p.parse_args())

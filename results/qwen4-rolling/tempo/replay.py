@@ -8,14 +8,24 @@ import numpy as np
 from scene import NEUTRAL, Table, frozen
 
 
-def play(t, stem, after, frames, size):
+def play(t, stem, after, frames, size, record_pixels=False):
     r = json.loads(stem.with_suffix(".json").read_bytes())
+    if "palette" in r:
+        t.schedule(r["when"], r["pair"], r["palette"])
     z = np.load(stem.with_suffix(".npz"))
     init = z["initial"] if "initial" in z else z["init"]
     poses = z["states"]
     actions = z["actions"]
     flags = z["checks"]
     framesig = z.get("images")
+    delta = []
+    inputs = []
+    if frames and record_pixels:
+        from demos import pixels
+
+        live = {int(x[0]): k for k, x in enumerate(z["calls"])}
+        original_rgb = z["motor_rgb"]
+        turn = z["seen"]
     obs = t.reset(init)
     if "start" in r:
         assert frozen(t.snapshot()) == r["start"]
@@ -30,7 +40,21 @@ def play(t, stem, after, frames, size):
             img = frozen(
                 np.stack((obs["agentview_image"], obs["robot0_eye_in_hand_image"]))
             )
-            assert img == framesig[i], (stem, i)
+            if record_pixels:
+                if i in (0, r["when"]):
+                    np.testing.assert_array_equal(
+                        np.concatenate(pixels(obs), axis=1), turn[int(i > 0)]
+                    )
+                if img != framesig[i]:
+                    delta.append(i)
+                if i in live:
+                    diff = np.abs(
+                        np.int16(pixels(obs)) - np.int16(original_rgb[live[i]])
+                    )
+                    if np.any(diff):
+                        inputs.append([i, int((diff > 0).sum()), int(diff.max())])
+            else:
+                assert img == framesig[i], (stem, i)
         if frames:
             img = t.sim.render(width=size, height=size, camera_name="agentview")
             Image.fromarray(img[::-1].copy()).save(
@@ -54,6 +78,11 @@ def play(t, stem, after, frames, size):
             stable.append(int(bits[9 + g]))
             drift.append(np.linalg.norm(pos - t.xyz()[int(g >= 3)]))
     return {
+        **(
+            {"camera_differences": delta, "motor_differences": inputs}
+            if record_pixels
+            else {}
+        ),
         "success": r["success"],
         "goal": g,
         "steps": len(actions),
@@ -78,7 +107,12 @@ def run(a):
             )
         else:
             rows.append(source.with_suffix(""))
-    t = Table(a.movie)
+    if a.signal:
+        from beacon import Signal
+
+        t = Signal(a.movie)
+    else:
+        t = Table(a.movie)
     try:
         for i, stem in enumerate(rows):
             if i % a.workers != a.rank:
@@ -88,7 +122,9 @@ def run(a):
             rec = dest.with_suffix(".json")
             if rec.exists() and not a.redo:
                 continue
-            item = play(t, stem, a.after, dest if a.movie else None, a.size)
+            item = play(
+                t, stem, a.after, dest if a.movie else None, a.size, a.record_pixels
+            )
             rec.parent.mkdir(exist_ok=True, parents=True)
             rec.write_text(json.dumps(item, allow_nan=False))
             print(
@@ -109,6 +145,12 @@ if __name__ == "__main__":
     p.add_argument("paths", nargs="+", type=Path)
     p.add_argument("--after", type=int, default=50)
     p.add_argument("--movie", action="store_true")
+    p.add_argument("--signal", action="store_true")
+    p.add_argument(
+        "--record-pixels",
+        action="store_true",
+        help="Save rasterization differences on a streamed-camera movie. Both language model images and every physics step must still match.",
+    )
     p.add_argument("--size", type=int, default=704)
     p.add_argument("--redo", action="store_true")
     p.add_argument("--workers", type=int, default=1)
