@@ -1,5 +1,7 @@
 # 冻结 Qwen4，直接让动作头控制 LIBERO
 
+**[手能不能先拿酒瓶，边走边想放在哪里](tempo/README.md)**　同桌换单开发题，已知目标的 RLinf π0.5 完成 20/20，失败计满 12 秒时平均用时 6.00 秒。Qwen4 读完整订单、推理期间提前动作，改进版完成 18/20，平均 6.82 秒。换掉提供去向的语言向量，原题成功只剩 1/20。读出的目的地限五种。正式留出评测单列。[复算和重跑](tempo/reproduce.md) · [三段对照录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-dev-2026-12-20)
+
 **[手已经伸出，黄油挪了三厘米，纠偏动作怎么训](recover.md)**　原示范没录过这个意外。移动目标后从真实手位尝试，55 次里找到 54 条能成功的后半段。在留出的 52 次提前接触里，原模型做成 2 次，只续训普通示范完成 17、20、14 次，混入纠偏示范完成 20、19、20 次。追加反向挪动测试，混合组只有 1/19 对两边都成功。[训练和测试录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/recovery-learning-2026-12-20)
 
 **[提前碰到东西后，值得让模型重新预测吗](revision.md)**　让 Qwen4 重看现场，动作头重写尚未发出的命令。52 次触发中，立即重算救回 2 次，也使 2 次未达标，另 48 次两种做法都未完成。计入 43 次未触发，稳定放对都是 4/95。另按墙钟复跑第一秒，45 次赶得上改写动作。[黄油与奶油奶酪录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/contact-replan-2026-12-20) · [数据与复算](revision_reproduce.md)
