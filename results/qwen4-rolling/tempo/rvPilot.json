@@ -1,0 +1,213 @@
+{
+ "clean": 16,
+ "common": 74.0,
+ "decisions": {
+  "carry": {
+   "all": 0,
+   "early": 0,
+   "held": 74.0,
+   "median_ms": 855.607,
+   "mentions": 0,
+   "miss": 3,
+   "n": 16,
+   "opening": 9,
+   "paired": {
+    "facts": 4,
+    "message": 2,
+    "view": 2
+   },
+   "right": 9,
+   "tokens": 117.0
+  },
+  "counter": {
+   "all": 0,
+   "early": 0,
+   "held": 74.0,
+   "median_ms": 1617.1955,
+   "mentions": 0,
+   "miss": 8,
+   "n": 16,
+   "opening": 6,
+   "paired": {
+    "facts": 0,
+    "message": 2,
+    "view": 2
+   },
+   "right": 6,
+   "tokens": 74.0
+  },
+  "direct_read": {
+   "all": 0,
+   "early": 0,
+   "held": 74.0,
+   "median_ms": 175.258,
+   "mentions": 0,
+   "miss": 0,
+   "n": 16,
+   "opening": 7,
+   "paired": {
+    "facts": 1,
+    "message": 1,
+    "view": 1
+   },
+   "right": 7,
+   "tokens": 23.5
+  },
+  "erase": {
+   "all": 0,
+   "early": 0,
+   "held": 0.0,
+   "median_ms": 1402.758,
+   "mentions": 0,
+   "miss": 0,
+   "n": 16,
+   "opening": 11,
+   "paired": {
+    "facts": 2,
+    "message": 3,
+    "view": 4
+   },
+   "right": 9,
+   "tokens": 200.5
+  },
+  "erase_read": {
+   "all": 0,
+   "early": 0,
+   "held": 0.0,
+   "median_ms": 178.481,
+   "mentions": 0,
+   "miss": 0,
+   "n": 16,
+   "opening": 7,
+   "paired": {
+    "facts": 1,
+    "message": 1,
+    "view": 1
+   },
+   "right": 9,
+   "tokens": 5.0
+  },
+  "other": {
+   "all": 0,
+   "early": 0,
+   "held": 74.0,
+   "median_ms": 728.707,
+   "mentions": 0,
+   "miss": 2,
+   "n": 16,
+   "opening": 5,
+   "paired": {
+    "facts": 1,
+    "message": 1,
+    "view": 1
+   },
+   "right": 6,
+   "tokens": 84.0
+  },
+  "same": {
+   "all": 0,
+   "early": 0,
+   "held": 74.0,
+   "median_ms": 1482.1085,
+   "mentions": 0,
+   "miss": 2,
+   "n": 16,
+   "opening": 10,
+   "paired": {
+    "facts": 5,
+    "message": 4,
+    "view": 3
+   },
+   "right": 11,
+   "tokens": 179.0
+  },
+  "shuffle": {
+   "all": 0,
+   "early": 0,
+   "held": 74.0,
+   "median_ms": 1960.758,
+   "mentions": 0,
+   "miss": 6,
+   "n": 16,
+   "opening": 9,
+   "paired": {
+    "facts": 3,
+    "message": 3,
+    "view": 2
+   },
+   "right": 10,
+   "tokens": 234.5
+  }
+ },
+ "effects": {
+  "carry-erase": {
+   "advantage": 4,
+   "back": 1,
+   "ci_pp": null,
+   "layouts": 2,
+   "loss": 4,
+   "n": 16,
+   "opening_to_other": 2,
+   "pp": 0.0,
+   "to_other": 4
+  },
+  "direct_read-erase_read": {
+   "advantage": 1,
+   "back": 3,
+   "ci_pp": null,
+   "layouts": 2,
+   "loss": 3,
+   "n": 16,
+   "opening_to_other": 1,
+   "pp": -12.5,
+   "to_other": 1
+  },
+  "same-erase": {
+   "advantage": 5,
+   "back": 0,
+   "ci_pp": null,
+   "layouts": 2,
+   "loss": 3,
+   "n": 16,
+   "opening_to_other": 4,
+   "pp": 12.5,
+   "to_other": 4
+  },
+  "same-other": {
+   "advantage": 7,
+   "back": 1,
+   "ci_pp": null,
+   "layouts": 2,
+   "loss": 2,
+   "n": 16,
+   "opening_to_other": 4,
+   "pp": 31.25,
+   "to_other": 6
+  },
+  "same-shuffle": {
+   "advantage": 2,
+   "back": 0,
+   "ci_pp": null,
+   "layouts": 2,
+   "loss": 1,
+   "n": 16,
+   "opening_to_other": 1,
+   "pp": 6.25,
+   "to_other": 0
+  },
+  "shuffle-counter": {
+   "advantage": 6,
+   "back": 0,
+   "ci_pp": null,
+   "layouts": 2,
+   "loss": 2,
+   "n": 16,
+   "opening_to_other": 1,
+   "pp": 25.0,
+   "to_other": 1
+  }
+ },
+ "meaning_ci": null,
+ "meaning_pp": 28.125,
+ "n": 16
+}
