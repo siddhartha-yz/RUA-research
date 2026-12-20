@@ -135,7 +135,7 @@ def paths(root, start, count):
     return dirs
 
 
-def prepare(a):
+def prepare(a, extra=()):
     all_rows = list(sequence(a.root, a.earlier, a.start, a.start + a.count))
     n = sum(x[-1] for x in all_rows)
     assert n > 0
@@ -145,13 +145,22 @@ def prepare(a):
         length = np.cumsum([x[-1] for x in all_rows])
         all_rows = sorted(all_rows[: int((length <= a.max_frames).sum())])
         n = sum(x[-1] for x in all_rows)
+    # Optional training-only intervals. Keep these out of both regular draws.
+    base_n = n
+    n += sum(t[5] for t in extra)
     space = n * (2 * 128 * 128 * 3 + 940)
     assert torch.cuda.mem_get_info()[0] > space + 1900 * 2**20
     images = torch.empty(n, 2, 128, 128, 3, dtype=torch.uint8, device="cuda")
     records = []
     start = 0
-    for i, t in enumerate(all_rows):
-        rgb, x = example(*t)
+    for i, t in enumerate([*all_rows, *extra]):
+        rgb, x = example(*t[:4])
+        if len(t) == 6:
+            lo, length = t[4:]
+            segment = slice(lo, lo + length)
+            rgb = np.ascontiguousarray(rgb[segment])
+            x = {name: v[segment].copy() for name, v in x.items()}
+            assert len(rgb) == length
         k = len(rgb)
         images[start : start + k].copy_(torch.from_numpy(rgb))
         start += k
@@ -169,18 +178,21 @@ def prepare(a):
     }
     z["im"] = images
     z["first"] = z["first"].long()
-    z["one"] = torch.where(z["route"] == 0)[0]
-    z["two"] = torch.where(z["route"] > 0)[0]
+    z["one"] = torch.where(z["route"][:base_n] == 0)[0]
+    z["two"] = torch.where(z["route"][:base_n] > 0)[0]
+    if extra:
+        z["focus"] = torch.arange(base_n, n, device="cuda")
+        assert not torch.count_nonzero(z["route"][base_n:])
     assert min(len(z["one"]), len(z["two"])) > 0
     choices = [[INDEX.index(int(v[1])) for v in TRAIN if int(v[0]) == k] for k in INDEX]
     assert all(len(x) == 3 for x in choices)
     z["others"] = torch.as_tensor(choices, dtype=torch.long, device="cuda")
     z["identity"] = torch.eye(M, device="cuda")
     meta = {
-        "samples": n,
+        "samples": base_n,
         "one": len(z["one"]),
         "two": len(z["two"]),
-        "episodes": len(records),
+        "episodes": len(all_rows),
         "counts": dict(Counter(f"{kind}/{f.stem}" for f, kind, _, _ in all_rows)),
         "cases": a.count,
         "start": a.start,

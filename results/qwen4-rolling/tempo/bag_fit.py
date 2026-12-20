@@ -26,6 +26,8 @@ def objective(net, z, a):
         return pool[torch.randint(len(pool), (n,), device="cuda")]
 
     ix = torch.cat([draw(z["one"], m), draw(z["two"], b - m)])
+    if "focus" in z:
+        ix[: a.extra_per_batch] = draw(z["focus"], a.extra_per_batch)
     cond = z["goal"][ix]
     # Unknown second input on some first-leg samples.
     side = z["others"][z["first"][ix[:m]], torch.randint(3, (m,), device="cuda")]
@@ -66,14 +68,18 @@ def objective(net, z, a):
     return errors @ z["weights"], logs
 
 
-def train(a):
+def train(a, extra=(), extra_metadata=None):
     torch.set_num_threads(2)
     torch.manual_seed(a.seed)
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
     a.dest.mkdir(parents=True, exist_ok=False)
     b = time.monotonic()
-    z, m = prepare(a)
+    z, m = prepare(a, extra)
+    if extra:
+        assert 0 < a.extra_per_batch < a.batch // 2
+        m.update(extra_metadata)
+        m.update(extra_per_batch=a.extra_per_batch, extra_frames=len(z["focus"]))
     print("loaded", time.monotonic() - b, m, flush=True)
     z["coeff"] = torch.tensor([1.0, 1.0, 1.0, 1.0, 0.8, 0.7, 0.55, 0.4], device="cuda")
     z["weights"] = torch.tensor([1.0, 0.35, a.xyz, 0.075, 0.05], device="cuda")
