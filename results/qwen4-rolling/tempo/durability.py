@@ -82,6 +82,8 @@ def run(a):
         count = 0
         for folder in a.inputs:
             for p in sorted(folder.rglob("*.json")):
+                if a.goal is not None and p.stem != str(a.goal):
+                    continue
                 if (
                     not p.with_suffix(".npz").exists()
                     or not json.loads(p.read_bytes())["success"]
@@ -89,6 +91,9 @@ def run(a):
                     continue
                 if a.at is not None and json.loads(p.read_bytes())["at"] != a.at:
                     continue
+                if a.goal is not None:
+                    r = json.loads(p.read_bytes())
+                    assert r.get("goal", r.get("y")) == a.goal
                 count += 1
                 if count % a.workers != a.rank:
                     continue
@@ -111,4 +116,11 @@ if __name__ == "__main__":
     p.add_argument("--rank", type=int, default=0)
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--at", type=int)
+    p.add_argument(
+        "--goal-file",
+        dest="goal",
+        type=int,
+        choices=range(5),
+        help="Only paths named after their target. Use with motor-only branch logs.",
+    )
     run(p.parse_args())
