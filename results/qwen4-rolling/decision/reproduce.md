@@ -12,6 +12,8 @@ umask 077
 scratch=$(mktemp -d)
 python result_tables.py
 python match_score.py
+python time_view.py results "$scratch/clock.html"
+cmp clock.html "$scratch/clock.html"
 python audit_view.py results "$scratch/ora.html"
 cmp audit.html "$scratch/ora.html"
 ```
@@ -19,6 +21,7 @@ cmp audit.html "$scratch/ora.html"
 - [第一份程序](result_tables.py)重算第一秒方向、对照图、语言选择、运动控制和交换决定。输出须与 [metrics.json](results/metrics.json) 中相应字段完全相符。[第二份程序](match_score.py)把两次生成按题目和原始调度配回去，检查收到结果所需的拍数、开始使用的时刻、控制时长及终点。[matched.json](results/matched.json)中 `source` 是原始实测的时机，`difference` 是两份连续命令第一次逐元素不一致的拍号，0 起算。`by_question` 对每道题把两次早做是否成功减去晚做是否成功，再统计净增的分布。
 - `results/*.json.gz` 直接用 `json.load(gzip.open(path,"rt"))` 读取。`frozen` 是第一秒的模拟位移与选择。`checks` 保存灰图和重复核对。`choices` 存五位置的读出与开发集训练曲线。`orders` 存三档推理的结果和长度。[training.json](results/training.json)是训练记录摘录，含定位器各步指标、运动样本筛选、三组种子、商品高度及最后一层数值核查。训练统计不靠成功数倒推。
 - 其他压缩文件是全程实验。每行一个控制过程，`i` 为起点，`events` 为语言调用，`actions` 为执行段，`rhythm` 为命令到达的毫秒数。`at`、`observed`、`required`、`used` 分别是发起、收到、允许执行、实际使用的控制拍。`prompt` 在订单记录中只存输入长度。`matched` 前两项标有 `replayed`，其耗时来自原记录。`audit` 是第二次仿真逐步核验的摘要。`causal_paths.json` 记录替换前后的路径误差。
+- [时间图表程序](time_view.py)用每局的稳定时刻、第二次判断时使用的帧号、[对照摘要](results/paired_views.json)和 `lift_mm.json.gz` 重建曲线。后者每组 141 个数，是改令时和后续 140 拍的新目标高度减去初始值，单位毫米。图中每拍按仿真时间间隔 0.1 秒定位。稳定时间另取实际墙钟与仿真时刻较晚者。[timing.json](results/timing.json)里的分位数列表依次是中位数、P95、P99、最大值，使用 NumPy 线性插值，小样本高分位尤其不稳定。
 - 公开文件能核对计数、选择、配对和摘要内部的一致性。要独立验证图片相同、动作重放、奖励判据和所有轨迹细节，需要从下面的原始资料重新运行。没有上传模型权重、原始示范、隐藏向量或模型思考文本。
 
 ## 回到外部来源复算
@@ -141,9 +144,10 @@ for name in frozen_held clock_frozen butter_frozen exchange_frozen orders_first 
 done
 python match_score.py "$W" --pack "$W"
 python result_tables.py "$W" --pack
+python time_view.py "$W" "$W/clock.html" --extract "$base" "$W"
 ```
 
-最后两个命令只用于从私有运行目录生成新的数值包，不能指向本仓库 `results` 目录。若模型第一次没有选择放回、生成跨过终点、先前训练轨迹发生变化或环境产生差异，部分针对原始记录的断言会停下。先检查对应失败，不能删掉该次后再声称样本相同。
+最后三个命令只用于从私有运行目录生成新的数值包，不能指向本仓库 `results` 目录。若模型第一次没有选择放回、生成跨过终点、先前训练轨迹发生变化或环境产生差异，部分针对原始记录的断言会停下。先检查对应失败，不能删掉该次后再声称样本相同。
 
 ### 五　重绘录像
 

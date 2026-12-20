@@ -1,0 +1,301 @@
+{
+ "overlap000": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.0,
+   1.7394
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": null
+ },
+ "overlap001": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.0,
+   1.697
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": 6.505
+ },
+ "overlap120": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.0,
+   1.9915
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": -2.622
+ },
+ "overlap121": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.4549,
+   2.1567
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": 7.421
+ },
+ "serial000": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.0,
+   1.9031
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": null
+ },
+ "serial001": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.0,
+   1.6507
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": 6.499
+ },
+ "serial120": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.0,
+   1.8758
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": -2.494
+ },
+ "serial121": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.0,
+   1.8135
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": 6.523
+ },
+ "overlap040": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.1468,
+   1.9057
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": 0.284
+ },
+ "overlap041": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.0,
+   1.7401
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": 0.26
+ },
+ "overlap160": {
+  "same_view": false,
+  "same_target": false,
+  "hand_shift_mm": [
+   0.0,
+   1.5759
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": -3.181
+ },
+ "overlap161": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   1.0256,
+   1.9645
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": 0.132
+ },
+ "serial040": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.0,
+   1.718
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": 0.366
+ },
+ "serial041": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.0,
+   1.7401
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": 0.26
+ },
+ "serial160": {
+  "same_view": false,
+  "same_target": false,
+  "hand_shift_mm": [
+   0.0,
+   1.6398
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": 0.765
+ },
+ "overlap080": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.0,
+   1.7748
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": -2.593
+ },
+ "overlap081": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.0,
+   1.9376
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": 0.476
+ },
+ "overlap200": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.0,
+   1.7748
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": -2.593
+ },
+ "overlap201": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.0,
+   1.7748
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": -0.103
+ },
+ "serial080": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.0,
+   1.7748
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": -2.593
+ },
+ "serial081": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.0,
+   1.9921
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": 0.506
+ },
+ "serial200": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.0,
+   1.9161
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": 4.461
+ },
+ "serial201": {
+  "same_view": true,
+  "same_target": true,
+  "hand_shift_mm": [
+   0.0,
+   1.7748
+  ],
+  "target_movement_mm": [
+   0.0,
+   0.0
+  ],
+  "close_height_diff_mm": -0.103
+ }
+}

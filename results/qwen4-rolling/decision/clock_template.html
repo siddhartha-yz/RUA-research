@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qwen4 · 把思考放在什么时候</title>
+<style>
+:root{--ink:#142e37;--muted:#50646b;--sea:#006b60;--clay:#b24c18;--slate:#56688b;--line:#d6e0e0;--pale:#f1f5f4}
+*{box-sizing:border-box}html{background:#fafbf9;color:var(--ink);font:16px/1.64 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1000px;margin:auto;padding:30px 24px 55px}body,h1,h2,p{margin:0}a{color:var(--sea);text-underline-offset:4px}h1{font-size:clamp(1.9rem,4.6vw,3.15rem);margin:12px 0;line-height:1.23;letter-spacing:-.035em}h2{font-size:clamp(1.32rem,2.7vw,1.8rem);line-height:1.38;margin:30px 0 8px}p+p{margin-top:8px}header,footer{padding:6px 0 20px;border-bottom:2px solid var(--ink)}footer{border-top:1px solid var(--line);border-bottom:0;margin-top:24px;padding-top:18px}.top,.row,.choose,.toggle{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.toggle{gap:6px;justify-content:flex-start}.tag{font-size:.86rem;color:var(--sea);font-weight:700}.note,footer{color:var(--muted);font-size:.92rem}.box{padding:20px 24px;border:1px solid var(--line);border-radius:14px;background:#fff;margin:16px 0}.canvas{display:block;width:100%;height:248px;margin:5px 0}button,select,input{font:inherit;cursor:pointer}button,select{border:1px solid #9eb2b0;border-radius:7px;padding:6px 12px;background:white;color:var(--ink);max-width:100%}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ecac5a;outline-offset:3px}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}input[type=range]{width:100%;accent-color:var(--sea)}output{font-size:1.37rem;font-weight:750;color:var(--sea)}.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(30%,1fr));gap:12px;margin:14px 0 0}.chip{background:var(--pale);padding:10px 16px;border-radius:9px;border-top:3px solid;line-height:1.45}.chip strong{font-size:clamp(1.2rem,3vw,1.7rem);display:block}.early{color:var(--sea)}.late{color:var(--clay)}.quick{color:var(--slate)}.example{background:var(--pale);padding:12px 16px;border-left:4px solid var(--sea);margin-top:16px}#which{flex:1;min-width:0}table{width:100%;border-collapse:collapse;text-align:right;margin-top:12px}th:first-child,td:first-child{text-align:left}td,th{padding:10px 5px;border-bottom:1px solid var(--line)}.help{font-size:.88rem;color:var(--muted);margin:8px 0 0}.foot{margin:15px 0}.count{font-size:1.3rem;color:var(--sea)}
+@media(max-width:620px){main{padding:20px 12px}.box{padding:12px}.totals{gap:5px}.chip{padding:8px 5px;font-size:.78rem}button,select{font-size:.86rem;padding:6px 8px}.choose{gap:6px}.canvas{height:218px}.row,.note,footer{font-size:.85rem}#which{flex:auto;width:100%}table{font-size:.78rem}td,th{padding:8px 2px}.example{padding:10px;font-size:.9rem}}
+@media print{.box{break-inside:avoid}*{print-color-adjust:exact}}
+</style></head><body><main>
+<header><div class="top"><span class="tag">QWEN4　/　实际控制记录</span><span class="note">LIBERO 仿真　·　2026 年 12 月 20 日</span></div>
+<h1>同一道题，什么时候开始想？</h1>
+<p>机械臂已经夹住黄油。收到改令，要先把黄油放回去，再根据几次订单交换，选出顾客最终要的商品放进篮子。放回这一步可以先做。下一件拿什么，可以现在算，也可以等手空了再算。</p>
+<p class="note">六对问题、十二条指令、三个起点。每次推理用的是改令时那一帧。没有在同一段思考中追加新画面。</p></header>
+<section><h2>按这个时限，能做完几次</h2>
+<p>拖动滑块，查看到该时刻已满足放置条件、且一直保持到第 14 秒的次数。曲线从第 10 秒开始，更早没有做完的案例。</p>
+<div class="box">
+<div class="row"><div class="toggle"><button id="native" aria-pressed="true">实时生成 · 12 题</button><button id="matched" aria-pressed="false">配对核查 · 24 份</button></div><output for="budget" id="deadline"></output></div>
+<div class="totals" id="score" aria-live="polite"></div>
+<div class="canvas" id="curve" role="img" aria-label="在不同时限内稳定完成任务的累计数量"></div>
+<input type="range" id="budget" aria-label="时限，秒" min="10" max="14" value="14" step="0.1">
+<p id="desc" class="help"></p></div>
+<p>“完成”要求第一件稳定放回原位附近，第二件稳定入篮。两件均需脱离夹爪、接触支撑面。此处用完整轨迹回查达到条件的时刻，未在每个时限让策略重新决定动作。阶梯高度是次数。</p>
+</section>
+<section><h2>同一份模型回答，手后来做了什么</h2>
+<p>每道题有两份真实生成的记录。选定一份，保留最初两次选择和延迟，改变第二次计算的启动时机。第三次起都重新看图、实时调用 Qwen4。两条线只画指令要求的新物品。</p>
+<div class="box">
+<div class="choose"><label for="which">题目和原始记录</label><select id="which"></select></div>
+<div id="description" class="example"></div>
+<div class="canvas" id="height" role="img" aria-label="早算和晚算两次运行中目标物体相对最初高度，单位毫米"></div>
+<div class="row"><span class="note">圆点是开始使用第二次判断的时刻</span><span class="note">高度相对改令时的物品位置</span></div>
+<div id="actions" aria-live="polite"></div><p class="help" id="meaning"></p><p class="help" id="frame"></p>
+</div>
+<p class="note">所有高度只用于事后分析。高度变化能说明物体是否被抬起，不能单独判断抓得稳不稳。判分还要看最终位置和接触。新目标在取物前几乎不动。定位器每四拍左右看图一次，使用历次置信度最高的估计，所以频繁取图也可能用到很早的位置。</p></section>
+<section><h2>语言服务花的时间省掉了吗</h2><p>以下只看每次真实请求模型的 36 局。把每局全部语言调用从发送到收回的时间加起来，再按方法取中位数。拿到答案以后，还要等控制器允许执行。两种时钟不能直接相加。</p>
+<div class="box" id="timeTable"></div>
+<p>计算与放回动作重叠时，花在模型请求上的时间并没有明显缩短。服务器按单卡 FP8 运行。请求时长包括通信和排队，不能换算为 GPU 忙碌时间。配对补跑前两次只重放时间，不计入耗时统计。</p></section>
+<footer><a href="https://github.com/siddhartha-yz/RUA-research/tree/main/results/qwen4-rolling/decision">读实验协议、评分和代码</a>　·　<a href="https://github.com/siddhartha-yz/RUA-research/releases/tag/qwen4-explicit-decisions-2026-12-20">三段仿真录像</a>　·　<a href="audit.html">Ora 的社区评测</a></footer>
+</main><script>
+const D=/*PAYLOAD*/null;
+const $=k=>document.getElementById(k);
+const cyan='#006b60',clay='#b24c18',blue='#56688b';
+const meta=[['放回时想','early',cyan,'overlap'],['放完才想','late',clay,'serial'],['直接作答','quick',blue,'short']];
+const items=['汤罐','烧烤酱','黄油','巧克力布丁','奶油奶酪','番茄沙司','牛奶','橙汁','沙拉酱','番茄酱罐','放回原物','放入篮子','暂停','放在篮旁'];
+let paired=false;
+function plot(id,values,xmin,xmax,ymin,ymax,xt,yt,unit,mark=null){
+ const area=$(id),w=area.clientWidth,h=area.clientHeight,l=35,r=w-18,t=28,b=h-26;
+ const X=x=>l+(x-xmin)*(r-l)/(xmax-xmin),Y=y=>b-(y-ymin)*(b-t)/(ymax-ymin);
+ const txt=(x,y,s,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" font-size="12" fill="#4a6267">'+s+'</text>';
+ let svg='<svg width="100%" height="100%" viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg">'+txt(l-7,13,unit,'end')+txt(r,13,'秒','end');
+ for(const x of xt)svg+=txt(X(x),h-5,x);
+ for(const y of yt)svg+='<path d="M'+l+' '+Y(y)+'H'+r+'" stroke="#d7e1e1"/>'+txt(l-6,Y(y)+4,y,'end');
+ if(mark!==null)svg+='<path d="M'+X(mark)+' '+(t-7)+'V'+b+'" stroke="#142e37" stroke-width="1.5" stroke-dasharray="4 3"/>';
+ for(const v of values){
+ let d='';for(const [i,[x,y]] of v.series.entries()){
+  d+=(i?(v.step?'H'+X(x)+'V'+Y(y):'L'+X(x)+' '+Y(y)):'M'+X(x)+' '+Y(y));
+ }
+ svg+='<path d="'+d+'" fill="none" stroke="'+v.color+'" stroke-width="2.8" stroke-linejoin="round" '+(v.dash?'stroke-dasharray="6 4"':'')+'/>';
+ if(v.pin){const [x,y]=v.pin;svg+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="4.6" stroke="#fff" stroke-width="1.3" fill="'+v.color+'"/>'}
+ }
+ area.innerHTML=svg+'</svg>';
+}
+function trade(){
+ const t=+$('budget').value, n=paired?24:12;
+ $('deadline').textContent=t.toFixed(1)+' 秒';
+ $('native').setAttribute('aria-pressed',!paired);$('matched').setAttribute('aria-pressed',paired);
+ const chips=[],series=[];
+ meta.slice(0,paired?2:3).forEach(([title,cls,color,key],i)=>{
+  const times=paired?D.pairs.map(q=>q[cls].t):D.live[key],count=x=>times.filter(v=>v!==null&&v<=x).length;
+  chips.push('<div class="chip '+cls+'">'+title+'<strong>'+count(t)+' / '+n+'</strong></div>');
+  series.push({color,step:true,dash:i===2,pin:[t,count(t)],series:Array.from({length:41},(_,j)=>[(100+j)/10,count((100+j)/10)])});
+ });
+ $('score').innerHTML=chips.join('');
+ plot('curve',series,10,14,0,n,[10,11,12,13,14],[0,n/4,n/2,n*.75,n],'次',t);
+ $('desc').textContent=paired?'用同一份答案和延迟对比早晚。每题两份记录，并非 24 道不同的题。':'直接作答关闭思考。另两组都开 low，各自真实生成，答案或用时会不同。';
+}
+const cases=D.pairs;
+function title(v){return '起点 '+v.scene+' · 第 '+(Number(v.item.slice(0,2))+1)+' 对'+(v.item.endsWith('0')?'甲':'乙')+' · '+items[v.target]}
+for(const [i,x] of cases.entries())$('which').add(new Option(title(x)+' · '+(x.early.real?'取早算记录':'取晚算记录'),i));
+$('which').value=cases.findIndex(x=>x.item==='121' && x.early.real);
+function details(){
+ const p=cases[+$('which').value],a=p.early,b=p.late;
+ const choice=a.code<0?'没给出有效字母':'选择'+items[a.code];
+ $('description').textContent='要求拿'+items[p.target]+'。Qwen4 '+choice+'，这次请求耗时 '+(a.ms/1000).toFixed(2)+' 秒。手在第 '+a.required.toFixed(1)+' 秒准备好。';
+ const tracks=[a,b].map((r,i)=>({series:r.h.map((y,j)=>[j/10,y]),pin:[r.use,r.h[Math.round(r.use*10)]],color:i?clay:cyan,dash:i===1}));
+ plot('height',tracks,0,14,-10,200,[0,2,4,6,8,10,12,14],[0,50,100,150,200],'毫米');
+ $('actions').innerHTML='<table><thead><tr><th>启动时机</th><th>采用判断</th><th>最高升幅</th><th>稳定完成</th></tr></thead><tbody>'+[a,b].map((v,i)=>'<tr><th class="'+meta[i][1]+'">'+meta[i][0]+'</th><td>'+v.use.toFixed(1)+' 秒</td><td>'+Math.max(...v.h).toFixed(1)+' mm</td><td>'+(v.t===null?'未完成':v.t.toFixed(1)+' 秒')+'</td></tr>').join('')+'</tbody></table>';
+ $('meaning').textContent='实线为放回时想，虚线为放完才想。两边采用判断相差 '+(b.use-a.use).toFixed(1)+' 秒。'+(a.code<0?'这两次收到的都是无效回答，没有开始拿新的物品。':'两次尝试都收到相同的选物答案。');
+ const v=p.view;
+ $('frame').textContent=v?('开始伸手时，早算和晚算使用的位置估计分别来自 '+a.age.toFixed(1)+' 秒、'+b.age.toFixed(1)+' 秒前。'+(v.same_view&&v.same_target?'两次使用同一帧和同一抓取目标位姿。':'两次定位取自不同的帧。')+(v.close_height_diff_mm===null?'有一侧尚未发出闭爪命令。':'发闭爪命令时，手相对物体的高度相差 '+Math.abs(v.close_height_diff_mm).toFixed(1)+' 毫米。')):'没有执行取新物品的操作。';
+}
+$('timeTable').innerHTML='<table><thead><tr><th>方法</th><th>每局请求合计</th><th>首次发令¹</th><th>迟发拍数</th></tr></thead><tbody>'+meta.map(([title,cls,color,key])=>{const z=D.summary[key];return '<tr><th class="'+cls+'">'+title+'</th><td>'+z.sum_call_times_per_run_s[0].toFixed(2)+' 秒</td><td>'+Math.round(z.first_sent_ms[0])+' ms</td><td>'+z.late+'</td></tr>'}).join('')+'</tbody></table><p class="help">¹ 从完整改令到第一条采用语言判断的命令，取中位数。该步是放回黄油。每组各 1,680 拍，超过本拍 100 毫秒截止时间算迟发。</p>';
+$('native').onclick=()=>{paired=false;trade()};$('matched').onclick=()=>{paired=true;trade()};$('budget').oninput=trade;$('which').onchange=details;
+function redraw(){trade();details()}window.addEventListener('resize',redraw);redraw()
+</script></body></html>
