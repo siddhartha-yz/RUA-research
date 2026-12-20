@@ -23,7 +23,7 @@ def form(obs, past, previous, language):
 
 
 class Infer:
-    def __init__(self, path, graph=True):
+    def __init__(self, path, graph=True, progress="none"):
         import torch
 
         torch.set_num_threads(1)
@@ -42,6 +42,8 @@ class Infer:
         else:
             m = Policy(cfg["width"], cfg["blocks"], self.condition_width)
         m.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
+        if progress != "none":
+            m.enable_history(progress)
         self.model = (
             m.requires_grad_(False)
             .eval()
@@ -67,8 +69,14 @@ class Infer:
             self.graph = torch.cuda.CUDAGraph()
             with torch.cuda.graph(self.graph):
                 self.act = m.act(*self.buf)
+            if progress != "none":
+                m.reset_history()
+                a = m.act(*self.buf)
+                m.reset_history()
             self.graph.replay()
             torch.testing.assert_close(self.act, a, atol=1.0e-5, rtol=1.0e-4)
+            if progress != "none":
+                m.reset_history()
         self.count = cfg["params"]
 
     def predict(self, v):
@@ -85,11 +93,14 @@ class Infer:
         return result[0].cpu().numpy()
 
 
-def open_actor(weights):
+def open_actor(weights, progress="none"):
     from wire import Remote
 
     return Remote(
-        "act.py", ["--weights", weights], sys.executable, os.getenv("PYTHONPATH", "")
+        "act.py",
+        ["--weights", weights, "--progress", progress],
+        sys.executable,
+        os.getenv("PYTHONPATH", ""),
     )
 
 
@@ -98,7 +109,7 @@ def serve(a):
 
     conn = Connection(a.sock)
     try:
-        policy = Infer(a.weights)
+        policy = Infer(a.weights, progress=a.progress)
         policy.predict(
             (
                 np.zeros((2, 128, 128, 3), "u1"),
@@ -121,7 +132,9 @@ def serve(a):
             if x is None:
                 break
             start = time.perf_counter_ns()
-            msg, _ = x
+            msg, marker = x
+            if a.progress != "none" and marker == "begin":
+                policy.model.reset_history()
             assert len(msg) == 1
             y = policy.predict(msg[0])
             conn.send((y, start, time.perf_counter_ns()))
@@ -134,5 +147,8 @@ def serve(a):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--weights", type=Path)
+    p.add_argument(
+        "--progress", default="none", choices=("none", "watch", "carry", "leak")
+    )
     p.add_argument("--sock", type=int, required=True)
     serve(p.parse_args())

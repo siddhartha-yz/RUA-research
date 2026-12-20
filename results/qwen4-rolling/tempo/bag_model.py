@@ -82,6 +82,32 @@ class BasketPolicy(nn.Module):
         self.read = nn.Linear(w, LENGTH * 7)
         self.touch = nn.Linear(w, 3)
         self.register_buffer("scale", torch.tensor(GAIN))
+        self.history_mode = "none"
+
+    def enable_history(self, kind):
+        """Inference-only experiment on the frozen network. No test labels or clock."""
+        assert kind in ("carry", "leak", "watch") and self.mode == "read"
+        self.history_mode = kind
+        for key in ("memory", "previous", "evidence"):
+            self.register_buffer(key, torch.zeros((1, 1)), persistent=False)
+
+    def reset_history(self):
+        if self.history_mode != "none":
+            self.memory.zero_()
+            self.previous.zero_()
+            self.evidence.zero_()
+
+    def accumulate(self, alpha):
+        assert alpha.shape == (1, 1) and not self.training
+        self.evidence.copy_(alpha)
+        if self.history_mode == "watch":
+            return alpha
+        supported = torch.minimum(alpha, self.previous)
+        self.previous.copy_(alpha)
+        fresh = torch.where(supported >= 0.95, supported, 0.0)
+        old = self.memory * (0.965 if self.history_mode == "leak" else 1.0)
+        self.memory.copy_(torch.maximum(old, fresh))
+        return torch.maximum(alpha, self.memory)
 
     def forward(self, im, x, slots):
         v = self.eyes(im)
@@ -90,6 +116,8 @@ class BasketPolicy(nn.Module):
         seen = self.done(torch.cat((v, q), -1)).float()
         a, b = slots.chunk(2, -1)
         alpha = torch.sigmoid((a * seen).sum(-1, keepdim=True))
+        if self.history_mode != "none":
+            alpha = self.accumulate(alpha)
         # The same embedding and the same motion network consume both items.
         if self.mode == "read":
             current = (1 - alpha) * a + alpha * b
@@ -106,7 +134,7 @@ class BasketPolicy(nn.Module):
         p = pred.float()
         grip = torch.where(p[..., 6:7] > 0, 1.0, -1.0)
         # Column 8 is saved for diagnostics. It is never sent to the simulator.
-        return torch.cat(
+        controls = torch.cat(
             (
                 (p[..., :6] * self.scale).clamp(-1.0, 1.0),
                 grip,
@@ -114,3 +142,8 @@ class BasketPolicy(nn.Module):
             ),
             -1,
         )
+        if self.history_mode != "none":
+            return torch.cat(
+                (controls, self.evidence[:, None, :].expand(-1, LENGTH, 1)), -1
+            )
+        return controls

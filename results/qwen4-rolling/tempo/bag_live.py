@@ -93,7 +93,12 @@ class Reach(Shared):
             self.receive(t)
         if self.language is not None and not self.motor.busy and len(self.out) <= 1:
             self.pending = (t, self.ref, len(self.out))
-            self.motor.send([(pixels(obs), arm, self.language)], None)
+            image = pixels(obs)
+            self.motor.send(
+                [(image, arm, self.language)], "begin" if not self.commands else None
+            )
+            if self.frames is not None:
+                self.frames.append(image)
         if self.out:
             k, j, u = self.out.popleft()
             return u[:7], k, j
@@ -109,8 +114,18 @@ class Reach(Shared):
                 self.meta[k] = cap(self.meta[k] - ts)
         calls = np.asarray(self.commands, dtype=np.int64).reshape(-1, 9)
         calls[:, 5:] -= ts
-        plans = np.asarray(self.plans, dtype="f").reshape(-1, 8, 8)
+        width = 8 if self.progress == "none" else 9
+        plans = np.asarray(self.plans, dtype="f").reshape(-1, 8, width)
         assert np.all(plans[:, :, 7] == plans[:, :1, 7])
+        extra = {}
+        if width == 9:
+            assert np.all(plans[:, :, 8] == plans[:, :1, 8])
+            extra["attention"] = plans[:, 0, 7:]
+        if self.frames is not None:
+            assert len(self.frames) == len(calls)
+            extra["motor_rgb"] = np.asarray(self.frames, dtype="u1").reshape(
+                -1, 2, 128, 128, 3
+            )
         return {
             "signals": self.events,
             "language": self.meta,
@@ -124,6 +139,7 @@ class Reach(Shared):
             "plans": plans[:, :, :7],
             "calls": calls,
             "activations": np.asarray(self.h, dtype="f"),
+            **extra,
         }
 
 
@@ -238,7 +254,7 @@ def run(a):
 
                 worker = Constant()
                 name = "given"
-            motor = open_actor(a.weights)
+            motor = open_actor(a.weights, a.progress)
             assert motor.meta["condition_width"] == 12
         table = Basket(mode=a.world)
         for i, (mode, q) in enumerate(tasks):
@@ -257,6 +273,7 @@ def run(a):
                 actor = Baseline(worker, "skip", 5)
             else:
                 actor = Reach(worker, motor, readout, mode, a.chunk, True, a.limit)
+                actor.progress = a.progress
                 actor.minimum = a.minimum
                 if mode == "target":
                     actor.given = intent(items)
@@ -265,6 +282,7 @@ def run(a):
             r, z = trial(table, actor, init, items, 567013 + 7 * key, text, a.ticks)
             r.update(
                 mode=mode,
+                progress=a.progress,
                 base=name,
                 split=q["split"],
                 case=q["case"],
@@ -305,6 +323,9 @@ if __name__ == "__main__":
     p.add_argument("dest", type=Path)
     p.add_argument("tasks", type=Path)
     p.add_argument("--weights", type=Path)
+    p.add_argument(
+        "--progress", default="none", choices=("none", "watch", "carry", "leak")
+    )
     p.add_argument("--slots", type=Path)
     p.add_argument("--world", choices=("soup", "butter"), default="soup")
     p.add_argument("--start", type=int, default=0)
