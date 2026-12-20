@@ -25,6 +25,7 @@ SETS = {
     "role": "change_role",
     "fresh": "change_fresh",
     "brief": "change_brief",
+    "synonym": "noun1",
 }
 COUNTS = {
     "train": 400,
@@ -34,6 +35,7 @@ COUNTS = {
     "role": 144,
     "fresh": 144,
     "brief": 144,
+    "synonym": 144,
 }
 
 
@@ -214,7 +216,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("dest", type=Path)
     p.add_argument("--root", type=Path)
-    p.add_argument("--sets", nargs="+", default=list(SETS))
+    p.add_argument("--sets", nargs="+", default=[k for k in SETS if k != "synonym"])
     p.add_argument("--threads", type=int, default=5)
     a = p.parse_args()
     if a.root is not None:

@@ -1,0 +1,293 @@
+{
+  "motor": {
+    "R": {
+      "R": 22,
+      "W": 0,
+      "control": 12,
+      "improved": 6,
+      "lost": 0,
+      "n": 22,
+      "new": 21,
+      "old": 17,
+      "rack": 20,
+      "same_top": 17,
+      "short": 22,
+      "spoken": 20,
+      "trajectory_change": 22,
+      "updated": 18
+    },
+    "R_text_rack": {
+      "R": 20,
+      "W": 0,
+      "control": 12,
+      "improved": 5,
+      "lost": 0,
+      "n": 20,
+      "new": 20,
+      "old": 17,
+      "rack": 20,
+      "same_top": 17,
+      "short": 20,
+      "spoken": 20,
+      "trajectory_change": 20,
+      "updated": 17
+    },
+    "W": {
+      "R": 0,
+      "W": 46,
+      "control": 32,
+      "improved": 3,
+      "lost": 0,
+      "n": 46,
+      "new": 43,
+      "old": 42,
+      "rack": 39,
+      "same_top": 45,
+      "short": 12,
+      "spoken": 39,
+      "trajectory_change": 17,
+      "updated": 35
+    },
+    "all": {
+      "R": 22,
+      "W": 46,
+      "control": 104,
+      "improved": 12,
+      "lost": 0,
+      "n": 144,
+      "new": 129,
+      "old": 121,
+      "rack": 72,
+      "same_top": 131,
+      "short": 72,
+      "spoken": 126,
+      "trajectory_change": 98,
+      "updated": 116
+    },
+    "correct_text": {
+      "R": 20,
+      "W": 39,
+      "control": 99,
+      "improved": 8,
+      "lost": 0,
+      "n": 126,
+      "new": 120,
+      "old": 114,
+      "rack": 65,
+      "same_top": 117,
+      "short": 63,
+      "spoken": 126,
+      "trajectory_change": 84,
+      "updated": 107
+    },
+    "long_rack": {
+      "R": 0,
+      "W": 29,
+      "control": 26,
+      "improved": 0,
+      "lost": 0,
+      "n": 36,
+      "new": 33,
+      "old": 33,
+      "rack": 36,
+      "same_top": 35,
+      "short": 0,
+      "spoken": 32,
+      "trajectory_change": 12,
+      "updated": 26
+    },
+    "short_rack": {
+      "R": 20,
+      "W": 10,
+      "control": 23,
+      "improved": 7,
+      "lost": 0,
+      "n": 36,
+      "new": 34,
+      "old": 29,
+      "rack": 36,
+      "same_top": 31,
+      "short": 36,
+      "spoken": 33,
+      "trajectory_change": 30,
+      "updated": 30
+    },
+    "wins": {
+      "R": 6,
+      "W": 3,
+      "control": 0,
+      "improved": 12,
+      "lost": 0,
+      "n": 12,
+      "new": 12,
+      "old": 5,
+      "rack": 7,
+      "same_top": 5,
+      "short": 8,
+      "spoken": 8,
+      "trajectory_change": 12,
+      "updated": 12
+    }
+  },
+  "projection": {
+    "cards": {
+      "all": {
+        "answer": [
+          320,
+          320
+        ],
+        "mean": [
+          320,
+          320
+        ],
+        "n": 320,
+        "place_correct": 251,
+        "previous": [
+          320,
+          320
+        ],
+        "short": 0
+      },
+      "rack": {
+        "answer": [
+          0,
+          0
+        ],
+        "mean": [
+          0,
+          0
+        ],
+        "n": 0,
+        "place_correct": 0,
+        "previous": [
+          0,
+          0
+        ],
+        "short": 0
+      },
+      "wine": {
+        "answer": [
+          63,
+          63
+        ],
+        "mean": [
+          63,
+          63
+        ],
+        "n": 63,
+        "place_correct": 63,
+        "previous": [
+          63,
+          63
+        ],
+        "short": 0
+      }
+    },
+    "synonym": {
+      "all": {
+        "answer": [
+          121,
+          120
+        ],
+        "mean": [
+          129,
+          133
+        ],
+        "n": 144,
+        "place_correct": 126,
+        "previous": [
+          128,
+          131
+        ],
+        "short": 1
+      },
+      "rack": {
+        "answer": [
+          17,
+          16
+        ],
+        "mean": [
+          21,
+          21
+        ],
+        "n": 22,
+        "place_correct": 20,
+        "previous": [
+          21,
+          21
+        ],
+        "short": 0
+      },
+      "wine": {
+        "answer": [
+          42,
+          39
+        ],
+        "mean": [
+          43,
+          42
+        ],
+        "n": 46,
+        "place_correct": 39,
+        "previous": [
+          43,
+          42
+        ],
+        "short": 0
+      }
+    },
+    "train": {
+      "all": {
+        "answer": [
+          398,
+          398
+        ],
+        "mean": [
+          398,
+          398
+        ],
+        "n": 398,
+        "place_correct": 395,
+        "previous": [
+          398,
+          398
+        ],
+        "short": 0
+      },
+      "rack": {
+        "answer": [
+          0,
+          0
+        ],
+        "mean": [
+          0,
+          0
+        ],
+        "n": 0,
+        "place_correct": 0,
+        "previous": [
+          0,
+          0
+        ],
+        "short": 0
+      },
+      "wine": {
+        "answer": [
+          79,
+          79
+        ],
+        "mean": [
+          79,
+          79
+        ],
+        "n": 79,
+        "place_correct": 79,
+        "previous": [
+          79,
+          79
+        ],
+        "short": 0
+      }
+    }
+  }
+}

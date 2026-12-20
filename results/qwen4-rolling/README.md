@@ -1,5 +1,7 @@
 # 冻结 Qwen4，直接让动作头控制 LIBERO
 
+**[Qwen4 答了酒架，手却把碗放上盘子](tempo/alias.md)**　同一次推理只改手怎么读地点，仿真重放从 104/144 到 116/144。独立实测是 111/144。[两组原速录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-rack-2026-12-21)
+
 **[第一件已经放好，手还需要重新判断吗](tempo/rank.md)**　48 对新题，给动作网络保留进度，Qwen4 从 48/96 到 55/96，成功率差值区间跨零，失败计满平均快 1.07 秒。另查 Ora 关思考只有 1/96 按序完成的原因。
 
 **[同一个决定早送到，为什么成功率就高了](tempo/grace.md)**　按原时间表 12 秒内做成 92/132，借用加速版的时间做成 118/132。继续观察到 20 秒，两者分别做成 121 和 122 次。[40.7 秒对照视频](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-clock-2026-12-21)
