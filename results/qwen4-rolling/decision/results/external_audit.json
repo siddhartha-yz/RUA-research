@@ -1,0 +1,5422 @@
+{
+ "robocurve": {
+  "source": "75dd4d3d42c41a122d6aad3a05a41288b2245f04f051ec3200b489fb23ee8e24",
+  "versions": [
+   "omni-yam-rl169"
+  ],
+  "judges": [
+   "robodojo-workbench-astra-high-1fps-v1"
+  ],
+  "all": {
+   "n": 120,
+   "instructions": 6,
+   "score": {
+    "n": 120,
+    "mean": 0.53525,
+    "median": 0.45,
+    "minimum": 0.0,
+    "maximum": 1.0
+   },
+   "outcome": {
+    "partial": 77,
+    "zero": 6,
+    "complete": 37
+   },
+   "operator": {
+    "fail": 45,
+    "partial": 34,
+    "success": 41
+   },
+   "both": 34,
+   "end": {
+    "model_finished": 45,
+    "time_limit": 31,
+    "operator": 21,
+    "joint_limit": 18,
+    "overheat": 2,
+    "arm_dropout": 3
+   },
+   "to_score": {
+    "n": 114,
+    "mean": 32.321053,
+    "median": 27.95,
+    "minimum": 4.3,
+    "maximum": 151.1
+   },
+   "wall": {
+    "n": 120,
+    "mean": 104.57825,
+    "median": 92.55,
+    "minimum": 20.08,
+    "maximum": 195.37
+   },
+   "requests": 57241,
+   "full_by_second": {
+    "time_to_score_s": {
+     "30": 18,
+     "60": 36,
+     "90": 36,
+     "120": 37,
+     "150": 37,
+     "180": 37,
+     "200": 37
+    },
+    "wall_clock_s": {
+     "30": 8,
+     "60": 25,
+     "90": 30,
+     "120": 32,
+     "150": 35,
+     "180": 36,
+     "200": 37
+    }
+   },
+   "per_run": {
+    "mean_ms": {
+     "n": 120,
+     "mean": 150.7875,
+     "median": 142.35,
+     "minimum": 120.5,
+     "maximum": 282.9
+    },
+    "horizon": {
+     "n": 120,
+     "mean": 5.0,
+     "median": 5.0,
+     "minimum": 5.0,
+     "maximum": 5.0
+    },
+    "duration": {
+     "n": 120,
+     "mean": 98.540583,
+     "median": 86.38,
+     "minimum": 19.42,
+     "maximum": 188.0
+    },
+    "replies": {
+     "n": 120,
+     "mean": 477.008333,
+     "median": 411.5,
+     "minimum": 57,
+     "maximum": 1062
+    },
+    "with_text": {
+     "n": 120,
+     "mean": 10.008333,
+     "median": 9.0,
+     "minimum": 4,
+     "maximum": 32
+    }
+   },
+   "mean_above_chunk_period": 22,
+   "matched_text_counts": 120,
+   "text": 1201,
+   "replies_counted": 57241
+  },
+  "task": {
+   "Cap Pen": {
+    "n": 20,
+    "instructions": 1,
+    "score": {
+     "n": 20,
+     "mean": 0.2575,
+     "median": 0.2,
+     "minimum": 0.0,
+     "maximum": 0.75
+    },
+    "outcome": {
+     "partial": 17,
+     "zero": 3
+    },
+    "operator": {
+     "fail": 20
+    },
+    "both": 0,
+    "end": {
+     "model_finished": 12,
+     "time_limit": 7,
+     "operator": 1
+    },
+    "to_score": {
+     "n": 17,
+     "mean": 27.005882,
+     "median": 17.5,
+     "minimum": 10.8,
+     "maximum": 91.9
+    },
+    "wall": {
+     "n": 20,
+     "mean": 136.2725,
+     "median": 146.16,
+     "minimum": 48.74,
+     "maximum": 195.3
+    },
+    "requests": 13035,
+    "full_by_second": {
+     "time_to_score_s": {
+      "30": 0,
+      "60": 0,
+      "90": 0,
+      "120": 0,
+      "150": 0,
+      "180": 0,
+      "200": 0
+     },
+     "wall_clock_s": {
+      "30": 0,
+      "60": 0,
+      "90": 0,
+      "120": 0,
+      "150": 0,
+      "180": 0,
+      "200": 0
+     }
+    },
+    "per_run": {
+     "mean_ms": {
+      "n": 20,
+      "mean": 143.535,
+      "median": 140.8,
+      "minimum": 125.8,
+      "maximum": 197.3
+     },
+     "horizon": {
+      "n": 20,
+      "mean": 5.0,
+      "median": 5.0,
+      "minimum": 5.0,
+      "maximum": 5.0
+     },
+     "duration": {
+      "n": 20,
+      "mean": 130.298,
+      "median": 139.6,
+      "minimum": 43.49,
+      "maximum": 188.0
+     },
+     "replies": {
+      "n": 20,
+      "mean": 651.75,
+      "median": 703.0,
+      "minimum": 197,
+      "maximum": 1044
+     },
+     "with_text": {
+      "n": 20,
+      "mean": 7.65,
+      "median": 7.0,
+      "minimum": 5,
+      "maximum": 13
+     }
+    },
+    "mean_above_chunk_period": 1,
+    "matched_text_counts": 20,
+    "text": 153,
+    "replies_counted": 13035
+   },
+   "Pack And Pour Fruit": {
+    "n": 20,
+    "instructions": 1,
+    "score": {
+     "n": 20,
+     "mean": 0.27,
+     "median": 0.3,
+     "minimum": 0.0,
+     "maximum": 0.5
+    },
+    "outcome": {
+     "partial": 18,
+     "zero": 2
+    },
+    "operator": {
+     "partial": 14,
+     "success": 1,
+     "fail": 5
+    },
+    "both": 0,
+    "end": {
+     "model_finished": 5,
+     "joint_limit": 5,
+     "operator": 3,
+     "time_limit": 7
+    },
+    "to_score": {
+     "n": 18,
+     "mean": 34.194444,
+     "median": 23.8,
+     "minimum": 14.4,
+     "maximum": 151.1
+    },
+    "wall": {
+     "n": 20,
+     "mean": 113.27,
+     "median": 114.225,
+     "minimum": 29.86,
+     "maximum": 192.56
+    },
+    "requests": 9488,
+    "full_by_second": {
+     "time_to_score_s": {
+      "30": 0,
+      "60": 0,
+      "90": 0,
+      "120": 0,
+      "150": 0,
+      "180": 0,
+      "200": 0
+     },
+     "wall_clock_s": {
+      "30": 0,
+      "60": 0,
+      "90": 0,
+      "120": 0,
+      "150": 0,
+      "180": 0,
+      "200": 0
+     }
+    },
+    "per_run": {
+     "mean_ms": {
+      "n": 20,
+      "mean": 178.62,
+      "median": 165.9,
+      "minimum": 142.4,
+      "maximum": 282.9
+     },
+     "horizon": {
+      "n": 20,
+      "mean": 5.0,
+      "median": 5.0,
+      "minimum": 5.0,
+      "maximum": 5.0
+     },
+     "duration": {
+      "n": 20,
+      "mean": 107.5135,
+      "median": 108.385,
+      "minimum": 23.47,
+      "maximum": 186.5
+     },
+     "replies": {
+      "n": 20,
+      "mean": 474.4,
+      "median": 480.0,
+      "minimum": 76,
+      "maximum": 973
+     },
+     "with_text": {
+      "n": 20,
+      "mean": 11.05,
+      "median": 11.5,
+      "minimum": 5,
+      "maximum": 16
+     }
+    },
+    "mean_above_chunk_period": 10,
+    "matched_text_counts": 20,
+    "text": 221,
+    "replies_counted": 9488
+   },
+   "Sort Objects": {
+    "n": 20,
+    "instructions": 1,
+    "score": {
+     "n": 20,
+     "mean": 0.5415,
+     "median": 0.58,
+     "minimum": 0.0,
+     "maximum": 1.0
+    },
+    "outcome": {
+     "zero": 1,
+     "partial": 17,
+     "complete": 2
+    },
+    "operator": {
+     "fail": 1,
+     "partial": 14,
+     "success": 5
+    },
+    "both": 2,
+    "end": {
+     "joint_limit": 3,
+     "time_limit": 5,
+     "model_finished": 9,
+     "operator": 1,
+     "overheat": 2
+    },
+    "to_score": {
+     "n": 19,
+     "mean": 40.084211,
+     "median": 34.7,
+     "minimum": 9.2,
+     "maximum": 103.5
+    },
+    "wall": {
+     "n": 20,
+     "mean": 118.1875,
+     "median": 114.81,
+     "minimum": 43.13,
+     "maximum": 195.37
+    },
+    "requests": 11726,
+    "full_by_second": {
+     "time_to_score_s": {
+      "30": 0,
+      "60": 2,
+      "90": 2,
+      "120": 2,
+      "150": 2,
+      "180": 2,
+      "200": 2
+     },
+     "wall_clock_s": {
+      "30": 0,
+      "60": 1,
+      "90": 2,
+      "120": 2,
+      "150": 2,
+      "180": 2,
+      "200": 2
+     }
+    },
+    "per_run": {
+     "mean_ms": {
+      "n": 20,
+      "mean": 132.795,
+      "median": 131.55,
+      "minimum": 124.8,
+      "maximum": 145.9
+     },
+     "horizon": {
+      "n": 20,
+      "mean": 5.0,
+      "median": 5.0,
+      "minimum": 5.0,
+      "maximum": 5.0
+     },
+     "duration": {
+      "n": 20,
+      "mean": 111.1845,
+      "median": 107.95,
+      "minimum": 36.42,
+      "maximum": 187.6
+     },
+     "replies": {
+      "n": 20,
+      "mean": 586.3,
+      "median": 553.5,
+      "minimum": 141,
+      "maximum": 1059
+     },
+     "with_text": {
+      "n": 20,
+      "mean": 12.7,
+      "median": 13.5,
+      "minimum": 4,
+      "maximum": 18
+     }
+    },
+    "mean_above_chunk_period": 0,
+    "matched_text_counts": 20,
+    "text": 254,
+    "replies_counted": 11726
+   },
+   "Stack Bowls": {
+    "n": 20,
+    "instructions": 1,
+    "score": {
+     "n": 20,
+     "mean": 0.9625,
+     "median": 1.0,
+     "minimum": 0.5,
+     "maximum": 1.0
+    },
+    "outcome": {
+     "complete": 18,
+     "partial": 2
+    },
+    "operator": {
+     "success": 18,
+     "fail": 2
+    },
+    "both": 17,
+    "end": {
+     "model_finished": 11,
+     "operator": 7,
+     "arm_dropout": 2
+    },
+    "to_score": {
+     "n": 20,
+     "mean": 25.735,
+     "median": 25.05,
+     "minimum": 16.8,
+     "maximum": 42.3
+    },
+    "wall": {
+     "n": 20,
+     "mean": 47.654,
+     "median": 31.53,
+     "minimum": 20.08,
+     "maximum": 161.49
+    },
+    "requests": 3914,
+    "full_by_second": {
+     "time_to_score_s": {
+      "30": 16,
+      "60": 18,
+      "90": 18,
+      "120": 18,
+      "150": 18,
+      "180": 18,
+      "200": 18
+     },
+     "wall_clock_s": {
+      "30": 8,
+      "60": 14,
+      "90": 15,
+      "120": 16,
+      "150": 17,
+      "180": 18,
+      "200": 18
+     }
+    },
+    "per_run": {
+     "mean_ms": {
+      "n": 20,
+      "mean": 145.22,
+      "median": 146.0,
+      "minimum": 120.5,
+      "maximum": 185.1
+     },
+     "horizon": {
+      "n": 20,
+      "mean": 5.0,
+      "median": 5.0,
+      "minimum": 5.0,
+      "maximum": 5.0
+     },
+     "duration": {
+      "n": 20,
+      "mean": 42.7325,
+      "median": 26.565,
+      "minimum": 19.42,
+      "maximum": 155.5
+     },
+     "replies": {
+      "n": 20,
+      "mean": 195.7,
+      "median": 89.5,
+      "minimum": 57,
+      "maximum": 884
+     },
+     "with_text": {
+      "n": 20,
+      "mean": 6.25,
+      "median": 6.0,
+      "minimum": 5,
+      "maximum": 9
+     }
+    },
+    "mean_above_chunk_period": 1,
+    "matched_text_counts": 20,
+    "text": 125,
+    "replies_counted": 3914
+   },
+   "Stand Up Bottles": {
+    "n": 20,
+    "instructions": 1,
+    "score": {
+     "n": 20,
+     "mean": 0.2425,
+     "median": 0.25,
+     "minimum": 0.1,
+     "maximum": 0.4
+    },
+    "outcome": {
+     "partial": 20
+    },
+    "operator": {
+     "fail": 17,
+     "partial": 2,
+     "success": 1
+    },
+    "both": 0,
+    "end": {
+     "time_limit": 10,
+     "model_finished": 4,
+     "joint_limit": 6
+    },
+    "to_score": {
+     "n": 20,
+     "mean": 24.97,
+     "median": 22.95,
+     "minimum": 4.3,
+     "maximum": 70.9
+    },
+    "wall": {
+     "n": 20,
+     "mean": 133.011,
+     "median": 156.645,
+     "minimum": 39.38,
+     "maximum": 194.99
+    },
+    "requests": 11730,
+    "full_by_second": {
+     "time_to_score_s": {
+      "30": 0,
+      "60": 0,
+      "90": 0,
+      "120": 0,
+      "150": 0,
+      "180": 0,
+      "200": 0
+     },
+     "wall_clock_s": {
+      "30": 0,
+      "60": 0,
+      "90": 0,
+      "120": 0,
+      "150": 0,
+      "180": 0,
+      "200": 0
+     }
+    },
+    "per_run": {
+     "mean_ms": {
+      "n": 20,
+      "mean": 168.01,
+      "median": 163.8,
+      "minimum": 124.4,
+      "maximum": 212.7
+     },
+     "horizon": {
+      "n": 20,
+      "mean": 5.0,
+      "median": 5.0,
+      "minimum": 5.0,
+      "maximum": 5.0
+     },
+     "duration": {
+      "n": 20,
+      "mean": 127.6275,
+      "median": 152.95,
+      "minimum": 34.12,
+      "maximum": 187.6
+     },
+     "replies": {
+      "n": 20,
+      "mean": 586.5,
+      "median": 627.0,
+      "minimum": 118,
+      "maximum": 1062
+     },
+     "with_text": {
+      "n": 20,
+      "mean": 12.75,
+      "median": 10.5,
+      "minimum": 6,
+      "maximum": 32
+     }
+    },
+    "mean_above_chunk_period": 9,
+    "matched_text_counts": 20,
+    "text": 255,
+    "replies_counted": 11730
+   },
+   "Store In Safe": {
+    "n": 20,
+    "instructions": 1,
+    "score": {
+     "n": 20,
+     "mean": 0.9375,
+     "median": 1.0,
+     "minimum": 0.5,
+     "maximum": 1.0
+    },
+    "outcome": {
+     "complete": 17,
+     "partial": 3
+    },
+    "operator": {
+     "success": 16,
+     "partial": 4
+    },
+    "both": 15,
+    "end": {
+     "operator": 9,
+     "model_finished": 4,
+     "joint_limit": 4,
+     "time_limit": 2,
+     "arm_dropout": 1
+    },
+    "to_score": {
+     "n": 20,
+     "mean": 41.715,
+     "median": 33.8,
+     "minimum": 23.8,
+     "maximum": 119.5
+    },
+    "wall": {
+     "n": 20,
+     "mean": 79.0745,
+     "median": 54.285,
+     "minimum": 32.16,
+     "maximum": 194.85
+    },
+    "requests": 7348,
+    "full_by_second": {
+     "time_to_score_s": {
+      "30": 2,
+      "60": 16,
+      "90": 16,
+      "120": 17,
+      "150": 17,
+      "180": 17,
+      "200": 17
+     },
+     "wall_clock_s": {
+      "30": 0,
+      "60": 10,
+      "90": 13,
+      "120": 14,
+      "150": 16,
+      "180": 16,
+      "200": 17
+     }
+    },
+    "per_run": {
+     "mean_ms": {
+      "n": 20,
+      "mean": 136.545,
+      "median": 133.75,
+      "minimum": 125.2,
+      "maximum": 188.8
+     },
+     "horizon": {
+      "n": 20,
+      "mean": 5.0,
+      "median": 5.0,
+      "minimum": 5.0,
+      "maximum": 5.0
+     },
+     "duration": {
+      "n": 20,
+      "mean": 71.8875,
+      "median": 46.95,
+      "minimum": 24.79,
+      "maximum": 186.8
+     },
+     "replies": {
+      "n": 20,
+      "mean": 367.4,
+      "median": 212.5,
+      "minimum": 78,
+      "maximum": 1060
+     },
+     "with_text": {
+      "n": 20,
+      "mean": 9.65,
+      "median": 9.5,
+      "minimum": 7,
+      "maximum": 13
+     }
+    },
+    "mean_above_chunk_period": 1,
+    "matched_text_counts": 20,
+    "text": 193,
+    "replies_counted": 7348
+   }
+  },
+  "outcome": {
+   "complete": {
+    "n": 37,
+    "instructions": 3,
+    "score": {
+     "n": 37,
+     "mean": 1.0,
+     "median": 1.0,
+     "minimum": 1.0,
+     "maximum": 1.0
+    },
+    "outcome": {
+     "complete": 37
+    },
+    "operator": {
+     "success": 34,
+     "fail": 1,
+     "partial": 2
+    },
+    "both": 34,
+    "end": {
+     "operator": 16,
+     "model_finished": 15,
+     "arm_dropout": 3,
+     "joint_limit": 2,
+     "time_limit": 1
+    },
+    "to_score": {
+     "n": 37,
+     "mean": 33.805405,
+     "median": 30.6,
+     "minimum": 16.8,
+     "maximum": 119.5
+    },
+    "wall": {
+     "n": 37,
+     "mean": 60.473784,
+     "median": 43.68,
+     "minimum": 20.08,
+     "maximum": 194.5
+    },
+    "requests": 9792,
+    "full_by_second": {
+     "time_to_score_s": {
+      "30": 18,
+      "60": 36,
+      "90": 36,
+      "120": 37,
+      "150": 37,
+      "180": 37,
+      "200": 37
+     },
+     "wall_clock_s": {
+      "30": 8,
+      "60": 25,
+      "90": 30,
+      "120": 32,
+      "150": 35,
+      "180": 36,
+      "200": 37
+     }
+    },
+    "per_run": {
+     "mean_ms": {
+      "n": 37,
+      "mean": 140.781081,
+      "median": 138.4,
+      "minimum": 120.5,
+      "maximum": 188.8
+     },
+     "horizon": {
+      "n": 37,
+      "mean": 5.0,
+      "median": 5.0,
+      "minimum": 5.0,
+      "maximum": 5.0
+     },
+     "duration": {
+      "n": 37,
+      "mean": 54.472432,
+      "median": 36.36,
+      "minimum": 19.42,
+      "maximum": 186.6
+     },
+     "replies": {
+      "n": 37,
+      "mean": 264.648649,
+      "median": 166,
+      "minimum": 57,
+      "maximum": 1060
+     },
+     "with_text": {
+      "n": 37,
+      "mean": 8.459459,
+      "median": 8,
+      "minimum": 5,
+      "maximum": 18
+     }
+    },
+    "mean_above_chunk_period": 2,
+    "matched_text_counts": 37,
+    "text": 313,
+    "replies_counted": 9792
+   },
+   "partial": {
+    "n": 77,
+    "instructions": 6,
+    "score": {
+     "n": 77,
+     "mean": 0.353636,
+     "median": 0.3,
+     "minimum": 0.1,
+     "maximum": 0.83
+    },
+    "outcome": {
+     "partial": 77
+    },
+    "operator": {
+     "fail": 38,
+     "partial": 32,
+     "success": 7
+    },
+    "both": 0,
+    "end": {
+     "model_finished": 28,
+     "time_limit": 28,
+     "operator": 4,
+     "joint_limit": 15,
+     "overheat": 2
+    },
+    "to_score": {
+     "n": 77,
+     "mean": 31.607792,
+     "median": 27.1,
+     "minimum": 4.3,
+     "maximum": 151.1
+    },
+    "wall": {
+     "n": 77,
+     "mean": 124.988052,
+     "median": 126.7,
+     "minimum": 27.09,
+     "maximum": 195.37
+    },
+    "requests": 44206,
+    "full_by_second": {
+     "time_to_score_s": {
+      "30": 0,
+      "60": 0,
+      "90": 0,
+      "120": 0,
+      "150": 0,
+      "180": 0,
+      "200": 0
+     },
+     "wall_clock_s": {
+      "30": 0,
+      "60": 0,
+      "90": 0,
+      "120": 0,
+      "150": 0,
+      "180": 0,
+      "200": 0
+     }
+    },
+    "per_run": {
+     "mean_ms": {
+      "n": 77,
+      "mean": 156.237662,
+      "median": 146.3,
+      "minimum": 124.4,
+      "maximum": 282.9
+     },
+     "horizon": {
+      "n": 77,
+      "mean": 5.0,
+      "median": 5.0,
+      "minimum": 5.0,
+      "maximum": 5.0
+     },
+     "duration": {
+      "n": 77,
+      "mean": 118.965195,
+      "median": 119.9,
+      "minimum": 21.86,
+      "maximum": 188.0
+     },
+     "replies": {
+      "n": 77,
+      "mean": 574.103896,
+      "median": 565,
+      "minimum": 63,
+      "maximum": 1062
+     },
+     "with_text": {
+      "n": 77,
+      "mean": 10.948052,
+      "median": 10,
+      "minimum": 5,
+      "maximum": 32
+     }
+    },
+    "mean_above_chunk_period": 20,
+    "matched_text_counts": 77,
+    "text": 843,
+    "replies_counted": 44206
+   },
+   "zero": {
+    "n": 6,
+    "instructions": 3,
+    "score": {
+     "n": 6,
+     "mean": 0.0,
+     "median": 0.0,
+     "minimum": 0.0,
+     "maximum": 0.0
+    },
+    "outcome": {
+     "zero": 6
+    },
+    "operator": {
+     "fail": 6
+    },
+    "both": 0,
+    "end": {
+     "time_limit": 2,
+     "model_finished": 2,
+     "operator": 1,
+     "joint_limit": 1
+    },
+    "to_score": {
+     "n": 0
+    },
+    "wall": {
+     "n": 6,
+     "mean": 114.63,
+     "median": 109.485,
+     "minimum": 29.86,
+     "maximum": 192.18
+    },
+    "requests": 3243,
+    "full_by_second": {
+     "time_to_score_s": {
+      "30": 0,
+      "60": 0,
+      "90": 0,
+      "120": 0,
+      "150": 0,
+      "180": 0,
+      "200": 0
+     },
+     "wall_clock_s": {
+      "30": 0,
+      "60": 0,
+      "90": 0,
+      "120": 0,
+      "150": 0,
+      "180": 0,
+      "200": 0
+     }
+    },
+    "per_run": {
+     "mean_ms": {
+      "n": 6,
+      "mean": 142.55,
+      "median": 144.75,
+      "minimum": 129.0,
+      "maximum": 155.5
+     },
+     "horizon": {
+      "n": 6,
+      "mean": 5.0,
+      "median": 5.0,
+      "minimum": 5.0,
+      "maximum": 5.0
+     },
+     "duration": {
+      "n": 6,
+      "mean": 108.178333,
+      "median": 102.79,
+      "minimum": 23.47,
+      "maximum": 186.1
+     },
+     "replies": {
+      "n": 6,
+      "mean": 540.5,
+      "median": 490.0,
+      "minimum": 85,
+      "maximum": 1031
+     },
+     "with_text": {
+      "n": 6,
+      "mean": 7.5,
+      "median": 6.0,
+      "minimum": 4,
+      "maximum": 13
+     }
+    },
+    "mean_above_chunk_period": 0,
+    "matched_text_counts": 6,
+    "text": 45,
+    "replies_counted": 3243
+   }
+  },
+  "runs": [
+   {
+    "task": "Cap Pen",
+    "trial": 1,
+    "calls": 656,
+    "score": 0.2,
+    "time_to_score_s": 14.9,
+    "wall_clock_s": 131.61,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_b75757a3.html",
+    "sha": "49089d5bea0ac39e6b9a45503465f037e4be266d4600ee5c252aa73257ff46e3",
+    "mean_ms": 137.9,
+    "horizon": 5.0,
+    "duration": 126.1,
+    "replies": 656,
+    "with_text": 9
+   },
+   {
+    "task": "Cap Pen",
+    "trial": 2,
+    "calls": 890,
+    "score": 0.2,
+    "time_to_score_s": 45.6,
+    "wall_clock_s": 165.87,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_68a919d7.html",
+    "sha": "4d261fa9f979a7b8dfe250dcecb3290c0196b18b760ff9ac838376587801f694",
+    "mean_ms": 125.8,
+    "horizon": 5.0,
+    "duration": 160.2,
+    "replies": 890,
+    "with_text": 10
+   },
+   {
+    "task": "Cap Pen",
+    "trial": 3,
+    "calls": 398,
+    "score": 0.5,
+    "time_to_score_s": 17.5,
+    "wall_clock_s": 82.91,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_0a7ef9a4.html",
+    "sha": "2bccae8f17e92c901e754b8905a843d91d8d1069a9572efd4d01502f7719749d",
+    "mean_ms": 128.6,
+    "horizon": 5.0,
+    "duration": 77.52,
+    "replies": 398,
+    "with_text": 6
+   },
+   {
+    "task": "Cap Pen",
+    "trial": 4,
+    "calls": 197,
+    "score": 0.5,
+    "time_to_score_s": 25.5,
+    "wall_clock_s": 48.74,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_80008a88.html",
+    "sha": "4d95feaeb01aca603c64f8ea26985dba87c8214e738cf81759425e2f3ef1f402",
+    "mean_ms": 127.6,
+    "horizon": 5.0,
+    "duration": 43.49,
+    "replies": 197,
+    "with_text": 6
+   },
+   {
+    "task": "Cap Pen",
+    "trial": 5,
+    "calls": 948,
+    "score": 0.2,
+    "time_to_score_s": 56.3,
+    "wall_clock_s": 192.0,
+    "operator_score": "fail",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_3c75aab2.html",
+    "sha": "1bffdf7306539a0f37e8fda43e1a520ce290ae555f480d576e0f27b5ae68eb0f",
+    "mean_ms": 147.29999999999998,
+    "horizon": 5.0,
+    "duration": 186.1,
+    "replies": 948,
+    "with_text": 7
+   },
+   {
+    "task": "Cap Pen",
+    "trial": 6,
+    "calls": 819,
+    "score": 0.2,
+    "time_to_score_s": 91.9,
+    "wall_clock_s": 164.94,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_98c45139.html",
+    "sha": "e6e47802499a8033ab981adedf630036c035817fb2e9fc2cbd43861958ce784d",
+    "mean_ms": 139.9,
+    "horizon": 5.0,
+    "duration": 159.5,
+    "replies": 819,
+    "with_text": 10
+   },
+   {
+    "task": "Cap Pen",
+    "trial": 7,
+    "calls": 411,
+    "score": 0.2,
+    "time_to_score_s": 15.3,
+    "wall_clock_s": 87.3,
+    "operator_score": "fail",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_ffd7ee67.html",
+    "sha": "34e7bf9e792ef419f78870be00bafe95abf1dfb44b53eaca5b32fde0a7c70f6b",
+    "mean_ms": 141.7,
+    "horizon": 5.0,
+    "duration": 81.88,
+    "replies": 411,
+    "with_text": 7
+   },
+   {
+    "task": "Cap Pen",
+    "trial": 8,
+    "calls": 892,
+    "score": 0.2,
+    "time_to_score_s": 21.7,
+    "wall_clock_s": 195.3,
+    "operator_score": "fail",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_a77bf9ee.html",
+    "sha": "60f4da27b9536fad02535c7ff5ef3ab8eebf20825c521eea1205abe2e491b826",
+    "mean_ms": 161.39999999999998,
+    "horizon": 5.0,
+    "duration": 188.0,
+    "replies": 892,
+    "with_text": 7
+   },
+   {
+    "task": "Cap Pen",
+    "trial": 9,
+    "calls": 933,
+    "score": 0.0,
+    "time_to_score_s": null,
+    "wall_clock_s": 192.1,
+    "operator_score": "fail",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_3a6a075c.html",
+    "sha": "bc4ab7fd7f63bf811da40971f4b92fbc2eb6b3f8a3b90ace768cd3f960f4f89e",
+    "mean_ms": 151.79999999999998,
+    "horizon": 5.0,
+    "duration": 186.1,
+    "replies": 933,
+    "with_text": 13
+   },
+   {
+    "task": "Cap Pen",
+    "trial": 10,
+    "calls": 232,
+    "score": 0.5,
+    "time_to_score_s": 15.7,
+    "wall_clock_s": 56.2,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_385406ba.html",
+    "sha": "755d70bd170056e034b04edde693e0b928844a247bce8a478804b5e2c982d4b0",
+    "mean_ms": 137.2,
+    "horizon": 5.0,
+    "duration": 50.96,
+    "replies": 232,
+    "with_text": 8
+   },
+   {
+    "task": "Cap Pen",
+    "trial": 11,
+    "calls": 1044,
+    "score": 0.2,
+    "time_to_score_s": 21.7,
+    "wall_clock_s": 195.0,
+    "operator_score": "fail",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_a6de1872.html",
+    "sha": "e1ed2a6a53df72898b9c302cc4bfa803408d289861798c7a09d1d8e72f569e46",
+    "mean_ms": 131.1,
+    "horizon": 5.0,
+    "duration": 188.0,
+    "replies": 1044,
+    "with_text": 10
+   },
+   {
+    "task": "Cap Pen",
+    "trial": 12,
+    "calls": 1031,
+    "score": 0.0,
+    "time_to_score_s": null,
+    "wall_clock_s": 192.18,
+    "operator_score": "fail",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_ea3e8790.html",
+    "sha": "dc81b2e8b2ceb0315e9eec920915531996a5ab8bbf77cd648a38d242209d63c4",
+    "mean_ms": 129.5,
+    "horizon": 5.0,
+    "duration": 186.1,
+    "replies": 1031,
+    "with_text": 5
+   },
+   {
+    "task": "Cap Pen",
+    "trial": 13,
+    "calls": 631,
+    "score": 0.2,
+    "time_to_score_s": 29.6,
+    "wall_clock_s": 134.27,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_6d824118.html",
+    "sha": "c59d7fcd3367e70f1dabe781d6a6c6a521986b3a8ff4ad80ab5135e0099760a0",
+    "mean_ms": 145.6,
+    "horizon": 5.0,
+    "duration": 127.8,
+    "replies": 631,
+    "with_text": 10
+   },
+   {
+    "task": "Cap Pen",
+    "trial": 14,
+    "calls": 468,
+    "score": 0.5,
+    "time_to_score_s": 12.7,
+    "wall_clock_s": 110.07,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_f00322a4.html",
+    "sha": "b1987dfb6a1f70980c2649483de785767ae31bbaa9fede02ed69b715d1ace7f6",
+    "mean_ms": 163.5,
+    "horizon": 5.0,
+    "duration": 104.6,
+    "replies": 468,
+    "with_text": 8
+   },
+   {
+    "task": "Cap Pen",
+    "trial": 15,
+    "calls": 231,
+    "score": 0.2,
+    "time_to_score_s": 13.6,
+    "wall_clock_s": 54.37,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_c855e833.html",
+    "sha": "d9932f56271e23696595f4726392209afb54b510179e8be5734f8ddc86319721",
+    "mean_ms": 129.1,
+    "horizon": 5.0,
+    "duration": 49.05,
+    "replies": 231,
+    "with_text": 6
+   },
+   {
+    "task": "Cap Pen",
+    "trial": 16,
+    "calls": 960,
+    "score": 0.2,
+    "time_to_score_s": 10.8,
+    "wall_clock_s": 195.3,
+    "operator_score": "fail",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_85f592f7.html",
+    "sha": "c3807ced7344daf439b3567e428f38572ddd4daadd5a308368c7b3004371d257",
+    "mean_ms": 146.9,
+    "horizon": 5.0,
+    "duration": 187.9,
+    "replies": 960,
+    "with_text": 5
+   },
+   {
+    "task": "Cap Pen",
+    "trial": 17,
+    "calls": 337,
+    "score": 0.2,
+    "time_to_score_s": 10.9,
+    "wall_clock_s": 74.3,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_f42e0877.html",
+    "sha": "8c5386e3b7f0628d7f915d965a123f39deb5e7bba5bfa4350602297b9ad0c6c6",
+    "mean_ms": 134.7,
+    "horizon": 5.0,
+    "duration": 69.09,
+    "replies": 337,
+    "with_text": 6
+   },
+   {
+    "task": "Cap Pen",
+    "trial": 18,
+    "calls": 446,
+    "score": 0.75,
+    "time_to_score_s": 42.5,
+    "wall_clock_s": 99.85,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_78c2fb44.html",
+    "sha": "3d6ce3200f0919542060acf0bceb7f9c0ffc5e1c2cb753fb4e81aa3cc4e1ee86",
+    "mean_ms": 149.4,
+    "horizon": 5.0,
+    "duration": 94.37,
+    "replies": 446,
+    "with_text": 8
+   },
+   {
+    "task": "Cap Pen",
+    "trial": 19,
+    "calls": 750,
+    "score": 0.2,
+    "time_to_score_s": 12.9,
+    "wall_clock_s": 195.09,
+    "operator_score": "fail",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-4_0bffd200.html",
+    "sha": "a07ab64ce2a0fe7cc91330ccbf11213fc54d751d5fe244bc8aed7c9d78efedb4",
+    "mean_ms": 197.3,
+    "horizon": 5.0,
+    "duration": 187.8,
+    "replies": 750,
+    "with_text": 5
+   },
+   {
+    "task": "Cap Pen",
+    "trial": 20,
+    "calls": 761,
+    "score": 0.0,
+    "time_to_score_s": null,
+    "wall_clock_s": 158.05,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_fee9c400.html",
+    "sha": "414d039ef16efa4ae9d85d6f083280ac428fad98dde3b4b2e902d6fc566d2c45",
+    "mean_ms": 144.4,
+    "horizon": 5.0,
+    "duration": 151.4,
+    "replies": 761,
+    "with_text": 7
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 1,
+    "calls": 215,
+    "score": 0.3,
+    "time_to_score_s": 58.7,
+    "wall_clock_s": 67.77,
+    "operator_score": "partial",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-4_9a515fdc.html",
+    "sha": "1c1077bd43035d55d10cdd8f2432a37ac4d2606fe07506dbb06453193f87a182",
+    "mean_ms": 204.6,
+    "horizon": 5.0,
+    "duration": 62.16,
+    "replies": 215,
+    "with_text": 15
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 2,
+    "calls": 124,
+    "score": 0.5,
+    "time_to_score_s": 24.7,
+    "wall_clock_s": 42.0,
+    "operator_score": "success",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-4_04f28a1a.html",
+    "sha": "d5f808bb464210d518a6fb4e7d4faf9ee3aa72939a3a35c04cd9ea0f9e514bf7",
+    "mean_ms": 177.0,
+    "horizon": 5.0,
+    "duration": 36.39,
+    "replies": 124,
+    "with_text": 9
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 3,
+    "calls": 412,
+    "score": 0.3,
+    "time_to_score_s": 21.4,
+    "wall_clock_s": 100.81,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-4_0c24c16d.html",
+    "sha": "3d809150e69e9c181b17c09fa4abccead8ab600fc16d5ceb1aec520fd5f8e09a",
+    "mean_ms": 164.1,
+    "horizon": 5.0,
+    "duration": 95.07,
+    "replies": 412,
+    "with_text": 13
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 4,
+    "calls": 76,
+    "score": 0.1,
+    "time_to_score_s": 22.9,
+    "wall_clock_s": 35.59,
+    "operator_score": "partial",
+    "termination": "joint_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-4_d8ff9209.html",
+    "sha": "2fe64c251029cdbc76f0bbbbe662f0e1a9cae9b4390638240e68a0815776e76c",
+    "mean_ms": 225.5,
+    "horizon": 5.0,
+    "duration": 30.06,
+    "replies": 76,
+    "with_text": 5
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 5,
+    "calls": 694,
+    "score": 0.3,
+    "time_to_score_s": 33.7,
+    "wall_clock_s": 139.12,
+    "operator_score": "partial",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-4_252c159f.html",
+    "sha": "3d4fc0aca2239367ec94a2a5bcbcc7a9dc4eaa1317cb249d1aa77e14a7bb022e",
+    "mean_ms": 142.4,
+    "horizon": 5.0,
+    "duration": 133.2,
+    "replies": 694,
+    "with_text": 16
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 6,
+    "calls": 565,
+    "score": 0.3,
+    "time_to_score_s": 21.3,
+    "wall_clock_s": 132.08,
+    "operator_score": "partial",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-4_57bc195d.html",
+    "sha": "ec199b8f3160decfc7cdb8b7760084303058e7f3bd065942de102bd8ef029994",
+    "mean_ms": 163.5,
+    "horizon": 5.0,
+    "duration": 126.4,
+    "replies": 565,
+    "with_text": 14
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 7,
+    "calls": 874,
+    "score": 0.3,
+    "time_to_score_s": 16.7,
+    "wall_clock_s": 192.48,
+    "operator_score": "partial",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-4_a8b18bd9.html",
+    "sha": "620edfd1c1218bbc3cc2c5b10c2370fad6791718fbdcd814ce1169a11498f1c0",
+    "mean_ms": 160.89999999999998,
+    "horizon": 5.0,
+    "duration": 186.2,
+    "replies": 874,
+    "with_text": 11
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 8,
+    "calls": 548,
+    "score": 0.5,
+    "time_to_score_s": 19.1,
+    "wall_clock_s": 127.64,
+    "operator_score": "partial",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-4_42b683b5.html",
+    "sha": "e7b4d4f49bd2e3aabb64ed80d738d11acc4e0ffda130192b1a07c967c628d3b7",
+    "mean_ms": 163.89999999999998,
+    "horizon": 5.0,
+    "duration": 121.7,
+    "replies": 548,
+    "with_text": 8
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 9,
+    "calls": 741,
+    "score": 0.5,
+    "time_to_score_s": 38.5,
+    "wall_clock_s": 188.63,
+    "operator_score": "fail",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-4_14604d03.html",
+    "sha": "2e64653043a8e009da5e0d54b29a8a3ed5ccda8b02e80bd062b20b94fcc490c7",
+    "mean_ms": 197.0,
+    "horizon": 5.0,
+    "duration": 186.3,
+    "replies": 741,
+    "with_text": 13
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 10,
+    "calls": 763,
+    "score": 0.3,
+    "time_to_score_s": 24.8,
+    "wall_clock_s": 192.25,
+    "operator_score": "partial",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-4_e55edd8a.html",
+    "sha": "19e631356009f0cba9f33867c81c0e6a1234c3d845b2b9cf0b29c2bbe6429dcc",
+    "mean_ms": 190.0,
+    "horizon": 5.0,
+    "duration": 186.4,
+    "replies": 763,
+    "with_text": 12
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 11,
+    "calls": 866,
+    "score": 0.3,
+    "time_to_score_s": 18.6,
+    "wall_clock_s": 192.56,
+    "operator_score": "partial",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-4_8656038e.html",
+    "sha": "904def65df505397374847f53309dac3b13f75d3529f3f33b8253eeff5da89b8",
+    "mean_ms": 167.7,
+    "horizon": 5.0,
+    "duration": 186.2,
+    "replies": 866,
+    "with_text": 15
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 12,
+    "calls": 122,
+    "score": 0.3,
+    "time_to_score_s": 30.2,
+    "wall_clock_s": 44.07,
+    "operator_score": "partial",
+    "termination": "joint_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-4_256702ad.html",
+    "sha": "4ed0ecef1c2e2b0b2eb54ce0e5a5bb256f5076d9087220212a826c79b7a58e65",
+    "mean_ms": 207.7,
+    "horizon": 5.0,
+    "duration": 38.93,
+    "replies": 122,
+    "with_text": 8
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 13,
+    "calls": 902,
+    "score": 0.3,
+    "time_to_score_s": 18.6,
+    "wall_clock_s": 192.43,
+    "operator_score": "partial",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-4_1d9096d8.html",
+    "sha": "20aa9a25adbd758d1e4e3b87a23d74ad5534b7cbd97d53ca9216b9eb5ac82541",
+    "mean_ms": 160.70000000000002,
+    "horizon": 5.0,
+    "duration": 186.5,
+    "replies": 902,
+    "with_text": 12
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 14,
+    "calls": 918,
+    "score": 0.3,
+    "time_to_score_s": 151.1,
+    "wall_clock_s": 192.49,
+    "operator_score": "partial",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-4_7d1cb165.html",
+    "sha": "7b835c41a31e60a0462db526e23d0370ac7b056c86f240c212a3ceefd66ba62d",
+    "mean_ms": 154.6,
+    "horizon": 5.0,
+    "duration": 186.2,
+    "replies": 918,
+    "with_text": 13
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 15,
+    "calls": 973,
+    "score": 0.3,
+    "time_to_score_s": 20.7,
+    "wall_clock_s": 192.09,
+    "operator_score": "partial",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-4_9d733d3a.html",
+    "sha": "42944e3c5436cbae4aebd8efa57a829720fffaedf8577ad9e4057930fdbd1217",
+    "mean_ms": 144.9,
+    "horizon": 5.0,
+    "duration": 186.3,
+    "replies": 973,
+    "with_text": 13
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 16,
+    "calls": 213,
+    "score": 0.1,
+    "time_to_score_s": 46.9,
+    "wall_clock_s": 60.3,
+    "operator_score": "partial",
+    "termination": "joint_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-4_6b62a4de.html",
+    "sha": "a9d572c70138826bf192f1c402e68a39c7a3f9ad336b3d66cec0db8f7ed7e549",
+    "mean_ms": 175.0,
+    "horizon": 5.0,
+    "duration": 54.74,
+    "replies": 213,
+    "with_text": 10
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 17,
+    "calls": 84,
+    "score": 0.3,
+    "time_to_score_s": 33.2,
+    "wall_clock_s": 42.68,
+    "operator_score": "fail",
+    "termination": "joint_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-4_31050d4a.html",
+    "sha": "191bb8b33d704a96007cc3d1102c70d8c460fd9cc84784b938cd3690be29ffb8",
+    "mean_ms": 282.9,
+    "horizon": 5.0,
+    "duration": 37.14,
+    "replies": 84,
+    "with_text": 10
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 18,
+    "calls": 219,
+    "score": 0.0,
+    "time_to_score_s": null,
+    "wall_clock_s": 60.92,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-4_f4508e84.html",
+    "sha": "acf0f3245178c0b60b1d7e1cad53ca54b10f9bc4d39d5771df44f964ea349a87",
+    "mean_ms": 155.5,
+    "horizon": 5.0,
+    "duration": 54.18,
+    "replies": 219,
+    "with_text": 11
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 19,
+    "calls": 85,
+    "score": 0.0,
+    "time_to_score_s": null,
+    "wall_clock_s": 29.86,
+    "operator_score": "fail",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-4_f221c145.html",
+    "sha": "38bcfc32971ee1c86fda3be3fedf059c7f3ca8a72b4388b4c59ab2755ac6edf9",
+    "mean_ms": 145.1,
+    "horizon": 5.0,
+    "duration": 23.47,
+    "replies": 85,
+    "with_text": 5
+   },
+   {
+    "task": "Pack And Pour Fruit",
+    "trial": 20,
+    "calls": 94,
+    "score": 0.1,
+    "time_to_score_s": 14.4,
+    "wall_clock_s": 39.63,
+    "operator_score": "partial",
+    "termination": "joint_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-4_aec7cb35.html",
+    "sha": "612121a4322a8284cf0523b8eb1bc4521a11be71a986320927d1f56eadd307db",
+    "mean_ms": 189.4,
+    "horizon": 5.0,
+    "duration": 32.73,
+    "replies": 94,
+    "with_text": 8
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 1,
+    "calls": 214,
+    "score": 0.0,
+    "time_to_score_s": null,
+    "wall_clock_s": 54.67,
+    "operator_score": "fail",
+    "termination": "joint_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_7dbedb05.html",
+    "sha": "c51eec28cf711f28e05124a60609f8c244fdc0e9b7901f21a90995d25dd6199a",
+    "mean_ms": 129.0,
+    "horizon": 5.0,
+    "duration": 47.82,
+    "replies": 214,
+    "with_text": 4
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 2,
+    "calls": 1055,
+    "score": 0.17,
+    "time_to_score_s": 34.7,
+    "wall_clock_s": 195.18,
+    "operator_score": "partial",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_cd95f703.html",
+    "sha": "8dd409804ad19f23f70a73669a03d4e188659691ebfdf743b95bc55238b8cd38",
+    "mean_ms": 129.1,
+    "horizon": 5.0,
+    "duration": 187.5,
+    "replies": 1055,
+    "with_text": 15
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 3,
+    "calls": 1055,
+    "score": 0.67,
+    "time_to_score_s": 47.6,
+    "wall_clock_s": 194.56,
+    "operator_score": "partial",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_7fa0f669.html",
+    "sha": "6495fe7575a7c36ec0c4ceb6359ca3fdd6d8fab00c2b9c6bd18d2d695d89aa45",
+    "mean_ms": 130.1,
+    "horizon": 5.0,
+    "duration": 187.5,
+    "replies": 1055,
+    "with_text": 15
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 4,
+    "calls": 255,
+    "score": 0.67,
+    "time_to_score_s": 44.0,
+    "wall_clock_s": 63.31,
+    "operator_score": "partial",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_2ec4421d.html",
+    "sha": "92899e06d2f6761429517883be3100f4bd644ad8c8755d1624f003be308dab98",
+    "mean_ms": 138.0,
+    "horizon": 5.0,
+    "duration": 56.48,
+    "replies": 255,
+    "with_text": 16
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 5,
+    "calls": 541,
+    "score": 0.17,
+    "time_to_score_s": 28.0,
+    "wall_clock_s": 116.55,
+    "operator_score": "partial",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_9bfac8ac.html",
+    "sha": "0c2b310a0c765563c041af38d8b80bd7752d59afe0a110880906344fa8b56e99",
+    "mean_ms": 145.9,
+    "horizon": 5.0,
+    "duration": 109.7,
+    "replies": 541,
+    "with_text": 12
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 6,
+    "calls": 141,
+    "score": 0.33,
+    "time_to_score_s": 26.5,
+    "wall_clock_s": 43.13,
+    "operator_score": "partial",
+    "termination": "joint_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_871530a4.html",
+    "sha": "b71d4ee8901ba83e8ab607890af072f9c45bc8f19c2348177af273ddd4b9435d",
+    "mean_ms": 140.4,
+    "horizon": 5.0,
+    "duration": 36.42,
+    "replies": 141,
+    "with_text": 7
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 7,
+    "calls": 744,
+    "score": 0.83,
+    "time_to_score_s": 34.2,
+    "wall_clock_s": 145.81,
+    "operator_score": "success",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_6b99b22e.html",
+    "sha": "9044e26b150a1f316e42f83245c81fa8227b9dc365e34d0fb4ec54db663a7053",
+    "mean_ms": 131.39999999999998,
+    "horizon": 5.0,
+    "duration": 138.8,
+    "replies": 744,
+    "with_text": 16
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 8,
+    "calls": 348,
+    "score": 1.0,
+    "time_to_score_s": 54.7,
+    "wall_clock_s": 76.09,
+    "operator_score": "success",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_1cd3bdc4.html",
+    "sha": "3efa39b2e6993c21a45efe4282291ff30133137e7da951cd6f19678558566b1a",
+    "mean_ms": 136.2,
+    "horizon": 5.0,
+    "duration": 69.31,
+    "replies": 348,
+    "with_text": 18
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 9,
+    "calls": 492,
+    "score": 0.66,
+    "time_to_score_s": 31.1,
+    "wall_clock_s": 102.86,
+    "operator_score": "partial",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_d9a5efdb.html",
+    "sha": "0a90691d7a3dda15d13d13dec3535d6a17159aee6f039ddb3bef7b63a9191139",
+    "mean_ms": 132.39999999999998,
+    "horizon": 5.0,
+    "duration": 95.94,
+    "replies": 492,
+    "with_text": 15
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 10,
+    "calls": 1047,
+    "score": 0.83,
+    "time_to_score_s": 49.9,
+    "wall_clock_s": 195.08,
+    "operator_score": "partial",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_92157217.html",
+    "sha": "c2446354d33b544bd698d9a79277bc5916f1cc7c804ae7e33ee7badeccf319d6",
+    "mean_ms": 132.70000000000002,
+    "horizon": 5.0,
+    "duration": 187.4,
+    "replies": 1047,
+    "with_text": 13
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 11,
+    "calls": 797,
+    "score": 0.17,
+    "time_to_score_s": 9.2,
+    "wall_clock_s": 156.29,
+    "operator_score": "partial",
+    "termination": "overheat",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_b2c10f1c.html",
+    "sha": "dfe33248b82e5a6f7f739b70615a57526d20220a346e1155c7d2a4e8fd3989ce",
+    "mean_ms": 124.8,
+    "horizon": 5.0,
+    "duration": 149.3,
+    "replies": 797,
+    "with_text": 6
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 12,
+    "calls": 571,
+    "score": 0.34,
+    "time_to_score_s": 103.5,
+    "wall_clock_s": 115.25,
+    "operator_score": "partial",
+    "termination": "overheat",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_5d13fafc.html",
+    "sha": "e969a3612864c1b2ad6f7fb2dea12865efe16e38a0b563742d57b79f8e60d3f6",
+    "mean_ms": 126.5,
+    "horizon": 5.0,
+    "duration": 108.4,
+    "replies": 571,
+    "with_text": 9
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 13,
+    "calls": 631,
+    "score": 0.83,
+    "time_to_score_s": 27.6,
+    "wall_clock_s": 126.7,
+    "operator_score": "success",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_8214b704.html",
+    "sha": "59b6c5b7b56b64a7d73e05fa31728528b91e574d9872fbcd468d06d1b3e39ed6",
+    "mean_ms": 131.70000000000002,
+    "horizon": 5.0,
+    "duration": 119.8,
+    "replies": 631,
+    "with_text": 16
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 14,
+    "calls": 563,
+    "score": 0.83,
+    "time_to_score_s": 32.7,
+    "wall_clock_s": 114.37,
+    "operator_score": "partial",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_f78c0c7d.html",
+    "sha": "5a33b998eedd68b329f57b43020a0cff18a131da519ddb6ad627e9ff0961ac03",
+    "mean_ms": 129.70000000000002,
+    "horizon": 5.0,
+    "duration": 107.5,
+    "replies": 563,
+    "with_text": 14
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 15,
+    "calls": 204,
+    "score": 1.0,
+    "time_to_score_s": 45.7,
+    "wall_clock_s": 54.29,
+    "operator_score": "success",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_8fd7a35b.html",
+    "sha": "ac5ee763f019f1750bf71b612427132d1fe400b104a2f26ad189f2b035feee29",
+    "mean_ms": 139.4,
+    "horizon": 5.0,
+    "duration": 47.56,
+    "replies": 204,
+    "with_text": 14
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 16,
+    "calls": 163,
+    "score": 0.83,
+    "time_to_score_s": 44.3,
+    "wall_clock_s": 47.23,
+    "operator_score": "success",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_7e50f1fd.html",
+    "sha": "eb8a819be7560aa3dca43ec1a9c32407b7452f6dfea252de3269edf1c035dec7",
+    "mean_ms": 141.2,
+    "horizon": 5.0,
+    "duration": 40.45,
+    "replies": 163,
+    "with_text": 13
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 17,
+    "calls": 1059,
+    "score": 0.5,
+    "time_to_score_s": 68.5,
+    "wall_clock_s": 194.67,
+    "operator_score": "partial",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_c243d638.html",
+    "sha": "918fc1d5660e45cf3cff001e389c8c7bb41be3f09cba842e643b86c07cdac688",
+    "mean_ms": 128.0,
+    "horizon": 5.0,
+    "duration": 187.5,
+    "replies": 1059,
+    "with_text": 12
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 18,
+    "calls": 1058,
+    "score": 0.5,
+    "time_to_score_s": 32.6,
+    "wall_clock_s": 195.37,
+    "operator_score": "partial",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_b86a5f49.html",
+    "sha": "30ddc2f68391d976736bf5b3c5b4e0d6a372af07df242087b41acc5f971062e4",
+    "mean_ms": 126.1,
+    "horizon": 5.0,
+    "duration": 187.6,
+    "replies": 1058,
+    "with_text": 13
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 19,
+    "calls": 544,
+    "score": 0.17,
+    "time_to_score_s": 9.5,
+    "wall_clock_s": 111.1,
+    "operator_score": "partial",
+    "termination": "joint_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_cf4cbf95.html",
+    "sha": "aea5361495a0f60c50924185234c25836162f2381597626229f72992cd7ee2f4",
+    "mean_ms": 127.1,
+    "horizon": 5.0,
+    "duration": 104.3,
+    "replies": 544,
+    "with_text": 11
+   },
+   {
+    "task": "Sort Objects",
+    "trial": 20,
+    "calls": 244,
+    "score": 0.33,
+    "time_to_score_s": 37.3,
+    "wall_clock_s": 61.24,
+    "operator_score": "partial",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_be086421.html",
+    "sha": "0b87e6269dbb99283c00eeedc1b1adea3d169bd3052cac127ee11720ca65c2c2",
+    "mean_ms": 136.2,
+    "horizon": 5.0,
+    "duration": 54.41,
+    "replies": 244,
+    "with_text": 15
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 1,
+    "calls": 122,
+    "score": 1.0,
+    "time_to_score_s": 29.8,
+    "wall_clock_s": 37.2,
+    "operator_score": "success",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_227078d9.html",
+    "sha": "18c74dc9dbcb9c949a598dc35b6cdbcb729e0b49c9e077529f2ca2d276257105",
+    "mean_ms": 138.4,
+    "horizon": 5.0,
+    "duration": 31.81,
+    "replies": 122,
+    "with_text": 8
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 2,
+    "calls": 68,
+    "score": 1.0,
+    "time_to_score_s": 24.6,
+    "wall_clock_s": 27.37,
+    "operator_score": "success",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_6328ad30.html",
+    "sha": "db2b33da89ccf4f23d3c50f3f975e5139e8805fdacd48be88d4ce08156ebb0c3",
+    "mean_ms": 150.7,
+    "horizon": 5.0,
+    "duration": 22.15,
+    "replies": 68,
+    "with_text": 6
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 3,
+    "calls": 98,
+    "score": 1.0,
+    "time_to_score_s": 30.6,
+    "wall_clock_s": 33.15,
+    "operator_score": "success",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_9cee48fe.html",
+    "sha": "85e9fbf6229e9b5a232282d0d5f01c33e2ecaa5645d5a61e4c9c65c5fc780cc0",
+    "mean_ms": 146.5,
+    "horizon": 5.0,
+    "duration": 27.81,
+    "replies": 98,
+    "with_text": 8
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 4,
+    "calls": 130,
+    "score": 1.0,
+    "time_to_score_s": 22.7,
+    "wall_clock_s": 37.83,
+    "operator_score": "success",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_816f9864.html",
+    "sha": "c894f959b97c7e81bd68610dc44fe7536b6c20d4909a4952afa3ca7a2b4ab26f",
+    "mean_ms": 136.6,
+    "horizon": 5.0,
+    "duration": 32.54,
+    "replies": 130,
+    "with_text": 6
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 5,
+    "calls": 461,
+    "score": 1.0,
+    "time_to_score_s": 28.0,
+    "wall_clock_s": 90.61,
+    "operator_score": "success",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_150f2385.html",
+    "sha": "b8d92e606633e5901cea420480bf67082bd35be589f2d5d7155ffabdc1306a2f",
+    "mean_ms": 125.0,
+    "horizon": 5.0,
+    "duration": 85.16,
+    "replies": 461,
+    "with_text": 7
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 6,
+    "calls": 81,
+    "score": 1.0,
+    "time_to_score_s": 27.3,
+    "wall_clock_s": 29.98,
+    "operator_score": "success",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_5bae6749.html",
+    "sha": "faf0ed271b32c2c66ada83a60796889f9e63abc7ddf58b36cde1874383855c4a",
+    "mean_ms": 151.7,
+    "horizon": 5.0,
+    "duration": 24.81,
+    "replies": 81,
+    "with_text": 8
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 7,
+    "calls": 190,
+    "score": 1.0,
+    "time_to_score_s": 25.9,
+    "wall_clock_s": 44.82,
+    "operator_score": "success",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_2e428939.html",
+    "sha": "2695722544bba4a5291fbbfa7255a317d847c8ec25e2d0264c5b7d2dd599b5cd",
+    "mean_ms": 130.6,
+    "horizon": 5.0,
+    "duration": 39.55,
+    "replies": 190,
+    "with_text": 7
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 8,
+    "calls": 884,
+    "score": 1.0,
+    "time_to_score_s": 16.8,
+    "wall_clock_s": 161.49,
+    "operator_score": "success",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_b1dbfdf4.html",
+    "sha": "18a9b6b18ea7b61e907cd977e5f28845d0b58cefcdd584d93079d6f126f3b0ad",
+    "mean_ms": 120.5,
+    "horizon": 5.0,
+    "duration": 155.5,
+    "replies": 884,
+    "with_text": 5
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 9,
+    "calls": 422,
+    "score": 1.0,
+    "time_to_score_s": 17.2,
+    "wall_clock_s": 84.08,
+    "operator_score": "success",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_5eb3e4c0.html",
+    "sha": "10d7cf0b759a7dd0acc24e3cf1b2df61f5e1dbdc35fb47456b51a1bd6cf65af3",
+    "mean_ms": 126.4,
+    "horizon": 5.0,
+    "duration": 78.31,
+    "replies": 422,
+    "with_text": 5
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 10,
+    "calls": 58,
+    "score": 1.0,
+    "time_to_score_s": 22.9,
+    "wall_clock_s": 25.76,
+    "operator_score": "success",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_13c1185c.html",
+    "sha": "7e1df6399a6d55e793195ba10bbaa04cb7a1600113ffa8ffdfa1b4b55c726584",
+    "mean_ms": 152.10000000000002,
+    "horizon": 5.0,
+    "duration": 20.48,
+    "replies": 58,
+    "with_text": 6
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 11,
+    "calls": 81,
+    "score": 1.0,
+    "time_to_score_s": 25.5,
+    "wall_clock_s": 30.57,
+    "operator_score": "success",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_9a8ff9ee.html",
+    "sha": "880d48647365fbe7db6a729e5e5aa0e378b997284b1bafc114fcc3f2e4b48a7b",
+    "mean_ms": 159.8,
+    "horizon": 5.0,
+    "duration": 25.31,
+    "replies": 81,
+    "with_text": 9
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 12,
+    "calls": 63,
+    "score": 0.75,
+    "time_to_score_s": 21.7,
+    "wall_clock_s": 27.09,
+    "operator_score": "success",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_ef796ece.html",
+    "sha": "5e244bd86f719811a3bb94cd209cb18b8c20950aa8e0902a62e83267f8cb5ade",
+    "mean_ms": 163.8,
+    "horizon": 5.0,
+    "duration": 21.86,
+    "replies": 63,
+    "with_text": 6
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 13,
+    "calls": 57,
+    "score": 1.0,
+    "time_to_score_s": 23.1,
+    "wall_clock_s": 25.99,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_ed4dacae.html",
+    "sha": "762a2dfefbe8eb4fd3532b61f89e1024dcb7098ff93573e811e507c528abb115",
+    "mean_ms": 159.39999999999998,
+    "horizon": 5.0,
+    "duration": 20.59,
+    "replies": 57,
+    "with_text": 6
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 14,
+    "calls": 639,
+    "score": 1.0,
+    "time_to_score_s": 42.3,
+    "wall_clock_s": 120.65,
+    "operator_score": "success",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_ee11778e.html",
+    "sha": "ac31a36476967cbd7b79d928950339b46f8e9dd8ea6e7d0618d304835ee4ae1c",
+    "mean_ms": 123.1,
+    "horizon": 5.0,
+    "duration": 114.8,
+    "replies": 639,
+    "with_text": 6
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 15,
+    "calls": 77,
+    "score": 1.0,
+    "time_to_score_s": 23.0,
+    "wall_clock_s": 25.88,
+    "operator_score": "success",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_da381b00.html",
+    "sha": "c2d56ef2385b1a93712c5d5f74e224cb7beab5285e588eb2ae68bee522058d34",
+    "mean_ms": 145.5,
+    "horizon": 5.0,
+    "duration": 20.56,
+    "replies": 77,
+    "with_text": 5
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 16,
+    "calls": 163,
+    "score": 0.5,
+    "time_to_score_s": 36.1,
+    "wall_clock_s": 43.33,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_8f85f5f2.html",
+    "sha": "9cf59b9b3bae146499792cffc705fc7e563144f549aa13a325a8d37e8f47ba74",
+    "mean_ms": 133.3,
+    "horizon": 5.0,
+    "duration": 38.04,
+    "replies": 163,
+    "with_text": 5
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 17,
+    "calls": 73,
+    "score": 1.0,
+    "time_to_score_s": 22.6,
+    "wall_clock_s": 27.67,
+    "operator_score": "success",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_febee307.html",
+    "sha": "769dcb4dcef0f593f1c6de5e34249210ce7ea16101ed9b47d80b26361452c4a0",
+    "mean_ms": 144.4,
+    "horizon": 5.0,
+    "duration": 22.82,
+    "replies": 73,
+    "with_text": 6
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 18,
+    "calls": 68,
+    "score": 1.0,
+    "time_to_score_s": 20.1,
+    "wall_clock_s": 20.08,
+    "operator_score": "success",
+    "termination": "arm_dropout",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-2_65b7e258.html",
+    "sha": "26e3945c373a0261f64014c2f224922e71e4449f5730054cc4458562bb3e67f8",
+    "mean_ms": 152.4,
+    "horizon": 5.0,
+    "duration": 19.42,
+    "replies": 68,
+    "with_text": 5
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 19,
+    "calls": 90,
+    "score": 1.0,
+    "time_to_score_s": 27.0,
+    "wall_clock_s": 27.04,
+    "operator_score": "success",
+    "termination": "arm_dropout",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_48dd08b8.html",
+    "sha": "470bb43653e223eef83ba0c6e0c36e4d0a834799e3a34815860ee4e17114b88a",
+    "mean_ms": 185.1,
+    "horizon": 5.0,
+    "duration": 26.1,
+    "replies": 90,
+    "with_text": 5
+   },
+   {
+    "task": "Stack Bowls",
+    "trial": 20,
+    "calls": 89,
+    "score": 1.0,
+    "time_to_score_s": 27.5,
+    "wall_clock_s": 32.49,
+    "operator_score": "success",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_b77e1046.html",
+    "sha": "d22421405704d98a779078975e42ab13ad2450759c75f435d87d7d9b7c29abbe",
+    "mean_ms": 159.1,
+    "horizon": 5.0,
+    "duration": 27.03,
+    "replies": 89,
+    "with_text": 6
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 1,
+    "calls": 1062,
+    "score": 0.4,
+    "time_to_score_s": 33.4,
+    "wall_clock_s": 191.85,
+    "operator_score": "fail",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_3cbdd8d2.html",
+    "sha": "cda9d4065c814c8f385ae0a8aa73bac299bb795698a575470f8197ecedfbfef0",
+    "mean_ms": 124.39999999999999,
+    "horizon": 5.0,
+    "duration": 186.0,
+    "replies": 1062,
+    "with_text": 7
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 2,
+    "calls": 1039,
+    "score": 0.25,
+    "time_to_score_s": 14.5,
+    "wall_clock_s": 192.24,
+    "operator_score": "fail",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_2e583c56.html",
+    "sha": "8b9a39ba78aa0535d6e6271f68810de393d2e40d8f9d0a96e6fe3ccf92103679",
+    "mean_ms": 130.89999999999998,
+    "horizon": 5.0,
+    "duration": 186.4,
+    "replies": 1039,
+    "with_text": 11
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 3,
+    "calls": 542,
+    "score": 0.25,
+    "time_to_score_s": 10.7,
+    "wall_clock_s": 113.41,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_368adc30.html",
+    "sha": "56d9c8ef76685940391bae052a0a0d8d06082db29584dd86e47b1482598e7777",
+    "mean_ms": 141.4,
+    "horizon": 5.0,
+    "duration": 108.1,
+    "replies": 542,
+    "with_text": 18
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 4,
+    "calls": 970,
+    "score": 0.25,
+    "time_to_score_s": 29.3,
+    "wall_clock_s": 192.36,
+    "operator_score": "fail",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_9c9f3251.html",
+    "sha": "385785b881f3e02c7cc446962dfbb5c127c578a8a08fb0687c23a4f031a55845",
+    "mean_ms": 146.3,
+    "horizon": 5.0,
+    "duration": 186.3,
+    "replies": 970,
+    "with_text": 9
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 5,
+    "calls": 194,
+    "score": 0.25,
+    "time_to_score_s": 27.8,
+    "wall_clock_s": 48.61,
+    "operator_score": "fail",
+    "termination": "joint_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_d8f249e0.html",
+    "sha": "54b7a085b2b48b695d0b15715b51bf3cee667e412364e17c232c1a54a79e7a20",
+    "mean_ms": 133.3,
+    "horizon": 5.0,
+    "duration": 43.4,
+    "replies": 194,
+    "with_text": 7
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 6,
+    "calls": 128,
+    "score": 0.4,
+    "time_to_score_s": 27.1,
+    "wall_clock_s": 39.38,
+    "operator_score": "fail",
+    "termination": "joint_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_0b0b0f8f.html",
+    "sha": "41ad2a9bb4ed3ca75526802bfe61abdc7ec81621a96caca06534b1fa2ae5f9ec",
+    "mean_ms": 157.1,
+    "horizon": 5.0,
+    "duration": 34.12,
+    "replies": 128,
+    "with_text": 8
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 7,
+    "calls": 941,
+    "score": 0.25,
+    "time_to_score_s": 46.1,
+    "wall_clock_s": 192.6,
+    "operator_score": "fail",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_7eb94be7.html",
+    "sha": "9bdf88c0eec6b8d63bb800113a5b5f0b01ffac4054f1af6da4a27cf5e896e8ad",
+    "mean_ms": 151.7,
+    "horizon": 5.0,
+    "duration": 186.2,
+    "replies": 941,
+    "with_text": 17
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 8,
+    "calls": 410,
+    "score": 0.4,
+    "time_to_score_s": 27.9,
+    "wall_clock_s": 94.49,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_1a69e11d.html",
+    "sha": "03de170ceb1b75ae9f590a3e06a0f511f0f063cf990b23213b30c3d472b4ad57",
+    "mean_ms": 156.1,
+    "horizon": 5.0,
+    "duration": 89.14,
+    "replies": 410,
+    "with_text": 12
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 9,
+    "calls": 388,
+    "score": 0.25,
+    "time_to_score_s": 70.9,
+    "wall_clock_s": 94.55,
+    "operator_score": "partial",
+    "termination": "joint_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_2795f649.html",
+    "sha": "29083d43dd703d7c08949202f9f7a104b5a2bdc746bcd39e23d36cc674080936",
+    "mean_ms": 161.6,
+    "horizon": 5.0,
+    "duration": 88.83,
+    "replies": 388,
+    "with_text": 6
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 10,
+    "calls": 118,
+    "score": 0.4,
+    "time_to_score_s": 28.5,
+    "wall_clock_s": 42.81,
+    "operator_score": "partial",
+    "termination": "joint_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_86467be5.html",
+    "sha": "6fec1d1dd8acba9137526a1be2892367ca1e3ad7fe0a6ff4465d6ccbc25faa75",
+    "mean_ms": 191.0,
+    "horizon": 5.0,
+    "duration": 37.09,
+    "replies": 118,
+    "with_text": 10
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 11,
+    "calls": 247,
+    "score": 0.25,
+    "time_to_score_s": 13.1,
+    "wall_clock_s": 74.07,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_6f7897bb.html",
+    "sha": "f250eba2fc2576212ce0116aadefb624298fe8fade4749acc6d85723bbf5c800",
+    "mean_ms": 195.3,
+    "horizon": 5.0,
+    "duration": 68.72,
+    "replies": 247,
+    "with_text": 13
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 12,
+    "calls": 856,
+    "score": 0.25,
+    "time_to_score_s": 12.5,
+    "wall_clock_s": 192.01,
+    "operator_score": "fail",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_febef3e3.html",
+    "sha": "97d89bf192ae71656e1f28d1782c0b7da3786115b3ec6ca4ca9bc446430d9fab",
+    "mean_ms": 166.0,
+    "horizon": 5.0,
+    "duration": 186.0,
+    "replies": 856,
+    "with_text": 7
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 13,
+    "calls": 482,
+    "score": 0.1,
+    "time_to_score_s": 10.6,
+    "wall_clock_s": 125.3,
+    "operator_score": "fail",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_5ad67499.html",
+    "sha": "2a98b6c5e0b6c1bd2e0781046434e07cc89c503d00e718b95e2cc37a634c682c",
+    "mean_ms": 186.6,
+    "horizon": 5.0,
+    "duration": 119.9,
+    "replies": 482,
+    "with_text": 32
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 14,
+    "calls": 742,
+    "score": 0.1,
+    "time_to_score_s": 10.1,
+    "wall_clock_s": 188.37,
+    "operator_score": "fail",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_b6435336.html",
+    "sha": "d53bf9d962a4b5f679d9bf1cb07acbd26b5aa3c51df8501a2bda7bb8df064090",
+    "mean_ms": 196.6,
+    "horizon": 5.0,
+    "duration": 186.3,
+    "replies": 742,
+    "with_text": 11
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 15,
+    "calls": 767,
+    "score": 0.1,
+    "time_to_score_s": 12.4,
+    "wall_clock_s": 192.13,
+    "operator_score": "fail",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_40443588.html",
+    "sha": "4d65a57c0a968aad39d75d46d57b924672af41bc3f9150ccb203ce20fb4b4ced",
+    "mean_ms": 189.20000000000002,
+    "horizon": 5.0,
+    "duration": 186.1,
+    "replies": 767,
+    "with_text": 10
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 16,
+    "calls": 172,
+    "score": 0.25,
+    "time_to_score_s": 18.8,
+    "wall_clock_s": 54.07,
+    "operator_score": "fail",
+    "termination": "joint_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_db8e67d0.html",
+    "sha": "fd885b6f62e175abce48fcaef6b32f26aadbe92bd0bf22edcc27829398a2b829",
+    "mean_ms": 187.1,
+    "horizon": 5.0,
+    "duration": 48.35,
+    "replies": 172,
+    "with_text": 15
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 17,
+    "calls": 821,
+    "score": 0.25,
+    "time_to_score_s": 50.5,
+    "wall_clock_s": 187.99,
+    "operator_score": "fail",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_6f941e75.html",
+    "sha": "de248e26c1638008aa923b3a23d17d423eb945ba1030cf30d6fd1dcfea8d13ef",
+    "mean_ms": 181.10000000000002,
+    "horizon": 5.0,
+    "duration": 186.5,
+    "replies": 821,
+    "with_text": 25
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 18,
+    "calls": 967,
+    "score": 0.1,
+    "time_to_score_s": 4.3,
+    "wall_clock_s": 194.99,
+    "operator_score": "fail",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-5_49131b93.html",
+    "sha": "5d4290715df42f522168aed1c6ef8895de376ae5c52b431b21bfd8583677610f",
+    "mean_ms": 144.3,
+    "horizon": 5.0,
+    "duration": 187.6,
+    "replies": 967,
+    "with_text": 10
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 19,
+    "calls": 172,
+    "score": 0.25,
+    "time_to_score_s": 38.5,
+    "wall_clock_s": 56.69,
+    "operator_score": "fail",
+    "termination": "joint_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_20f8326e.html",
+    "sha": "bac95a60b63a1b1525bb5a6b3da919a41ddeb34be7b16a0ef3a63b4d0718da32",
+    "mean_ms": 207.5,
+    "horizon": 5.0,
+    "duration": 51.4,
+    "replies": 172,
+    "with_text": 10
+   },
+   {
+    "task": "Stand Up Bottles",
+    "trial": 20,
+    "calls": 712,
+    "score": 0.1,
+    "time_to_score_s": 12.4,
+    "wall_clock_s": 192.3,
+    "operator_score": "success",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen-2_rig-3_0287f607.html",
+    "sha": "14ba40ff6b0b67217a55dc2d91367d45e6e71190ed65163ce3a5ee81a7c105fe",
+    "mean_ms": 212.7,
+    "horizon": 5.0,
+    "duration": 186.1,
+    "replies": 712,
+    "with_text": 17
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 1,
+    "calls": 166,
+    "score": 1.0,
+    "time_to_score_s": 40.8,
+    "wall_clock_s": 43.68,
+    "operator_score": "success",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_ec6ad64e.html",
+    "sha": "c64d1ec23ebf0eada223279154de06e1a4e3181fa8d330448048e486fa211a2d",
+    "mean_ms": 134.8,
+    "horizon": 5.0,
+    "duration": 36.36,
+    "replies": 166,
+    "with_text": 8
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 2,
+    "calls": 274,
+    "score": 1.0,
+    "time_to_score_s": 27.3,
+    "wall_clock_s": 62.01,
+    "operator_score": "success",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_fc8b5aa5.html",
+    "sha": "ebbbbebb319016fb9d3ecc30a888f509fa90d7935a0cece18ad36c225dd8307b",
+    "mean_ms": 129.3,
+    "horizon": 5.0,
+    "duration": 54.6,
+    "replies": 274,
+    "with_text": 9
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 3,
+    "calls": 138,
+    "score": 1.0,
+    "time_to_score_s": 33.1,
+    "wall_clock_s": 39.11,
+    "operator_score": "success",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_5a7ead3a.html",
+    "sha": "cafbfe1c214be68468433d97707492f51a74126461814c87b8c7505128595527",
+    "mean_ms": 140.2,
+    "horizon": 5.0,
+    "duration": 31.7,
+    "replies": 138,
+    "with_text": 7
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 4,
+    "calls": 303,
+    "score": 1.0,
+    "time_to_score_s": 29.9,
+    "wall_clock_s": 67.29,
+    "operator_score": "success",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_0f3e2266.html",
+    "sha": "a555e16b27f52ed14ab4477a9b8aaba19f856e687e6a643f3efb228d955beb10",
+    "mean_ms": 131.8,
+    "horizon": 5.0,
+    "duration": 59.76,
+    "replies": 303,
+    "with_text": 11
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 5,
+    "calls": 143,
+    "score": 1.0,
+    "time_to_score_s": 31.5,
+    "wall_clock_s": 40.1,
+    "operator_score": "success",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_e3883cef.html",
+    "sha": "72ad4424529a82bcb17f22600564fe1b32af399ffb40039d73d6d5a3aa824ebd",
+    "mean_ms": 140.2,
+    "horizon": 5.0,
+    "duration": 32.8,
+    "replies": 143,
+    "with_text": 10
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 6,
+    "calls": 390,
+    "score": 1.0,
+    "time_to_score_s": 40.9,
+    "wall_clock_s": 81.74,
+    "operator_score": "success",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_2e5e686b.html",
+    "sha": "f4b486db6da5bfae8d29df3c97f4b8f80a2693287375fa90af7ed39aeebd3caf",
+    "mean_ms": 129.1,
+    "horizon": 5.0,
+    "duration": 74.05,
+    "replies": 390,
+    "with_text": 9
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 7,
+    "calls": 168,
+    "score": 1.0,
+    "time_to_score_s": 44.5,
+    "wall_clock_s": 47.44,
+    "operator_score": "success",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_d795a746.html",
+    "sha": "659a52be6a590ad5d4c6a77c7ea3fa8313239f204bd83fbbc89aa9bf6c2909f6",
+    "mean_ms": 135.7,
+    "horizon": 5.0,
+    "duration": 40.01,
+    "replies": 168,
+    "with_text": 10
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 8,
+    "calls": 743,
+    "score": 1.0,
+    "time_to_score_s": 119.5,
+    "wall_clock_s": 144.28,
+    "operator_score": "success",
+    "termination": "joint_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_df07c714.html",
+    "sha": "277d601d6fccb07833c3982dbc8aae6a6d2e2ea9578c46f401d2776100eb706a",
+    "mean_ms": 128.0,
+    "horizon": 5.0,
+    "duration": 136.8,
+    "replies": 743,
+    "with_text": 12
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 9,
+    "calls": 132,
+    "score": 1.0,
+    "time_to_score_s": 34.3,
+    "wall_clock_s": 42.88,
+    "operator_score": "success",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_d0e9002b.html",
+    "sha": "9f42b4d4cb646196df478fa987c9dd315111e645a7088e7caf0718359fc25ace",
+    "mean_ms": 188.79999999999998,
+    "horizon": 5.0,
+    "duration": 35.37,
+    "replies": 132,
+    "with_text": 10
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 10,
+    "calls": 208,
+    "score": 1.0,
+    "time_to_score_s": 32.4,
+    "wall_clock_s": 51.36,
+    "operator_score": "partial",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_2ad81a63.html",
+    "sha": "c6d1afb53cf52b962e6165daf10965225ede2c6d06e3b3d39c9359c12ab5838b",
+    "mean_ms": 139.5,
+    "horizon": 5.0,
+    "duration": 43.88,
+    "replies": 208,
+    "with_text": 9
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 11,
+    "calls": 1059,
+    "score": 0.5,
+    "time_to_score_s": 23.8,
+    "wall_clock_s": 194.85,
+    "operator_score": "success",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_522f877a.html",
+    "sha": "ce2e2b25f5ad3824d95dea84a668e6755e6359d68d7e82ba1524a673a8863d4d",
+    "mean_ms": 125.7,
+    "horizon": 5.0,
+    "duration": 186.8,
+    "replies": 1059,
+    "with_text": 11
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 12,
+    "calls": 114,
+    "score": 1.0,
+    "time_to_score_s": 31.2,
+    "wall_clock_s": 38.19,
+    "operator_score": "success",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_5294f878.html",
+    "sha": "ce0cb70002e049397127f8148b1b72c28512b38e4bc52431abf653f42458b906",
+    "mean_ms": 142.3,
+    "horizon": 5.0,
+    "duration": 30.84,
+    "replies": 114,
+    "with_text": 9
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 13,
+    "calls": 159,
+    "score": 1.0,
+    "time_to_score_s": 34.1,
+    "wall_clock_s": 36.5,
+    "operator_score": "success",
+    "termination": "arm_dropout",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_4715c34e.html",
+    "sha": "6d1aa69da9134609f79f4657e2f9153336d8fae7bc8efab3acf17dca21c72905",
+    "mean_ms": 139.8,
+    "horizon": 5.0,
+    "duration": 35.79,
+    "replies": 159,
+    "with_text": 10
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 14,
+    "calls": 682,
+    "score": 1.0,
+    "time_to_score_s": 33.5,
+    "wall_clock_s": 131.69,
+    "operator_score": "success",
+    "termination": "operator",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_1a2ba609.html",
+    "sha": "c602c3daa2ce5f0aeafc19cb80caeef1989838823a9926a116735dcfefb9b4b6",
+    "mean_ms": 126.8,
+    "horizon": 5.0,
+    "duration": 123.8,
+    "replies": 682,
+    "with_text": 13
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 15,
+    "calls": 659,
+    "score": 0.5,
+    "time_to_score_s": 88.9,
+    "wall_clock_s": 129.99,
+    "operator_score": "partial",
+    "termination": "joint_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_a329d5d0.html",
+    "sha": "bbb4feb86a38e24eddd1c89ce38d0bb27ca962298f4dafeed08ff5ecaaff662a",
+    "mean_ms": 126.7,
+    "horizon": 5.0,
+    "duration": 122.3,
+    "replies": 659,
+    "with_text": 8
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 16,
+    "calls": 217,
+    "score": 1.0,
+    "time_to_score_s": 52.9,
+    "wall_clock_s": 55.65,
+    "operator_score": "success",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_33c64ad1.html",
+    "sha": "02f5bc98fbc352db1c4a3df3771b8acf30d0b317466c191df2b53cac2be89599",
+    "mean_ms": 132.70000000000002,
+    "horizon": 5.0,
+    "duration": 48.32,
+    "replies": 217,
+    "with_text": 11
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 17,
+    "calls": 201,
+    "score": 1.0,
+    "time_to_score_s": 35.3,
+    "wall_clock_s": 52.92,
+    "operator_score": "success",
+    "termination": "model_finished",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_0f89b962.html",
+    "sha": "3a87e085a0575499783aff7b5306f2da89c3fed45047b2305f6ecb7ffd35933d",
+    "mean_ms": 134.8,
+    "horizon": 5.0,
+    "duration": 45.58,
+    "replies": 201,
+    "with_text": 9
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 18,
+    "calls": 454,
+    "score": 1.0,
+    "time_to_score_s": 31.7,
+    "wall_clock_s": 95.15,
+    "operator_score": "success",
+    "termination": "joint_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_5a1e124d.html",
+    "sha": "7567a9b792491d964effab81d6245b457d8eba98ba17b8108bd1f3cf8900e6e7",
+    "mean_ms": 127.0,
+    "horizon": 5.0,
+    "duration": 87.6,
+    "replies": 454,
+    "with_text": 8
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 19,
+    "calls": 78,
+    "score": 0.75,
+    "time_to_score_s": 28.1,
+    "wall_clock_s": 32.16,
+    "operator_score": "partial",
+    "termination": "joint_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_9e4c1c65.html",
+    "sha": "9a8b73de7a8266839e966c473facb30b5a7121a50cefd5885592daa974a2ccfe",
+    "mean_ms": 152.5,
+    "horizon": 5.0,
+    "duration": 24.79,
+    "replies": 78,
+    "with_text": 7
+   },
+   {
+    "task": "Store In Safe",
+    "trial": 20,
+    "calls": 1060,
+    "score": 1.0,
+    "time_to_score_s": 40.6,
+    "wall_clock_s": 194.5,
+    "operator_score": "partial",
+    "termination": "time_limit",
+    "log": "https://runs.robocurve.org/omni-2026-12-05/logs/omen_rig-6_6a104fa2.html",
+    "sha": "17a2e9ca7968e31cee18b1f4adff5d5360ebf57437bca1cc2514ae0234a281a6",
+    "mean_ms": 125.2,
+    "horizon": 5.0,
+    "duration": 186.6,
+    "replies": 1060,
+    "with_text": 12
+   }
+  ]
+ },
+ "robocolosseum": {
+  "source": "2af81c6a4cf86b36af963b31440f4c5c4cc5c3d5a0119fcc73addc41e2e2524a",
+  "rating": "4a8d72ad9c3016e46e0e03a4e9d73acf86bc2e22bced2f397c0cd96512e65f74",
+  "board": {
+   "Ora": {
+    "rank": 6,
+    "evals": 188,
+    "ratingEvals": 187,
+    "wins": 83,
+    "losses": 61,
+    "ties": 43,
+    "fullSuccesses": 58,
+    "successRate": 31.016042780748663,
+    "ratingComputedAt": "2026-12-19T17:11:00.307870Z"
+   },
+   "pi05-yam": {
+    "rank": 13,
+    "evals": 1974,
+    "ratingEvals": 1967,
+    "wins": 588,
+    "losses": 977,
+    "ties": 402,
+    "fullSuccesses": 46,
+    "successRate": 2.287747839349263,
+    "ratingComputedAt": "2026-12-19T17:11:00.307870Z"
+   },
+   "qwen4-35b-a3b-yam": {
+    "rank": 19,
+    "evals": 166,
+    "ratingEvals": 163,
+    "wins": 17,
+    "losses": 89,
+    "ties": 57,
+    "fullSuccesses": 0,
+    "successRate": 0.0,
+    "ratingComputedAt": "2026-12-19T17:11:00.307870Z"
+   }
+  },
+  "ranked_open": 19,
+  "rows": [
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_cb7f279a0c0fd0e7b179a1cb8e9d1f93",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.65,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_9b8a60c805be3a8873d80ec70e814026",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "dream-1",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_a52d0e7618f61e86775c27e7c50370e1",
+    "count": 4
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "molmoact2-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_5fb7d23ea8702aa532343e94ef0ccb5f",
+    "count": 0
+   },
+   {
+    "ora": 0.0,
+    "peer": 1.0,
+    "opponent": "gemini-4-neon-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_fbcd68f996491d133a067fe80821658b",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.0,
+    "opponent": "g05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_75bc72183e901c5cf6ab33f087296f95",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_81600f601cce2ac74771f0455062b0de",
+    "count": 2
+   },
+   {
+    "ora": 0.6,
+    "peer": 0.0,
+    "opponent": "groot-n17-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_7a9970b3340a3072f51f5cae2143902e",
+    "count": 4
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_bab322005d1bfbb694bde6d32992e29d",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_1492310160341826ae06c90df8e62a32",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "pi05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_5d365817cebed6a102630ebb6c4cef71",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "molmoact2-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_078037c195bd117922b689ed4b8bb878",
+    "count": 2
+   },
+   {
+    "ora": 0.45,
+    "peer": 0.01,
+    "opponent": "dream-1",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_fbac139c1af2a4f6e379c51860eba435",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "g05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_61a5d7d850cf1a2b20c037d198398571",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_46dfc04a5e784830ef976924c0b3ff55",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.02,
+    "opponent": "groot-n17-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_d20954a503602695c92ef454c616fc88",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.01,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_3430e4f1fead817a7c34e5cff7832610",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "gemini-4-neon-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_2a5882608894c8e5bea8e8b2395d895c",
+    "count": 2
+   },
+   {
+    "ora": 0.3,
+    "peer": 1.0,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_774e29cf0b5f79faa2d2c522b52dc395",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "pi05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_715dd874069d46a53c91930a0abe200e",
+    "count": 2
+   },
+   {
+    "ora": 0.7,
+    "peer": 0.0,
+    "opponent": "molmoact2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_4d7479df53a8165013f4e14bb646e70f",
+    "count": 2
+   },
+   {
+    "ora": 0.4,
+    "peer": 0.1,
+    "opponent": "dream-1",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_c5b70100c029ef6e052edceae138f3e7",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.0,
+    "opponent": "gemini-4-neon-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_c42fcaf00e3659414421ab0c0353d1d2",
+    "count": 2
+   },
+   {
+    "ora": 0.3,
+    "peer": 0.05,
+    "opponent": "g05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_b947d4ed90dee449c12b80ab190fc0e3",
+    "count": 0
+   },
+   {
+    "ora": 0.85,
+    "peer": 0.0,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_9a823975fa3d739f56e10cffe6350af9",
+    "count": 2
+   },
+   {
+    "ora": 0.15,
+    "peer": 0.01,
+    "opponent": "groot-n17-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_5595f2d33087e0c86825a15774c958d0",
+    "count": 4
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.5,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_c6bd6337e21c0ac8008db3b876378e96",
+    "count": 8
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.0,
+    "opponent": "pi05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_c80daf2898cbad14569066670cf022bc",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "molmoact2-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_987618e13eeddfb88ff238037936fec4",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "dream-1",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_2a443fe2c4be2f3f39c4dcef7db0163b",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.85,
+    "opponent": "gemini-4-neon-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_0fafe8513c9abbf2a87f041dc3720013",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "g05-yam",
+    "result": "tie",
+    "has_feedback": false,
+    "id": "ev_7a61b7dcc16fc2ec8b1d38fe6b1be665",
+    "count": 2
+   },
+   {
+    "ora": 0.01,
+    "peer": 0.01,
+    "opponent": "groot-n17-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_3f3f5fb7d94ce85fc6a159a6d9b8c1af",
+    "count": 4
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_792ba337c90515fa1ba34ece7108b017",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.8,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_fe3fbedf8a6a8a851598f8f6a11e742f",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 1.0,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_ae5fe01cbdc54bf92cb3ed90c18686fa",
+    "count": 2
+   },
+   {
+    "ora": 0.8,
+    "peer": 0.1,
+    "opponent": "pi05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_b478909363c92da98170489df1c5878d",
+    "count": 8
+   },
+   {
+    "ora": 0.01,
+    "peer": 1.0,
+    "opponent": "gemini-4-neon-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_4d8468d6d85f819ec7e31cfcfdb8f36b",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "molmoact2-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_79634ea5fe331c74aa7682a1073e656e",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "g05-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_441cca249d692be84d121a5f66115447",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_d98d7c3b83e894d281c2314babe06133",
+    "count": 0
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "groot-n17-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_10189b8fefefefb075699d2156543962",
+    "count": 4
+   },
+   {
+    "ora": 0.0,
+    "peer": 1.0,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_10a413091a6e49a58cb619ef1e9ffee4",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_0db4a654c844425cce9f0a6e0e1dd167",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "pi05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_ee694f482e8422839e998f0e47ed70a3",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "dream-1",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_49dfc216f653ca8c4d6d828667318d6b",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.0,
+    "opponent": "molmoact2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_ba64f5c6c9482667a1cb54e0b7386ab1",
+    "count": 6
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "gemini-4-neon-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_b24dd997a2330b6190023fe6fb296607",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "g05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_c10243c302f4727ab1b8ce3002b32b99",
+    "count": 6
+   },
+   {
+    "ora": 0.0,
+    "peer": 1.0,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_ba1c8d653fe3b94490bb6fa2f2029c0b",
+    "count": 6
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_21c70121c281fc14f08b18c2da72d120",
+    "count": 2
+   },
+   {
+    "ora": 0.1,
+    "peer": 1.0,
+    "opponent": "dream-1",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_6e95bed3332a20ba1c7c3595dc29f922",
+    "count": 8
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "gemini-4-neon-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_96dd0dc27bf4e5320fcaf3a19744c512",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_375835625ec3f23019dcec0d1214cb97",
+    "count": 4
+   },
+   {
+    "ora": 0.25,
+    "peer": 0.25,
+    "opponent": "molmoact2-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_93228b3afbd6f3fc3bba4a424e89bb40",
+    "count": 4
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "dream-1",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_3c23836d6fe797826da167e7f66581c5",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "g05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_ff5c8566ee9e8a2dc2ed1407deb41672",
+    "count": 0
+   },
+   {
+    "ora": 0.6,
+    "peer": 0.55,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_6d3091769f02317904a4ee794e5dfd76",
+    "count": 4
+   },
+   {
+    "ora": 0.15,
+    "peer": 0.25,
+    "opponent": "dream-1",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_60dce8ba7810acab79ec3ac984307af3",
+    "count": 4
+   },
+   {
+    "ora": 0.25,
+    "peer": 0.0,
+    "opponent": "groot-n17-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_76efd2c1949a3937f96b2517baa10b9e",
+    "count": 2
+   },
+   {
+    "ora": 0.05,
+    "peer": 0.55,
+    "opponent": "pi05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_0b8a16f276d55f79e0fbe8a84feb8ff8",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.45,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_7fe8f6274d81ad0aaa65e3a707429cc7",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "groot-n17-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_213641c675a2485ab980ffc4bb6c8689",
+    "count": 2
+   },
+   {
+    "ora": 0.8,
+    "peer": 1.0,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_d654aea41260908e84772b72036c8fcf",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.5,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_64be331ec01a2acc79cd69d504e4faf9",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.0,
+    "opponent": "pi05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_9d1f842526ddea63f2989dadade167f5",
+    "count": 2
+   },
+   {
+    "ora": 0.25,
+    "peer": 0.75,
+    "opponent": "molmoact2-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_60bd01ea0f346a7c0876f48e057aa15f",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.35,
+    "opponent": "dream-1",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_4487dc4bc10f2f310dfa1b4f9ec0b92d",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "gemini-4-neon-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_0806b5067dc85a563a9e485507c5b291",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "g05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_357a946102fcbf51d15ad89be8748ffd",
+    "count": 4
+   },
+   {
+    "ora": 0.7,
+    "peer": 0.05,
+    "opponent": "molmoact2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_264df3de9f923b071a1437189390fb0f",
+    "count": 0
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.0,
+    "opponent": "groot-n17-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_26a4d21384e0ca95b09edbc487e61976",
+    "count": 2
+   },
+   {
+    "ora": 0.75,
+    "peer": 0.25,
+    "opponent": "pi05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_646dfd9661a94d358e995379eff6fa36",
+    "count": 2
+   },
+   {
+    "ora": 0.25,
+    "peer": 1.0,
+    "opponent": "dream-1",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_4bb485393f543ba2d7e01af51754fea1",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.1,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_26d1ac106f2b56b550260fdfa75ea14c",
+    "count": 4
+   },
+   {
+    "ora": 0.2,
+    "peer": 1.0,
+    "opponent": "g05-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_c3cc421786b153d75f646edd1f90c1e6",
+    "count": 2
+   },
+   {
+    "ora": 0.5,
+    "peer": 0.0,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_7e68d213a2a3388af3b6f8d8e82ac5c4",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.0,
+    "opponent": "groot-n17-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_ce9e18ff4c578ea6bda3de315fabb38d",
+    "count": 2
+   },
+   {
+    "ora": 0.9,
+    "peer": 1.0,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_fd245eab0995366f4bcc41fc8a9231b3",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.1,
+    "opponent": "pi05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_fb92d2f0df7bb89c57352d42c7286bb8",
+    "count": 2
+   },
+   {
+    "ora": 0.35,
+    "peer": 0.0,
+    "opponent": "molmoact2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_72d01bd5fc444299a251c94d6c86cb62",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_f43ad5b8e1c3eec2cdebfe4beee22430",
+    "count": 2
+   },
+   {
+    "ora": 0.75,
+    "peer": 1.0,
+    "opponent": "dream-1",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_da59e78536fb2b4265041e4731b18e0a",
+    "count": 2
+   },
+   {
+    "ora": 0.01,
+    "peer": 1.0,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_4316ad07955ed0fd23bfaad9c572b9a3",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_c9a478cb47eb31c8af92e3b7a0510324",
+    "count": 4
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.15,
+    "opponent": "g05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_2a2073366eaf919e0513589d4e86303d",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.05,
+    "opponent": "groot-n17-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_b8dc6fd2a6086190811b58b37c91d4af",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "pi05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_96172ddaf84b1b91df102f881aae51fd",
+    "count": 4
+   },
+   {
+    "ora": 0.35,
+    "peer": 0.0,
+    "opponent": "molmoact2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_9a4ce2f0cdd79bf0e167a86b82aa2fd5",
+    "count": 2
+   },
+   {
+    "ora": 0.01,
+    "peer": 0.2,
+    "opponent": "dream-1",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_6d821917755ddc135b38a3b7bdc9ed33",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.3,
+    "opponent": "g05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_526bfb53419d7182ab12746da17fc30a",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.01,
+    "opponent": "groot-n17-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_5f8f2d5c381ff40844ba11c2f678011f",
+    "count": 2
+   },
+   {
+    "ora": 0.2,
+    "peer": 0.0,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_a22bdc197244fb605f6c759e39ca0ba8",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.3,
+    "opponent": "pi05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_bda7442c4880ccb4462bda0590c21660",
+    "count": 4
+   },
+   {
+    "ora": 0.1,
+    "peer": 1.0,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_b45a328d1c7943067c8b1228d892d44d",
+    "count": 2
+   },
+   {
+    "ora": 0.45,
+    "peer": 0.01,
+    "opponent": "g05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_b1c464a5ba79f2ca85a0faa4812eff0d",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 1.0,
+    "opponent": "gemini-4-neon-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_317db8a0949cceeb82af702652d64106",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "molmoact2-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_e96c71c2d1c1a743eb3c55c52a547d87",
+    "count": 6
+   },
+   {
+    "ora": 0.95,
+    "peer": 0.8,
+    "opponent": "dream-1",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_ef92aaf7045fc31dc05c596cf16879ce",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_5f347ba49342ddcf577c597c7ffa221d",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.15,
+    "opponent": "gemini-4-neon-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_5442c9e63c7f8ca8e649c48786b3bad2",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_7d901482d018e1635bc39e7dcb46673d",
+    "count": 2
+   },
+   {
+    "ora": 0.8,
+    "peer": 0.0,
+    "opponent": "groot-n17-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_b87127955496076d2550d2250d9d4b85",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.5,
+    "opponent": "pi05-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_750473b75a8e5016e5bf4df26c775fd8",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.2,
+    "opponent": "gemini-4-neon-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_b8302d268376cc922a722d636bd552a6",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 1.0,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_b5fc8ef99f6173729d34542cffbbe161",
+    "count": 2
+   },
+   {
+    "ora": 0.75,
+    "peer": 0.75,
+    "opponent": "molmoact2-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_7fa6b51b5c858096620c0d40b47f834a",
+    "count": 2
+   },
+   {
+    "ora": 0.45,
+    "peer": 1.0,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_07573c3c127920972a3eec5d4644eabd",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.6,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_b843a3cfc085d43d79170aef82847491",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "gemini-4-neon-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_47187187c90cd0dc8d2f7644fd72a709",
+    "count": 2
+   },
+   {
+    "ora": 0.4,
+    "peer": 0.2,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_b8c4b6e34e8bdb61d1e9994af42e14ce",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_a8e023619e789b413cff019ba26f04ae",
+    "count": 2
+   },
+   {
+    "ora": 0.5,
+    "peer": 0.25,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_5a088b05a8302146dbfaba420d13208b",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "gemini-4-neon-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_cf145f31c7524a8a4edccf8e005db36f",
+    "count": 2
+   },
+   {
+    "ora": 0.01,
+    "peer": 0.99,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_99c45c79add13799277ca0448bbe309e",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "pi05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_28b34f539ffedaf9d0acc278f1d68e44",
+    "count": 2
+   },
+   {
+    "ora": 0.03,
+    "peer": 0.05,
+    "opponent": "groot-n17-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_7186def38fd39687691d4611112a11ec",
+    "count": 2
+   },
+   {
+    "ora": 0.05,
+    "peer": 0.15,
+    "opponent": "pi05-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_7c8363f0e55a08d62f5bc735a848255b",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.05,
+    "opponent": "molmoact2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_c533431d64b982ca76fdaa89d2e005bc",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.2,
+    "opponent": "dream-1",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_ca5d06b37e6a5c0bcb604c7c132789cd",
+    "count": 0
+   },
+   {
+    "ora": 0.75,
+    "peer": 0.15,
+    "opponent": "g05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_98fe6099db97ac743f0d97b6f1024027",
+    "count": 0
+   },
+   {
+    "ora": 0.35,
+    "peer": 0.25,
+    "opponent": "dream-1",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_b03a2977c7fcfa07d6a6247379bfb635",
+    "count": 0
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.25,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_3d7d9aa473ba85160cdada4f9bb7db59",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "groot-n17-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_d815b6279f7d7eb5bbb7d226d42271ff",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "pi05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_e40147ebfa2bf63bd3173f66c34c0b65",
+    "count": 2
+   },
+   {
+    "ora": 0.01,
+    "peer": 1.0,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_48150255efc5aa055a616d4bdae5316a",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 1.0,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_f429c3882cd126c3ea19708e5fb62a04",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.0,
+    "opponent": "groot-n17-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_d6087367f20b702aeefe6787de464527",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.0,
+    "opponent": "g05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_42a75871c8227e7d4fa6db0f98162def",
+    "count": 2
+   },
+   {
+    "ora": 0.55,
+    "peer": 0.01,
+    "opponent": "pi05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_2c866207c4d81ef5ca0b6e911f04a45f",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.2,
+    "opponent": "dream-1",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_1a657e7988cb2dcca60485481a18abf3",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.5,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_809f6db2d7ce0de2c9442970ad3a97fb",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 1.0,
+    "opponent": "molmoact2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_9567c4fc482ae03aff038c52d91be88e",
+    "count": 2
+   },
+   {
+    "ora": 0.02,
+    "peer": 0.1,
+    "opponent": "molmoact2-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_a0b0e684b88e7b0290ab3cd19bf3f510",
+    "count": 2
+   },
+   {
+    "ora": 0.01,
+    "peer": 0.9,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_01dcf97732509784dc10729bcafc8496",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.4,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_2022fe619b2a38174d7f2f6e42200a69",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.65,
+    "opponent": "molmoact2-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_ec2c450d969ab79d08afcf7bfc6a8f9c",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 1.0,
+    "opponent": "dream-1",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_2b8f2525618001bce93cfad80e82274c",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "dream-1",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_5dd0e56811a691d74e0ac246690422d0",
+    "count": 0
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "win",
+    "has_feedback": false,
+    "id": "ev_dcd559afd0ad6c1af1cad4536d4cf803",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "groot-n17-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_6c75d682a46e510b87296885d9093664",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.05,
+    "opponent": "pi05-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_af91eec6dcc804e710532c2f3f0bad9a",
+    "count": 2
+   },
+   {
+    "ora": 0.02,
+    "peer": 0.0,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_8dffc8529df5b6d30f3f0878d07eb2ed",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.0,
+    "opponent": "molmoact2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_17574a3dc75c6919f8d0caf7440e8432",
+    "count": 2
+   },
+   {
+    "ora": 0.5,
+    "peer": 0.2,
+    "opponent": "g05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_ed920f752b422239115c75205af31229",
+    "count": 2
+   },
+   {
+    "ora": 0.95,
+    "peer": 0.0,
+    "opponent": "groot-n17-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_40a6b5dfbb6793745f10397d58052fcf",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 1.0,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_20a53c32cfad6a1d05b40ad158741cbf",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.2,
+    "opponent": "pi05-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_756b644cbb0601dccf15d434928c8d2d",
+    "count": 6
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.4,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_55ddad24874eb141b74c2193a214a995",
+    "count": 6
+   },
+   {
+    "ora": 0.2,
+    "peer": 0.01,
+    "opponent": "groot-n17-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_e90948d08562e1933996242f12777db0",
+    "count": 2
+   },
+   {
+    "ora": 0.85,
+    "peer": 0.8,
+    "opponent": "molmoact2-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_66741eb4d70f51e9a476f90788fd02bd",
+    "count": 2
+   },
+   {
+    "ora": 0.75,
+    "peer": 1.0,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_8a739e75ad8da9c143df72c905130b50",
+    "count": 0
+   },
+   {
+    "ora": 0.95,
+    "peer": 0.0,
+    "opponent": "dream-1",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_3f3f61d93c4432b36eb68694935d8556",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_1946df2e716a1a0dbfa14bcfb3d3644c",
+    "count": 2
+   },
+   {
+    "ora": 0.7,
+    "peer": 0.55,
+    "opponent": "pi05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_e14ffefac40a706368d491abf3f82687",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.5,
+    "opponent": "g05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_6bdfe63104b435bc9669a41d3aac5523",
+    "count": 2
+   },
+   {
+    "ora": 0.6,
+    "peer": 0.0,
+    "opponent": "molmoact2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_7eed741bf1b29e70753dcad5718b6d0c",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.6,
+    "opponent": "dream-1",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_ef6a298d068b2ce5a7d193c4198de643",
+    "count": 2
+   },
+   {
+    "ora": 0.85,
+    "peer": 0.0,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_d0cf110d697ef105ef3704de647694f9",
+    "count": 2
+   },
+   {
+    "ora": 0.6,
+    "peer": 0.0,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_82446dc8b85ddb80f8377987646db6f8",
+    "count": 0
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.3,
+    "opponent": "gemini-4-neon-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_73a6207b0053870990a0f9d1b0a3187b",
+    "count": 2
+   },
+   {
+    "ora": 0.75,
+    "peer": 0.25,
+    "opponent": "molmoact2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_d3b301a7d8d8087296d121a25ec8d91a",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_61e44815af43b9b7e9fee43467ce3003",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_a62cd74936c99a8ed56611bd5dd15efe",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.0,
+    "opponent": "g05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_aa349f28b0a558df4ab08bb9f79ff1a7",
+    "count": 2
+   },
+   {
+    "ora": 0.95,
+    "peer": 0.0,
+    "opponent": "molmoact2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_e116b178c302b559b6f36b4f49468266",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.25,
+    "opponent": "dream-1",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_8bdac93102cb63e159a5179232037345",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.15,
+    "opponent": "gemini-4-neon-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_65a42a459b4a341530cc2101ea65217f",
+    "count": 6
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.0,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_24276bf346abbb896c405d2cad853b38",
+    "count": 2
+   },
+   {
+    "ora": 0.9,
+    "peer": 0.0,
+    "opponent": "groot-n17-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_5e1a19c934d34111e8e19c397b553e9a",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "pi05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_c1298ff668c13b46e68c1e855ed81ea6",
+    "count": 6
+   },
+   {
+    "ora": 0.8,
+    "peer": 0.0,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_c171acc7307d81b64253384b17bca93b",
+    "count": 0
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.1,
+    "opponent": "dream-1",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_e0b3a9ae8da023d1ba5c25dcf6651467",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "molmoact2-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_b7ce408bc1f876c75ed05c8f836b4443",
+    "count": 2
+   },
+   {
+    "ora": 0.65,
+    "peer": 0.0,
+    "opponent": "groot-n17-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_9cc8445299c17d78315718db24b74bd2",
+    "count": 2
+   },
+   {
+    "ora": 0.7,
+    "peer": 0.4,
+    "opponent": "g05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_7462dd1a1737659e0a0748343c11f080",
+    "count": 2
+   },
+   {
+    "ora": 0.25,
+    "peer": 0.45,
+    "opponent": "pi05-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_939d39e2c8486bbea93c2dc419128681",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_0d55a98ddb2c5fb136f173d0c6b6ba65",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 1.0,
+    "opponent": "gemini-4-neon-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_f63d378fbe5d3cbfe9ff3cda6526cb94",
+    "count": 0
+   },
+   {
+    "ora": 0.1,
+    "peer": 0.25,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_899e21e3b1479bdbee49ca3ddbe9709c",
+    "count": 2
+   },
+   {
+    "ora": 0.25,
+    "peer": 0.0,
+    "opponent": "g05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_242a29aaa2d24836b0af2dd7206e43fe",
+    "count": 2
+   },
+   {
+    "ora": 0.5,
+    "peer": 1.0,
+    "opponent": "dream-1",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_009a298ba9647f81960ae2453b395532",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.01,
+    "opponent": "groot-n17-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_85281141d3292eb65f401a54657ceb32",
+    "count": 2
+   },
+   {
+    "ora": 0.1,
+    "peer": 1.0,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_ee619a92fcecce71129c53dca0104228",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.05,
+    "opponent": "molmoact2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_01762e717a9abf2f9f081d46975c619b",
+    "count": 2
+   },
+   {
+    "ora": 0.4,
+    "peer": 0.0,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_6b706236e695d4d4bf30d452428caf66",
+    "count": 2
+   },
+   {
+    "ora": 0.1,
+    "peer": 0.15,
+    "opponent": "pi05-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_f57f13cfd9f8b4de369115f1f452d654",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.0,
+    "opponent": "gemini-4-neon-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_2ef388fa3b796a5a0c4684bb1a04049e",
+    "count": 2
+   },
+   {
+    "ora": 0.25,
+    "peer": 0.1,
+    "opponent": "dream-1",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_7dcc32059409646b4e09f65993760e88",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "g05-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_79eebd7f146bf8ca24cbcf64cf3c0c1a",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_00bfe773edd343deeb6b0237eb211750",
+    "count": 0
+   },
+   {
+    "ora": 0.05,
+    "peer": 0.0,
+    "opponent": "groot-n17-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_5c1744cf24fc544cb9cca02468c07048",
+    "count": 2
+   },
+   {
+    "ora": 0.5,
+    "peer": 0.25,
+    "opponent": "molmoact2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_9e92912f9cbe0d5d6ff64c17cf00124a",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.15,
+    "opponent": "pi05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_35798af3ab200a05f3d7d7b4c37dac07",
+    "count": 2
+   },
+   {
+    "ora": 0.55,
+    "peer": 1.0,
+    "opponent": "gemini-4-neon-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_d88847f80c24884f7ba7064f655ba302",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "lingbot-vla-v2-6b-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_77038a4f2cdbc08140e15197a1c052ec",
+    "count": 2
+   },
+   {
+    "ora": 0.1,
+    "peer": 1.0,
+    "opponent": "dream-1",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_e26a7eac8174a253d7ef3a0ef737e444",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_0742f97841147a69c511fd14a69749aa",
+    "count": 2
+   },
+   {
+    "ora": 0.5,
+    "peer": 0.6,
+    "opponent": "dream-1",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_f3d8c2025a750b6258d63edff7d85490",
+    "count": 2
+   },
+   {
+    "ora": 0.2,
+    "peer": 0.3,
+    "opponent": "gpt-6-2-astra-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_3528422821f6a993d30735398281a12f",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.0,
+    "opponent": "claude-fable-5-2-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_f9c9f75920101ac1685a02636cb54a6c",
+    "count": 2
+   }
+  ],
+  "public": {
+   "n": 201,
+   "feedback": 199,
+   "verdict": {
+    "win": 91,
+    "tie": 47,
+    "loss": 63
+   },
+   "ora_full": 60,
+   "other_full": 47,
+   "both": 19,
+   "win_not_full": 47,
+   "win_zero": 7
+  },
+  "positive_difficulty_count": {
+   "n": 187,
+   "feedback": 185,
+   "verdict": {
+    "win": 83,
+    "tie": 43,
+    "loss": 61
+   },
+   "ora_full": 58,
+   "other_full": 44,
+   "both": 18,
+   "win_not_full": 40,
+   "win_zero": 6
+  },
+  "public_by_opponent": {
+   "claude-fable-5-2-yam": {
+    "n": 23,
+    "feedback": 22,
+    "verdict": {
+     "win": 10,
+     "loss": 12,
+     "tie": 1
+    },
+    "ora_full": 9,
+    "other_full": 12,
+    "both": 3,
+    "win_not_full": 2,
+    "win_zero": 1
+   },
+   "dream-1": {
+    "n": 26,
+    "feedback": 26,
+    "verdict": {
+     "tie": 7,
+     "win": 8,
+     "loss": 11
+    },
+    "ora_full": 7,
+    "other_full": 9,
+    "both": 3,
+    "win_not_full": 5,
+    "win_zero": 0
+   },
+   "g05-yam": {
+    "n": 20,
+    "feedback": 19,
+    "verdict": {
+     "win": 12,
+     "tie": 5,
+     "loss": 3
+    },
+    "ora_full": 8,
+    "other_full": 3,
+    "both": 2,
+    "win_not_full": 6,
+    "win_zero": 0
+   },
+   "gemini-4-neon-yam": {
+    "n": 18,
+    "feedback": 18,
+    "verdict": {
+     "loss": 10,
+     "tie": 2,
+     "win": 6
+    },
+    "ora_full": 7,
+    "other_full": 7,
+    "both": 2,
+    "win_not_full": 0,
+    "win_zero": 0
+   },
+   "gpt-6-2-astra-yam": {
+    "n": 21,
+    "feedback": 21,
+    "verdict": {
+     "tie": 5,
+     "loss": 14,
+     "win": 2
+    },
+    "ora_full": 5,
+    "other_full": 11,
+    "both": 5,
+    "win_not_full": 2,
+    "win_zero": 0
+   },
+   "groot-n17-yam": {
+    "n": 22,
+    "feedback": 22,
+    "verdict": {
+     "win": 17,
+     "tie": 4,
+     "loss": 1
+    },
+    "ora_full": 7,
+    "other_full": 0,
+    "both": 0,
+    "win_not_full": 10,
+    "win_zero": 1
+   },
+   "lingbot-vla-v2-6b-yam": {
+    "n": 23,
+    "feedback": 23,
+    "verdict": {
+     "win": 14,
+     "tie": 6,
+     "loss": 3
+    },
+    "ora_full": 5,
+    "other_full": 1,
+    "both": 1,
+    "win_not_full": 10,
+    "win_zero": 4
+   },
+   "molmoact2-yam": {
+    "n": 25,
+    "feedback": 25,
+    "verdict": {
+     "tie": 9,
+     "win": 13,
+     "loss": 3
+    },
+    "ora_full": 6,
+    "other_full": 3,
+    "both": 2,
+    "win_not_full": 9,
+    "win_zero": 1
+   },
+   "pi05-yam": {
+    "n": 23,
+    "feedback": 23,
+    "verdict": {
+     "tie": 8,
+     "win": 9,
+     "loss": 6
+    },
+    "ora_full": 6,
+    "other_full": 1,
+    "both": 1,
+    "win_not_full": 3,
+    "win_zero": 0
+   }
+  },
+  "positive_by_opponent": {
+   "claude-fable-5-2-yam": {
+    "n": 22,
+    "feedback": 21,
+    "verdict": {
+     "win": 9,
+     "loss": 12,
+     "tie": 1
+    },
+    "ora_full": 9,
+    "other_full": 12,
+    "both": 3,
+    "win_not_full": 1,
+    "win_zero": 1
+   },
+   "dream-1": {
+    "n": 23,
+    "feedback": 23,
+    "verdict": {
+     "tie": 6,
+     "win": 6,
+     "loss": 11
+    },
+    "ora_full": 5,
+    "other_full": 8,
+    "both": 2,
+    "win_not_full": 4,
+    "win_zero": 0
+   },
+   "g05-yam": {
+    "n": 17,
+    "feedback": 16,
+    "verdict": {
+     "win": 10,
+     "tie": 4,
+     "loss": 3
+    },
+    "ora_full": 8,
+    "other_full": 3,
+    "both": 2,
+    "win_not_full": 4,
+    "win_zero": 0
+   },
+   "gemini-4-neon-yam": {
+    "n": 17,
+    "feedback": 17,
+    "verdict": {
+     "loss": 9,
+     "tie": 2,
+     "win": 6
+    },
+    "ora_full": 7,
+    "other_full": 6,
+    "both": 2,
+    "win_not_full": 0,
+    "win_zero": 0
+   },
+   "gpt-6-2-astra-yam": {
+    "n": 19,
+    "feedback": 19,
+    "verdict": {
+     "tie": 4,
+     "loss": 13,
+     "win": 2
+    },
+    "ora_full": 5,
+    "other_full": 10,
+    "both": 5,
+    "win_not_full": 2,
+    "win_zero": 0
+   },
+   "groot-n17-yam": {
+    "n": 22,
+    "feedback": 22,
+    "verdict": {
+     "win": 17,
+     "tie": 4,
+     "loss": 1
+    },
+    "ora_full": 7,
+    "other_full": 0,
+    "both": 0,
+    "win_not_full": 10,
+    "win_zero": 1
+   },
+   "lingbot-vla-v2-6b-yam": {
+    "n": 21,
+    "feedback": 21,
+    "verdict": {
+     "win": 12,
+     "tie": 6,
+     "loss": 3
+    },
+    "ora_full": 5,
+    "other_full": 1,
+    "both": 1,
+    "win_not_full": 8,
+    "win_zero": 3
+   },
+   "molmoact2-yam": {
+    "n": 23,
+    "feedback": 23,
+    "verdict": {
+     "tie": 8,
+     "win": 12,
+     "loss": 3
+    },
+    "ora_full": 6,
+    "other_full": 3,
+    "both": 2,
+    "win_not_full": 8,
+    "win_zero": 1
+   },
+   "pi05-yam": {
+    "n": 23,
+    "feedback": 23,
+    "verdict": {
+     "tie": 8,
+     "win": 9,
+     "loss": 6
+    },
+    "ora_full": 6,
+    "other_full": 1,
+    "both": 1,
+    "win_not_full": 3,
+    "win_zero": 0
+   }
+  },
+  "pi05": [
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "pi05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_5d365817cebed6a102630ebb6c4cef71",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "pi05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_715dd874069d46a53c91930a0abe200e",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.0,
+    "opponent": "pi05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_c80daf2898cbad14569066670cf022bc",
+    "count": 2
+   },
+   {
+    "ora": 0.8,
+    "peer": 0.1,
+    "opponent": "pi05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_b478909363c92da98170489df1c5878d",
+    "count": 8
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "pi05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_ee694f482e8422839e998f0e47ed70a3",
+    "count": 2
+   },
+   {
+    "ora": 0.05,
+    "peer": 0.55,
+    "opponent": "pi05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_0b8a16f276d55f79e0fbe8a84feb8ff8",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.0,
+    "opponent": "pi05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_9d1f842526ddea63f2989dadade167f5",
+    "count": 2
+   },
+   {
+    "ora": 0.75,
+    "peer": 0.25,
+    "opponent": "pi05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_646dfd9661a94d358e995379eff6fa36",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.1,
+    "opponent": "pi05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_fb92d2f0df7bb89c57352d42c7286bb8",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "pi05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_96172ddaf84b1b91df102f881aae51fd",
+    "count": 4
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.3,
+    "opponent": "pi05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_bda7442c4880ccb4462bda0590c21660",
+    "count": 4
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.5,
+    "opponent": "pi05-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_750473b75a8e5016e5bf4df26c775fd8",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "pi05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_28b34f539ffedaf9d0acc278f1d68e44",
+    "count": 2
+   },
+   {
+    "ora": 0.05,
+    "peer": 0.15,
+    "opponent": "pi05-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_7c8363f0e55a08d62f5bc735a848255b",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 1.0,
+    "opponent": "pi05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_e40147ebfa2bf63bd3173f66c34c0b65",
+    "count": 2
+   },
+   {
+    "ora": 0.55,
+    "peer": 0.01,
+    "opponent": "pi05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_2c866207c4d81ef5ca0b6e911f04a45f",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.05,
+    "opponent": "pi05-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_af91eec6dcc804e710532c2f3f0bad9a",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.2,
+    "opponent": "pi05-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_756b644cbb0601dccf15d434928c8d2d",
+    "count": 6
+   },
+   {
+    "ora": 0.7,
+    "peer": 0.55,
+    "opponent": "pi05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_e14ffefac40a706368d491abf3f82687",
+    "count": 2
+   },
+   {
+    "ora": 0.0,
+    "peer": 0.0,
+    "opponent": "pi05-yam",
+    "result": "tie",
+    "has_feedback": true,
+    "id": "ev_c1298ff668c13b46e68c1e855ed81ea6",
+    "count": 6
+   },
+   {
+    "ora": 0.25,
+    "peer": 0.45,
+    "opponent": "pi05-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_939d39e2c8486bbea93c2dc419128681",
+    "count": 2
+   },
+   {
+    "ora": 0.1,
+    "peer": 0.15,
+    "opponent": "pi05-yam",
+    "result": "loss",
+    "has_feedback": true,
+    "id": "ev_f57f13cfd9f8b4de369115f1f452d654",
+    "count": 2
+   },
+   {
+    "ora": 1.0,
+    "peer": 0.15,
+    "opponent": "pi05-yam",
+    "result": "win",
+    "has_feedback": true,
+    "id": "ev_35798af3ab200a05f3d7d7b4c37dac07",
+    "count": 2
+   }
+  ]
+ }
+}

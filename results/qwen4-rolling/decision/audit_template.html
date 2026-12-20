@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ora · 读懂一局的成绩和一帧的年龄</title>
+<style>
+:root{--ink:#132c34;--sea:#00695d;--amber:#ad4a23;--thin:#d6e0de;--fog:#f2f6f4;--gray:#4c6065}
+*{box-sizing:border-box}html{color:var(--ink);background:#fafbf9;font:16px/1.65 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}body{margin:0}main{max-width:1010px;padding:40px 28px 60px;margin:auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.8rem,4vw,2.95rem);line-height:1.23;letter-spacing:-.03em;margin:12px 0}h2{font-size:clamp(1.35rem,2.6vw,1.8rem);line-height:1.37;margin:8px 0 12px}h3{font-size:1.06rem}
+a{color:var(--sea);text-underline-offset:4px}header{padding:0 0 24px;border-bottom:2px solid var(--ink)}.top,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.label{font-size:.83rem;color:var(--sea);font-weight:740;letter-spacing:.04em}.note,footer{color:var(--gray);font-size:.92rem}.row{gap:6px}section{margin-top:34px}p+p{margin-top:9px}.panel{border:1px solid var(--thin);background:white;padding:22px;border-radius:13px;margin:16px 0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);line-height:1.4;background:var(--fog);border-radius:10px;margin:15px 0}.metrics div{padding:15px}.metrics b{font-size:clamp(1.35rem,3vw,2rem);display:block;color:var(--sea)}.metrics span{font-size:.87rem;color:var(--gray)}.controls{margin:13px 0}
+button,select,input{font:inherit;cursor:pointer}button,select{background:white;border:1px solid #a9bdb8;color:var(--ink);padding:5px 11px;border-radius:6px;max-width:100%}button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #eca143;outline-offset:3px}#grid{display:grid;gap:7px}.tiles{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}.task{display:grid;grid-template-columns:115px 1fr 76px;align-items:center;gap:9px;font-size:.9rem}
+.tiles button{padding:0;height:24px;border:1px solid transparent;border-radius:4px;color:var(--ink);font-size:.72rem;background:#e6ebea}
+.tiles button.hit,.leg.hit{background:var(--sea);color:white}.tiles button.part,.leg.part{background:#edd5af}.tiles button.elected{outline:2px solid var(--ink);outline-offset:1px}
+.leg{display:inline-block;width:13px;height:13px;border-radius:3px;margin:0 5px 0 10px;vertical-align:middle;background:#e6ebea}
+.read{padding:12px 15px;margin:13px 0 0;border-left:4px solid var(--sea);background:var(--fog);font-size:.93rem}.right{text-align:right}.bar{height:17px;border-radius:3px;background:#e9eeeb;position:relative}.fill{height:100%;background:var(--sea);border-radius:3px}.fill.alt{background:var(--amber)}.bars{display:grid;grid-template-columns:168px 1fr 97px;gap:7px;align-items:center;margin:8px 0;font-size:.9rem}.tick{position:absolute;top:-5px;height:27px;width:0;border-left:1.6px dashed var(--ink)}input[type=range]{width:100%;accent-color:var(--sea)}.time{font-size:1.48rem;color:var(--sea)}.pair{display:flex;gap:7px;flex-wrap:wrap}.small{font-size:.82rem}.datum{font-weight:700;white-space:nowrap}#draw h3{margin:15px 0 3px;font-size:.95rem}footer{padding-top:20px;border-top:1px solid var(--thin);margin-top:27px}
+@media(max-width:650px){main{padding:21px 13px}.panel{padding:13px}.task{grid-template-columns:1fr auto;gap:5px}.tiles{grid-row:2;grid-column:1 / 3;gap:3px}.tiles button{height:27px;font-size:0}.metrics div{padding:10px 6px}.metrics b{font-size:1.18rem}.metrics span{font-size:.78rem}.bars{grid-template-columns:106px 1fr 69px;gap:6px;font-size:.78rem}.controls{align-items:flex-start}.row,.note{font-size:.86rem}#grid{gap:11px}select{width:100%}.time{font-size:1.3rem}.top{font-size:.85rem}}
+@media print{button,select,input{print-color-adjust:exact}section,.panel{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body><main>
+<header><div class="top"><span class="label">ORA　/　公开数据复算</span><span class="note">2026 年 12 月 20 日</span></div>
+<h1>分数、完成时间和画面年龄</h1>
+<p>先看 120 次真机试验和 36 份演示日志，再看 <a href="#paired">201 对同题评测</a>。三个来源使用的设备和计分方法不同。</p></header>
+<section><div class="label">01　/　ROBOCURVE</div><h2>平均得分 53.5%，究竟做成多少次</h2>
+<p>同一个任务做 20 次，每格代表一次。任务没做完也能拿到部分分数。切换评分方式，点格子查看两种判断。</p>
+<div class="panel"><div class="controls"><div class="pair" id="judge"><button aria-pressed="true">自动评分</button><button aria-pressed="false">操作员</button></div><span class="small"><i class="leg hit"></i>完成<i class="leg part"></i>部分<i class="leg"></i>未成</span></div>
+<div class="metrics" id="tally" aria-live="polite"></div><div id="grid"></div><div class="read" id="detail" aria-live="polite"></div></div>
+<p class="note">每个任务只用一种指令。在这组数据里，叠碗和放进保险箱贡献了 35 次自动满分。两种评分都判完成的共 34 次。</p>
+</section>
+<section><div class="label">02　/　同一批 120 次</div><h2>到第几秒，已有多少局完成</h2>
+<p>只统计自动打满分的局。达到满分时，记录可能还会继续。拖动时限比较两个时钟。</p>
+<div class="panel"><div class="row"><label for="budget">从每局开始算起</label><strong class="time" id="time"></strong></div>
+<input id="budget" type="range" value="60" min="0" max="200" step="1">
+<div class="row small"><span>0 秒</span><span>100 秒</span><span>200 秒</span></div>
+<div id="budgetbars" aria-live="polite"></div>
+<p class="note">横条的上限是 120 局。这里只按最终成绩回查时刻，没有在中途重新评判。</p></div>
+<p>公开的 32.3 秒是 114 条带有效时间记录的试验达到各自最终得分的平均时间，含部分分。全部 120 次的平均记录长度为 104.6 秒。</p>
+</section>
+<section><div class="label">03　/　ORA 官方演示</div><h2>动作到达时，依据的画面有多旧</h2>
+<p>上方绿条表示连续发动作，下方橙条表示中间写了一段文字。虚线是播放五步动作的时长，约 166.7 毫秒。</p>
+<div class="panel"><div class="controls"><select id="demo" aria-label="演示名称"></select><div class="pair" id="pct"><button aria-pressed="true">中位数</button><button aria-pressed="false">P95</button></div></div>
+<div id="draw"></div><div id="why" class="read" aria-live="polite"></div></div>
+<p>以夹面包为例，从拍到图过了 93 毫秒开始写字，195 毫秒写完。约 202 毫秒时又发同一帧，298 毫秒时动作到达。只计第二次请求会少算约 202 毫秒。</p>
+<p class="note">同一个时间戳重用图像能从日志直接核对。命令记录连续相同也可能来自主动保持或记录精度，无法据此判断真实手臂停了多久。演示经过筛选，图中分位数描述当前选择的样本。</p>
+</section>
+<section id="paired">
+<div class="label">04　/　ROBOCOLOSSEUM</div>
+<h2>同一题，评测员更喜欢谁，谁又真正做完了</h2>
+<p>切换对手查看匿名配对。分母是公开、已完成、非测试的同题记录。不同对手遇到的题目并不一样。</p>
+<div class="panel">
+<div class="controls"><label for="opponent">与 Ora 同题的对手</label><select id="opponent"></select></div>
+<div class="metrics" id="versus" aria-live="polite"></div>
+<div id="joint" aria-live="polite"></div>
+<div class="read" id="verdict" aria-live="polite"></div>
+</div>
+<h3>从反馈里看一次失败发生在哪里</h3>
+<p class="note">以下按研究问题选例，独立于上方筛选。比较抽纸和叠积木，看看什么时候可以改拿另一件。</p>
+<div class="panel">
+<label class="small" for="casePick">选取一条反馈</label>
+<div class="controls"><select id="casePick" style="width:100%"></select></div>
+<p id="caseWhat"></p><div class="read" id="caseNote" aria-live="polite"></div>
+<p class="note" id="caseScore"></p>
+</div>
+<p class="note">中文内容按平台反馈归纳，可能含作者解读。没有用录像独立重判。编号尾六位可在<a href="https://robocolosseum.ai/api/list_ab_evaluations">公开记录</a>中回查。</p>
+</section>
+<footer>回查　<a href="https://robocurve.org/all-runs/">第三方试验</a>　<a href="https://ora-omni.github.io/gallery/index.json">演示索引</a>　<a href="https://robocolosseum.ai/evals?robot=yam&track=open&policy=Ora">同题对比</a>　<a href="https://github.com/siddhartha-yz/RUA-research/tree/main/results/qwen4-rolling/decision">分析、代码和计数</a></footer>
+</main>
+<script>
+const D=/*PAYLOAD*/null;
+const $=s=>document.getElementById(s);
+const tasks={'Cap Pen':'给笔盖帽','Pack And Pour Fruit':'装入并倒水果','Sort Objects':'物品分类','Stack Bowls':'叠碗','Stand Up Bottles':'竖起瓶子','Store In Safe':'放进保险箱'};
+const operators={success:'完成',partial:'部分完成',fail:'未成'};
+const rows=D.rows;let who=0,choice=rows.find(x=>x.task==='Stack Bowls'&&x.trial===13),perc=0;
+function tabs(id,callback){const b=[...$(id).querySelectorAll("button")];b.forEach((x,i)=>x.onclick=()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));callback(i)})}
+const group=x=>who?(x.operator_score==='success'?'hit':x.operator_score==='fail'?'zero':'part'):(x.score===1?'hit':x.score===0?'zero':'part');
+function grid(){
+ $('tally').innerHTML=['hit','part','zero'].map((key,i)=>'<div><b>'+rows.filter(x=>group(x)===key).length+' / 120</b><span>'+['完成','部分完成','未成'][i]+'</span></div>').join('');
+ $('grid').replaceChildren();
+ for(const name of Object.keys(tasks)){
+ const rs=rows.filter(x=>x.task===name).sort((a,b)=>a.trial-b.trial),line=document.createElement('div');
+ line.className='task';line.innerHTML='<span>'+tasks[name]+'</span><div class="tiles"></div><b class="right">'+rs.filter(x=>group(x)==='hit').length+' / 20</b>';
+ rs.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.trial;b.className=group(x)+(x===choice?' elected':'');b.dataset.cell=name+x.trial;
+ b.title=tasks[name]+' · 第 '+x.trial+' 局 · 自动 '+Math.round(100*x.score)+' 分 · 人工 '+operators[x.operator_score];b.setAttribute('aria-label',b.title);
+ b.onclick=()=>{choice=x;grid();$('grid').querySelector('.elected').focus({preventScroll:true})};line.querySelector('.tiles').append(b)});
+ $('grid').append(line)}
+ const a=choice;
+ $('detail').textContent=tasks[a.task]+'第 '+a.trial+' 次　自动 '+Math.round(a.score*100)+' 分，操作员判'+operators[a.operator_score]+'。记录长 '+a.wall_clock_s.toFixed(1)+' 秒。';
+ const u=document.createElement('a');if(a.log.startsWith('https://runs.robocurve.org/')){u.href=a.log;u.textContent='看原始记录 ↗';u.rel='noreferrer';u.target='_blank';$('detail').append(u)}
+}
+function bar(name,v,cap,alt,txt,mark=0){return '<div class="bars"><span>'+name+'</span><div class="bar"><div class="fill '+(alt?'alt':'')+'" style="width:'+100*v/cap+'%"></div>'+(mark?'<i class="tick" style="left:'+mark*100/cap+'%"></i>':'')+'</div><span class="right datum">'+txt+'</span></div>'}
+function time(){
+ const t=+$('budget').value;$('time').textContent=t+' 秒';
+ $('budgetbars').innerHTML=['time_to_score_s','wall_clock_s'].map((key,i)=>{const n=rows.filter(x=>x.score===1&&x[key]!=null&&x[key]<=t).length;return bar(i?'满分且记录结束':'已经达到满分',n,120,i,n+' / 120')}).join('')
+}
+function draw(){const z=D.clips[$('demo').value],a=z.direct,b=z.after_text;
+ const labels={rtt:'最后一次发送到收到动作',age:'画面时间到收到动作',gap:'相邻两段动作送达的间隔'};
+ const limit=Math.max(200,Math.ceil(Math.max(...Object.keys(labels).flatMap(k=>[a[k][perc],b[k][perc]]))/100)*100);
+ $('draw').innerHTML=Object.entries(labels).map(([k,h])=>'<h3>'+h+'</h3>'+[a,b].map((x,i)=>bar((i?'写字后':'直接出')+' · '+x.n+' 段',x[k][perc],limit,i,x[k][perc].toFixed(1)+' ms',1000/6)).join('')).join('');
+ $('why').textContent='写字后再发动作时，'+b.repeat+' / '+b.n+' 次重发旧观测。动作到达前的四行命令完全相同，写字后有 '+b.hold+' / '+b.n+' 次，直接发动作有 '+a.hold+' / '+a.n+' 次。'
+}
+for(const name of Object.keys(D.clips))$('demo').add(new Option(name,name));
+tabs('judge',x=>{who=x;grid()});tabs('pct',x=>{perc=x;draw()});
+$('demo').onchange=draw;$('budget').oninput=time;grid();time();draw()
+const names={'pi05-yam':'π0.5','gpt-6-2-astra-yam':'GPT-6.2 Astra','claude-fable-5-2-yam':'Claude Fable 5.2','gemini-4-neon-yam':'Gemini 4 Neon','g05-yam':'g05','lingbot-vla-v2-6b-yam':'LingBot-VLA V2 6B','molmoact2-yam':'MolmoAct2','groot-n17-yam':'GR00T N1.7','dream-1':'Dream-1'};
+const display=k=>Object.hasOwn(names,k)?names[k]:k;
+function opponents(){
+ const k=$('opponent').value,x=k?D.ab.groups[k]:D.ab.all;
+ const a=x.ora_full,b=x.other_full,s=x.both,n=x.n;
+ $('versus').innerHTML=[x.verdict.win||0,x.verdict.tie||0,x.verdict.loss||0].map((v,i)=>'<div><b>'+v+' / '+n+'</b><span>'+['偏好 Ora','平局','偏好对手'][i]+'</span></div>').join('');
+ $('joint').innerHTML=[s,a-s,b-s,n-a-b+s].map((v,i)=>bar(['双方满分','仅 Ora 满分','仅对手满分','都未满分'][i],v,n,i===2,v+' / '+n)).join('');
+ $('verdict').textContent='Ora 获偏好的 '+(x.verdict.win||0)+' 对中，'+x.win_not_full+' 对未拿满分。两侧总满分次数为 '+a+' 和 '+b+'，共有 '+x.feedback+' 对附评语。';
+}
+function caseText(){
+ const id=$('casePick').value,z=D.ab.notes[id];if(!z)return;
+ $('caseWhat').textContent=z.title;
+ $('caseNote').textContent=z.note;
+ $('caseScore').textContent='编号尾号 '+id+'　Ora '+Math.round(100*z.ora)+' 分，'+display(z.opponent)+' '+Math.round(100*z.peer)+' 分。'+({win:'评测员偏好 Ora。',tie:'评测员判平。',loss:'评测员偏好对手。'})[z.result];
+}
+for(const k of Object.keys(D.ab.groups).sort())$('opponent').add(new Option(display(k),k));
+$('opponent').add(new Option('所有对手',''));$('opponent').value='pi05-yam';$('opponent').onchange=opponents;opponents();
+for(const k of D.ab.sequence)$('casePick').add(new Option(k+'　'+D.ab.notes[k].title.split('。')[0].slice(0,24),k));
+$('casePick').value='9749aa';if($('casePick').selectedIndex<0)$('casePick').selectedIndex=0;
+$('casePick').onchange=caseText;caseText();
+</script></body></html>

@@ -1,5 +1,7 @@
 # RUA-Research: Forensic Verification & Oracle-Masking Ablation of Neso (`Neso-4B`) on LIBERO-Spatial
 
+> **2026 年 12 月 20 日**　**[让 Qwen4 决定拿什么，手会听它的吗](results/qwen4-rolling/decision/README.md)**　同一局只替换选物回答，72 条轨迹都先跟着换，原要求成功从 62 次降到 1 次。另一组 12 道订单题、三个仿真起点，固定 24 份真实生成的答案和等待时间，边放回边算在 14 秒内做成 17 份，放完才算做成 5 份。使用单独定位器和带手写规则的控制器，推理途中未插入新画面。[Ora 真机评语和开发者讨论](results/qwen4-rolling/decision/community.md) · [源码和计时](results/qwen4-rolling/decision/ora.md) · [近期相关研究](results/qwen4-rolling/decision/field.md) · [复算](results/qwen4-rolling/decision/reproduce.md) · [三段录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/qwen4-explicit-decisions-2026-12-20)
+
 > **2026 年 12 月 20 日 · [Qwen4 换物时，找目标和伸手各卡在哪里](results/qwen4-rolling/location_check.md)**　已放回第一件后，只看接下来一秒。正确坐标由仿真器给出且图文不直接输入运动端，48 对都通过了伸手方向检查。同一动作头用两种预测坐标，分别通过 1 对和 4 对。这里没有测完整抓放。[论文方法](results/qwen4-rolling/location_transfer.md) · [并排录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/qwen4-location-2026-12-20)
 
 > **2026-12-20 · [罐子换了位置，机械臂还往哪儿伸](results/qwen4-rolling/coverage_butter.md)**　冻结 Qwen4，训练 116 万参数的动作头。要求先放回黄油，再拿番茄酱罐。把罐子跟别的物品交换位置后，每秒看新图，36 次中有 22 次碰到原位置的新物品，0 次碰到移走的罐子。将改口前的十张图也改成新摆法，仍有 19 次碰到原位置的新物品，0 次碰到罐子。三个留出起点各用三次训练、四种换位，仿真等待计算。[完整排查](results/qwen4-rolling/coverage_study.md) · [逐条查看，下载 HTML 后打开](results/qwen4-rolling/coverage_view.html) · [论文与独立复算](results/qwen4-rolling/coverage_literature.md) · [数据和复现](results/qwen4-rolling/coverage_reproduce.md)
