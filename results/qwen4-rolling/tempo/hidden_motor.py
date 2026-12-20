@@ -18,6 +18,9 @@ from scene import STOCK, Table
 
 
 class Unconstrained(Shared):
+    def motor_input(self, h, vector):
+        return h if self.raw else vector
+
     def accept(self, stage, score):
         if stage == "dest":
             return True
@@ -34,6 +37,12 @@ def run(a, tasks=None, table_class=Table, start=initial, run_trial=timed):
     actor = env = None
     try:
         actor = open_actor(a.weights)
+        raw = actor.meta["condition_width"] != 7
+        if raw:
+            assert actor.meta["condition_width"] == read.width
+            assert (
+                actor.meta["style"] == read.style and actor.meta["cut"] == read.pickup
+            )
         print(actor.meta, flush=True)
         env = table_class()
         for j, (mode, q) in enumerate(jobs):
@@ -46,6 +55,7 @@ def run(a, tasks=None, table_class=Table, start=initial, run_trial=timed):
             case, seed = start(env, q, a.spread)
             agent = Unconstrained(stream, actor, read, mode, a.chunk, True, a.tokens)
             agent.minimum = a.minimum
+            agent.raw = raw
             question = STOCK[q["goal"]] if mode == "short" else q["question"]
             stream.clear()
             row, trace = run_trial(env, agent, q, case, seed, question, a.limit)
@@ -59,6 +69,7 @@ def run(a, tasks=None, table_class=Table, start=initial, run_trial=timed):
                 read_at=read.cut,
                 tokens=a.tokens,
                 project="hidden",
+                raw=raw,
                 scale=a.scale,
                 factor=a.factor,
                 minimum=a.minimum,

@@ -15,14 +15,14 @@ def read(file):
     return json.loads(file.with_suffix(".json").read_text())
 
 
-def signal(stem):
+def signal(stem, force=False):
     r = read(stem)
     with np.load(stem.with_suffix(".npz")) as f:
         h = f["activations"]
     return {
         e["stage"]: (int(e["tick"]), x, e["value"])
         for e, x in zip(r["signals"], h, strict=True)
-        if e["active"]
+        if e["active"] or (force and e["stage"] == "pick" and e["tick"] < r["steps"])
     }
 
 
@@ -32,7 +32,7 @@ def run(t, net, head, stem, mode):
     other = read(partner)
     assert inp["init"] == other["init"] and inp["goal"] != other["goal"]
     assert inp["image"] == other["image"] and inp["seed"] == other["seed"]
-    fam = signal(stem)
+    fam = signal(stem, mode == "force")
     donor = signal(partner)
     recipient = fam.get("dest")
     alternative = donor.get("dest")
@@ -43,7 +43,7 @@ def run(t, net, head, stem, mode):
         return None, None
     if mode == "wait" and recipient is None:
         return None, None
-    if mode == "wait":
+    if mode in ("wait", "defer"):
         fam.pop("pick", None)
     stream = []
     for key, (tick, h, expected) in fam.items():
@@ -55,6 +55,10 @@ def run(t, net, head, stem, mode):
             if mode == "flip":
                 v, _ = head(key, alternative[1])
                 np.testing.assert_array_equal(v, alternative[2])
+        if net.condition_width != 7:
+            assert (inp["raw"] or mode == "replace") and net.condition_width == len(h)
+            assert net.cut == head.pickup and head.style == net.style
+            v = alternative[1] if mode == "flip" and key == "dest" else h
         stream.append((tick, v))
     with np.load(stem.with_suffix(".npz")) as f:
         case = f["initial"]
@@ -94,7 +98,7 @@ def run(t, net, head, stem, mode):
             if which == stamp:
                 q.extend(items)
             pending = None
-        code = np.zeros(7, "f") if vec is None else vec
+        code = np.zeros(net.condition_width, "f") if vec is None else vec
         values.append(code)
         data, past = form(obs, past, prev, code)
         if vec is not None and pending is None and len(q) <= 1:
@@ -140,9 +144,12 @@ def run(t, net, head, stem, mode):
         checks.append(bits)
         if mode == "identical" or (mode in ("flip", "mute") and i < change):
             np.testing.assert_array_equal(z[-1], states[i + 1])
-        if mode == "replace" and t.end[g] > 0:
+        if mode in ("replace", "force", "defer") and t.end[g] > 0:
             break
-        if mode not in ("identical", "replace") and (t.end >= 0).any():
+        if (
+            mode not in ("identical", "replace", "force", "defer")
+            and (t.end >= 0).any()
+        ):
             break
     if mode == "identical":
         assert t.end.tolist() == inp["stable"]
@@ -204,7 +211,15 @@ def main(a):
                 continue
             stem = path.with_suffix("")
             for mode in a.modes.split(","):
-                assert mode in ("identical", "flip", "wait", "mute", "replace")
+                assert mode in (
+                    "identical",
+                    "flip",
+                    "wait",
+                    "mute",
+                    "replace",
+                    "force",
+                    "defer",
+                )
                 out = a.dest / mode / stem.relative_to(a.source)
                 if out.with_suffix(".json").exists():
                     continue

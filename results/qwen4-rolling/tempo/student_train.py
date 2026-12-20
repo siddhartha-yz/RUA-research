@@ -261,6 +261,13 @@ def loss(net, z, b, masked):
     phase = z["phase"][u]
     im = z["pixels"][u]
     cond[:n, 2:] = 0.0
+    if "vectors" in z:
+        # Pair a trajectory with a random language activation of the same
+        # meaning. These integer indices exist exclusively inside the sampler.
+        bucket = cond[:, 2:].argmax(-1) + 2
+        bucket[:n] = cond[:n, :2].argmax(-1)
+        row = (torch.rand(b, device="cuda") * z["lengths"][bucket]).long()
+        cond = z["vectors"][row + z["offsets"][bucket]].float()
     # When destination evidence is absent, stop imitating after pickup.
     # The unresolved examples do not see future destination-specific motion.
     # Maintain the grasp if the demonstration already reached lift height.
@@ -296,11 +303,21 @@ def train(a):
     a.dest.mkdir(exist_ok=False, parents=True)
     start = time.monotonic()
     z, meta = data(a)
+    width = 7
+    if a.language_samples:
+        from alignment import bank
+
+        stats, center, inv = bank(a.language_samples, z, a.pickup, a.include_cards)
+        meta.update(stats)
+        width = len(center)
     model = (
-        Policy(a.width, a.blocks)
+        Policy(a.width, a.blocks, width)
         .to(device="cuda", memory_format=torch.channels_last)
         .train()
     )
+    if a.language_samples:
+        model.semantic.center.copy_(center)
+        model.semantic.inv.copy_(inv)
     ema = copy.deepcopy(model).eval().requires_grad_(False)
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=a.lr, betas=(0.9, 0.96), weight_decay=0.001, fused=True
@@ -400,5 +417,8 @@ if __name__ == "__main__":
     p.add_argument("--only-pairs", action="store_true")
     p.add_argument("--shared-with", type=Path)
     p.add_argument("--add", type=Path)
+    p.add_argument("--language-samples", type=Path)
+    p.add_argument("--pickup", default="mean32")
+    p.add_argument("--include-cards", action="store_true")
     p.add_argument("--intersection", action="store_true")
     train(p.parse_args())

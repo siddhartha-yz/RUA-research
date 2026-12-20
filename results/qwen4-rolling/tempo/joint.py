@@ -111,6 +111,9 @@ class Shared:
     def accept(self, stage, score):
         return stage == "dest" or self.mode not in ("wait", "off")
 
+    def motor_input(self, h, vector):
+        return vector
+
     def inputs(self, t, clock, drain=False):
         for event in self.stream.read(drain):
             if event[0] == "end":
@@ -134,7 +137,7 @@ class Shared:
             self.h.append(h)
             if accepted and not drain:
                 self.ref = len(self.h) - 1
-                self.language = vector
+                self.language = self.motor_input(h, vector)
                 self.out.clear()
 
     def receive(self, t):

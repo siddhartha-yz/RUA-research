@@ -18,7 +18,7 @@ def form(obs, past, previous, language):
     hand = camera(obs, "")["hand"]
     state = proprio(hand, past if past is not None else hand, previous)
     condition = np.array(language, dtype="f")
-    assert condition.shape == (7,) and np.isfinite(condition).all()
+    assert condition.shape in ((7,), (2048,), (4096,)) and np.isfinite(condition).all()
     return (pixels(obs), state, condition), hand
 
 
@@ -30,7 +30,10 @@ class Infer:
         torch.backends.cuda.matmul.allow_tf32 = True
         torch.backends.cudnn.allow_tf32 = True
         cfg = json.loads((path.parent / "fit.json").read_text())
-        m = Policy(cfg["width"], cfg["blocks"])
+        self.condition_width = cfg.get("language_width", 7)
+        self.cut = cfg.get("pickup", "none")
+        self.style = cfg.get("style", "none")
+        m = Policy(cfg["width"], cfg["blocks"], self.condition_width)
         m.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
         self.model = (
             m.requires_grad_(False)
@@ -43,7 +46,7 @@ class Infer:
             for shape, dtype in (
                 ((1, 2, 128, 128, 3), torch.uint8),
                 ((1, 25), torch.float32),
-                ((1, 7), torch.float32),
+                ((1, self.condition_width), torch.float32),
             )
         ]
         self.buf[-1][0, 0] = 1.0
@@ -90,12 +93,19 @@ def serve(a):
     try:
         policy = Infer(a.weights)
         policy.predict(
-            (np.zeros((2, 128, 128, 3), "u1"), np.zeros(25, "f"), np.zeros(7, "f"))
+            (
+                np.zeros((2, 128, 128, 3), "u1"),
+                np.zeros(25, "f"),
+                np.zeros(policy.condition_width, "f"),
+            )
         )
         conn.send(
             {
                 "ready": True,
                 "params": policy.count,
+                "condition_width": policy.condition_width,
+                "cut": policy.cut,
+                "style": policy.style,
                 "mib": round(torch.cuda.max_memory_allocated() / 2**20, 1),
             }
         )

@@ -176,7 +176,12 @@ class Talk:
                 if n <= last:
                     continue
                 meta = msg["meta_info"]
-                assert n == meta["completion_tokens"] and n <= cap
+                assert n == meta["completion_tokens"] and n <= cap, (
+                    n,
+                    meta["completion_tokens"],
+                    cap,
+                    last,
+                )
                 if measure is not None:
                     measure.update(
                         prompt=int(meta["prompt_tokens"]),

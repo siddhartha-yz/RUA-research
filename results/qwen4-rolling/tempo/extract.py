@@ -154,6 +154,7 @@ def trial(file, readout):
         m = r["language"]
         if latent:
             d.update(
+                raw=r.get("raw", False),
                 place_monitor=m["place_monitor"],
                 project="hidden",
                 factor=r["factor"],

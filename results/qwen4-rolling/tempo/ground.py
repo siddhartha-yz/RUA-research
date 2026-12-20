@@ -26,6 +26,25 @@ STYLE = {
 
 
 def request(body, style="where"):
+    if style == "precise":
+        return (
+            "The two cameras show the table and wrist. Solve the request exactly. "
+            "In your reasoning, compute each result separately, keeping it next to the item "
+            "or place it belongs to. Show the necessary calculations compactly. "
+            "Compare the results and check the selected item and destination.\n"
+            + body
+            + "\n"
+            + STYLE["both"]
+        )
+    if style == "verify":
+        return (
+            "The cameras show the table and gripper. Solve the request step by step. "
+            "Check each candidate using every condition, compare the final results, "
+            "and verify your choice against the original request. Keep your thinking concise.\n"
+            + body
+            + "\n"
+            + STYLE["both"]
+        )
     return (
         "The cameras show the table and gripper. Think through the request carefully and concisely.\n"
         + body
@@ -128,9 +147,12 @@ def collect(client, frame, problem, style, effort, limit):
     }
 
 
-def generate(a, model):
+def generate(a, model, source=bank):
     a.image_map = json.loads(a.image_map.read_bytes()) if a.image_map else {}
-    items = [x for x in bank(a) if a.both or x[2] == "low"]
+    items = [x for x in source(a) if a.both or x[2] == "low"]
+    if getattr(a, "high", False):
+        assert not model.ora and not any(x[2] == "off" for x in items)
+        items = [(q, f, "high") for q, f, _ in items]
     random.Random(7451243).shuffle(items)
     if a.maximum is not None:
         items = items[: a.maximum]
@@ -153,6 +175,8 @@ def generate(a, model):
         record.update(
             {j: q[j] for j in fields}, img=f.parent.name, site=destination_id(q["goal"])
         )
+        if "shared" in q:
+            record["shared"] = q["shared"]
         tmp = path.with_suffix(".partial.npz")
         np.savez_compressed(tmp, **data)
         tmp.replace(path.with_suffix(".npz"))
@@ -183,11 +207,12 @@ if __name__ == "__main__":
     p.add_argument("split", choices=("dev", "train"))
     p.add_argument("out", type=Path)
     p.add_argument("--image-map", type=Path)
-    p.add_argument("--style", choices=STYLE, default="where")
+    p.add_argument("--style", choices=(*STYLE, "verify", "precise"), default="where")
     p.add_argument("--maximum", type=int)
     p.add_argument("--parallel", type=int, default=1)
     p.add_argument("--limit", type=int, default=896)
     p.add_argument("--count", type=int, default=80)
     p.add_argument("--both", action="store_true")
+    p.add_argument("--high", action="store_true")
     a = p.parse_args()
     generate(a, Natural())

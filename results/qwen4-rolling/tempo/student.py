@@ -99,15 +99,39 @@ class Dense(nn.Module):
         return x + 0.5 * self.m(x)
 
 
+class Conditioning(nn.Module):
+    """The 128-dimensional action feature is trained by imitation, with no vocabulary or class decoder."""
+
+    def __init__(self, width):
+        super().__init__()
+        self.register_buffer("center", torch.zeros(width))
+        self.register_buffer("inv", torch.ones(width))
+        self.embed = nn.Sequential(
+            nn.Dropout(0.2),
+            nn.Linear(width, 256),
+            nn.LayerNorm(256),
+            nn.SiLU(),
+            nn.Linear(256, 128),
+        )
+
+    def forward(self, h):
+        x = ((h - self.center) * self.inv).clamp(-6, 6)
+        return self.embed(x)
+
+
 class Policy(nn.Module):
-    def __init__(self, w=512, blocks=5):
+    def __init__(self, w=512, blocks=5, language_width=7):
         super().__init__()
         self.eyes = Eyes(w)
         self.position = nn.Sequential(
             nn.LayerNorm(w), nn.Linear(w, 128), nn.SiLU(), nn.Linear(128, 9)
         )
         self.kin = nn.Sequential(nn.Linear(25, 256), nn.SiLU(), nn.Linear(256, 256))
-        self.semantic = nn.Sequential(nn.Linear(7, 128), nn.SiLU(), nn.Linear(128, 128))
+        self.semantic = (
+            nn.Sequential(nn.Linear(7, 128), nn.SiLU(), nn.Linear(128, 128))
+            if language_width == 7
+            else Conditioning(language_width)
+        )
         self.combine = nn.Linear(w + 256 + 128 + 9, w)
         self.mix = nn.Sequential(*(Dense(w) for _ in range(blocks)), nn.LayerNorm(w))
         self.read = nn.Linear(w, LENGTH * 7)
