@@ -1,5 +1,7 @@
 # 冻结 Qwen4，直接让动作头控制 LIBERO
 
+**[手指提前碰到东西，马上减弱动作有用吗](touch.md)**　单独重放固定的成功示范，移动待抓物体。在提前碰到的 58 次里，确认接触就减弱顶压，比等到下一拍再改，随后 100 毫秒的平均接触冲量低约 38%。任务救回 1 次、损失 4 次。另测只要碰一下就反应和只减一半的效果。这里没有调用 Qwen4。[两部对照录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/action-contact-2026-12-20) · [复算](touch_reproduce.md)
+
 **[让 Qwen4 决定拿什么，手会听它的吗](decision/README.md)**　同一局只替换选物回答，72 条轨迹都先跟着换，原要求成功从 62 次降到 1 次。另一组 12 道订单题、三个仿真起点，固定 24 份真实生成的答案和等待时间，边放回边算在 14 秒内做成 17 份，放完才算做成 5 份。使用单独定位器和带手写规则的控制器，推理途中未插入新画面。[Ora 真机评语和开发者讨论](decision/community.md) · [源码和计时](decision/ora.md) · [近期相关研究](decision/field.md) · [复算](decision/reproduce.md) · [三段录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/qwen4-explicit-decisions-2026-12-20)
 
 **[告诉手往哪儿走，与自己找到目标差多少](location_check.md)**　交换物体前后都要伸对方向，第一秒的两条手部路线各分开超过 1 厘米。仿真器提供正确坐标、图文不直接进入运动端时通过 48/48 对。用七个起点训练的定位器自己估计坐标，同一动作头只通过 1/48 或 4/48。这是短程伸手诊断。[两篇论文怎样解决这件事](location_transfer.md) · [复算](location_reproduce.md) · [两段录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/qwen4-location-2026-12-20)
