@@ -46,6 +46,10 @@ class Select(Reach):
                 permit = self.mode == "always" or (
                     self.mode == "select" and risk <= self.readout.cutoff
                 )
+                if self.mode == "margin":
+                    from release_read import MARGIN
+
+                    permit = self.readout.margin(h[0]) >= MARGIN
             else:
                 assert stage == "both" and h.shape == (2, self.readout.width)
                 assert len(self.events) == int(self.readout.effort != "off")
@@ -77,7 +81,7 @@ class Select(Reach):
 def run(a):
     tasks = json.loads(a.tasks.read_bytes())
     modes = a.modes.split(",")
-    assert set(modes) <= {"always", "wait", "select"}
+    assert set(modes) <= {"always", "wait", "select", "margin"}
     assert a.locked or all(r["split"] == "dev" for r in tasks)
     samples = [
         (k, q) for q in tasks if a.start <= q["case"] < a.start + a.count for k in modes

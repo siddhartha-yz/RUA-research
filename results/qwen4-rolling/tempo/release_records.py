@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 from bag_records import attention, history, timing
-from release_read import ITEMS, Forecast
+from release_read import ITEMS, MARGIN, Forecast
 from release_tasks import tasks
 from scene import frozen
 
@@ -20,7 +20,7 @@ def assess(r, z, d, decoder, tag):
         r["base"] == ("ora" if decoder.width == 4096 else "qwen4")
         and r["threshold"] == decoder.cutoff
     )
-    assert r["mode"] in ("always", "select", "wait")
+    assert r["mode"] in ("always", "select", "wait", "margin")
     assert r["chunk"] == 4 and r["progress"] == "carry"
     info = r["language"]
     assert info["style"] == decoder.style and info["effort"] == decoder.effort
@@ -50,7 +50,12 @@ def assess(r, z, d, decoder, tag):
             issued = r["mode"] == "always" or (
                 r["mode"] == "select" and risk <= decoder.cutoff
             )
+            gap = decoder.margin(h[0])
+            if r["mode"] == "margin":
+                issued = gap >= MARGIN
             d.update(
+                margin=round(gap, 7),
+                margin_permit=gap >= MARGIN,
                 proposed=ITEMS[int(np.argmax(v[:6]))],
                 error_score=round(risk, 6),
                 released=e["active"],

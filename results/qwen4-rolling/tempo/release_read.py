@@ -15,6 +15,7 @@ from state_fit import fit
 ITEMS = "012456"
 READERS = ("open", "first", "second")
 CUTOFF = 0.10
+MARGIN = 0.40
 
 
 def probability(raw, scale=48.0):
@@ -75,6 +76,12 @@ class Forecast:
         # A clipped regression score. Calibration is checked on other tasks.
         r = float(self.weights["wrisk"] @ h + self.weights["brisk"])
         return np.r_[p, np.zeros_like(p)], min(1.0, max(0.0, r))
+
+    def margin(self, h):
+        # Compare scores before the sharp softmax used by the actuator.
+        raw = self.weights["wopen"] @ h + self.weights["bopen"]
+        a, b = np.sort(raw)[-2:]
+        return float(b - a)
 
     def late(self, first, second):
         return np.r_[self.item("first", first), self.item("second", second)]

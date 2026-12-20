@@ -103,6 +103,11 @@ def collect(root, live, source, replay):
                     initial_error=r["proposed"] != r["code"][0],
                 )
             dest.append(v)
+    chosen = []
+    for x, now, later in zip(selected, out["always"], out["wait"], strict=True):
+        picked = now if x["margin_permit"] else later
+        chosen.append(picked)
+    out["margin"] = chosen
     return out
 
 
