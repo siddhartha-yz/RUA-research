@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ora 真机任务用时 · 2026 年 12 月 20 日</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#182827;font:15px/1.65 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1050px;margin:auto;padding:32px clamp(15px,4vw,46px)}header{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}header strong{font-size:13px;letter-spacing:1px;color:#50645e}
+h1{text-wrap:balance;font-size:clamp(23px,4.2vw,44px);letter-spacing:-.04em;line-height:1.22;margin:22px 0 12px}p{margin:9px 0;color:#415451}b{color:#182827}h2{font-size:19px;margin:0 0 7px}button,select{font:inherit;font-size:14px;border:1px solid #cdd5cd;line-height:1.35;padding:9px 14px;background:#fffffb;color:#1b3935;border-radius:6px;cursor:pointer}button[aria-pressed=true]{color:#fff;background:#153d37;border-color:#153d37}button:hover,select:hover{box-shadow:0 0 0 2px #bacbbd}button:focus-visible,select:focus-visible{outline:3px solid #4473ce}nav,.control,.options{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.control{justify-content:space-between;gap:10px;margin:22px 0 10px}.options label{font-size:14px}.count{color:#52615b;font-size:13px}
+.panel{background:#fffffb;border:1px solid #d7dfd5;border-radius:13px;overflow:hidden;margin:12px 0}.totals{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #d7dfd5}.totals>div{padding:15px 24px}.totals>div+div{border-left:1px solid #d7dfd5}.totals b{display:block;font-size:clamp(19px,3.1vw,31px);line-height:1.4;letter-spacing:-.035em}.totals small{color:#50635e}.teal{color:#006956!important}.rust{color:#ae4a26!important}.info{font-size:14px;background:#e9f0e6;color:#2a4640;padding:12px 20px}.warn{background:#fff0dc;color:#784618}
+.group{padding:13px 22px 14px;display:grid;grid-template-columns:minmax(150px,26%) 1fr;gap:15px;align-items:center}.group+.group{border-top:1px solid #e6ebe4}.group small{display:block;color:#63746f;font-size:12px}.line{display:grid;grid-template-columns:63px 1fr 80px;align-items:center;gap:8px;font-size:13px;line-height:1.85}.num{text-align:right}.bar{width:100%;background:#eff1eb;height:11px;border-radius:2px;overflow:hidden}.fill{display:block;height:100%;background:#087666}.r .fill{background:#c2673d}.line span{white-space:nowrap}.note{font-size:14px;padding:14px 0}.note p{margin:7px 0}footer{border-top:1px solid #cdd5cd;padding-top:12px;font-size:13px;color:#596762}a{color:#075c55}section[hidden],div[hidden]{display:none}
+@media(max-width:680px){main{padding-top:20px}.totals>div{padding:10px 8px}.totals{font-size:12px;grid-template-columns:1fr 1fr}.totals>div:last-child{grid-column:1/-1;border-top:1px solid #d7dfd5;border-left:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.totals>div:last-child b{font-size:16px}.totals small{font-size:12px}.group{display:block;padding:11px 13px}.group b{font-size:14px}.group small{display:inline-block;margin-left:7px}.line{grid-template-columns:52px 1fr 66px;gap:5px;font-size:12px}.info{font-size:13px;padding:10px 14px}button,select{font-size:13px;padding:8px 10px}.control{margin:14px 0}.note{padding-top:7px}}
+</style>
+<main>
+<header><strong>真机评测　/　2026.12.20</strong><nav aria-label="评测"><button id="ab" aria-pressed="true">同题对照</button><button id="rc" aria-pressed="false">RoboCurve</button></nav></header>
+<h1 id="title">Ora 做完一道题要多久？</h1>
+<p id="lead"></p>
+<section id="pairs">
+<div class="control"><div class="options"><select id="peer" aria-label="对手"><option value="gpt-6-2-astra-yam">GPT-6.2 Astra</option><option value="pi05-yam">π0.5</option><option value="groot-n17-yam">GR00T N1.7</option></select>
+<select id="scope" aria-label="样本"><option value="both">两边都满分</option><option value="all">含未完成</option><option value="exact">有完整起止事件</option><option value="same">两边都执行 800 步且有起止事件</option></select></div>
+<div class="options"><button id="elapsed" aria-pressed="true">实际计时</button><button id="clip" aria-pressed="false">录像时长</button></div></div>
+</section>
+<section id="curve" hidden>
+<div class="control"><div class="options"><select id="model" aria-label="配置"><option value="omni-yam-rl169">Ora</option><option value="gr00t-n1.7">GR00T N1.7</option><option value="gpt-6.2-astra">GPT-6.2 Astra</option></select>
+<select id="which" aria-label="筛选尝试"><option value="all">全部尝试</option><option value="full">自动评分满分</option><option value="other">部分分或零分</option></select></div></div>
+</section>
+<div aria-live="polite"><div id="status" class="count"></div><div class="panel"><div id="totals" class="totals"></div><div id="info" class="info"></div><div id="plot"></div></div></div>
+<section class="note" id="note"></section>
+<footer>数据来自 <a href="https://robocolosseum.ai/evals?robot=yam&amp;track=open&amp;policy=Ora">RoboColosseum 公开评测</a> 和 <a href="https://robocurve.org/all-runs/">RoboCurve 运行表</a>。<a href="https://github.com/siddhartha-yz/RUA-research/blob/main/results/qwen4-rolling/decision/task_time.md">方法、原始依据与复算代码</a>。数字按未舍入的秒数汇总。</footer>
+</main>
+<script type="application/json" id="dataset">__RECORDS__</script>
+<script>
+'use strict'
+const data=JSON.parse(document.getElementById('dataset').textContent)
+const $=id=>document.getElementById(id)
+const fmt=x=>x.toFixed(1)+' 秒'
+const sum=v=>v.reduce((a,b)=>a+b,0)
+const med=v=>{let a=[...v].sort((a,b)=>a-b),i=a.length>>1;return a.length%2?a[i]:(a[i-1]+a[i])/2}
+function time(x){
+  const t=Math.round(x),h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=t%60
+  if(h)return h+'时'+m+'分'+s+'秒'
+  return m?m+'分'+s+'秒':fmt(x)
+}
+const label={ '62b0de':'只拿起勺子','e22430':'绿色方块移至右侧','46673d':'小包纸巾移至右侧','d15efe':'碰倒塑料瓶','9749aa':'抽出一张纸巾','4c0b65':'碰一下笔'}
+const names={'Cap Pen':'盖笔帽','Pack And Pour Fruit':'装水果再倒出','Sort Objects':'物品分类','Stack Bowls':'叠碗','Stand Up Bottles':'扶正瓶子','Store In Safe':'放入保险箱'}
+const stat=(head,x,sub,c='')=>'<div>'+head+'<b class="'+c+'">'+x+'</b><small>'+sub+'</small></div>'
+const line=(name,x,max,r='')=>'<div class="line '+r+'"><span>'+name+'</span><div class="bar"><i class="fill" style="width:'+(100*x/max)+'%"></i></div><span class="num">'+fmt(x)+'</span></div>'
+const group=(a,b,c)=>'<div class="group"><div><b>'+a+'</b><small>'+b+'</small></div><div>'+c+'</div></div>'
+const selectName=id=>$(id).selectedOptions[0].text
+let view='ab',clip=false
+function paint(){
+ for(const key of ['ab','rc'])$(key).setAttribute('aria-pressed',view===key)
+ $('elapsed').setAttribute('aria-pressed',!clip)
+ $('clip').setAttribute('aria-pressed',clip)
+ $('pairs').hidden=view!=='ab';$('curve').hidden=view==='ab'
+ $('info').className='info';$('totals').hidden=false
+ if(view==='rc'){curve();return}
+ const key=$('peer').value,mode=$('scope').value,peer=selectName('peer'),short=peer.split(' ').pop()==='Astra'?'Astra':peer.split(' ')[0]
+ const rows=data.pairs.filter(r=>r.opponent===key)
+ const ok=rows.filter(r=>r.ora&&r.peer)
+ const selected=ok.filter(r=>mode==='all'||(mode==='both'&&r.ora_score===1&&r.peer_score===1)||(mode==='exact'&&r.ora.method==='episode')||(mode==='same'&&r.ora.executed===800&&r.peer.executed===800))
+ const n=selected.length,k=clip?'recorded_s':'s',A=selected.map(r=>r.ora[k]),B=selected.map(r=>r.peer[k]),a=sum(A),b=sum(B)
+ $('title').textContent='Ora 与 '+peer+' 的任务用时'
+ $('lead').textContent=mode==='both'?'只看同一题、双方都拿满分的尝试。切换计时方式，可以比较真实用时与录像长度。':'每行比较两个模型做同一个任务的用时。失败也可能提前结束。'
+ $('status').textContent=rows.length+' 对计分　·　'+ok.length+' 对有计时　·　当前 '+n+' 对　·　单位为秒'
+ $('note').innerHTML='<h2>计时从哪里开始？</h2><p>标为“末次观测”的记录从录制开始算到最后一条动作对应的观测，包含中途等待，可能漏掉最后一个动作的执行和收尾。标为“完整起止”的记录直接取客户端结束与开始事件之差。两种口径都不含下一次任务的场景重置。</p><p>公开的 64 组可比记录中，53 组采用末次观测，11 组采用完整起止。两组 Astra 对照缺少一侧或两侧记录，仅在计分时保留。编号为公开评测编号的末六位。</p>'
+ if(!n){$('totals').hidden=true;$('plot').innerHTML='';$('info').textContent='这一筛选下没有可用的同题对照。选择“含未完成”可以查看该对手全部可比记录。';return}
+ $('totals').innerHTML=stat('Ora 累计',time(a),'平均 '+fmt(a/n),'teal')+stat(peer+' 累计',time(b),'平均 '+fmt(b/n),'rust')+stat('总时长之比',(a/b).toFixed(2)+' 倍','Ora ÷ '+short)
+ let exact=selected.filter(r=>r.ora.method==='episode').length
+ $('info').textContent=clip?'按记录帧数除以 30。逐步录制省去中间等待，连续录制从首次成功发出动作后开始。不能用它替代任务用时。':(mode==='both'&&short==='Astra'?'Ora 的 5 段录像合计只有 34.2 秒。按真实采集时间，抽纸一题就用了约 8 分钟。':(n-exact)+' 对计至末次观测，'+exact+' 对有完整起止事件。Ora 更早结束 '+A.filter((v,i)=>v<B[i]).length+' 对。')
+ if(clip)$('info').classList.add('warn')
+ if(!clip&&mode==='same'){
+   $('info').textContent='执行 800 步时，Ora 要取 160 次动作，'+short+' 取 '+(short==='π0.5'?'27':'50')+' 次。两边都跑满步数，任务完成情况见得分。'
+ }
+ const mx=Math.max(...A,...B)
+ $('plot').innerHTML=selected.map((r,i)=>{
+  const id=r.id.slice(-6),clock=r.ora.method==='episode'?'完整起止':'末次观测'
+  const title=label[id]||('对照 '+id)
+  const details=(label[id]?id+' · ':'')+clock+' · Ora '+Math.round(r.ora_score*100)+' 分，'+short+' '+Math.round(r.peer_score*100)+' 分'
+  return group(title,details,line('Ora',A[i],mx)+line(short,B[i],mx,'r'))
+ }).join('')
+}
+function curve(){
+ const id=$('model').value,which=$('which').value,m=selectName('model')
+ const all=data.runs.filter(r=>r.model===id)
+ const rows=all.filter(r=>which==='all'||(which==='full'?r.score===1:r.score!==1))
+ const t=rows.map(q=>q.s)
+ $('title').textContent=m+' 的真机任务用时'
+ $('lead').textContent='每种配置在六类任务上各做 20 次。各配置使用的控制接口和停止条件不同，这里按任务汇总，不能跨模型逐次配对。'
+ $('status').textContent='共 120 次　·　选中 '+t.length+' 次　·　按任务看平均用时'
+ $('note').innerHTML='<h2>达到最终分数与整轮结束</h2><p>Ora 拿满分的 37 次平均在第 33.8 秒达到满分，平均到第 60.5 秒才结束。其余 83 次占总时长的 82.2%。这 120 次中有 31 次到达时限，计入总用时。</p>'
+ $('info').textContent=id==='gpt-6.2-astra'?'Astra 采用公开分钟数换算，已逐条核对 120 份运行日志的持续时长。':'采用平台记录的整轮实际秒数，包含运行中等待。'
+ if(!t.length){$('totals').hidden=true;$('plot').innerHTML='';$('info').textContent='该配置没有自动评分满分的尝试。';return}
+ $('totals').innerHTML=stat('累计',time(sum(t)),t.length+' 次','teal')+stat('平均',fmt(sum(t)/t.length),'每次尝试')+stat('中位数',fmt(med(t)),'每次尝试')
+ const groups=Object.entries(names).map(([k,v])=>{const q=rows.filter(r=>r.task===k);return {name:v,n:q.length,x:sum(q.map(r=>r.s))/(q.length||1),full:q.filter(r=>r.score===1).length}}).filter(g=>g.n)
+ const mx=Math.max(...groups.map(g=>g.x))
+ $('plot').innerHTML=groups.map(g=>group(g.name,g.n+' 次中 '+g.full+' 次满分',line('平均',g.x,mx))).join('')
+}
+for(const id of ['ab','rc'])$(id).onclick=()=>{view=id;paint()}
+for(const id of ['elapsed','clip'])$(id).onclick=()=>{clip=id==='clip';paint()}
+for(const id of ['peer','scope','model','which'])$(id).onchange=paint
+paint()
+</script></html>

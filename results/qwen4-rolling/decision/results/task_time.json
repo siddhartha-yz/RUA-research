@@ -1,0 +1,7093 @@
+{
+ "source_robocurve_sha256": "75dd4d3d42c41a122d6aad3a05a41288b2245f04f051ec3200b489fb23ee8e24",
+ "pairs": [
+  {
+   "id": "ev_81600f601cce2ac74771f0455062b0de",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 1.0,
+   "peer_score": 1.0,
+   "ora": {
+    "frames": 200,
+    "horizon": 5,
+    "recorded_s": 6.666666667,
+    "method": "last_capture",
+    "s": 81.67287782099993,
+    "first_capture_s": 2.8067074840000714,
+    "between_fives": {
+     "n": 39,
+     "sum": 73.495057,
+     "mean": 1.884489,
+     "median": 1.908531,
+     "min": 1.756667,
+     "max": 2.12181
+    },
+    "inside_five": {
+     "n": 160,
+     "sum": 5.371114,
+     "mean": 0.033569,
+     "median": 0.033569,
+     "min": 0.021077,
+     "max": 0.046969
+    }
+   },
+   "peer": {
+    "frames": 408,
+    "horizon": 150,
+    "recorded_s": 13.6,
+    "method": "last_capture",
+    "s": 118.0648571139991,
+    "first_capture_s": 0.0035957540003437316
+   }
+  },
+  {
+   "id": "ev_7a9970b3340a3072f51f5cae2143902e",
+   "opponent": "groot-n17-yam",
+   "ora_score": 0.6,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 715,
+    "horizon": 5,
+    "recorded_s": 23.833333333,
+    "method": "last_capture",
+    "s": 515.3079074120033,
+    "first_capture_s": 7.933094355976209,
+    "between_fives": {
+     "n": 142,
+     "sum": 489.103605,
+     "mean": 3.444392,
+     "median": 3.483547,
+     "min": 1.993653,
+     "max": 5.294268
+    },
+    "inside_five": {
+     "n": 572,
+     "sum": 18.271208,
+     "mean": 0.031943,
+     "median": 0.032231,
+     "min": 0.009444,
+     "max": 0.063558
+    }
+   },
+   "peer": {
+    "frames": 304,
+    "horizon": 16,
+    "recorded_s": 10.133333333,
+    "method": "last_capture",
+    "s": 204.03214884200133,
+    "first_capture_s": 0.0032057909993454814
+   }
+  },
+  {
+   "id": "ev_5d365817cebed6a102630ebb6c4cef71",
+   "opponent": "pi05-yam",
+   "ora_score": 0.0,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 165,
+    "horizon": 5,
+    "recorded_s": 5.5,
+    "method": "last_capture",
+    "s": 68.60420383000019,
+    "first_capture_s": 2.6985038879993226,
+    "between_fives": {
+     "n": 32,
+     "sum": 61.475894,
+     "mean": 1.921122,
+     "median": 1.890805,
+     "min": 1.756321,
+     "max": 2.395435
+    },
+    "inside_five": {
+     "n": 132,
+     "sum": 4.429806,
+     "mean": 0.033559,
+     "median": 0.033916,
+     "min": 0.02061,
+     "max": 0.044392
+    }
+   },
+   "peer": {
+    "frames": 268,
+    "horizon": 30,
+    "recorded_s": 8.933333333,
+    "method": "last_capture",
+    "s": 11.586560307001491,
+    "first_capture_s": 0.006695649000903359
+   }
+  },
+  {
+   "id": "ev_46dfc04a5e784830ef976924c0b3ff55",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 0.0,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 100,
+    "horizon": 5,
+    "recorded_s": 3.333333333,
+    "method": "last_capture",
+    "s": 41.53873154199937,
+    "first_capture_s": 2.852198242999293,
+    "between_fives": {
+     "n": 19,
+     "sum": 35.969374,
+     "mean": 1.893125,
+     "median": 1.886294,
+     "min": 1.770153,
+     "max": 2.178167
+    },
+    "inside_five": {
+     "n": 80,
+     "sum": 2.71716,
+     "mean": 0.033964,
+     "median": 0.034395,
+     "min": 0.024469,
+     "max": 0.04191
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 150,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 97.20574864399896,
+    "first_capture_s": 0.0050247130002389895
+   }
+  },
+  {
+   "id": "ev_d20954a503602695c92ef454c616fc88",
+   "opponent": "groot-n17-yam",
+   "ora_score": 1.0,
+   "peer_score": 0.02,
+   "ora": {
+    "frames": 295,
+    "horizon": 5,
+    "recorded_s": 9.833333333,
+    "method": "last_capture",
+    "s": 149.70613294199939,
+    "first_capture_s": 3.0952811960014515,
+    "between_fives": {
+     "n": 58,
+     "sum": 135.837151,
+     "mean": 2.34202,
+     "median": 2.243195,
+     "min": 1.931989,
+     "max": 3.400328
+    },
+    "inside_five": {
+     "n": 236,
+     "sum": 10.773701,
+     "mean": 0.045651,
+     "median": 0.038893,
+     "min": 0.012235,
+     "max": 0.114646
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 16,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 279.22728574699795,
+    "first_capture_s": 0.013361690998863196
+   }
+  },
+  {
+   "id": "ev_715dd874069d46a53c91930a0abe200e",
+   "opponent": "pi05-yam",
+   "ora_score": 0.0,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 705,
+    "horizon": 5,
+    "recorded_s": 23.5,
+    "method": "last_capture",
+    "s": 284.98543962700023,
+    "first_capture_s": 2.6116286610003954,
+    "between_fives": {
+     "n": 140,
+     "sum": 263.410545,
+     "mean": 1.881504,
+     "median": 1.896257,
+     "min": 1.688669,
+     "max": 2.397447
+    },
+    "inside_five": {
+     "n": 564,
+     "sum": 18.963266,
+     "mean": 0.033623,
+     "median": 0.033973,
+     "min": 0.018088,
+     "max": 0.053373
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 30,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 33.18909548600004,
+    "first_capture_s": 0.0038950429998294567
+   }
+  },
+  {
+   "id": "ev_5595f2d33087e0c86825a15774c958d0",
+   "opponent": "groot-n17-yam",
+   "ora_score": 0.15,
+   "peer_score": 0.01,
+   "ora": {
+    "frames": 800,
+    "horizon": 5,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 430.80672011500064,
+    "first_capture_s": 3.9483890880001127,
+    "between_fives": {
+     "n": 159,
+     "sum": 398.533178,
+     "mean": 2.506498,
+     "median": 2.177566,
+     "min": 1.994123,
+     "max": 23.050203
+    },
+    "inside_five": {
+     "n": 640,
+     "sum": 28.325153,
+     "mean": 0.044258,
+     "median": 0.038528,
+     "min": 0.010592,
+     "max": 0.107954
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 16,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 339.8870738170008,
+    "first_capture_s": 0.012481197001761757
+   }
+  },
+  {
+   "id": "ev_c80daf2898cbad14569066670cf022bc",
+   "opponent": "pi05-yam",
+   "ora_score": 1.0,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 160,
+    "horizon": 5,
+    "recorded_s": 5.333333333,
+    "method": "last_capture",
+    "s": 64.40536411099993,
+    "first_capture_s": 2.742057602999921,
+    "between_fives": {
+     "n": 31,
+     "sum": 57.349615,
+     "mean": 1.849988,
+     "median": 1.834655,
+     "min": 1.672591,
+     "max": 2.203555
+    },
+    "inside_five": {
+     "n": 128,
+     "sum": 4.313692,
+     "mean": 0.033701,
+     "median": 0.034044,
+     "min": 0.018013,
+     "max": 0.05252
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 30,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 33.03952789999994,
+    "first_capture_s": 0.007272858999840537
+   }
+  },
+  {
+   "id": "ev_3f3f5fb7d94ce85fc6a159a6d9b8c1af",
+   "opponent": "groot-n17-yam",
+   "ora_score": 0.01,
+   "peer_score": 0.01,
+   "ora": {
+    "frames": 165,
+    "horizon": 5,
+    "recorded_s": 5.5,
+    "method": "last_capture",
+    "s": 95.16276623300291,
+    "first_capture_s": 3.60089976600284,
+    "between_fives": {
+     "n": 32,
+     "sum": 83.098238,
+     "mean": 2.59682,
+     "median": 2.4362,
+     "min": 2.063066,
+     "max": 4.088073
+    },
+    "inside_five": {
+     "n": 132,
+     "sum": 8.463629,
+     "mean": 0.064118,
+     "median": 0.055861,
+     "min": 0.022672,
+     "max": 0.201693
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 16,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 364.53474523800105,
+    "first_capture_s": 0.00854017100209603
+   }
+  },
+  {
+   "id": "ev_fe3fbedf8a6a8a851598f8f6a11e742f",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 0.0,
+   "peer_score": 0.8,
+   "ora": {
+    "frames": 330,
+    "horizon": 5,
+    "recorded_s": 11.0,
+    "method": "last_capture",
+    "s": 130.4301575479999,
+    "first_capture_s": 2.650235046999569,
+    "between_fives": {
+     "n": 65,
+     "sum": 118.913091,
+     "mean": 1.829432,
+     "median": 1.81096,
+     "min": 1.661922,
+     "max": 2.324556
+    },
+    "inside_five": {
+     "n": 264,
+     "sum": 8.866831,
+     "mean": 0.033586,
+     "median": 0.034018,
+     "min": 0.018628,
+     "max": 0.044205
+    }
+   },
+   "peer": {
+    "frames": 456,
+    "horizon": 150,
+    "recorded_s": 15.2,
+    "method": "last_capture",
+    "s": 68.57957789800003,
+    "first_capture_s": 0.0053041000001030625
+   }
+  },
+  {
+   "id": "ev_b478909363c92da98170489df1c5878d",
+   "opponent": "pi05-yam",
+   "ora_score": 0.8,
+   "peer_score": 0.1,
+   "ora": {
+    "frames": 130,
+    "horizon": 5,
+    "recorded_s": 4.333333333,
+    "method": "last_capture",
+    "s": 96.57649541998398,
+    "first_capture_s": 3.2788400659919716,
+    "between_fives": {
+     "n": 25,
+     "sum": 89.909814,
+     "mean": 3.596393,
+     "median": 3.650642,
+     "min": 2.370754,
+     "max": 5.620063
+    },
+    "inside_five": {
+     "n": 104,
+     "sum": 3.387841,
+     "mean": 0.032575,
+     "median": 0.032646,
+     "min": 0.016876,
+     "max": 0.05591
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 30,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 304.6446902890166,
+    "first_capture_s": 0.006113014998845756
+   }
+  },
+  {
+   "id": "ev_10189b8fefefefb075699d2156543962",
+   "opponent": "groot-n17-yam",
+   "ora_score": 0.0,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 120,
+    "horizon": 5,
+    "recorded_s": 4.0,
+    "method": "last_capture",
+    "s": 46.61412735499994,
+    "first_capture_s": 2.3082635979999395,
+    "between_fives": {
+     "n": 23,
+     "sum": 41.059541,
+     "mean": 1.785197,
+     "median": 1.774933,
+     "min": 1.653229,
+     "max": 2.119976
+    },
+    "inside_five": {
+     "n": 96,
+     "sum": 3.246322,
+     "mean": 0.033816,
+     "median": 0.034033,
+     "min": 0.02668,
+     "max": 0.045856
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 16,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 35.74106491400005,
+    "first_capture_s": 0.00475741500008553
+   }
+  },
+  {
+   "id": "ev_10a413091a6e49a58cb619ef1e9ffee4",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 0.0,
+   "peer_score": 1.0,
+   "ora": {
+    "frames": 70,
+    "horizon": 5,
+    "recorded_s": 2.333333333,
+    "method": "last_capture",
+    "s": 32.98047808599949,
+    "first_capture_s": 3.02968754199901,
+    "between_fives": {
+     "n": 13,
+     "sum": 28.043482,
+     "mean": 2.157191,
+     "median": 2.086993,
+     "min": 1.906662,
+     "max": 2.730088
+    },
+    "inside_five": {
+     "n": 56,
+     "sum": 1.907309,
+     "mean": 0.034059,
+     "median": 0.034906,
+     "min": 0.016102,
+     "max": 0.051516
+    }
+   },
+   "peer": {
+    "frames": 244,
+    "horizon": 150,
+    "recorded_s": 8.133333333,
+    "method": "last_capture",
+    "s": 57.70283397300045,
+    "first_capture_s": 0.005664012000124785
+   }
+  },
+  {
+   "id": "ev_ee694f482e8422839e998f0e47ed70a3",
+   "opponent": "pi05-yam",
+   "ora_score": 0.0,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 75,
+    "horizon": 5,
+    "recorded_s": 2.5,
+    "method": "last_capture",
+    "s": 33.32565222999983,
+    "first_capture_s": 3.258620910999525,
+    "between_fives": {
+     "n": 14,
+     "sum": 27.997325,
+     "mean": 1.999809,
+     "median": 1.982352,
+     "min": 1.810321,
+     "max": 2.30394
+    },
+    "inside_five": {
+     "n": 60,
+     "sum": 2.069707,
+     "mean": 0.034495,
+     "median": 0.035075,
+     "min": 0.017286,
+     "max": 0.050436
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 30,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 33.22896128499997,
+    "first_capture_s": 0.0031218500007526018
+   }
+  },
+  {
+   "id": "ev_6d3091769f02317904a4ee794e5dfd76",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 0.6,
+   "peer_score": 0.55,
+   "ora": {
+    "frames": 530,
+    "horizon": 5,
+    "recorded_s": 17.666666667,
+    "method": "last_capture",
+    "s": 383.8604587739974,
+    "first_capture_s": 3.894525708979927,
+    "between_fives": {
+     "n": 105,
+     "sum": 366.297788,
+     "mean": 3.48855,
+     "median": 3.466026,
+     "min": 2.149249,
+     "max": 5.196313
+    },
+    "inside_five": {
+     "n": 424,
+     "sum": 13.668145,
+     "mean": 0.032236,
+     "median": 0.032347,
+     "min": 0.007555,
+     "max": 0.058314
+    }
+   },
+   "peer": {
+    "frames": 591,
+    "horizon": 150,
+    "recorded_s": 19.7,
+    "method": "last_capture",
+    "s": 171.5596300890029,
+    "first_capture_s": 0.0102278389967978
+   }
+  },
+  {
+   "id": "ev_76efd2c1949a3937f96b2517baa10b9e",
+   "opponent": "groot-n17-yam",
+   "ora_score": 0.25,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 2834,
+    "horizon": 5,
+    "recorded_s": 94.466666667,
+    "method": "episode",
+    "s": 101.05745676503284,
+    "executed": 800,
+    "returned_steps": {
+     "5": 160
+    },
+    "response": {
+     "n": 160,
+     "sum": 93.211235,
+     "mean": 0.58257,
+     "median": 0.518102,
+     "min": 0.44876,
+     "max": 6.429883
+    }
+   },
+   "peer": {
+    "frames": 1087,
+    "horizon": 16,
+    "recorded_s": 36.233333333,
+    "method": "episode",
+    "s": 37.945652695023455,
+    "executed": 800,
+    "returned_steps": {
+     "16": 50
+    },
+    "response": {
+     "n": 50,
+     "sum": 11.749921,
+     "mean": 0.234998,
+     "median": 0.20835,
+     "min": 0.165727,
+     "max": 1.672087
+    }
+   }
+  },
+  {
+   "id": "ev_0b8a16f276d55f79e0fbe8a84feb8ff8",
+   "opponent": "pi05-yam",
+   "ora_score": 0.05,
+   "peer_score": 0.55,
+   "ora": {
+    "frames": 15,
+    "horizon": 5,
+    "recorded_s": 0.5,
+    "method": "last_capture",
+    "s": 10.922173654980725,
+    "first_capture_s": 3.3337996649788693,
+    "between_fives": {
+     "n": 2,
+     "sum": 7.198037,
+     "mean": 3.599019,
+     "median": 3.599019,
+     "min": 3.178984,
+     "max": 4.019053
+    },
+    "inside_five": {
+     "n": 12,
+     "sum": 0.390337,
+     "mean": 0.032528,
+     "median": 0.032263,
+     "min": 0.025284,
+     "max": 0.042342
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 30,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 288.679791372997,
+    "first_capture_s": 0.007235698984004557
+   }
+  },
+  {
+   "id": "ev_213641c675a2485ab980ffc4bb6c8689",
+   "opponent": "groot-n17-yam",
+   "ora_score": 0.0,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 2815,
+    "horizon": 5,
+    "recorded_s": 93.833333333,
+    "method": "episode",
+    "s": 99.70786198100541,
+    "executed": 800,
+    "returned_steps": {
+     "5": 160
+    },
+    "response": {
+     "n": 160,
+     "sum": 91.76606,
+     "mean": 0.573538,
+     "median": 0.516321,
+     "min": 0.447191,
+     "max": 5.6968
+    }
+   },
+   "peer": {
+    "frames": 1089,
+    "horizon": 16,
+    "recorded_s": 36.3,
+    "method": "episode",
+    "s": 37.99057521199575,
+    "executed": 800,
+    "returned_steps": {
+     "16": 50
+    },
+    "response": {
+     "n": 50,
+     "sum": 11.75273,
+     "mean": 0.235055,
+     "median": 0.209333,
+     "min": 0.15005,
+     "max": 1.65312
+    }
+   }
+  },
+  {
+   "id": "ev_d654aea41260908e84772b72036c8fcf",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 0.8,
+   "peer_score": 1.0,
+   "ora": {
+    "frames": 65,
+    "horizon": 5,
+    "recorded_s": 2.166666667,
+    "method": "last_capture",
+    "s": 117.89660034299959,
+    "first_capture_s": 11.343678794997686,
+    "between_fives": {
+     "n": 12,
+     "sum": 104.803688,
+     "mean": 8.733641,
+     "median": 8.896367,
+     "min": 5.412995,
+     "max": 10.48539
+    },
+    "inside_five": {
+     "n": 52,
+     "sum": 1.749234,
+     "mean": 0.033639,
+     "median": 0.033972,
+     "min": 0.019716,
+     "max": 0.043281
+    }
+   },
+   "peer": {
+    "frames": 197,
+    "horizon": 150,
+    "recorded_s": 6.566666667,
+    "method": "last_capture",
+    "s": 102.67121414899884,
+    "first_capture_s": 0.005431145000329707
+   }
+  },
+  {
+   "id": "ev_9d1f842526ddea63f2989dadade167f5",
+   "opponent": "pi05-yam",
+   "ora_score": 1.0,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 40,
+    "horizon": 5,
+    "recorded_s": 1.333333333,
+    "method": "last_capture",
+    "s": 61.95111174699923,
+    "first_capture_s": 9.257018847998552,
+    "between_fives": {
+     "n": 7,
+     "sum": 51.625098,
+     "mean": 7.375014,
+     "median": 6.948714,
+     "min": 6.480429,
+     "max": 9.92012
+    },
+    "inside_five": {
+     "n": 32,
+     "sum": 1.068995,
+     "mean": 0.033406,
+     "median": 0.033893,
+     "min": 0.019346,
+     "max": 0.045167
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 30,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 33.47799621499871,
+    "first_capture_s": 0.00785850000102073
+   }
+  },
+  {
+   "id": "ev_26a4d21384e0ca95b09edbc487e61976",
+   "opponent": "groot-n17-yam",
+   "ora_score": 1.0,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 30,
+    "horizon": 5,
+    "recorded_s": 1.0,
+    "method": "last_capture",
+    "s": 30.08162306200029,
+    "first_capture_s": 5.674276932000794,
+    "between_fives": {
+     "n": 5,
+     "sum": 23.540093,
+     "mean": 4.708019,
+     "median": 3.736081,
+     "min": 3.631764,
+     "max": 6.513847
+    },
+    "inside_five": {
+     "n": 24,
+     "sum": 0.867253,
+     "mean": 0.036136,
+     "median": 0.033565,
+     "min": 0.014491,
+     "max": 0.069915
+    }
+   },
+   "peer": {
+    "frames": 400,
+    "horizon": 16,
+    "recorded_s": 13.333333333,
+    "method": "last_capture",
+    "s": 116.46078111000315,
+    "first_capture_s": 0.006752711000444833
+   }
+  },
+  {
+   "id": "ev_646dfd9661a94d358e995379eff6fa36",
+   "opponent": "pi05-yam",
+   "ora_score": 0.75,
+   "peer_score": 0.25,
+   "ora": {
+    "frames": 3262,
+    "horizon": 5,
+    "recorded_s": 108.733333333,
+    "method": "episode",
+    "s": 114.77873859700048,
+    "executed": 800,
+    "returned_steps": {
+     "5": 160
+    },
+    "response": {
+     "n": 160,
+     "sum": 106.976393,
+     "mean": 0.668602,
+     "median": 0.531393,
+     "min": 0.467143,
+     "max": 5.903997
+    }
+   },
+   "peer": {
+    "frames": 970,
+    "horizon": 30,
+    "recorded_s": 32.333333333,
+    "method": "episode",
+    "s": 33.13838738400955,
+    "executed": 800,
+    "returned_steps": {
+     "30": 27
+    },
+    "response": {
+     "n": 27,
+     "sum": 6.263275,
+     "mean": 0.231973,
+     "median": 0.210773,
+     "min": 0.194339,
+     "max": 0.785064
+    }
+   }
+  },
+  {
+   "id": "ev_ce9e18ff4c578ea6bda3de315fabb38d",
+   "opponent": "groot-n17-yam",
+   "ora_score": 1.0,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 2868,
+    "horizon": 5,
+    "recorded_s": 95.6,
+    "method": "episode",
+    "s": 101.0690136650228,
+    "executed": 800,
+    "returned_steps": {
+     "5": 160
+    },
+    "response": {
+     "n": 160,
+     "sum": 93.172021,
+     "mean": 0.582325,
+     "median": 0.524828,
+     "min": 0.449432,
+     "max": 5.343169
+    }
+   },
+   "peer": {
+    "frames": 1083,
+    "horizon": 16,
+    "recorded_s": 36.1,
+    "method": "episode",
+    "s": 37.81727752502775,
+    "executed": 800,
+    "returned_steps": {
+     "16": 50
+    },
+    "response": {
+     "n": 50,
+     "sum": 11.644134,
+     "mean": 0.232883,
+     "median": 0.207208,
+     "min": 0.158268,
+     "max": 1.67226
+    }
+   }
+  },
+  {
+   "id": "ev_fb92d2f0df7bb89c57352d42c7286bb8",
+   "opponent": "pi05-yam",
+   "ora_score": 1.0,
+   "peer_score": 0.1,
+   "ora": {
+    "frames": 2941,
+    "horizon": 5,
+    "recorded_s": 98.033333333,
+    "method": "episode",
+    "s": 105.74730341800023,
+    "executed": 800,
+    "returned_steps": {
+     "5": 160
+    },
+    "response": {
+     "n": 160,
+     "sum": 97.379796,
+     "mean": 0.608624,
+     "median": 0.511303,
+     "min": 0.482959,
+     "max": 6.774115
+    }
+   },
+   "peer": {
+    "frames": 963,
+    "horizon": 30,
+    "recorded_s": 32.1,
+    "method": "episode",
+    "s": 32.703823243035,
+    "executed": 800,
+    "returned_steps": {
+     "30": 27
+    },
+    "response": {
+     "n": 27,
+     "sum": 6.038666,
+     "mean": 0.223654,
+     "median": 0.206751,
+     "min": 0.200485,
+     "max": 0.604468
+    }
+   }
+  },
+  {
+   "id": "ev_f43ad5b8e1c3eec2cdebfe4beee22430",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 1.0,
+   "peer_score": 1.0,
+   "ora": {
+    "frames": 55,
+    "horizon": 5,
+    "recorded_s": 1.833333333,
+    "method": "last_capture",
+    "s": 82.5962444609977,
+    "first_capture_s": 7.191122550997534,
+    "between_fives": {
+     "n": 10,
+     "sum": 73.404652,
+     "mean": 7.340465,
+     "median": 7.028691,
+     "min": 3.699464,
+     "max": 11.313848
+    },
+    "inside_five": {
+     "n": 44,
+     "sum": 2.00047,
+     "mean": 0.045465,
+     "median": 0.037454,
+     "min": 0.026124,
+     "max": 0.085287
+    }
+   },
+   "peer": {
+    "frames": 363,
+    "horizon": 150,
+    "recorded_s": 12.1,
+    "method": "last_capture",
+    "s": 80.2764148919996,
+    "first_capture_s": 0.00843853199694422
+   }
+  },
+  {
+   "id": "ev_b8dc6fd2a6086190811b58b37c91d4af",
+   "opponent": "groot-n17-yam",
+   "ora_score": 1.0,
+   "peer_score": 0.05,
+   "ora": {
+    "frames": 3040,
+    "horizon": 5,
+    "recorded_s": 101.333333333,
+    "method": "episode",
+    "s": 110.38974230800522,
+    "executed": 800,
+    "returned_steps": {
+     "5": 160
+    },
+    "response": {
+     "n": 160,
+     "sum": 102.874946,
+     "mean": 0.642968,
+     "median": 0.518134,
+     "min": 0.474544,
+     "max": 8.904028
+    }
+   },
+   "peer": {
+    "frames": 1055,
+    "horizon": 16,
+    "recorded_s": 35.166666667,
+    "method": "episode",
+    "s": 36.50465872901259,
+    "executed": 800,
+    "returned_steps": {
+     "16": 50
+    },
+    "response": {
+     "n": 50,
+     "sum": 10.522269,
+     "mean": 0.210445,
+     "median": 0.191233,
+     "min": 0.143166,
+     "max": 1.307022
+    }
+   }
+  },
+  {
+   "id": "ev_96172ddaf84b1b91df102f881aae51fd",
+   "opponent": "pi05-yam",
+   "ora_score": 0.0,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 2847,
+    "horizon": 5,
+    "recorded_s": 94.9,
+    "method": "episode",
+    "s": 100.63560020702425,
+    "executed": 800,
+    "returned_steps": {
+     "5": 160
+    },
+    "response": {
+     "n": 160,
+     "sum": 92.783401,
+     "mean": 0.579896,
+     "median": 0.523927,
+     "min": 0.472984,
+     "max": 5.597452
+    }
+   },
+   "peer": {
+    "frames": 966,
+    "horizon": 30,
+    "recorded_s": 32.2,
+    "method": "episode",
+    "s": 32.83813048800221,
+    "executed": 800,
+    "returned_steps": {
+     "30": 27
+    },
+    "response": {
+     "n": 27,
+     "sum": 6.016488,
+     "mean": 0.222833,
+     "median": 0.207488,
+     "min": 0.194727,
+     "max": 0.618119
+    }
+   }
+  },
+  {
+   "id": "ev_5f8f2d5c381ff40844ba11c2f678011f",
+   "opponent": "groot-n17-yam",
+   "ora_score": 1.0,
+   "peer_score": 0.01,
+   "ora": {
+    "frames": 85,
+    "horizon": 5,
+    "recorded_s": 2.833333333,
+    "method": "last_capture",
+    "s": 78.84059034399979,
+    "first_capture_s": 6.008115602000544,
+    "between_fives": {
+     "n": 16,
+     "sum": 70.172079,
+     "mean": 4.385755,
+     "median": 3.753644,
+     "min": 3.524482,
+     "max": 9.321616
+    },
+    "inside_five": {
+     "n": 68,
+     "sum": 2.660396,
+     "mean": 0.039123,
+     "median": 0.030609,
+     "min": 0.016378,
+     "max": 0.106556
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 16,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 237.22780832600074,
+    "first_capture_s": 0.011510698999700253
+   }
+  },
+  {
+   "id": "ev_bda7442c4880ccb4462bda0590c21660",
+   "opponent": "pi05-yam",
+   "ora_score": 1.0,
+   "peer_score": 0.3,
+   "ora": {
+    "frames": 1258,
+    "horizon": 5,
+    "recorded_s": 41.933333333,
+    "method": "episode",
+    "s": 47.65277000400238,
+    "executed": 280,
+    "returned_steps": {
+     "1": 1,
+     "5": 56
+    },
+    "response": {
+     "n": 57,
+     "sum": 44.956459,
+     "mean": 0.78871,
+     "median": 0.514378,
+     "min": 0.463492,
+     "max": 7.243855
+    }
+   },
+   "peer": {
+    "frames": 960,
+    "horizon": 30,
+    "recorded_s": 32.0,
+    "method": "episode",
+    "s": 32.663230459962506,
+    "executed": 800,
+    "returned_steps": {
+     "30": 27
+    },
+    "response": {
+     "n": 27,
+     "sum": 5.945657,
+     "mean": 0.22021,
+     "median": 0.202946,
+     "min": 0.194091,
+     "max": 0.636923
+    }
+   }
+  },
+  {
+   "id": "ev_b45a328d1c7943067c8b1228d892d44d",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 0.1,
+   "peer_score": 1.0,
+   "ora": {
+    "frames": 45,
+    "horizon": 5,
+    "recorded_s": 1.5,
+    "method": "last_capture",
+    "s": 46.82976590199905,
+    "first_capture_s": 6.215584813999158,
+    "between_fives": {
+     "n": 8,
+     "sum": 39.394128,
+     "mean": 4.924266,
+     "median": 4.176159,
+     "min": 3.799679,
+     "max": 7.636425
+    },
+    "inside_five": {
+     "n": 36,
+     "sum": 1.220053,
+     "mean": 0.03389,
+     "median": 0.033569,
+     "min": 0.025065,
+     "max": 0.043939
+    }
+   },
+   "peer": {
+    "frames": 275,
+    "horizon": 150,
+    "recorded_s": 9.166666667,
+    "method": "last_capture",
+    "s": 80.9504179279993,
+    "first_capture_s": 0.004248215998813976
+   }
+  },
+  {
+   "id": "ev_7d901482d018e1635bc39e7dcb46673d",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 1.0,
+   "peer_score": 1.0,
+   "ora": {
+    "frames": 100,
+    "horizon": 5,
+    "recorded_s": 3.333333333,
+    "method": "last_capture",
+    "s": 126.9852297439993,
+    "first_capture_s": 11.45118273099979,
+    "between_fives": {
+     "n": 19,
+     "sum": 112.850071,
+     "mean": 5.939477,
+     "median": 5.166971,
+     "min": 3.528935,
+     "max": 10.517218
+    },
+    "inside_five": {
+     "n": 80,
+     "sum": 2.683976,
+     "mean": 0.03355,
+     "median": 0.034401,
+     "min": 0.009384,
+     "max": 0.056024
+    }
+   },
+   "peer": {
+    "frames": 271,
+    "horizon": 150,
+    "recorded_s": 9.033333333,
+    "method": "last_capture",
+    "s": 59.52669539999988,
+    "first_capture_s": 0.004457811000065703
+   }
+  },
+  {
+   "id": "ev_b87127955496076d2550d2250d9d4b85",
+   "opponent": "groot-n17-yam",
+   "ora_score": 0.8,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 390,
+    "horizon": 5,
+    "recorded_s": 13.0,
+    "method": "last_capture",
+    "s": 554.342913507,
+    "first_capture_s": 6.8938239190001696,
+    "between_fives": {
+     "n": 77,
+     "sum": 536.901652,
+     "mean": 6.972749,
+     "median": 6.519226,
+     "min": 3.53858,
+     "max": 16.051141
+    },
+    "inside_five": {
+     "n": 312,
+     "sum": 10.547437,
+     "mean": 0.033806,
+     "median": 0.034222,
+     "min": 0.019637,
+     "max": 0.045356
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 16,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 35.8445974920005,
+    "first_capture_s": 0.007157532000746869
+   }
+  },
+  {
+   "id": "ev_750473b75a8e5016e5bf4df26c775fd8",
+   "opponent": "pi05-yam",
+   "ora_score": 0.0,
+   "peer_score": 0.5,
+   "ora": {
+    "frames": 110,
+    "horizon": 5,
+    "recorded_s": 3.666666667,
+    "method": "last_capture",
+    "s": 286.3805431209994,
+    "first_capture_s": 32.629627411,
+    "between_fives": {
+     "n": 21,
+     "sum": 250.675312,
+     "mean": 11.93692,
+     "median": 11.584648,
+     "min": 4.871429,
+     "max": 27.310174
+    },
+    "inside_five": {
+     "n": 88,
+     "sum": 3.075603,
+     "mean": 0.03495,
+     "median": 0.028509,
+     "min": 0.013072,
+     "max": 0.070074
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 30,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 280.60070084200015,
+    "first_capture_s": 0.008490436999636586
+   }
+  },
+  {
+   "id": "ev_07573c3c127920972a3eec5d4644eabd",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 0.45,
+   "peer_score": 1.0,
+   "ora": {
+    "frames": 305,
+    "horizon": 5,
+    "recorded_s": 10.166666667,
+    "method": "last_capture",
+    "s": 527.6814864140001,
+    "first_capture_s": 10.506473710000137,
+    "between_fives": {
+     "n": 60,
+     "sum": 508.935858,
+     "mean": 8.482264,
+     "median": 8.097469,
+     "min": 5.067477,
+     "max": 12.872036
+    },
+    "inside_five": {
+     "n": 244,
+     "sum": 8.239154,
+     "mean": 0.033767,
+     "median": 0.033988,
+     "min": 0.022165,
+     "max": 0.044095
+    }
+   },
+   "peer": {
+    "frames": 742,
+    "horizon": 150,
+    "recorded_s": 24.733333333,
+    "method": "last_capture",
+    "s": 178.21383174499988,
+    "first_capture_s": 0.004112798000278417
+   }
+  },
+  {
+   "id": "ev_b8c4b6e34e8bdb61d1e9994af42e14ce",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 0.4,
+   "peer_score": 0.2,
+   "ora": {
+    "frames": 350,
+    "horizon": 5,
+    "recorded_s": 11.666666667,
+    "method": "last_capture",
+    "s": 612.377058648,
+    "first_capture_s": 7.18463994800004,
+    "between_fives": {
+     "n": 69,
+     "sum": 595.732699,
+     "mean": 8.633807,
+     "median": 8.462097,
+     "min": 4.468154,
+     "max": 12.660462
+    },
+    "inside_five": {
+     "n": 280,
+     "sum": 9.45972,
+     "mean": 0.033785,
+     "median": 0.034423,
+     "min": 0.013074,
+     "max": 0.047746
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 150,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 186.11485685299976,
+    "first_capture_s": 0.0014571049996447982
+   }
+  },
+  {
+   "id": "ev_99c45c79add13799277ca0448bbe309e",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 0.01,
+   "peer_score": 0.99,
+   "ora": {
+    "frames": 345,
+    "horizon": 5,
+    "recorded_s": 11.5,
+    "method": "last_capture",
+    "s": 657.61785511,
+    "first_capture_s": 13.398222334000025,
+    "between_fives": {
+     "n": 68,
+     "sum": 631.978553,
+     "mean": 9.293802,
+     "median": 9.154913,
+     "min": 3.789839,
+     "max": 19.693813
+    },
+    "inside_five": {
+     "n": 276,
+     "sum": 12.241079,
+     "mean": 0.044352,
+     "median": 0.033792,
+     "min": 0.01577,
+     "max": 0.129616
+    }
+   },
+   "peer": {
+    "frames": 388,
+    "horizon": 150,
+    "recorded_s": 12.933333333,
+    "method": "last_capture",
+    "s": 117.28922484799998,
+    "first_capture_s": 0.009913186999995105
+   }
+  },
+  {
+   "id": "ev_28b34f539ffedaf9d0acc278f1d68e44",
+   "opponent": "pi05-yam",
+   "ora_score": 0.0,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 3038,
+    "horizon": 5,
+    "recorded_s": 101.266666667,
+    "method": "episode",
+    "s": 107.98424418701325,
+    "executed": 800,
+    "returned_steps": {
+     "5": 160
+    },
+    "response": {
+     "n": 160,
+     "sum": 100.156934,
+     "mean": 0.625981,
+     "median": 0.526929,
+     "min": 0.455169,
+     "max": 6.569004
+    }
+   },
+   "peer": {
+    "frames": 968,
+    "horizon": 30,
+    "recorded_s": 32.266666667,
+    "method": "episode",
+    "s": 33.095981609018054,
+    "executed": 800,
+    "returned_steps": {
+     "30": 27
+    },
+    "response": {
+     "n": 27,
+     "sum": 6.156923,
+     "mean": 0.228034,
+     "median": 0.207432,
+     "min": 0.19029,
+     "max": 0.796458
+    }
+   }
+  },
+  {
+   "id": "ev_7186def38fd39687691d4611112a11ec",
+   "opponent": "groot-n17-yam",
+   "ora_score": 0.03,
+   "peer_score": 0.05,
+   "ora": {
+    "frames": 2028,
+    "horizon": 5,
+    "recorded_s": 67.6,
+    "method": "episode",
+    "s": 73.40025501104537,
+    "executed": 520,
+    "returned_steps": {
+     "5": 104
+    },
+    "response": {
+     "n": 104,
+     "sum": 65.944278,
+     "mean": 0.63408,
+     "median": 0.520775,
+     "min": 0.45743,
+     "max": 5.629952
+    }
+   },
+   "peer": {
+    "frames": 1093,
+    "horizon": 16,
+    "recorded_s": 36.433333333,
+    "method": "episode",
+    "s": 38.177440511004534,
+    "executed": 800,
+    "returned_steps": {
+     "16": 50
+    },
+    "response": {
+     "n": 50,
+     "sum": 11.988112,
+     "mean": 0.239762,
+     "median": 0.212257,
+     "min": 0.166122,
+     "max": 1.712639
+    }
+   }
+  },
+  {
+   "id": "ev_7c8363f0e55a08d62f5bc735a848255b",
+   "opponent": "pi05-yam",
+   "ora_score": 0.05,
+   "peer_score": 0.15,
+   "ora": {
+    "frames": 2830,
+    "horizon": 5,
+    "recorded_s": 94.333333333,
+    "method": "episode",
+    "s": 101.2123423779849,
+    "executed": 800,
+    "returned_steps": {
+     "5": 160
+    },
+    "response": {
+     "n": 160,
+     "sum": 93.437296,
+     "mean": 0.583983,
+     "median": 0.520894,
+     "min": 0.448915,
+     "max": 6.718567
+    }
+   },
+   "peer": {
+    "frames": 972,
+    "horizon": 30,
+    "recorded_s": 32.4,
+    "method": "episode",
+    "s": 33.211339783039875,
+    "executed": 800,
+    "returned_steps": {
+     "30": 27
+    },
+    "response": {
+     "n": 27,
+     "sum": 6.365511,
+     "mean": 0.23576,
+     "median": 0.213694,
+     "min": 0.195493,
+     "max": 0.795809
+    }
+   }
+  },
+  {
+   "id": "ev_d815b6279f7d7eb5bbb7d226d42271ff",
+   "opponent": "groot-n17-yam",
+   "ora_score": 0.0,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 185,
+    "horizon": 5,
+    "recorded_s": 6.166666667,
+    "method": "last_capture",
+    "s": 334.86567418399864,
+    "first_capture_s": 11.897284508999292,
+    "between_fives": {
+     "n": 36,
+     "sum": 317.974309,
+     "mean": 8.83262,
+     "median": 8.499692,
+     "min": 5.240105,
+     "max": 12.401716
+    },
+    "inside_five": {
+     "n": 148,
+     "sum": 4.994081,
+     "mean": 0.033744,
+     "median": 0.034493,
+     "min": 0.021796,
+     "max": 0.041833
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 16,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 36.506133318998764,
+    "first_capture_s": 0.004620417999831261
+   }
+  },
+  {
+   "id": "ev_e40147ebfa2bf63bd3173f66c34c0b65",
+   "opponent": "pi05-yam",
+   "ora_score": 1.0,
+   "peer_score": 1.0,
+   "ora": {
+    "frames": 80,
+    "horizon": 5,
+    "recorded_s": 2.666666667,
+    "method": "last_capture",
+    "s": 137.52608462399985,
+    "first_capture_s": 11.78061791500113,
+    "between_fives": {
+     "n": 15,
+     "sum": 123.490063,
+     "mean": 8.232671,
+     "median": 8.368196,
+     "min": 5.252212,
+     "max": 11.230848
+    },
+    "inside_five": {
+     "n": 64,
+     "sum": 2.255403,
+     "mean": 0.035241,
+     "median": 0.027466,
+     "min": 0.016952,
+     "max": 0.086869
+    }
+   },
+   "peer": {
+    "frames": 600,
+    "horizon": 30,
+    "recorded_s": 20.0,
+    "method": "last_capture",
+    "s": 118.70392305200039,
+    "first_capture_s": 0.009402608999153017
+   }
+  },
+  {
+   "id": "ev_f429c3882cd126c3ea19708e5fb62a04",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 0.0,
+   "peer_score": 1.0,
+   "ora": {
+    "frames": 115,
+    "horizon": 5,
+    "recorded_s": 3.833333333,
+    "method": "last_capture",
+    "s": 146.96163124899977,
+    "first_capture_s": 11.623545372996887,
+    "between_fives": {
+     "n": 22,
+     "sum": 132.123227,
+     "mean": 6.005601,
+     "median": 6.264568,
+     "min": 3.168907,
+     "max": 10.508061
+    },
+    "inside_five": {
+     "n": 92,
+     "sum": 3.214859,
+     "mean": 0.034944,
+     "median": 0.034626,
+     "min": 0.007561,
+     "max": 0.128727
+    }
+   },
+   "peer": {
+    "frames": 503,
+    "horizon": 150,
+    "recorded_s": 16.766666667,
+    "method": "last_capture",
+    "s": 60.18093733600108,
+    "first_capture_s": 0.006047664999641711
+   }
+  },
+  {
+   "id": "ev_d6087367f20b702aeefe6787de464527",
+   "opponent": "groot-n17-yam",
+   "ora_score": 1.0,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 145,
+    "horizon": 5,
+    "recorded_s": 4.833333333,
+    "method": "last_capture",
+    "s": 203.83231781899667,
+    "first_capture_s": 10.334215315997426,
+    "between_fives": {
+     "n": 28,
+     "sum": 188.726681,
+     "mean": 6.740239,
+     "median": 6.377527,
+     "min": 3.5242,
+     "max": 11.430035
+    },
+    "inside_five": {
+     "n": 116,
+     "sum": 4.771421,
+     "mean": 0.041133,
+     "median": 0.03238,
+     "min": 0.01963,
+     "max": 0.089272
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 16,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 221.7030377179981,
+    "first_capture_s": 0.005440242999611655
+   }
+  },
+  {
+   "id": "ev_2c866207c4d81ef5ca0b6e911f04a45f",
+   "opponent": "pi05-yam",
+   "ora_score": 0.55,
+   "peer_score": 0.01,
+   "ora": {
+    "frames": 305,
+    "horizon": 5,
+    "recorded_s": 10.166666667,
+    "method": "last_capture",
+    "s": 504.0545437519904,
+    "first_capture_s": 12.490456214000005,
+    "between_fives": {
+     "n": 60,
+     "sum": 483.627186,
+     "mean": 8.060453,
+     "median": 8.070423,
+     "min": 3.081308,
+     "max": 14.702672
+    },
+    "inside_five": {
+     "n": 244,
+     "sum": 7.936902,
+     "mean": 0.032528,
+     "median": 0.032417,
+     "min": 0.011944,
+     "max": 0.062861
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 30,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 216.71073050104314,
+    "first_capture_s": 0.006723473023157567
+   }
+  },
+  {
+   "id": "ev_2022fe619b2a38174d7f2f6e42200a69",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 0.0,
+   "peer_score": 0.4,
+   "ora": {
+    "frames": 90,
+    "horizon": 5,
+    "recorded_s": 3.0,
+    "method": "last_capture",
+    "s": 120.85890518199994,
+    "first_capture_s": 6.551216427000327,
+    "between_fives": {
+     "n": 17,
+     "sum": 111.853923,
+     "mean": 6.579643,
+     "median": 6.110757,
+     "min": 3.345721,
+     "max": 10.204752
+    },
+    "inside_five": {
+     "n": 72,
+     "sum": 2.453766,
+     "mean": 0.03408,
+     "median": 0.034038,
+     "min": 0.017773,
+     "max": 0.050609
+    }
+   },
+   "peer": {
+    "frames": 320,
+    "horizon": 150,
+    "recorded_s": 10.666666667,
+    "method": "last_capture",
+    "s": 54.9248284180012,
+    "first_capture_s": 0.0018243190006614896
+   }
+  },
+  {
+   "id": "ev_6c75d682a46e510b87296885d9093664",
+   "opponent": "groot-n17-yam",
+   "ora_score": 0.0,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 50,
+    "horizon": 5,
+    "recorded_s": 1.666666667,
+    "method": "last_capture",
+    "s": 76.03165282000009,
+    "first_capture_s": 7.925919574001455,
+    "between_fives": {
+     "n": 9,
+     "sum": 66.728706,
+     "mean": 7.414301,
+     "median": 7.940656,
+     "min": 5.188358,
+     "max": 8.949553
+    },
+    "inside_five": {
+     "n": 40,
+     "sum": 1.377027,
+     "mean": 0.034426,
+     "median": 0.028784,
+     "min": 0.012784,
+     "max": 0.072177
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 16,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 229.5071622079995,
+    "first_capture_s": 0.007990545000211569
+   }
+  },
+  {
+   "id": "ev_af91eec6dcc804e710532c2f3f0bad9a",
+   "opponent": "pi05-yam",
+   "ora_score": 0.0,
+   "peer_score": 0.05,
+   "ora": {
+    "frames": 130,
+    "horizon": 5,
+    "recorded_s": 4.333333333,
+    "method": "last_capture",
+    "s": 176.42303368800094,
+    "first_capture_s": 5.169194600000992,
+    "between_fives": {
+     "n": 25,
+     "sum": 167.634597,
+     "mean": 6.705384,
+     "median": 6.413398,
+     "min": 3.342108,
+     "max": 10.986812
+    },
+    "inside_five": {
+     "n": 104,
+     "sum": 3.619242,
+     "mean": 0.0348,
+     "median": 0.034779,
+     "min": 0.019657,
+     "max": 0.049175
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 30,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 32.25734508000096,
+    "first_capture_s": 0.0033562829994480126
+   }
+  },
+  {
+   "id": "ev_40a6b5dfbb6793745f10397d58052fcf",
+   "opponent": "groot-n17-yam",
+   "ora_score": 0.95,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 35,
+    "horizon": 5,
+    "recorded_s": 1.166666667,
+    "method": "last_capture",
+    "s": 52.211371184999734,
+    "first_capture_s": 7.23686358499981,
+    "between_fives": {
+     "n": 6,
+     "sum": 44.000885,
+     "mean": 7.333481,
+     "median": 7.228509,
+     "min": 5.416074,
+     "max": 9.492099
+    },
+    "inside_five": {
+     "n": 28,
+     "sum": 0.973622,
+     "mean": 0.034772,
+     "median": 0.02784,
+     "min": 0.016527,
+     "max": 0.071436
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 16,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 207.7742174269988,
+    "first_capture_s": 0.01052715699916007
+   }
+  },
+  {
+   "id": "ev_756b644cbb0601dccf15d434928c8d2d",
+   "opponent": "pi05-yam",
+   "ora_score": 0.0,
+   "peer_score": 0.2,
+   "ora": {
+    "frames": 195,
+    "horizon": 5,
+    "recorded_s": 6.5,
+    "method": "last_capture",
+    "s": 288.09667875000014,
+    "first_capture_s": 9.148281563999262,
+    "between_fives": {
+     "n": 38,
+     "sum": 273.538865,
+     "mean": 7.198391,
+     "median": 7.234495,
+     "min": 3.341501,
+     "max": 10.720404
+    },
+    "inside_five": {
+     "n": 156,
+     "sum": 5.409532,
+     "mean": 0.034676,
+     "median": 0.034694,
+     "min": 0.003794,
+     "max": 0.06665
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 30,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 32.402380685000026,
+    "first_capture_s": 0.0035478260015224805
+   }
+  },
+  {
+   "id": "ev_e90948d08562e1933996242f12777db0",
+   "opponent": "groot-n17-yam",
+   "ora_score": 0.2,
+   "peer_score": 0.01,
+   "ora": {
+    "frames": 330,
+    "horizon": 5,
+    "recorded_s": 11.0,
+    "method": "last_capture",
+    "s": 650.9641072920058,
+    "first_capture_s": 6.978968750045169,
+    "between_fives": {
+     "n": 65,
+     "sum": 635.474153,
+     "mean": 9.776525,
+     "median": 10.194097,
+     "min": 3.523062,
+     "max": 14.712967
+    },
+    "inside_five": {
+     "n": 264,
+     "sum": 8.510985,
+     "mean": 0.032239,
+     "median": 0.032163,
+     "min": 0.006004,
+     "max": 0.054659
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 16,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 359.67708695097826,
+    "first_capture_s": 0.013667173974681646
+   }
+  },
+  {
+   "id": "ev_8a739e75ad8da9c143df72c905130b50",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 0.75,
+   "peer_score": 1.0,
+   "ora": null,
+   "peer": {
+    "frames": 800,
+    "horizon": 150,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 257.80648527000085,
+    "first_capture_s": 0.016942138001468265
+   }
+  },
+  {
+   "id": "ev_e14ffefac40a706368d491abf3f82687",
+   "opponent": "pi05-yam",
+   "ora_score": 0.7,
+   "peer_score": 0.55,
+   "ora": {
+    "frames": 185,
+    "horizon": 5,
+    "recorded_s": 6.166666667,
+    "method": "last_capture",
+    "s": 475.359039930001,
+    "first_capture_s": 12.672422917999938,
+    "between_fives": {
+     "n": 36,
+     "sum": 455.91238,
+     "mean": 12.664233,
+     "median": 13.305276,
+     "min": 8.454848,
+     "max": 18.673418
+    },
+    "inside_five": {
+     "n": 148,
+     "sum": 6.774237,
+     "mean": 0.045772,
+     "median": 0.036028,
+     "min": 0.015731,
+     "max": 0.109398
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 30,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 286.84047878600177,
+    "first_capture_s": 0.0063220219999493565
+   }
+  },
+  {
+   "id": "ev_d0cf110d697ef105ef3704de647694f9",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 0.85,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 340,
+    "horizon": 5,
+    "recorded_s": 11.333333333,
+    "method": "last_capture",
+    "s": 888.9553730049993,
+    "first_capture_s": 15.45084945599956,
+    "between_fives": {
+     "n": 67,
+     "sum": 863.010202,
+     "mean": 12.880749,
+     "median": 13.303569,
+     "min": 8.232593,
+     "max": 17.674168
+    },
+    "inside_five": {
+     "n": 272,
+     "sum": 10.494321,
+     "mean": 0.038582,
+     "median": 0.031807,
+     "min": 0.013373,
+     "max": 0.086404
+    }
+   },
+   "peer": {
+    "frames": 240,
+    "horizon": 150,
+    "recorded_s": 8.0,
+    "method": "last_capture",
+    "s": 71.03341379599806,
+    "first_capture_s": 0.009316622999904212
+   }
+  },
+  {
+   "id": "ev_a62cd74936c99a8ed56611bd5dd15efe",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 1.0,
+   "peer_score": 1.0,
+   "ora": {
+    "frames": 165,
+    "horizon": 5,
+    "recorded_s": 5.5,
+    "method": "last_capture",
+    "s": 287.47613855000054,
+    "first_capture_s": 6.304699077001715,
+    "between_fives": {
+     "n": 32,
+     "sum": 276.429784,
+     "mean": 8.638431,
+     "median": 8.503768,
+     "min": 4.092852,
+     "max": 13.183627
+    },
+    "inside_five": {
+     "n": 132,
+     "sum": 4.741656,
+     "mean": 0.035922,
+     "median": 0.031126,
+     "min": 0.014325,
+     "max": 0.073834
+    }
+   },
+   "peer": {
+    "frames": 283,
+    "horizon": 150,
+    "recorded_s": 9.433333333,
+    "method": "last_capture",
+    "s": 92.59407000000101,
+    "first_capture_s": 0.00568029399983061
+   }
+  },
+  {
+   "id": "ev_5e1a19c934d34111e8e19c397b553e9a",
+   "opponent": "groot-n17-yam",
+   "ora_score": 0.9,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 140,
+    "horizon": 5,
+    "recorded_s": 4.666666667,
+    "method": "last_capture",
+    "s": 291.4144346270041,
+    "first_capture_s": 11.197314839999308,
+    "between_fives": {
+     "n": 27,
+     "sum": 276.569069,
+     "mean": 10.243299,
+     "median": 11.532751,
+     "min": 3.939249,
+     "max": 13.677464
+    },
+    "inside_five": {
+     "n": 112,
+     "sum": 3.648051,
+     "mean": 0.032572,
+     "median": 0.032822,
+     "min": 0.012336,
+     "max": 0.06576
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 16,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 376.61175137200917,
+    "first_capture_s": 0.005667047007591464
+   }
+  },
+  {
+   "id": "ev_c1298ff668c13b46e68c1e855ed81ea6",
+   "opponent": "pi05-yam",
+   "ora_score": 0.0,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 190,
+    "horizon": 5,
+    "recorded_s": 6.333333333,
+    "method": "last_capture",
+    "s": 260.9456668369821,
+    "first_capture_s": 9.508423088991549,
+    "between_fives": {
+     "n": 37,
+     "sum": 246.515883,
+     "mean": 6.662591,
+     "median": 7.079996,
+     "min": 3.257385,
+     "max": 11.850096
+    },
+    "inside_five": {
+     "n": 152,
+     "sum": 4.921361,
+     "mean": 0.032377,
+     "median": 0.033215,
+     "min": 0.009982,
+     "max": 0.052248
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 30,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 183.4566406380036,
+    "first_capture_s": 0.005250718037132174
+   }
+  },
+  {
+   "id": "ev_9cc8445299c17d78315718db24b74bd2",
+   "opponent": "groot-n17-yam",
+   "ora_score": 0.65,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 145,
+    "horizon": 5,
+    "recorded_s": 4.833333333,
+    "method": "last_capture",
+    "s": 282.1215090049991,
+    "first_capture_s": 12.417880046999926,
+    "between_fives": {
+     "n": 28,
+     "sum": 264.801205,
+     "mean": 9.457186,
+     "median": 9.647813,
+     "min": 6.466863,
+     "max": 13.836438
+    },
+    "inside_five": {
+     "n": 116,
+     "sum": 4.902424,
+     "mean": 0.042262,
+     "median": 0.037145,
+     "min": 0.021885,
+     "max": 0.097327
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 16,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 378.3014627440007,
+    "first_capture_s": 0.007154726001317613
+   }
+  },
+  {
+   "id": "ev_939d39e2c8486bbea93c2dc419128681",
+   "opponent": "pi05-yam",
+   "ora_score": 0.25,
+   "peer_score": 0.45,
+   "ora": {
+    "frames": 425,
+    "horizon": 5,
+    "recorded_s": 14.166666667,
+    "method": "last_capture",
+    "s": 466.11833844800094,
+    "first_capture_s": 5.894360704000064,
+    "between_fives": {
+     "n": 84,
+     "sum": 444.506071,
+     "mean": 5.291739,
+     "median": 5.355755,
+     "min": 3.537117,
+     "max": 12.136663
+    },
+    "inside_five": {
+     "n": 340,
+     "sum": 15.717906,
+     "mean": 0.046229,
+     "median": 0.034984,
+     "min": 0.017097,
+     "max": 0.13829
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 30,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 133.31212694600072,
+    "first_capture_s": 0.026401295999676222
+   }
+  },
+  {
+   "id": "ev_899e21e3b1479bdbee49ca3ddbe9709c",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 0.1,
+   "peer_score": 0.25,
+   "ora": {
+    "frames": 680,
+    "horizon": 5,
+    "recorded_s": 22.666666667,
+    "method": "last_capture",
+    "s": 1100.1235102710198,
+    "first_capture_s": 9.169577506021596,
+    "between_fives": {
+     "n": 135,
+     "sum": 1073.381362,
+     "mean": 7.950973,
+     "median": 8.509083,
+     "min": 2.985602,
+     "max": 14.92963
+    },
+    "inside_five": {
+     "n": 544,
+     "sum": 17.57257,
+     "mean": 0.032303,
+     "median": 0.032482,
+     "min": 0.006359,
+     "max": 0.076628
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 150,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 150.75147876201663,
+    "first_capture_s": 0.007217099016997963
+   }
+  },
+  {
+   "id": "ev_85281141d3292eb65f401a54657ceb32",
+   "opponent": "groot-n17-yam",
+   "ora_score": 1.0,
+   "peer_score": 0.01,
+   "ora": {
+    "frames": 620,
+    "horizon": 5,
+    "recorded_s": 20.666666667,
+    "method": "last_capture",
+    "s": 989.7373482000003,
+    "first_capture_s": 6.142332520999844,
+    "between_fives": {
+     "n": 123,
+     "sum": 966.96612,
+     "mean": 7.861513,
+     "median": 7.215786,
+     "min": 2.951467,
+     "max": 17.073968
+    },
+    "inside_five": {
+     "n": 496,
+     "sum": 16.628896,
+     "mean": 0.033526,
+     "median": 0.034251,
+     "min": 0.016065,
+     "max": 0.046009
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 16,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 36.365058651000254,
+    "first_capture_s": 0.006638931999987108
+   }
+  },
+  {
+   "id": "ev_f57f13cfd9f8b4de369115f1f452d654",
+   "opponent": "pi05-yam",
+   "ora_score": 0.1,
+   "peer_score": 0.15,
+   "ora": {
+    "frames": 115,
+    "horizon": 5,
+    "recorded_s": 3.833333333,
+    "method": "last_capture",
+    "s": 121.36243134700089,
+    "first_capture_s": 5.827417132000846,
+    "between_fives": {
+     "n": 22,
+     "sum": 111.523938,
+     "mean": 5.06927,
+     "median": 3.824383,
+     "min": 3.504068,
+     "max": 8.242478
+    },
+    "inside_five": {
+     "n": 92,
+     "sum": 4.011076,
+     "mean": 0.043599,
+     "median": 0.035769,
+     "min": 0.020557,
+     "max": 0.096878
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 30,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 186.0857771480005,
+    "first_capture_s": 0.01230223700076749
+   }
+  },
+  {
+   "id": "ev_00bfe773edd343deeb6b0237eb211750",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 0.0,
+   "peer_score": 0.0,
+   "ora": null,
+   "peer": null
+  },
+  {
+   "id": "ev_5c1744cf24fc544cb9cca02468c07048",
+   "opponent": "groot-n17-yam",
+   "ora_score": 0.05,
+   "peer_score": 0.0,
+   "ora": {
+    "frames": 800,
+    "horizon": 5,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 1081.7213648050001,
+    "first_capture_s": 5.960613170000215,
+    "between_fives": {
+     "n": 159,
+     "sum": 1046.194154,
+     "mean": 6.579837,
+     "median": 6.076267,
+     "min": 3.500744,
+     "max": 14.140531
+    },
+    "inside_five": {
+     "n": 640,
+     "sum": 29.566598,
+     "mean": 0.046198,
+     "median": 0.035796,
+     "min": 0.016742,
+     "max": 0.114845
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 16,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 213.6902701630006,
+    "first_capture_s": 0.00972080600058689
+   }
+  },
+  {
+   "id": "ev_35798af3ab200a05f3d7d7b4c37dac07",
+   "opponent": "pi05-yam",
+   "ora_score": 1.0,
+   "peer_score": 0.15,
+   "ora": {
+    "frames": 715,
+    "horizon": 5,
+    "recorded_s": 23.833333333,
+    "method": "last_capture",
+    "s": 1332.472184644,
+    "first_capture_s": 8.314772818999927,
+    "between_fives": {
+     "n": 142,
+     "sum": 1300.36856,
+     "mean": 9.157525,
+     "median": 8.339888,
+     "min": 4.460312,
+     "max": 49.207052
+    },
+    "inside_five": {
+     "n": 572,
+     "sum": 23.788852,
+     "mean": 0.041589,
+     "median": 0.034574,
+     "min": 0.012643,
+     "max": 0.137188
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 30,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 229.61231232299997,
+    "first_capture_s": 0.008118473999957132
+   }
+  },
+  {
+   "id": "ev_0742f97841147a69c511fd14a69749aa",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 1.0,
+   "peer_score": 1.0,
+   "ora": {
+    "frames": 505,
+    "horizon": 5,
+    "recorded_s": 16.833333333,
+    "method": "last_capture",
+    "s": 482.7261210439999,
+    "first_capture_s": 6.0854264279998915,
+    "between_fives": {
+     "n": 100,
+     "sum": 459.180376,
+     "mean": 4.591804,
+     "median": 3.821004,
+     "min": 3.488936,
+     "max": 13.138568
+    },
+    "inside_five": {
+     "n": 404,
+     "sum": 17.460319,
+     "mean": 0.043219,
+     "median": 0.034446,
+     "min": 0.01521,
+     "max": 0.10426
+    }
+   },
+   "peer": {
+    "frames": 582,
+    "horizon": 150,
+    "recorded_s": 19.4,
+    "method": "last_capture",
+    "s": 98.64904488700017,
+    "first_capture_s": 0.013929739000104746
+   }
+  },
+  {
+   "id": "ev_3528422821f6a993d30735398281a12f",
+   "opponent": "gpt-6-2-astra-yam",
+   "ora_score": 0.2,
+   "peer_score": 0.3,
+   "ora": {
+    "frames": 665,
+    "horizon": 5,
+    "recorded_s": 22.166666667,
+    "method": "last_capture",
+    "s": 695.1344290790003,
+    "first_capture_s": 6.061327667000114,
+    "between_fives": {
+     "n": 132,
+     "sum": 670.364865,
+     "mean": 5.078522,
+     "median": 3.755912,
+     "min": 3.460212,
+     "max": 11.347086
+    },
+    "inside_five": {
+     "n": 532,
+     "sum": 18.708236,
+     "mean": 0.035166,
+     "median": 0.030173,
+     "min": 0.011197,
+     "max": 0.104021
+    }
+   },
+   "peer": {
+    "frames": 800,
+    "horizon": 150,
+    "recorded_s": 26.666666667,
+    "method": "last_capture",
+    "s": 172.1253010170003,
+    "first_capture_s": 0.01146475499990629
+   }
+  }
+ ],
+ "runs": [
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 1,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 152.37883695500022
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 2,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 103.0,
+   "s": 152.2936774990012
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 3,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 152.1108568010004
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 4,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 58.0,
+   "s": 152.1234625119996
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 5,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 32.0,
+   "s": 151.80445123199934
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 6,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 16.0,
+   "s": 153.16665921000094
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 7,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 21.0,
+   "s": 152.3627401649992
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 8,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 152.78436495499955
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 9,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 152.644154136
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 10,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 152.24666034599977
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 11,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 67.0,
+   "s": 152.24899784100126
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 12,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 152.11782084199876
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 13,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 28.0,
+   "s": 152.36982360799993
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 14,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 152.729645454001
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 15,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 151.81661744899975
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 16,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 64.0,
+   "s": 152.8177126110004
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 17,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 64.0,
+   "s": 152.37112346399954
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 18,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 16.0,
+   "s": 152.59535565999977
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 19,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 152.5501990360026
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Cap Pen",
+   "trial": 20,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 152.73433344599835
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 1,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 156.28535661200112
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 2,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.3278792809997
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 3,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 153.95184883399997
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 4,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.4699824950003
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 5,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.58212172599997
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 6,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.17488682899966
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 7,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 153.80492280900035
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 8,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.6358834599996
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 9,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.07336912100072
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 10,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.2438148220008
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 11,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.15646351100077
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 12,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.04182279400084
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 13,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 153.88720689899856
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 14,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 155.03847793600107
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 15,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.3151148879988
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 16,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.60253078499954
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 17,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.34812787699957
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 18,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.17770826200103
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 19,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.81107619899922
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Pack And Pour Fruit",
+   "trial": 20,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.03865605300234
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 1,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 156.05910367199976
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 2,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 156.30597180800032
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 3,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 155.14393180600018
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 4,
+   "score": 0.17,
+   "method": "wall_clock_s",
+   "time_to_score_s": 30.0,
+   "s": 155.13918280500002
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 5,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 155.04973822400098
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 6,
+   "score": 0.17,
+   "method": "wall_clock_s",
+   "time_to_score_s": 20.0,
+   "s": 155.20002849200137
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 7,
+   "score": 0.17,
+   "method": "wall_clock_s",
+   "time_to_score_s": 103.0,
+   "s": 155.19369377400108
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 8,
+   "score": 0.33,
+   "method": "wall_clock_s",
+   "time_to_score_s": 38.0,
+   "s": 155.2121986230013
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 9,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 155.23486562499966
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 10,
+   "score": 0.17,
+   "method": "wall_clock_s",
+   "time_to_score_s": 19.0,
+   "s": 155.1959691709999
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 11,
+   "score": 0.17,
+   "method": "wall_clock_s",
+   "time_to_score_s": 92.0,
+   "s": 155.21238593399903
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 12,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.80830773100024
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 13,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 155.09464032100004
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 14,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 155.69792093700016
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 15,
+   "score": 0.17,
+   "method": "wall_clock_s",
+   "time_to_score_s": 62.0,
+   "s": 155.04616638300104
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 16,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 155.57789114499974
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 17,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 156.85240190400145
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 18,
+   "score": 0.17,
+   "method": "wall_clock_s",
+   "time_to_score_s": 36.0,
+   "s": 154.88664663000236
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 19,
+   "score": 0.17,
+   "method": "wall_clock_s",
+   "time_to_score_s": 89.0,
+   "s": 154.88861849000023
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Sort Objects",
+   "trial": 20,
+   "score": 0.17,
+   "method": "wall_clock_s",
+   "time_to_score_s": 93.0,
+   "s": 154.64231450699663
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 1,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 156.4835034660009
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 2,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 153.95774039199932
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 3,
+   "score": 0.5,
+   "method": "wall_clock_s",
+   "time_to_score_s": 60.0,
+   "s": 153.55672630200024
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 4,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 153.89251522300037
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 5,
+   "score": 0.5,
+   "method": "wall_clock_s",
+   "time_to_score_s": 114.0,
+   "s": 153.58654908400058
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 6,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 153.7925129239993
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 7,
+   "score": 0.5,
+   "method": "wall_clock_s",
+   "time_to_score_s": 74.0,
+   "s": 153.50420218
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 8,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 153.6286868949992
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 9,
+   "score": 0.5,
+   "method": "wall_clock_s",
+   "time_to_score_s": 75.0,
+   "s": 154.35302728900024
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 10,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.25969222300046
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 11,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.22434699599944
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 12,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 153.77966449499945
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 13,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.463240340001
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 14,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.13309918999948
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 15,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 153.47665250200225
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 16,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 153.56496868700197
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 17,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 153.54506119800135
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 18,
+   "score": 0.5,
+   "method": "wall_clock_s",
+   "time_to_score_s": 44.0,
+   "s": 161.1929954719999
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 19,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.45824519699818
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stack Bowls",
+   "trial": 20,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 154.47669865600255
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 1,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 153.04502763100027
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 2,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 152.98406098799933
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 3,
+   "score": 0.1,
+   "method": "wall_clock_s",
+   "time_to_score_s": 58.0,
+   "s": 153.19441533999998
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 4,
+   "score": 0.1,
+   "method": "wall_clock_s",
+   "time_to_score_s": 109.0,
+   "s": 152.91042754699993
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 5,
+   "score": 0.1,
+   "method": "wall_clock_s",
+   "time_to_score_s": 20.0,
+   "s": 152.88744262300133
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 6,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 153.20880618400042
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 7,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 153.15297307999936
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 8,
+   "score": 0.1,
+   "method": "wall_clock_s",
+   "time_to_score_s": 27.0,
+   "s": 153.40075946399884
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 9,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 153.09567978299856
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 10,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 152.6433831689992
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 11,
+   "score": 0.1,
+   "method": "wall_clock_s",
+   "time_to_score_s": 98.0,
+   "s": 153.22251052200045
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 12,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 153.1695576359998
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 13,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 152.77661462499964
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 14,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 153.24780194599953
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 15,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 153.31213249199936
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 16,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 152.4538187270009
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 17,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 152.78892580799948
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 18,
+   "score": 0.1,
+   "method": "wall_clock_s",
+   "time_to_score_s": 63.0,
+   "s": 152.9411644449974
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 19,
+   "score": 0.1,
+   "method": "wall_clock_s",
+   "time_to_score_s": 38.0,
+   "s": 152.68099006899865
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Stand Up Bottles",
+   "trial": 20,
+   "score": 0.1,
+   "method": "wall_clock_s",
+   "time_to_score_s": 108.0,
+   "s": 152.80324834100247
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 1,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 152.73013231000004
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 2,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 43.0,
+   "s": 152.87681233699914
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 3,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 22.0,
+   "s": 152.26131031599834
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 4,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 152.8974542750002
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 5,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 15.0,
+   "s": 152.606710267999
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 6,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 74.0,
+   "s": 152.53333644299892
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 7,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 33.0,
+   "s": 153.4406698090006
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 8,
+   "score": 0.5,
+   "method": "wall_clock_s",
+   "time_to_score_s": 106.0,
+   "s": 153.11046831500062
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 9,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 35.0,
+   "s": 153.12260300300113
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 10,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 152.34168171400052
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 11,
+   "score": 0.5,
+   "method": "wall_clock_s",
+   "time_to_score_s": 43.0,
+   "s": 152.44867219700063
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 12,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 25.0,
+   "s": 152.61025342100038
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 13,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 11.0,
+   "s": 152.8237205209989
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 14,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 24.0,
+   "s": 153.04234198499944
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 15,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 93.0,
+   "s": 152.75105091099977
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 16,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 30.0,
+   "s": 152.72559405500033
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 17,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 152.3964487330013
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 18,
+   "score": 0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 152.38042094100092
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 19,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 97.0,
+   "s": 152.77542450599867
+  },
+  {
+   "model": "gr00t-n1.7",
+   "task": "Store In Safe",
+   "trial": 20,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 113.0,
+   "s": 152.89385490399945
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 1,
+   "score": 1,
+   "log_duration_s": 178.9,
+   "method": "minutes_x60",
+   "s": 178.90428369799974
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 2,
+   "score": 0.3,
+   "log_duration_s": 152.8,
+   "method": "minutes_x60",
+   "s": 152.81991543999993
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 3,
+   "score": 0.3,
+   "log_duration_s": 160.5,
+   "method": "minutes_x60",
+   "s": 160.4719087099993
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 4,
+   "score": 0.5,
+   "log_duration_s": 156.1,
+   "method": "minutes_x60",
+   "s": 156.09741339999982
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 5,
+   "score": 0.1,
+   "log_duration_s": 82.37,
+   "method": "minutes_x60",
+   "s": 82.36784900300063
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 6,
+   "score": 0.5,
+   "log_duration_s": 162.8,
+   "method": "minutes_x60",
+   "s": 162.78909125500013
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 7,
+   "score": 0.9,
+   "log_duration_s": 209.3,
+   "method": "minutes_x60",
+   "s": 209.34502015699945
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 8,
+   "score": 0.3,
+   "log_duration_s": 168.2,
+   "method": "minutes_x60",
+   "s": 168.24741170599918
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 9,
+   "score": 0.1,
+   "log_duration_s": 160.9,
+   "method": "minutes_x60",
+   "s": 160.89528607699867
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 10,
+   "score": 0.8,
+   "log_duration_s": 189.5,
+   "method": "minutes_x60",
+   "s": 189.5204125649998
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 11,
+   "score": 0.3,
+   "log_duration_s": 150.8,
+   "method": "minutes_x60",
+   "s": 150.83542418399884
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 12,
+   "score": 0.9,
+   "log_duration_s": 171.7,
+   "method": "minutes_x60",
+   "s": 171.683658811
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 13,
+   "score": 0.3,
+   "log_duration_s": 177.4,
+   "method": "minutes_x60",
+   "s": 177.38728767199973
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 14,
+   "score": 1,
+   "log_duration_s": 161.7,
+   "method": "minutes_x60",
+   "s": 161.68903275499906
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 15,
+   "score": 0.7,
+   "log_duration_s": 158.4,
+   "method": "minutes_x60",
+   "s": 158.42506854599924
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 16,
+   "score": 0.9,
+   "log_duration_s": 179.9,
+   "method": "minutes_x60",
+   "s": 179.87379333300123
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 17,
+   "score": 0.3,
+   "log_duration_s": 170.4,
+   "method": "minutes_x60",
+   "s": 170.39947351500086
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 18,
+   "score": 0.3,
+   "log_duration_s": 167.4,
+   "method": "minutes_x60",
+   "s": 167.4263052059996
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 19,
+   "score": 1,
+   "log_duration_s": 150.5,
+   "method": "minutes_x60",
+   "s": 150.48549010600073
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Pack And Pour Fruit",
+   "trial": 20,
+   "score": 0.9,
+   "log_duration_s": 138.0,
+   "method": "minutes_x60",
+   "s": 137.97779822200027
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 1,
+   "score": 1,
+   "log_duration_s": 148.1,
+   "method": "minutes_x60",
+   "s": 148.13242764900042
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 2,
+   "score": 1,
+   "log_duration_s": 82.22,
+   "method": "minutes_x60",
+   "s": 82.22441104600057
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 3,
+   "score": 1,
+   "log_duration_s": 81.63,
+   "method": "minutes_x60",
+   "s": 81.63096539900016
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 4,
+   "score": 1,
+   "log_duration_s": 85.64,
+   "method": "minutes_x60",
+   "s": 85.64109374799955
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 5,
+   "score": 1,
+   "log_duration_s": 92.2,
+   "method": "minutes_x60",
+   "s": 92.20254177199968
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 6,
+   "score": 1,
+   "log_duration_s": 111.7,
+   "method": "minutes_x60",
+   "s": 111.66738749500018
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 7,
+   "score": 1,
+   "log_duration_s": 117.7,
+   "method": "minutes_x60",
+   "s": 117.72714053500022
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 8,
+   "score": 1,
+   "log_duration_s": 92.28,
+   "method": "minutes_x60",
+   "s": 92.27528027900007
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 9,
+   "score": 1,
+   "log_duration_s": 94.67,
+   "method": "minutes_x60",
+   "s": 94.67453920300068
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 10,
+   "score": 1,
+   "log_duration_s": 85.53,
+   "method": "minutes_x60",
+   "s": 85.52847219700016
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 11,
+   "score": 1,
+   "log_duration_s": 140.5,
+   "method": "minutes_x60",
+   "s": 140.5264046350003
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 12,
+   "score": 1,
+   "log_duration_s": 81.61,
+   "method": "minutes_x60",
+   "s": 81.61072398800025
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 13,
+   "score": 1,
+   "log_duration_s": 73.3,
+   "method": "minutes_x60",
+   "s": 73.30019280399938
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 14,
+   "score": 1,
+   "log_duration_s": 100.6,
+   "method": "minutes_x60",
+   "s": 100.56288300199958
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 15,
+   "score": 1,
+   "log_duration_s": 73.81,
+   "method": "minutes_x60",
+   "s": 73.81262553200031
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 16,
+   "score": 1,
+   "log_duration_s": 87.57,
+   "method": "minutes_x60",
+   "s": 87.56638371100053
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 17,
+   "score": 1,
+   "log_duration_s": 87.02,
+   "method": "minutes_x60",
+   "s": 87.02247590400111
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 18,
+   "score": 1,
+   "log_duration_s": 78.05,
+   "method": "minutes_x60",
+   "s": 78.04917616499915
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 19,
+   "score": 1,
+   "log_duration_s": 130.1,
+   "method": "minutes_x60",
+   "s": 130.1480288719995
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stack Bowls",
+   "trial": 20,
+   "score": 1,
+   "log_duration_s": 133.2,
+   "method": "minutes_x60",
+   "s": 133.23005550800008
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 1,
+   "score": 0.5,
+   "log_duration_s": 164.7,
+   "method": "minutes_x60",
+   "s": 164.7380381189996
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 2,
+   "score": 0.75,
+   "log_duration_s": 168.3,
+   "method": "minutes_x60",
+   "s": 168.253297448
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 3,
+   "score": 0.5,
+   "log_duration_s": 178.8,
+   "method": "minutes_x60",
+   "s": 178.83442351899976
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 4,
+   "score": 0.25,
+   "log_duration_s": 154.7,
+   "method": "minutes_x60",
+   "s": 154.7117821030006
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 5,
+   "score": 0.75,
+   "log_duration_s": 150.0,
+   "method": "minutes_x60",
+   "s": 149.95511493899994
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 6,
+   "score": 0.75,
+   "log_duration_s": 200.9,
+   "method": "minutes_x60",
+   "s": 200.93016330199862
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 7,
+   "score": 0.5,
+   "log_duration_s": 156.5,
+   "method": "minutes_x60",
+   "s": 156.48797145299977
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 8,
+   "score": 0.75,
+   "log_duration_s": 167.1,
+   "method": "minutes_x60",
+   "s": 167.1476686750011
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 9,
+   "score": 0.75,
+   "log_duration_s": 181.1,
+   "method": "minutes_x60",
+   "s": 181.12899999199908
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 10,
+   "score": 0.5,
+   "log_duration_s": 150.0,
+   "method": "minutes_x60",
+   "s": 149.96792853499937
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 11,
+   "score": 0.5,
+   "log_duration_s": 140.0,
+   "method": "minutes_x60",
+   "s": 140.00565735500095
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 12,
+   "score": 0.5,
+   "log_duration_s": 128.1,
+   "method": "minutes_x60",
+   "s": 128.07205108000016
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 13,
+   "score": 0.5,
+   "log_duration_s": 178.3,
+   "method": "minutes_x60",
+   "s": 178.30109222600004
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 14,
+   "score": 0.75,
+   "log_duration_s": 154.3,
+   "method": "minutes_x60",
+   "s": 154.2667379630002
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 15,
+   "score": 0.5,
+   "log_duration_s": 158.4,
+   "method": "minutes_x60",
+   "s": 158.4389315919998
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 16,
+   "score": 0.75,
+   "log_duration_s": 176.8,
+   "method": "minutes_x60",
+   "s": 176.75225200900059
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 17,
+   "score": 1,
+   "log_duration_s": 166.0,
+   "method": "minutes_x60",
+   "s": 166.00395307300096
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 18,
+   "score": 0.25,
+   "log_duration_s": 159.5,
+   "method": "minutes_x60",
+   "s": 159.51798080000117
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 19,
+   "score": 0.5,
+   "log_duration_s": 160.3,
+   "method": "minutes_x60",
+   "s": 160.25645059099952
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Store In Safe",
+   "trial": 20,
+   "score": 0.5,
+   "log_duration_s": 167.1,
+   "method": "minutes_x60",
+   "s": 167.11285308800143
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 1,
+   "score": 0.5,
+   "log_duration_s": 179.4,
+   "method": "minutes_x60",
+   "s": 179.41424001400082
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 2,
+   "score": 0.75,
+   "log_duration_s": 157.1,
+   "method": "minutes_x60",
+   "s": 157.10404045900032
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 3,
+   "score": 0.75,
+   "log_duration_s": 173.4,
+   "method": "minutes_x60",
+   "s": 173.42518195699995
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 4,
+   "score": 0.2,
+   "log_duration_s": 167.1,
+   "method": "minutes_x60",
+   "s": 167.1269006549992
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 5,
+   "score": 0.75,
+   "log_duration_s": 208.5,
+   "method": "minutes_x60",
+   "s": 208.45258156599994
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 6,
+   "score": 0.75,
+   "log_duration_s": 150.4,
+   "method": "minutes_x60",
+   "s": 150.42180546599957
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 7,
+   "score": 0.2,
+   "log_duration_s": 147.0,
+   "method": "minutes_x60",
+   "s": 146.95273569299934
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 8,
+   "score": 0.5,
+   "log_duration_s": 165.8,
+   "method": "minutes_x60",
+   "s": 165.75140814100087
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 9,
+   "score": 0.2,
+   "log_duration_s": 113.1,
+   "method": "minutes_x60",
+   "s": 113.11996711400025
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 10,
+   "score": 0.75,
+   "log_duration_s": 166.9,
+   "method": "minutes_x60",
+   "s": 166.9136427700014
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 11,
+   "score": 0.5,
+   "log_duration_s": 171.3,
+   "method": "minutes_x60",
+   "s": 171.34364687000016
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 12,
+   "score": 0.2,
+   "log_duration_s": 127.1,
+   "method": "minutes_x60",
+   "s": 127.09500675299932
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 13,
+   "score": 0.5,
+   "log_duration_s": 208.8,
+   "method": "minutes_x60",
+   "s": 208.79232675599997
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 14,
+   "score": 0.5,
+   "log_duration_s": 160.6,
+   "method": "minutes_x60",
+   "s": 160.57339507800134
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 15,
+   "score": 0.5,
+   "log_duration_s": 164.2,
+   "method": "minutes_x60",
+   "s": 164.1656962979996
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 16,
+   "score": 0.2,
+   "log_duration_s": 173.9,
+   "method": "minutes_x60",
+   "s": 173.85800249800013
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 17,
+   "score": 0.75,
+   "log_duration_s": 170.5,
+   "method": "minutes_x60",
+   "s": 170.536462828999
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 18,
+   "score": 0.75,
+   "log_duration_s": 227.0,
+   "method": "minutes_x60",
+   "s": 226.9879293539998
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 19,
+   "score": 0.75,
+   "log_duration_s": 218.3,
+   "method": "minutes_x60",
+   "s": 218.33322339200095
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Cap Pen",
+   "trial": 20,
+   "score": 0.75,
+   "log_duration_s": 183.6,
+   "method": "minutes_x60",
+   "s": 183.61652322100053
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 1,
+   "score": 0.25,
+   "log_duration_s": 231.7,
+   "method": "minutes_x60",
+   "s": 231.69790108300003
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 2,
+   "score": 1,
+   "log_duration_s": 213.3,
+   "method": "minutes_x60",
+   "s": 213.32480010200106
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 3,
+   "score": 0.7,
+   "log_duration_s": 253.1,
+   "method": "minutes_x60",
+   "s": 253.09660470500057
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 4,
+   "score": 0.85,
+   "log_duration_s": 266.5,
+   "method": "minutes_x60",
+   "s": 266.45861577600044
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 5,
+   "score": 0.25,
+   "log_duration_s": 192.3,
+   "method": "minutes_x60",
+   "s": 192.2586886429999
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 6,
+   "score": 1,
+   "log_duration_s": 168.9,
+   "method": "minutes_x60",
+   "s": 168.9045228340001
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 7,
+   "score": 0.25,
+   "log_duration_s": 214.9,
+   "method": "minutes_x60",
+   "s": 214.91342076799992
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 8,
+   "score": 0.7,
+   "log_duration_s": 197.3,
+   "method": "minutes_x60",
+   "s": 197.25667875200088
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 9,
+   "score": 0.25,
+   "log_duration_s": 240.9,
+   "method": "minutes_x60",
+   "s": 240.90123938500074
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 10,
+   "score": 1,
+   "log_duration_s": 167.3,
+   "method": "minutes_x60",
+   "s": 167.2955999700007
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 11,
+   "score": 0.25,
+   "log_duration_s": 215.0,
+   "method": "minutes_x60",
+   "s": 215.01081178099957
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 12,
+   "score": 1,
+   "log_duration_s": 162.6,
+   "method": "minutes_x60",
+   "s": 162.55499750799936
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 13,
+   "score": 0.25,
+   "log_duration_s": 241.4,
+   "method": "minutes_x60",
+   "s": 241.41914103099953
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 14,
+   "score": 0.25,
+   "log_duration_s": 210.4,
+   "method": "minutes_x60",
+   "s": 210.3788143969996
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 15,
+   "score": 0.25,
+   "log_duration_s": 291.9,
+   "method": "minutes_x60",
+   "s": 291.9076877089992
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 16,
+   "score": 0.1,
+   "log_duration_s": 175.4,
+   "method": "minutes_x60",
+   "s": 175.37410802699924
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 17,
+   "score": 0.55,
+   "log_duration_s": 231.4,
+   "method": "minutes_x60",
+   "s": 231.38884151699858
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 18,
+   "score": 0.25,
+   "log_duration_s": 188.0,
+   "method": "minutes_x60",
+   "s": 188.01664744700065
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 19,
+   "score": 0.25,
+   "log_duration_s": 246.4,
+   "method": "minutes_x60",
+   "s": 246.43604937500095
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Stand Up Bottles",
+   "trial": 20,
+   "score": 0.25,
+   "log_duration_s": 201.8,
+   "method": "minutes_x60",
+   "s": 201.77424282299944
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 1,
+   "score": 0.83,
+   "log_duration_s": 174.7,
+   "method": "minutes_x60",
+   "s": 174.6910280159991
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 2,
+   "score": 0.67,
+   "log_duration_s": 170.2,
+   "method": "minutes_x60",
+   "s": 170.2295836989997
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 3,
+   "score": 0.83,
+   "log_duration_s": 177.5,
+   "method": "minutes_x60",
+   "s": 177.50677801599886
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 4,
+   "score": 0.66,
+   "log_duration_s": 176.6,
+   "method": "minutes_x60",
+   "s": 176.56816028899993
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 5,
+   "score": 0.5,
+   "log_duration_s": 172.6,
+   "method": "minutes_x60",
+   "s": 172.62509023100029
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 6,
+   "score": 0.67,
+   "log_duration_s": 166.7,
+   "method": "minutes_x60",
+   "s": 166.72071286000028
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 7,
+   "score": 1.0,
+   "log_duration_s": 162.1,
+   "method": "minutes_x60",
+   "s": 162.0545670169995
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 8,
+   "score": 1.0,
+   "log_duration_s": 180.1,
+   "method": "minutes_x60",
+   "s": 180.09771555700172
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 9,
+   "score": 0.83,
+   "log_duration_s": 162.5,
+   "method": "minutes_x60",
+   "s": 162.4923677129991
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 10,
+   "score": 0.83,
+   "log_duration_s": 172.7,
+   "method": "minutes_x60",
+   "s": 172.66169677499965
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 11,
+   "score": 0.83,
+   "log_duration_s": 158.7,
+   "method": "minutes_x60",
+   "s": 158.68705645199952
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 12,
+   "score": 0.5,
+   "log_duration_s": 162.6,
+   "method": "minutes_x60",
+   "s": 162.55289910300053
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 13,
+   "score": 0.83,
+   "log_duration_s": 169.4,
+   "method": "minutes_x60",
+   "s": 169.41030521200082
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 14,
+   "score": 0.66,
+   "log_duration_s": 169.8,
+   "method": "minutes_x60",
+   "s": 169.82191671500004
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 15,
+   "score": 0.83,
+   "log_duration_s": 182.1,
+   "method": "minutes_x60",
+   "s": 182.09013886199864
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 16,
+   "score": 1.0,
+   "log_duration_s": 146.9,
+   "method": "minutes_x60",
+   "s": 146.89537145100076
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 17,
+   "score": 0.83,
+   "log_duration_s": 177.9,
+   "method": "minutes_x60",
+   "s": 177.86271343200133
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 18,
+   "score": 0.83,
+   "log_duration_s": 167.8,
+   "method": "minutes_x60",
+   "s": 167.8241198429987
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 19,
+   "score": 0.67,
+   "log_duration_s": 155.7,
+   "method": "minutes_x60",
+   "s": 155.7306808680005
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "task": "Sort Objects",
+   "trial": 20,
+   "score": 0.5,
+   "log_duration_s": 163.5,
+   "method": "minutes_x60",
+   "s": 163.46944943000017
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 1,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 14.9,
+   "s": 131.61,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 2,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 45.6,
+   "s": 165.87,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 3,
+   "score": 0.5,
+   "method": "wall_clock_s",
+   "time_to_score_s": 17.5,
+   "s": 82.91,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 4,
+   "score": 0.5,
+   "method": "wall_clock_s",
+   "time_to_score_s": 25.5,
+   "s": 48.74,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 5,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 56.3,
+   "s": 192.0,
+   "operator": "fail",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 6,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 91.9,
+   "s": 164.94,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 7,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 15.3,
+   "s": 87.3,
+   "operator": "fail",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 8,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 21.7,
+   "s": 195.3,
+   "operator": "fail",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 9,
+   "score": 0.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 192.1,
+   "operator": "fail",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 10,
+   "score": 0.5,
+   "method": "wall_clock_s",
+   "time_to_score_s": 15.7,
+   "s": 56.2,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 11,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 21.7,
+   "s": 195.0,
+   "operator": "fail",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 12,
+   "score": 0.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 192.18,
+   "operator": "fail",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 13,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 29.6,
+   "s": 134.27,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 14,
+   "score": 0.5,
+   "method": "wall_clock_s",
+   "time_to_score_s": 12.7,
+   "s": 110.07,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 15,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 13.6,
+   "s": 54.37,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 16,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 10.8,
+   "s": 195.3,
+   "operator": "fail",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 17,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 10.9,
+   "s": 74.3,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 18,
+   "score": 0.75,
+   "method": "wall_clock_s",
+   "time_to_score_s": 42.5,
+   "s": 99.85,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 19,
+   "score": 0.2,
+   "method": "wall_clock_s",
+   "time_to_score_s": 12.9,
+   "s": 195.09,
+   "operator": "fail",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Cap Pen",
+   "trial": 20,
+   "score": 0.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 158.05,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 1,
+   "score": 0.3,
+   "method": "wall_clock_s",
+   "time_to_score_s": 58.7,
+   "s": 67.77,
+   "operator": "partial",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 2,
+   "score": 0.5,
+   "method": "wall_clock_s",
+   "time_to_score_s": 24.7,
+   "s": 42.0,
+   "operator": "success",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 3,
+   "score": 0.3,
+   "method": "wall_clock_s",
+   "time_to_score_s": 21.4,
+   "s": 100.81,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 4,
+   "score": 0.1,
+   "method": "wall_clock_s",
+   "time_to_score_s": 22.9,
+   "s": 35.59,
+   "operator": "partial",
+   "stop": "joint_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 5,
+   "score": 0.3,
+   "method": "wall_clock_s",
+   "time_to_score_s": 33.7,
+   "s": 139.12,
+   "operator": "partial",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 6,
+   "score": 0.3,
+   "method": "wall_clock_s",
+   "time_to_score_s": 21.3,
+   "s": 132.08,
+   "operator": "partial",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 7,
+   "score": 0.3,
+   "method": "wall_clock_s",
+   "time_to_score_s": 16.7,
+   "s": 192.48,
+   "operator": "partial",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 8,
+   "score": 0.5,
+   "method": "wall_clock_s",
+   "time_to_score_s": 19.1,
+   "s": 127.64,
+   "operator": "partial",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 9,
+   "score": 0.5,
+   "method": "wall_clock_s",
+   "time_to_score_s": 38.5,
+   "s": 188.63,
+   "operator": "fail",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 10,
+   "score": 0.3,
+   "method": "wall_clock_s",
+   "time_to_score_s": 24.8,
+   "s": 192.25,
+   "operator": "partial",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 11,
+   "score": 0.3,
+   "method": "wall_clock_s",
+   "time_to_score_s": 18.6,
+   "s": 192.56,
+   "operator": "partial",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 12,
+   "score": 0.3,
+   "method": "wall_clock_s",
+   "time_to_score_s": 30.2,
+   "s": 44.07,
+   "operator": "partial",
+   "stop": "joint_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 13,
+   "score": 0.3,
+   "method": "wall_clock_s",
+   "time_to_score_s": 18.6,
+   "s": 192.43,
+   "operator": "partial",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 14,
+   "score": 0.3,
+   "method": "wall_clock_s",
+   "time_to_score_s": 151.1,
+   "s": 192.49,
+   "operator": "partial",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 15,
+   "score": 0.3,
+   "method": "wall_clock_s",
+   "time_to_score_s": 20.7,
+   "s": 192.09,
+   "operator": "partial",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 16,
+   "score": 0.1,
+   "method": "wall_clock_s",
+   "time_to_score_s": 46.9,
+   "s": 60.3,
+   "operator": "partial",
+   "stop": "joint_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 17,
+   "score": 0.3,
+   "method": "wall_clock_s",
+   "time_to_score_s": 33.2,
+   "s": 42.68,
+   "operator": "fail",
+   "stop": "joint_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 18,
+   "score": 0.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 60.92,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 19,
+   "score": 0.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 29.86,
+   "operator": "fail",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Pack And Pour Fruit",
+   "trial": 20,
+   "score": 0.1,
+   "method": "wall_clock_s",
+   "time_to_score_s": 14.4,
+   "s": 39.63,
+   "operator": "partial",
+   "stop": "joint_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 1,
+   "score": 0.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": null,
+   "s": 54.67,
+   "operator": "fail",
+   "stop": "joint_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 2,
+   "score": 0.17,
+   "method": "wall_clock_s",
+   "time_to_score_s": 34.7,
+   "s": 195.18,
+   "operator": "partial",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 3,
+   "score": 0.67,
+   "method": "wall_clock_s",
+   "time_to_score_s": 47.6,
+   "s": 194.56,
+   "operator": "partial",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 4,
+   "score": 0.67,
+   "method": "wall_clock_s",
+   "time_to_score_s": 44.0,
+   "s": 63.31,
+   "operator": "partial",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 5,
+   "score": 0.17,
+   "method": "wall_clock_s",
+   "time_to_score_s": 28.0,
+   "s": 116.55,
+   "operator": "partial",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 6,
+   "score": 0.33,
+   "method": "wall_clock_s",
+   "time_to_score_s": 26.5,
+   "s": 43.13,
+   "operator": "partial",
+   "stop": "joint_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 7,
+   "score": 0.83,
+   "method": "wall_clock_s",
+   "time_to_score_s": 34.2,
+   "s": 145.81,
+   "operator": "success",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 8,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 54.7,
+   "s": 76.09,
+   "operator": "success",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 9,
+   "score": 0.66,
+   "method": "wall_clock_s",
+   "time_to_score_s": 31.1,
+   "s": 102.86,
+   "operator": "partial",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 10,
+   "score": 0.83,
+   "method": "wall_clock_s",
+   "time_to_score_s": 49.9,
+   "s": 195.08,
+   "operator": "partial",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 11,
+   "score": 0.17,
+   "method": "wall_clock_s",
+   "time_to_score_s": 9.2,
+   "s": 156.29,
+   "operator": "partial",
+   "stop": "overheat"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 12,
+   "score": 0.34,
+   "method": "wall_clock_s",
+   "time_to_score_s": 103.5,
+   "s": 115.25,
+   "operator": "partial",
+   "stop": "overheat"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 13,
+   "score": 0.83,
+   "method": "wall_clock_s",
+   "time_to_score_s": 27.6,
+   "s": 126.7,
+   "operator": "success",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 14,
+   "score": 0.83,
+   "method": "wall_clock_s",
+   "time_to_score_s": 32.7,
+   "s": 114.37,
+   "operator": "partial",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 15,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 45.7,
+   "s": 54.29,
+   "operator": "success",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 16,
+   "score": 0.83,
+   "method": "wall_clock_s",
+   "time_to_score_s": 44.3,
+   "s": 47.23,
+   "operator": "success",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 17,
+   "score": 0.5,
+   "method": "wall_clock_s",
+   "time_to_score_s": 68.5,
+   "s": 194.67,
+   "operator": "partial",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 18,
+   "score": 0.5,
+   "method": "wall_clock_s",
+   "time_to_score_s": 32.6,
+   "s": 195.37,
+   "operator": "partial",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 19,
+   "score": 0.17,
+   "method": "wall_clock_s",
+   "time_to_score_s": 9.5,
+   "s": 111.1,
+   "operator": "partial",
+   "stop": "joint_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Sort Objects",
+   "trial": 20,
+   "score": 0.33,
+   "method": "wall_clock_s",
+   "time_to_score_s": 37.3,
+   "s": 61.24,
+   "operator": "partial",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 1,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 29.8,
+   "s": 37.2,
+   "operator": "success",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 2,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 24.6,
+   "s": 27.37,
+   "operator": "success",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 3,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 30.6,
+   "s": 33.15,
+   "operator": "success",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 4,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 22.7,
+   "s": 37.83,
+   "operator": "success",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 5,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 28.0,
+   "s": 90.61,
+   "operator": "success",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 6,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 27.3,
+   "s": 29.98,
+   "operator": "success",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 7,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 25.9,
+   "s": 44.82,
+   "operator": "success",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 8,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 16.8,
+   "s": 161.49,
+   "operator": "success",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 9,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 17.2,
+   "s": 84.08,
+   "operator": "success",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 10,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 22.9,
+   "s": 25.76,
+   "operator": "success",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 11,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 25.5,
+   "s": 30.57,
+   "operator": "success",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 12,
+   "score": 0.75,
+   "method": "wall_clock_s",
+   "time_to_score_s": 21.7,
+   "s": 27.09,
+   "operator": "success",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 13,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 23.1,
+   "s": 25.99,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 14,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 42.3,
+   "s": 120.65,
+   "operator": "success",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 15,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 23.0,
+   "s": 25.88,
+   "operator": "success",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 16,
+   "score": 0.5,
+   "method": "wall_clock_s",
+   "time_to_score_s": 36.1,
+   "s": 43.33,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 17,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 22.6,
+   "s": 27.67,
+   "operator": "success",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 18,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 20.1,
+   "s": 20.08,
+   "operator": "success",
+   "stop": "arm_dropout"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 19,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 27.0,
+   "s": 27.04,
+   "operator": "success",
+   "stop": "arm_dropout"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stack Bowls",
+   "trial": 20,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 27.5,
+   "s": 32.49,
+   "operator": "success",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 1,
+   "score": 0.4,
+   "method": "wall_clock_s",
+   "time_to_score_s": 33.4,
+   "s": 191.85,
+   "operator": "fail",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 2,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 14.5,
+   "s": 192.24,
+   "operator": "fail",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 3,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 10.7,
+   "s": 113.41,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 4,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 29.3,
+   "s": 192.36,
+   "operator": "fail",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 5,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 27.8,
+   "s": 48.61,
+   "operator": "fail",
+   "stop": "joint_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 6,
+   "score": 0.4,
+   "method": "wall_clock_s",
+   "time_to_score_s": 27.1,
+   "s": 39.38,
+   "operator": "fail",
+   "stop": "joint_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 7,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 46.1,
+   "s": 192.6,
+   "operator": "fail",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 8,
+   "score": 0.4,
+   "method": "wall_clock_s",
+   "time_to_score_s": 27.9,
+   "s": 94.49,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 9,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 70.9,
+   "s": 94.55,
+   "operator": "partial",
+   "stop": "joint_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 10,
+   "score": 0.4,
+   "method": "wall_clock_s",
+   "time_to_score_s": 28.5,
+   "s": 42.81,
+   "operator": "partial",
+   "stop": "joint_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 11,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 13.1,
+   "s": 74.07,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 12,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 12.5,
+   "s": 192.01,
+   "operator": "fail",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 13,
+   "score": 0.1,
+   "method": "wall_clock_s",
+   "time_to_score_s": 10.6,
+   "s": 125.3,
+   "operator": "fail",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 14,
+   "score": 0.1,
+   "method": "wall_clock_s",
+   "time_to_score_s": 10.1,
+   "s": 188.37,
+   "operator": "fail",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 15,
+   "score": 0.1,
+   "method": "wall_clock_s",
+   "time_to_score_s": 12.4,
+   "s": 192.13,
+   "operator": "fail",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 16,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 18.8,
+   "s": 54.07,
+   "operator": "fail",
+   "stop": "joint_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 17,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 50.5,
+   "s": 187.99,
+   "operator": "fail",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 18,
+   "score": 0.1,
+   "method": "wall_clock_s",
+   "time_to_score_s": 4.3,
+   "s": 194.99,
+   "operator": "fail",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 19,
+   "score": 0.25,
+   "method": "wall_clock_s",
+   "time_to_score_s": 38.5,
+   "s": 56.69,
+   "operator": "fail",
+   "stop": "joint_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Stand Up Bottles",
+   "trial": 20,
+   "score": 0.1,
+   "method": "wall_clock_s",
+   "time_to_score_s": 12.4,
+   "s": 192.3,
+   "operator": "success",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 1,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 40.8,
+   "s": 43.68,
+   "operator": "success",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 2,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 27.3,
+   "s": 62.01,
+   "operator": "success",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 3,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 33.1,
+   "s": 39.11,
+   "operator": "success",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 4,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 29.9,
+   "s": 67.29,
+   "operator": "success",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 5,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 31.5,
+   "s": 40.1,
+   "operator": "success",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 6,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 40.9,
+   "s": 81.74,
+   "operator": "success",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 7,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 44.5,
+   "s": 47.44,
+   "operator": "success",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 8,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 119.5,
+   "s": 144.28,
+   "operator": "success",
+   "stop": "joint_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 9,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 34.3,
+   "s": 42.88,
+   "operator": "success",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 10,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 32.4,
+   "s": 51.36,
+   "operator": "partial",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 11,
+   "score": 0.5,
+   "method": "wall_clock_s",
+   "time_to_score_s": 23.8,
+   "s": 194.85,
+   "operator": "success",
+   "stop": "time_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 12,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 31.2,
+   "s": 38.19,
+   "operator": "success",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 13,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 34.1,
+   "s": 36.5,
+   "operator": "success",
+   "stop": "arm_dropout"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 14,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 33.5,
+   "s": 131.69,
+   "operator": "success",
+   "stop": "operator"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 15,
+   "score": 0.5,
+   "method": "wall_clock_s",
+   "time_to_score_s": 88.9,
+   "s": 129.99,
+   "operator": "partial",
+   "stop": "joint_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 16,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 52.9,
+   "s": 55.65,
+   "operator": "success",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 17,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 35.3,
+   "s": 52.92,
+   "operator": "success",
+   "stop": "model_finished"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 18,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 31.7,
+   "s": 95.15,
+   "operator": "success",
+   "stop": "joint_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 19,
+   "score": 0.75,
+   "method": "wall_clock_s",
+   "time_to_score_s": 28.1,
+   "s": 32.16,
+   "operator": "partial",
+   "stop": "joint_limit"
+  },
+  {
+   "model": "omni-yam-rl169",
+   "task": "Store In Safe",
+   "trial": 20,
+   "score": 1.0,
+   "method": "wall_clock_s",
+   "time_to_score_s": 40.6,
+   "s": 194.5,
+   "operator": "partial",
+   "stop": "time_limit"
+  }
+ ],
+ "totals": {
+  "robocolosseum": {
+   "pi05-yam": {
+    "paired": {
+     "available": 23,
+     "all": 23,
+     "ora": {
+      "n": 23,
+      "sum": 5247.519985,
+      "mean": 228.153043,
+      "median": 114.778739,
+      "min": 10.922174,
+      "max": 1332.472185
+     },
+     "peer": {
+      "n": 23,
+      "sum": 2635.479932,
+      "mean": 114.586084,
+      "median": 33.228961,
+      "min": 11.58656,
+      "max": 304.64469
+     },
+     "ora_shorter": 3,
+     "ora_full": 6,
+     "peer_full": 1
+    },
+    "both_full": {
+     "available": 1,
+     "all": 1,
+     "ora": {
+      "n": 1,
+      "sum": 137.526085,
+      "mean": 137.526085,
+      "median": 137.526085,
+      "min": 137.526085,
+      "max": 137.526085
+     },
+     "peer": {
+      "n": 1,
+      "sum": 118.703923,
+      "mean": 118.703923,
+      "median": 118.703923,
+      "min": 118.703923,
+      "max": 118.703923
+     },
+     "ora_shorter": 0,
+     "ora_full": 1,
+     "peer_full": 1
+    },
+    "capture_only": {
+     "available": 17,
+     "all": 17,
+     "ora": {
+      "n": 17,
+      "sum": 4669.508986,
+      "mean": 274.676999,
+      "median": 176.423034,
+      "min": 10.922174,
+      "max": 1332.472185
+     },
+     "peer": {
+      "n": 17,
+      "sum": 2437.829039,
+      "mean": 143.401708,
+      "median": 133.312127,
+      "min": 11.58656,
+      "max": 304.64469
+     },
+     "ora_shorter": 3,
+     "ora_full": 4,
+     "peer_full": 1
+    },
+    "episode_only": {
+     "available": 6,
+     "all": 6,
+     "ora": {
+      "n": 6,
+      "sum": 578.010999,
+      "mean": 96.335166,
+      "median": 103.479823,
+      "min": 47.65277,
+      "max": 114.778739
+     },
+     "peer": {
+      "n": 6,
+      "sum": 197.650893,
+      "mean": 32.941815,
+      "median": 32.967056,
+      "min": 32.66323,
+      "max": 33.21134
+     },
+     "ora_shorter": 0,
+     "ora_full": 2,
+     "peer_full": 0
+    },
+    "same_800": {
+     "available": 5,
+     "all": 5,
+     "ora": {
+      "n": 5,
+      "sum": 530.358229,
+      "mean": 106.071646,
+      "median": 105.747303,
+      "min": 100.6356,
+      "max": 114.778739
+     },
+     "peer": {
+      "n": 5,
+      "sum": 164.987663,
+      "mean": 32.997533,
+      "median": 33.095982,
+      "min": 32.703823,
+      "max": 33.21134
+     },
+     "ora_shorter": 0,
+     "ora_full": 1,
+     "peer_full": 0
+    },
+    "episode_by_side": {
+     "ora": {
+      "n": 6,
+      "elapsed_s": {
+       "n": 6,
+       "sum": 578.010999,
+       "mean": 96.335166,
+       "median": 103.479823,
+       "min": 47.65277,
+       "max": 114.778739
+      },
+      "response_s": {
+       "n": 6,
+       "sum": 535.690279,
+       "mean": 89.281713,
+       "median": 95.408546,
+       "min": 44.956459,
+       "max": 106.976393
+      },
+      "response_fraction": 0.92678215,
+      "calls": 857,
+      "steps": 4280
+     },
+     "peer": {
+      "n": 6,
+      "elapsed_s": {
+       "n": 6,
+       "sum": 197.650893,
+       "mean": 32.941815,
+       "median": 32.967056,
+       "min": 32.66323,
+       "max": 33.21134
+      },
+      "response_s": {
+       "n": 6,
+       "sum": 36.78652,
+       "mean": 6.131087,
+       "median": 6.097795,
+       "min": 5.945657,
+       "max": 6.365511
+      },
+      "response_fraction": 0.18611866,
+      "calls": 162,
+      "steps": 4800
+     }
+    },
+    "same800_by_side": {
+     "ora": {
+      "n": 5,
+      "elapsed_s": {
+       "n": 5,
+       "sum": 530.358229,
+       "mean": 106.071646,
+       "median": 105.747303,
+       "min": 100.6356,
+       "max": 114.778739
+      },
+      "response_s": {
+       "n": 5,
+       "sum": 490.73382,
+       "mean": 98.146764,
+       "median": 97.379796,
+       "min": 92.783401,
+       "max": 106.976393
+      },
+      "response_fraction": 0.92528746,
+      "calls": 800,
+      "steps": 4000
+     },
+     "peer": {
+      "n": 5,
+      "elapsed_s": {
+       "n": 5,
+       "sum": 164.987663,
+       "mean": 32.997533,
+       "median": 33.095982,
+       "min": 32.703823,
+       "max": 33.21134
+      },
+      "response_s": {
+       "n": 5,
+       "sum": 30.840863,
+       "mean": 6.168173,
+       "median": 6.156923,
+       "min": 6.016488,
+       "max": 6.365511
+      },
+      "response_fraction": 0.1869283,
+      "calls": 135,
+      "steps": 4000
+     }
+    },
+    "all_capture_gaps": {
+     "between_fives": {
+      "n": 731,
+      "s": 4416.75918
+     },
+     "inside_five": {
+      "n": 2992,
+      "s": 112.13376
+     }
+    },
+    "both_full_capture_gaps": {
+     "between_fives": {
+      "n": 15,
+      "s": 123.49006
+     },
+     "inside_five": {
+      "n": 64,
+      "s": 2.2554
+     }
+    }
+   },
+   "groot-n17-yam": {
+    "paired": {
+     "available": 22,
+     "all": 22,
+     "ora": {
+      "n": 22,
+      "sum": 6349.386891,
+      "mean": 288.608495,
+      "median": 130.047938,
+      "min": 30.081623,
+      "max": 1081.721365
+     },
+     "peer": {
+      "n": 22,
+      "sum": 3861.527291,
+      "mean": 175.523968,
+      "median": 205.903183,
+      "min": 35.741065,
+      "max": 378.301463
+     },
+     "ora_shorter": 9,
+     "ora_full": 7,
+     "peer_full": 0
+    },
+    "both_full": {
+     "available": 0,
+     "all": 0,
+     "ora": {
+      "n": 0
+     },
+     "peer": {
+      "n": 0
+     },
+     "ora_shorter": 0,
+     "ora_full": 0,
+     "peer_full": 0
+    },
+    "capture_only": {
+     "available": 17,
+     "all": 17,
+     "ora": {
+      "n": 17,
+      "sum": 5863.762561,
+      "mean": 344.927209,
+      "median": 282.121509,
+      "min": 30.081623,
+      "max": 1081.721365
+     },
+     "peer": {
+      "n": 17,
+      "sum": 3673.091686,
+      "mean": 216.064217,
+      "median": 221.703038,
+      "min": 35.741065,
+      "max": 378.301463
+     },
+     "ora_shorter": 9,
+     "ora_full": 5,
+     "peer_full": 0
+    },
+    "episode_only": {
+     "available": 5,
+     "all": 5,
+     "ora": {
+      "n": 5,
+      "sum": 485.62433,
+      "mean": 97.124866,
+      "median": 101.057457,
+      "min": 73.400255,
+      "max": 110.389742
+     },
+     "peer": {
+      "n": 5,
+      "sum": 188.435605,
+      "mean": 37.687121,
+      "median": 37.945653,
+      "min": 36.504659,
+      "max": 38.177441
+     },
+     "ora_shorter": 0,
+     "ora_full": 2,
+     "peer_full": 0
+    },
+    "same_800": {
+     "available": 4,
+     "all": 4,
+     "ora": {
+      "n": 4,
+      "sum": 412.224075,
+      "mean": 103.056019,
+      "median": 101.063235,
+      "min": 99.707862,
+      "max": 110.389742
+     },
+     "peer": {
+      "n": 4,
+      "sum": 150.258164,
+      "mean": 37.564541,
+      "median": 37.881465,
+      "min": 36.504659,
+      "max": 37.990575
+     },
+     "ora_shorter": 0,
+     "ora_full": 2,
+     "peer_full": 0
+    },
+    "episode_by_side": {
+     "ora": {
+      "n": 5,
+      "elapsed_s": {
+       "n": 5,
+       "sum": 485.62433,
+       "mean": 97.124866,
+       "median": 101.057457,
+       "min": 73.400255,
+       "max": 110.389742
+      },
+      "response_s": {
+       "n": 5,
+       "sum": 446.96854,
+       "mean": 89.393708,
+       "median": 93.172021,
+       "min": 65.944278,
+       "max": 102.874946
+      },
+      "response_fraction": 0.92039981,
+      "calls": 744,
+      "steps": 3720
+     },
+     "peer": {
+      "n": 5,
+      "elapsed_s": {
+       "n": 5,
+       "sum": 188.435605,
+       "mean": 37.687121,
+       "median": 37.945653,
+       "min": 36.504659,
+       "max": 38.177441
+      },
+      "response_s": {
+       "n": 5,
+       "sum": 57.657166,
+       "mean": 11.531433,
+       "median": 11.749921,
+       "min": 10.522269,
+       "max": 11.988112
+      },
+      "response_fraction": 0.30597809,
+      "calls": 250,
+      "steps": 4000
+     }
+    },
+    "same800_by_side": {
+     "ora": {
+      "n": 4,
+      "elapsed_s": {
+       "n": 4,
+       "sum": 412.224075,
+       "mean": 103.056019,
+       "median": 101.063235,
+       "min": 99.707862,
+       "max": 110.389742
+      },
+      "response_s": {
+       "n": 4,
+       "sum": 381.024262,
+       "mean": 95.256066,
+       "median": 93.191628,
+       "min": 91.76606,
+       "max": 102.874946
+      },
+      "response_fraction": 0.92431346,
+      "calls": 640,
+      "steps": 3200
+     },
+     "peer": {
+      "n": 4,
+      "elapsed_s": {
+       "n": 4,
+       "sum": 150.258164,
+       "mean": 37.564541,
+       "median": 37.881465,
+       "min": 36.504659,
+       "max": 37.990575
+      },
+      "response_s": {
+       "n": 4,
+       "sum": 45.669054,
+       "mean": 11.417264,
+       "median": 11.697028,
+       "min": 10.522269,
+       "max": 11.75273
+      },
+      "response_fraction": 0.30393726,
+      "calls": 200,
+      "steps": 3200
+     }
+    },
+    "all_capture_gaps": {
+     "between_fives": {
+      "n": 993,
+      "s": 5585.68082
+     },
+     "inside_five": {
+      "n": 4040,
+      "s": 158.5282
+     }
+    }
+   },
+   "gpt-6-2-astra-yam": {
+    "paired": {
+     "available": 19,
+     "all": 21,
+     "ora": {
+      "n": 19,
+      "sum": 6564.703053,
+      "mean": 345.510687,
+      "median": 146.961631,
+      "min": 32.980478,
+      "max": 1100.12351
+     },
+     "peer": {
+      "n": 19,
+      "sum": 2018.414378,
+      "mean": 106.232336,
+      "median": 97.205749,
+      "min": 54.924828,
+      "max": 186.114857
+     },
+     "ora_shorter": 4,
+     "ora_full": 5,
+     "peer_full": 10
+    },
+    "both_full": {
+     "available": 5,
+     "all": 5,
+     "ora": {
+      "n": 5,
+      "sum": 1061.456612,
+      "mean": 212.291322,
+      "median": 126.98523,
+      "min": 81.672878,
+      "max": 482.726121
+     },
+     "peer": {
+      "n": 5,
+      "sum": 449.111082,
+      "mean": 89.822216,
+      "median": 92.59407,
+      "min": 59.526695,
+      "max": 118.064857
+     },
+     "ora_shorter": 1,
+     "ora_full": 5,
+     "peer_full": 5
+    },
+    "capture_only": {
+     "available": 19,
+     "all": 19,
+     "ora": {
+      "n": 19,
+      "sum": 6564.703053,
+      "mean": 345.510687,
+      "median": 146.961631,
+      "min": 32.980478,
+      "max": 1100.12351
+     },
+     "peer": {
+      "n": 19,
+      "sum": 2018.414378,
+      "mean": 106.232336,
+      "median": 97.205749,
+      "min": 54.924828,
+      "max": 186.114857
+     },
+     "ora_shorter": 4,
+     "ora_full": 5,
+     "peer_full": 10
+    },
+    "episode_only": {
+     "available": 0,
+     "all": 0,
+     "ora": {
+      "n": 0
+     },
+     "peer": {
+      "n": 0
+     },
+     "ora_shorter": 0,
+     "ora_full": 0,
+     "peer_full": 0
+    },
+    "same_800": {
+     "available": 0,
+     "all": 0,
+     "ora": {
+      "n": 0
+     },
+     "peer": {
+      "n": 0
+     },
+     "ora_shorter": 0,
+     "ora_full": 0,
+     "peer_full": 0
+    },
+    "all_capture_gaps": {
+     "between_fives": {
+      "n": 992,
+      "s": 6276.16218
+     },
+     "inside_five": {
+      "n": 4044,
+      "s": 144.76997
+     }
+    },
+    "both_full_capture_gaps": {
+     "between_fives": {
+      "n": 200,
+      "s": 995.35994
+     },
+     "inside_five": {
+      "n": 820,
+      "s": 32.25753
+     }
+    }
+   },
+   "combined": {
+    "paired": {
+     "available": 64,
+     "all": 66,
+     "ora": {
+      "n": 64,
+      "sum": 18161.609928,
+      "mean": 283.775155,
+      "median": 128.707694,
+      "min": 10.922174,
+      "max": 1332.472185
+     },
+     "peer": {
+      "n": 64,
+      "sum": 8515.4216,
+      "mean": 133.053463,
+      "median": 97.927397,
+      "min": 11.58656,
+      "max": 378.301463
+     },
+     "ora_shorter": 16,
+     "ora_full": 18,
+     "peer_full": 11
+    },
+    "both_full": {
+     "available": 6,
+     "all": 6,
+     "ora": {
+      "n": 6,
+      "sum": 1198.982696,
+      "mean": 199.830449,
+      "median": 132.255657,
+      "min": 81.672878,
+      "max": 482.726121
+     },
+     "peer": {
+      "n": 6,
+      "sum": 567.815005,
+      "mean": 94.635834,
+      "median": 95.621557,
+      "min": 59.526695,
+      "max": 118.703923
+     },
+     "ora_shorter": 1,
+     "ora_full": 6,
+     "peer_full": 6
+    },
+    "capture_only": {
+     "available": 53,
+     "all": 53,
+     "ora": {
+      "n": 53,
+      "sum": 17097.974599,
+      "mean": 322.603294,
+      "median": 203.832318,
+      "min": 10.922174,
+      "max": 1332.472185
+     },
+     "peer": {
+      "n": 53,
+      "sum": 8129.335103,
+      "mean": 153.383681,
+      "median": 118.703923,
+      "min": 11.58656,
+      "max": 378.301463
+     },
+     "ora_shorter": 16,
+     "ora_full": 14,
+     "peer_full": 11
+    },
+    "episode_only": {
+     "available": 11,
+     "all": 11,
+     "ora": {
+      "n": 11,
+      "sum": 1063.635329,
+      "mean": 96.694121,
+      "median": 101.069014,
+      "min": 47.65277,
+      "max": 114.778739
+     },
+     "peer": {
+      "n": 11,
+      "sum": 386.086498,
+      "mean": 35.098773,
+      "median": 33.21134,
+      "min": 32.66323,
+      "max": 38.177441
+     },
+     "ora_shorter": 0,
+     "ora_full": 4,
+     "peer_full": 0
+    },
+    "same_800": {
+     "available": 9,
+     "all": 9,
+     "ora": {
+      "n": 9,
+      "sum": 942.582304,
+      "mean": 104.731367,
+      "median": 101.212342,
+      "min": 99.707862,
+      "max": 114.778739
+     },
+     "peer": {
+      "n": 9,
+      "sum": 315.245827,
+      "mean": 35.027314,
+      "median": 33.21134,
+      "min": 32.703823,
+      "max": 37.990575
+     },
+     "ora_shorter": 0,
+     "ora_full": 3,
+     "peer_full": 0
+    },
+    "episode_by_side": {
+     "ora": {
+      "n": 11,
+      "elapsed_s": {
+       "n": 11,
+       "sum": 1063.635329,
+       "mean": 96.694121,
+       "median": 101.069014,
+       "min": 47.65277,
+       "max": 114.778739
+      },
+      "response_s": {
+       "n": 11,
+       "sum": 982.658819,
+       "mean": 89.33262,
+       "median": 93.211235,
+       "min": 44.956459,
+       "max": 106.976393
+      },
+      "response_fraction": 0.92386816,
+      "calls": 1601,
+      "steps": 8000
+     },
+     "peer": {
+      "n": 11,
+      "elapsed_s": {
+       "n": 11,
+       "sum": 386.086498,
+       "mean": 35.098773,
+       "median": 33.21134,
+       "min": 32.66323,
+       "max": 38.177441
+      },
+      "response_s": {
+       "n": 11,
+       "sum": 94.443686,
+       "mean": 8.58579,
+       "median": 6.365511,
+       "min": 5.945657,
+       "max": 11.988112
+      },
+      "response_fraction": 0.24461795,
+      "calls": 412,
+      "steps": 8800
+     }
+    },
+    "same800_by_side": {
+     "ora": {
+      "n": 9,
+      "elapsed_s": {
+       "n": 9,
+       "sum": 942.582304,
+       "mean": 104.731367,
+       "median": 101.212342,
+       "min": 99.707862,
+       "max": 114.778739
+      },
+      "response_s": {
+       "n": 9,
+       "sum": 871.758082,
+       "mean": 96.862009,
+       "median": 93.437296,
+       "min": 91.76606,
+       "max": 106.976393
+      },
+      "response_fraction": 0.9248615,
+      "calls": 1440,
+      "steps": 7200
+     },
+     "peer": {
+      "n": 9,
+      "elapsed_s": {
+       "n": 9,
+       "sum": 315.245827,
+       "mean": 35.027314,
+       "median": 33.21134,
+       "min": 32.703823,
+       "max": 37.990575
+      },
+      "response_s": {
+       "n": 9,
+       "sum": 76.509917,
+       "mean": 8.501102,
+       "median": 6.365511,
+       "min": 6.016488,
+       "max": 11.75273
+      },
+      "response_fraction": 0.24269922,
+      "calls": 335,
+      "steps": 7200
+     }
+    },
+    "all_capture_gaps": {
+     "between_fives": {
+      "n": 2716,
+      "s": 16278.60218
+     },
+     "inside_five": {
+      "n": 11076,
+      "s": 415.43193
+     }
+    },
+    "both_full_capture_gaps": {
+     "between_fives": {
+      "n": 215,
+      "s": 1118.85
+     },
+     "inside_five": {
+      "n": 884,
+      "s": 34.51294
+     }
+    }
+   }
+  },
+  "robocurve": {
+   "omni-yam-rl169": {
+    "all": {
+     "n": 120,
+     "sum": 12549.39,
+     "mean": 104.57825,
+     "median": 92.55,
+     "min": 20.08,
+     "max": 195.37
+    },
+    "full": {
+     "n": 37,
+     "sum": 2237.53,
+     "mean": 60.473784,
+     "median": 43.68,
+     "min": 20.08,
+     "max": 194.5
+    },
+    "other": {
+     "n": 83,
+     "sum": 10311.86,
+     "mean": 124.239277,
+     "median": 126.7,
+     "min": 27.09,
+     "max": 195.37
+    },
+    "by_task": {
+     "Cap Pen": {
+      "full": 0,
+      "s": {
+       "n": 20,
+       "sum": 2725.45,
+       "mean": 136.2725,
+       "median": 146.16,
+       "min": 48.74,
+       "max": 195.3
+      }
+     },
+     "Pack And Pour Fruit": {
+      "full": 0,
+      "s": {
+       "n": 20,
+       "sum": 2265.4,
+       "mean": 113.27,
+       "median": 114.225,
+       "min": 29.86,
+       "max": 192.56
+      }
+     },
+     "Sort Objects": {
+      "full": 2,
+      "s": {
+       "n": 20,
+       "sum": 2363.75,
+       "mean": 118.1875,
+       "median": 114.81,
+       "min": 43.13,
+       "max": 195.37
+      }
+     },
+     "Stack Bowls": {
+      "full": 18,
+      "s": {
+       "n": 20,
+       "sum": 953.08,
+       "mean": 47.654,
+       "median": 31.53,
+       "min": 20.08,
+       "max": 161.49
+      }
+     },
+     "Stand Up Bottles": {
+      "full": 0,
+      "s": {
+       "n": 20,
+       "sum": 2660.22,
+       "mean": 133.011,
+       "median": 156.645,
+       "min": 39.38,
+       "max": 194.99
+      }
+     },
+     "Store In Safe": {
+      "full": 17,
+      "s": {
+       "n": 20,
+       "sum": 1581.49,
+       "mean": 79.0745,
+       "median": 54.285,
+       "min": 32.16,
+       "max": 194.85
+      }
+     }
+    },
+    "to_full": {
+     "n": 37,
+     "sum": 1250.8,
+     "mean": 33.805405,
+     "median": 30.6,
+     "min": 16.8,
+     "max": 119.5
+    },
+    "operator_full": {
+     "n": 41,
+     "sum": 2741.66,
+     "mean": 66.869756,
+     "median": 44.82,
+     "min": 20.08,
+     "max": 194.85
+    },
+    "time_limit": 31
+   },
+   "gr00t-n1.7": {
+    "all": {
+     "n": 120,
+     "sum": 18445.695552,
+     "mean": 153.71413,
+     "median": 153.458661,
+     "min": 151.804451,
+     "max": 161.192995
+    },
+    "full": {
+     "n": 0
+    },
+    "other": {
+     "n": 120,
+     "sum": 18445.695552,
+     "mean": 153.71413,
+     "median": 153.458661,
+     "min": 151.804451,
+     "max": 161.192995
+    },
+    "by_task": {
+     "Cap Pen": {
+      "full": 0,
+      "s": {
+       "n": 20,
+       "sum": 3048.267493,
+       "mean": 152.413375,
+       "median": 152.370474,
+       "min": 151.804451,
+       "max": 153.166659
+      }
+     },
+     "Pack And Pour Fruit": {
+      "full": 0,
+      "s": {
+       "n": 20,
+       "sum": 3087.967251,
+       "mean": 154.398363,
+       "median": 154.279465,
+       "min": 153.804923,
+       "max": 156.285357
+      }
+     },
+     "Sort Objects": {
+      "full": 0,
+      "s": {
+       "n": 20,
+       "sum": 3106.441978,
+       "mean": 155.322099,
+       "median": 155.194831,
+       "min": 154.642315,
+       "max": 156.852402
+      }
+     },
+     "Stack Bowls": {
+      "full": 0,
+      "s": {
+       "n": 20,
+       "sum": 3088.330129,
+       "mean": 154.416506,
+       "median": 153.925128,
+       "min": 153.476653,
+       "max": 161.192995
+      }
+     },
+     "Stand Up Bottles": {
+      "full": 0,
+      "s": {
+       "n": 20,
+       "sum": 3059.91974,
+       "mean": 152.995987,
+       "median": 153.014544,
+       "min": 152.453819,
+       "max": 153.400759
+      }
+     },
+     "Store In Safe": {
+      "full": 0,
+      "s": {
+       "n": 20,
+       "sum": 3054.768961,
+       "mean": 152.738448,
+       "median": 152.740592,
+       "min": 152.26131,
+       "max": 153.44067
+      }
+     }
+    }
+   },
+   "gpt-6.2-astra": {
+    "all": {
+     "n": 120,
+     "sum": 19600.404964,
+     "mean": 163.336708,
+     "median": 166.817178,
+     "min": 73.300193,
+     "max": 291.907688
+    },
+    "full": {
+     "n": 31,
+     "sum": 3835.743544,
+     "mean": 123.733663,
+     "median": 117.727141,
+     "min": 73.300193,
+     "max": 213.3248
+    },
+    "other": {
+     "n": 89,
+     "sum": 15764.66142,
+     "mean": 177.131027,
+     "median": 170.229584,
+     "min": 82.367849,
+     "max": 291.907688
+    },
+    "by_task": {
+     "Cap Pen": {
+      "full": 0,
+      "s": {
+       "n": 20,
+       "sum": 3433.984717,
+       "mean": 171.699236,
+       "median": 168.831682,
+       "min": 113.119967,
+       "max": 226.987929
+      }
+     },
+     "Pack And Pour Fruit": {
+      "full": 3,
+      "s": {
+       "n": 20,
+       "sum": 3247.641924,
+       "mean": 162.382096,
+       "median": 162.239062,
+       "min": 82.367849,
+       "max": 209.34502
+      }
+     },
+     "Sort Objects": {
+      "full": 3,
+      "s": {
+       "n": 20,
+       "sum": 3369.992352,
+       "mean": 168.499618,
+       "median": 169.616111,
+       "min": 146.895371,
+       "max": 182.090139
+      }
+     },
+     "Stack Bowls": {
+      "full": 20,
+      "s": {
+       "n": 20,
+       "sum": 1977.533209,
+       "mean": 98.87666,
+       "median": 89.884463,
+       "min": 73.300193,
+       "max": 148.132428
+      }
+     },
+     "Stand Up Bottles": {
+      "full": 4,
+      "s": {
+       "n": 20,
+       "sum": 4310.369414,
+       "mean": 215.518471,
+       "median": 214.11911,
+       "min": 162.554998,
+       "max": 291.907688
+      }
+     },
+     "Store In Safe": {
+      "full": 1,
+      "s": {
+       "n": 20,
+       "sum": 3260.883348,
+       "mean": 163.044167,
+       "median": 162.497244,
+       "min": 128.072051,
+       "max": 200.930163
+      }
+     }
+    }
+   }
+  }
+ }
+}
