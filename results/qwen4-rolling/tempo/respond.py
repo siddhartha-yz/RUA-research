@@ -2,13 +2,14 @@
 
 import argparse
 import time
+from collections import deque
 from multiprocessing.connection import Connection
 
 import numpy as np
 from language import CODES, Talk
 
 
-def answer(client, image, problem, effort, limit, cut, emit):
+def answer(client, image, problem, effort, limit, cut, emit, history=1):
     start = time.perf_counter_ns()
     ids = client.tokenize(problem, effort)
     pool = np.zeros(client.width, dtype="f")
@@ -18,9 +19,12 @@ def answer(client, image, problem, effort, limit, cut, emit):
     answer_at = 0
     seen = 0
     picked = False
+    tail = deque(maxlen=history)
     for now, tok, h in client.stream(ids, image, limit):
         seen += 1
         n = len(tok)
+        if history > 1:
+            tail.append(h)
         if first is None:
             first = now
         if stop is None and client.stop in tok:
@@ -30,7 +34,8 @@ def answer(client, image, problem, effort, limit, cut, emit):
             nfill += 1
             if n == cut:
                 assert nfill == cut
-                emit("pick", now, n, pool / float(nfill))
+                early = pool / float(nfill)
+                emit("pick", now, n, early if history == 1 else np.tile(early, 2))
                 picked = True
         if not answer_at and stop is not None and n > stop:
             if (
@@ -41,7 +46,8 @@ def answer(client, image, problem, effort, limit, cut, emit):
             ):
                 continue
             answer_at = n
-            emit("dest", now, n, h)
+            final = np.concatenate([h, np.mean(tail, axis=0)]) if history > 1 else h
+            emit("dest", now, n, final)
     end = time.perf_counter_ns()
     code = -1
     watched = -1
@@ -108,7 +114,7 @@ def serve(a):
                 conn.send("clear")
                 continue
             pic, text, effort, limit = job
-            result = answer(client, pic, text, effort, limit, a.cut, emit)
+            result = answer(client, pic, text, effort, limit, a.cut, emit, a.history)
             conn.send(("end", result))
     except (EOFError, BrokenPipeError):
         pass
@@ -121,4 +127,5 @@ if __name__ == "__main__":
     p.add_argument("--sock", type=int, required=True)
     p.add_argument("--cut", type=int, required=True)
     p.add_argument("--style")
+    p.add_argument("--history", type=int, default=1)
     serve(p.parse_args())

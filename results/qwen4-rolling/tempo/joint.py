@@ -46,10 +46,11 @@ class Readout:
 
 
 class Stream:
-    def __init__(self, cut, style=None):
+    def __init__(self, cut, style=None, history=1):
         self.remote = Remote(
             "respond.py",
-            ["--cut", cut] + (["--style", style] if style else []),
+            ["--cut", cut, "--history", history]
+            + (["--style", style] if style else []),
             os.environ["QLM_PY"],
             os.environ["PYTHONPATH"],
             {"CUDA_VISIBLE_DEVICES": ""},
@@ -93,6 +94,7 @@ class Shared:
         self.chunk = chunk
         self.skip = skip
         self.limit = limit
+        self.effort = "low"
 
     def before(self, seed):
         self.pending = None
@@ -154,7 +156,7 @@ class Shared:
 
     def action(self, t, obs, question, previous, clock):
         if t == 0:
-            effort = "off" if self.mode in ("off", "short") else "low"
+            effort = "off" if self.mode in ("off", "short") else self.effort
             self.stream.send(obs, question, effort, self.limit)
         self.inputs(t, clock)
         if self.motor.ready():

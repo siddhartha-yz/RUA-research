@@ -177,7 +177,17 @@ def data(a):
             "paired_keys": frozen(np.array(sorted(map(key, rows)), dtype="<i4"))[:16],
         }
         alternate = sum(y == 3 for _, y, _ in rows) if a.rack == "route" else 0
-    total = sum(n for _, _, n in rows)
+    regular = total = sum(n for _, _, n in rows)
+    extra = []
+    if getattr(a, "corrections", None):
+        from recovery_data import manifest, subset
+
+        extra, stats = manifest(
+            a.corrections, a.first_case, a.train_cases, a.span, a.require_replay
+        )
+        shared.update(stats)
+        assert 0 < a.corrective <= 1.0 - a.masked and stats["recovery_samples"] > 0
+        total += stats["recovery_samples"]
     pixels = torch.empty((total, 2, 128, 128, 3), dtype=torch.uint8, device="cuda")
     all_ = []
     left = 0
@@ -226,6 +236,13 @@ def data(a):
         }
         all_.append(item)
         left += n
+    assert left == regular
+    for f, r, n in extra:
+        sample, view = subset(f, r, n)
+        pixels[left : left + n].copy_(torch.from_numpy(view))
+        all_.append(sample)
+        left += n
+    assert left == total
     meta = {
         **shared,
         "samples": total,
@@ -245,12 +262,22 @@ def data(a):
     }
     out["pixels"] = pixels
     out["early_index"] = torch.where(out["early"] > 0)[0]
+    if extra:
+        assert int(out["early_index"].max()) < regular < total
+        out["regular_size"] = regular
+        out["correction_weight"] = a.corrective
+        meta["corrective"] = a.corrective
     return out, meta
 
 
 def loss(net, z, b, masked):
-    u = torch.randint(len(z["x"]), (b,), device="cuda")
+    size = z.get("regular_size", len(z["x"]))
+    u = torch.randint(size, (b,), device="cuda")
     n = round(b * masked)
+    if size < len(z["x"]):
+        take = round(b * z["correction_weight"])
+        assert 0 < take <= b - n
+        u[-take:] = torch.randint(size, len(z["x"]), (take,), device="cuda")
     early = z["early_index"]
     u[:n] = early[torch.randint(len(early), (n,), device="cuda")]
     mask = z["mask"][u]
@@ -318,6 +345,13 @@ def train(a):
     if a.language_samples:
         model.semantic.center.copy_(center)
         model.semantic.inv.copy_(inv)
+    if getattr(a, "initial", None):
+        import hashlib
+
+        model.load_state_dict(
+            torch.load(a.initial, map_location="cpu", weights_only=True)
+        )
+        meta["initial"] = hashlib.sha256(a.initial.read_bytes()).hexdigest()[:20]
     ema = copy.deepcopy(model).eval().requires_grad_(False)
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=a.lr, betas=(0.9, 0.96), weight_decay=0.001, fused=True
@@ -399,6 +433,13 @@ if __name__ == "__main__":
     p.add_argument("--bs", type=int, default=128)
     p.add_argument("--lr", type=float, default=4e-4)
     p.add_argument("--masked", type=float, default=0.32)
+    p.add_argument("--initial", type=Path)
+    p.add_argument("--corrections", type=Path)
+    p.add_argument("--first-case", type=int, default=13100)
+    p.add_argument("--train-cases", type=int, default=288)
+    p.add_argument("--span", type=int, default=28)
+    p.add_argument("--corrective", type=float, default=0.25)
+    p.add_argument("--require-replay", action="store_true")
     p.add_argument(
         "--rack",
         choices=[

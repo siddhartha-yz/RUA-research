@@ -33,7 +33,7 @@ def run(a, tasks=None, table_class=Table, start=initial, run_trial=timed):
         tasks = spec(a)
     jobs = [(mode, q) for mode in a.modes.split(",") for q in tasks]
     random.Random(934506).shuffle(jobs)
-    stream = Stream(read.cut, read.style)
+    stream = Stream(read.cut, read.style, read.history)
     actor = env = None
     try:
         actor = open_actor(a.weights)
@@ -56,6 +56,8 @@ def run(a, tasks=None, table_class=Table, start=initial, run_trial=timed):
             agent = Unconstrained(stream, actor, read, mode, a.chunk, True, a.tokens)
             agent.minimum = a.minimum
             agent.raw = raw
+            agent.effort = a.effort
+            assert a.effort != "high" or read.model_width == 2048
             question = STOCK[q["goal"]] if mode == "short" else q["question"]
             stream.clear()
             row, trace = run_trial(env, agent, q, case, seed, question, a.limit)
@@ -63,7 +65,8 @@ def run(a, tasks=None, table_class=Table, start=initial, run_trial=timed):
                 kind=mode,
                 flush=True,
                 prompt=read.style,
-                base="ora" if read.width == 4096 else "qwen4",
+                base="ora" if read.model_width == 4096 else "qwen4",
+                history=read.history,
                 chunk=a.chunk,
                 skip=True,
                 read_at=read.cut,
@@ -73,6 +76,7 @@ def run(a, tasks=None, table_class=Table, start=initial, run_trial=timed):
                 scale=a.scale,
                 factor=a.factor,
                 minimum=a.minimum,
+                effort="off" if mode in ("off", "short") else a.effort,
             )
             store(path, row, trace)
             printrow(mode, row)
@@ -94,6 +98,7 @@ def config(p):
     p.add_argument("--scale", type=float, default=32.0)
     p.add_argument("--factor", action="store_true")
     p.add_argument("--minimum", type=float, default=0.0)
+    p.add_argument("--effort", choices=("low", "high"), default="low")
     return p
 
 

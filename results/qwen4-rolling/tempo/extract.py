@@ -121,7 +121,7 @@ def trial(file, readout):
                 else:
                     assert evt["token"] == r["language"]["decision_at"]
                     assert evt["token"] >= r["language"]["thinking"] + 1
-                    if decoder.width == 2048:
+                    if decoder.model_width == 2048:
                         assert evt["token"] == r["language"]["thinking"] + 1
                     d["max_condition"] = round(float(max(code[2:])), 6)
             if evt["stage"] == "dest":
@@ -160,6 +160,8 @@ def trial(file, readout):
                 factor=r["factor"],
                 scale=r["scale"],
                 minimum=r["minimum"],
+                history=r.get("history", 1),
+                effort=r.get("effort", "off" if m["off"] else "low"),
             )
         d.update(
             formatted=m["formatted"],

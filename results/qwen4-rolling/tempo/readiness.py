@@ -60,13 +60,14 @@ def validate(training):
     )
 
 
-def setup(tr, style, phase, mode, late, reg, item):
+def setup(tr, style, phase, mode, late, reg, item, history=1):
     x, t = matrices(tr, phase, mode)
     p, d = least(x, t, item)
     q = [v for v in tr if v["family"] == "lookup" or late == "all"]
     z, b = fit(*samples(q, "answer", "goal")[:2], reg)
     u, b0 = fit(*samples(q, "answer", "site")[:2], reg)
-    o, b1 = fit(*samples(q, "answer", "object")[:2], reg)
+    assert 1 <= history <= 256
+    o, b1 = fit(*samples(q, f"interval{history}", "object")[:2], reg)
     return {
         "p": p,
         "d": d,
@@ -77,6 +78,7 @@ def setup(tr, style, phase, mode, late, reg, item):
         "item": o,
         "b1": b1,
         "phase": "answer",
+        "history": history,
         "reg": reg,
         "item_reg": item,
         "pickup": phase,
@@ -98,7 +100,8 @@ def final_scores(z, dev):
             x, y, monitor = samples(d, "answer", "goal")
             entry = {"n": len(d), "ready": len(y)}
             if len(y):
-                obj = x @ z["item"].T + z["b1"]
+                recent = samples(d, f"interval{int(z.get('history', 1))}", "object")[0]
+                obj = recent @ z["item"].T + z["b1"]
                 pos = x @ z["place"].T + z["b0"]
                 score = x @ z["z"].T + z["b"]
                 two = obj[:, [0, 0, 0, 1, 1]] + pos[:, [0, 1, 2, 3, 2]]
@@ -141,7 +144,7 @@ def run(a):
     tr = read(a.root / "train") + read(a.root / "cards")
     assert len(tr) == 720
     validate(tr)
-    z = setup(tr, a.root.name, a.early, a.mode, a.late, a.reg, a.item)
+    z = setup(tr, a.root.name, a.early, a.mode, a.late, a.reg, a.item, a.history)
     a.dest.parent.mkdir(parents=True, exist_ok=True)
     np.savez(a.dest.with_suffix(".npz"), **z)
     if not a.audit:
@@ -180,7 +183,7 @@ def run(a):
                     )
     for how in ("lookup", "all"):
         for reg in (0.01, 0.1, 1.0):
-            w = setup(tr, a.root.name, a.early, a.mode, how, reg, a.item)
+            w = setup(tr, a.root.name, a.early, a.mode, how, reg, a.item, a.history)
             data = final_scores(w, dev)
             result["late"][f"{how}/{reg}"] = data
             print(
@@ -204,4 +207,5 @@ if __name__ == "__main__":
     p.add_argument("--reg", type=float, default=0.1)
     p.add_argument("--item", type=float, default=1)
     p.add_argument("--audit", action="store_true")
+    p.add_argument("--history", type=int, default=1)
     run(p.parse_args())
