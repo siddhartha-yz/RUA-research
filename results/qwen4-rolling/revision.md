@@ -1,5 +1,7 @@
 # 提前碰到东西后，值得让模型重新预测吗
 
+后续已[训练并检查纠偏示范](recover.md)，新增三轮微调、相反方向挪动物体的配对测试和两段视频。
+
 **接触可以让模型及时改掉原计划。但这次重算出的新动作，常常也做不成任务。** 在 52 次提前接触中，只有 2 次靠立即重算从失败变成成功，另有 2 次原本能成功，重算后没达标。其余 48 次两条路都没完成。
 
 [视频一，边执行边重算，12 秒](https://github.com/siddhartha-yz/RUA-research/releases/download/contact-replan-2026-12-20/replan-clock.mp4) · [视频二，黄油与奶油奶酪，24 秒](https://github.com/siddhartha-yz/RUA-research/releases/download/contact-replan-2026-12-20/replan-matched.mp4) · [实验设计及追加检查](revision_plan.md) · [代码、数据和复算](revision_reproduce.md)
