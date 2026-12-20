@@ -139,6 +139,12 @@ def run(a):
                         r, z = trial(t, f, side, rel, lag, mm, scheme, a.render)
                         if r["success"] or r["event"]["overlap"]:
                             break
+                    if getattr(a, "compact", False):
+                        assert a.render
+                        lo = r["cut"]
+                        z["rgb"] = z["rgb"][lo : lo + 32]
+                        z["rgb_first"] = lo
+                        r["rgb_first"] = lo
                     store(dst, r, z)
                     print(
                         j,
@@ -169,4 +175,12 @@ if __name__ == "__main__":
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--rank", type=int, default=0)
     p.add_argument("--render", action="store_true")
-    run(p.parse_args())
+    p.add_argument("--compact", action="store_true")
+    p.add_argument("--items")
+    args = p.parse_args()
+    if args.items:
+        for item in args.items:
+            args.item = int(item)
+            run(args)
+    else:
+        run(args)

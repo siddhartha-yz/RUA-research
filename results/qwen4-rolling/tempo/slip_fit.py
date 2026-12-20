@@ -17,15 +17,17 @@ from bag_fit import train
 from student import LENGTH
 
 
-def intervals(a):
+def intervals(a, item=6, limit=None):
     assert a.source.is_dir() and a.root.is_dir()
+    assert item in (0, 1, 2, 4, 5, 6)
+    count = a.count if limit is None else limit
     result, index = [], []
     counts = Counter()
     seen = set()
     holds = 0
     expected = set()
-    for i in range(a.start, a.start + a.count):
-        f = a.root / "one" / str(i) / "6"
+    for i in range(a.start, a.start + count):
+        f = a.root / "one" / str(i) / str(item)
         if not f.with_suffix(".json").is_file() or not verified(f)["success"]:
             continue
         with np.load(f.with_suffix(".npz")) as z:
@@ -33,14 +35,20 @@ def intervals(a):
         g = int(np.flatnonzero(pressed)[0])
         if pressed[g : g + 15].sum() >= 15:
             expected.update((i, k, s) for k in (8, 14) for s in (1, 3, 5, 7))
-    for f in sorted(a.source.glob("*/*/6.json")):
+    for f in sorted(a.source.glob(f"*/*/{item}.json")):
+        if limit is not None and int(f.parent.name) >= a.start + limit:
+            continue
         q = load(f)
         y = load(Path("baudit") / f)
-        assert q["render"] and q["targets"] == [6] and q["layout"] == int(f.parent.name)
+        assert (
+            q["render"] and q["targets"] == [item] and q["layout"] == int(f.parent.name)
+        )
         assert (
             y["verified"] and y["steps"] == q["steps"] and y["success"] == q["success"]
         )
-        assert y["event"] == q["event"] and q["event"]["item"] == 6
+        assert y["event"] == q["event"] and q["event"]["item"] == item
+        if "rgb_first" in q:
+            assert q["rgb_first"] == q["cut"] and a.span == 32
         t, d = q["when"], q["side"]
         layout = q["layout"]
         event = q["event"]
@@ -57,7 +65,7 @@ def intervals(a):
         if not q["success"] or q["extra_lift"]:
             counts["failed_or_extra"] += 1
             continue
-        base = a.root / "one" / str(layout) / "6"
+        base = a.root / "one" / str(layout) / str(item)
         r = verified(base)
         assert (
             r["success"] and r["initial"] == q["initial"] and r["start"] == q["start"]
@@ -76,9 +84,9 @@ def intervals(a):
             assert not np.array_equal(orig["states"][b], moved["states"][b])
             assert int(np.flatnonzero(orig["actions"][:, 6] > 0)[0]) == q["original"]
         if a.mode == "shift":
-            result.append((f, "one", [6], q["steps"], b, a.span))
+            result.append((f, "one", [item], q["steps"], b, a.span))
         else:
-            result.append((base, "one", [6], r["steps"], b, a.span))
+            result.append((base, "one", [item], r["steps"], b, a.span))
         counts["kept"] += 1
         holds += y["still"] == 50
         index.append([*key, q["mm"], q["wait"], q["scheme"], b])

@@ -69,11 +69,18 @@ def sequence(major, early, start, limit):
     ) == len(present)
 
 
-def current(f, n):
+def current(f, n, interval=None):
     with np.load(f.with_suffix(".npz")) as z:
         u = z["actions"].astype("f")
         h = z["hand"]
         rgb = z["rgb"][:n]
+        if "rgb_first" in z:
+            lo = int(z["rgb_first"])
+            assert interval == (lo, len(rgb)) and lo + len(rgb) <= n
+            # Only the training slice was rendered to disk.
+            restored = np.zeros((n, *rgb.shape[1:]), dtype=rgb.dtype)
+            restored[lo : lo + len(rgb)] = rgb
+            rgb = restored
         obs = z["states"][:-1][:n]
         checks = z["checks"][:n]
         assert rgb.shape == (n, 2, 128, 128, 3) and rgb.dtype == np.uint8
@@ -91,8 +98,8 @@ def current(f, n):
     return rgb, h, u, obs, checks
 
 
-def example(f, kind, labels, n):
-    rgb, h, u, obs, check = current(f, n)
+def example(f, kind, labels, n, interval=None):
+    rgb, h, u, obs, check = current(f, n, interval)
     off = 0 if kind != "two" else len(h) - n
     s = state(h, np.vstack([h[0], h[:-1]]), np.vstack([NEUTRAL, u[:-1]]))
     idx = np.arange(n)
@@ -154,7 +161,7 @@ def prepare(a, extra=()):
     records = []
     start = 0
     for i, t in enumerate([*all_rows, *extra]):
-        rgb, x = example(*t[:4])
+        rgb, x = example(*t[:4], interval=t[4:] or None)
         if len(t) == 6:
             lo, length = t[4:]
             segment = slice(lo, lo + length)

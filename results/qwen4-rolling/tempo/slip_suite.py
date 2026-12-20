@@ -26,13 +26,13 @@ JOBS = {
 }
 
 
-def run(a):
+def run(a, models=MODELS, jobs=JOBS):
     assert a.locked
     world = Slip()
     try:
         methods = {}
         for key in a.methods:
-            file = Path(MODELS[key])
+            file = Path(models[key])
             digest = hashlib.sha256(file.read_bytes()).hexdigest()[:16]
             methods[key] = Infer(file), digest
         for layout in range(a.start, a.start + a.count):
@@ -43,11 +43,12 @@ def run(a):
                 base = {}
                 groups = list(
                     dict.fromkeys(
-                        (["stay"] if set(a.groups) - {"milk"} else []) + a.groups
+                        (["stay"] if jobs is JOBS and set(a.groups) - {"milk"} else [])
+                        + a.groups
                     )
                 )
                 for family in groups:
-                    item, tick, sides = JOBS[family]
+                    item, tick, sides = jobs[family]
                     for side in sides:
                         path = a.out / name / family / str(layout) / str(side)
                         if path.with_suffix(".json").is_file():
