@@ -32,8 +32,69 @@ FULL = {
     "pi_targets": ("bagpi/direct", None),
     "pi_problem": ("bagpi/raw", None),
     "targets": ("bagideal/target", None),
+    "targets_joint": ("bagjoint/target", None),
 }
 EXTRA = {"ora_off": ("bagooff/run", OO)}
+RANK = {
+    "targets": ("ranktar/target", None),
+    "memory_targets": ("rankmem/target", None),
+    "qwen": ("rankq/run", QH),
+    "memory_qwen": ("rankqm/run", QH),
+    "off": ("rankoff/run", QO),
+    "ora": ("rankora/run", OH),
+    "pi_targets": ("rankpi/direct", None),
+    "pi_problem": ("rankpi/raw", None),
+}
+
+
+def attention(r, z, d):
+    # Reconstruct from every call, including the last prediction if unfinished.
+    sequence = r["alpha"]
+    stage = r.get("progress", "none")
+    if stage == "none":
+        assert "attention" not in z
+    else:
+        obs = z["attention"]
+        assert obs.shape == (len(sequence), 2) and np.isfinite(obs).all()
+        old = memory = 0.0
+        for (weight, evidence), (_i, p) in zip(obs.tolist(), sequence, strict=True):
+            assert 0 <= evidence <= 1 and abs(p - weight) < 0.000006
+            both = min(old, evidence)
+            old = evidence
+            if stage != "watch":
+                memory = max(
+                    memory * (0.965 if stage == "leak" else 1.0),
+                    both if both >= 0.95 else 0.0,
+                )
+            assert abs(weight - max(evidence, memory)) < 0.00001
+        d["bound_calls"] = int(np.sum(obs[:, 0] > obs[:, 1]))
+    if not sequence:
+        return
+    assert [i for i, _ in sequence] == z["calls"][:, 0].tolist()
+    weights = np.asarray(sequence)
+    a, b = r["targets"]
+    if r["end"][a] <= 0:
+        return
+    lifted = np.flatnonzero(z["checks"][:, 7 + b])
+    if len(lifted) == 0 or lifted[0] + 1 <= r["end"][a]:
+        return
+    start = int(lifted[0]) + 1
+    opened = np.flatnonzero(z["actions"][start:, 6] <= 0)
+    if not len(opened) or opened[0] < 10:
+        return
+    stop = int(opened[0]) + start
+    before = weights[:, 0] < stop
+    v = weights[before, 1]
+    assert len(v) >= 2
+    d.update(
+        second_up=start,
+        release=stop,
+        prior_two=bool(np.any((v[1:] >= 0.95) & (v[:-1] >= 0.95))),
+        weight_last=float(v[-1]),
+        frame_last=int(weights[before, 0][-1]),
+    )
+    if stage != "none":
+        d["raw_last"] = round(float(obs[before, 1][-1]), 5)
 
 
 def first(bits):
@@ -220,6 +281,17 @@ def collect(root, folder, head, qs):
         with np.load((root / path).with_suffix(".npz")) as z:
             d = history(root, path, z, r)
             rollout(r, z, d, root / head if head else None)
+            if q["split"] in ("rank", "test"):
+                d["progress"] = r.get("progress", "none")
+                expect = (
+                    "carry"
+                    if folder.split("/")[0]
+                    in ("rankmem", "rankqm", "rankoff", "rankora")
+                    else "none"
+                )
+                assert d["progress"] == expect
+                if r["base"] != "openpi":
+                    attention(r, z, d)
         d.update(
             pair=q["pair"], layout=q["layout"], code=q["code"], text=r["message"][:16]
         )
@@ -232,6 +304,10 @@ def experiments(section):
         return AUTHORS, tasks("soup") + tasks("butter")
     if section == "dev":
         return {"mtp": ("carry_m/run", QH)}, problems("dev", 4)
+    if section == "rank":
+        from bag_rank import generate
+
+        return RANK, generate()
     return (FULL if section == "main" else EXTRA), problems("test", 8)
 
 
@@ -240,7 +316,9 @@ if __name__ == "__main__":
     p.add_argument("file", type=Path)
     p.add_argument("--root", type=Path, default=Path.cwd())
     p.add_argument(
-        "--section", choices=("main", "official", "extra", "dev"), default="official"
+        "--section",
+        choices=("main", "official", "extra", "dev", "rank"),
+        default="official",
     )
     p.add_argument("--only", nargs="*")
     a = p.parse_args()

@@ -1,5 +1,7 @@
 # 冻结 Qwen4，直接让动作头控制 LIBERO
 
+**[边伸手边推断第二个顾客要买什么](tempo/grocery.md)**　未训练过的两件商品组合，Qwen4 提前动手按顺序放稳 50/96，等到想完 52/96。提前平均省 1.07 秒。只换第二个语言向量，完成同场另一道题从 2 次变成 54 次。[约 58 秒录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-orders-2026-12-21)
+
 **[伸手时把黄油挪动 3 厘米](tempo/slip.md)**　同一批 24 个起点。第 1.20 秒沿 Y 轴挪，照旧发命令成功 4/48，更新动作成功 38/48。沿 X 轴挪，照旧也成功 41/48。直接给目标，单测动作端。[三栏视频](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-shift-2026-12-21)
 
 **[手已经伸出去，改令时保留前面想过的内容有用吗](tempo/amend.md)**　144 次完整任务，保留旧思考做成 95 次，重读 96 次，前者平均快 0.92 秒。另一个只算短前段并用投机解码的对照做成 114 次。交换两条改令的最后一份隐状态后，完成对方要求从 6/134 变成 90/134。[34.7 秒录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-change-2026-12-21)

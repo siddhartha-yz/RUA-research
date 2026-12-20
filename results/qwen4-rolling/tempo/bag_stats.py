@@ -100,6 +100,20 @@ def summarize(rows, strict, detail=True):
                 for k in [12, 14, 16, 18, 20, 24, 26]
             },
         )
+    if "progress" in rows[0] and detail:
+        opened = [x for x in rows if "release" in x]
+        summary.update(
+            release_observed=len(opened),
+            prior_two=sum(x["prior_two"] for x in opened),
+            fell_below_half=sum(x["weight_last"] < 0.50 for x in opened),
+            fell_below_five=sum(x["weight_last"] < 0.05 for x in opened),
+            fell_and_passed=sum(
+                x["weight_last"] < 0.05 and valid(x, strict) for x in opened
+            ),
+            attention_changed=sum(x.get("bound_calls", 0) > 0 for x in rows),
+        )
+        if any("raw_last" in x for x in opened):
+            summary["raw_below_five"] = sum(x["raw_last"] < 0.05 for x in opened)
     return summary
 
 
@@ -209,7 +223,7 @@ def analyze(blob, folder, partial=False):
             assert not v["ok"] or v["in"]
     assert len(set(same.values())) == len(same)
     subsets = {"all": lambda x: True}
-    if section in ("main", "extra"):
+    if section in ("main", "extra", "rank"):
         assert Counter(q["code"] for q in questions) == {k: 8 for k in OMIT}
         subsets.update(
             clean=lambda x: x["code"] in CLEAN,
@@ -228,6 +242,20 @@ def analyze(blob, folder, partial=False):
                 if subset in ("all", "both_clean"):
                     result[subset]["pairwise"][k] = contrast(
                         sel["qwen"], sel[k], not official
+                    )
+        if subset in ("all", "both_clean"):
+            for k, j in [
+                ("targets", "targets_joint"),
+                ("memory_targets", "targets"),
+                ("memory_qwen", "qwen"),
+                ("memory_qwen", "off"),
+                ("memory_qwen", "ora"),
+                ("memory_qwen", "pi_problem"),
+                ("memory_qwen", "pi_targets"),
+            ]:
+                if k in sel and j in sel:
+                    result[subset]["pairwise"][k + "_minus_" + j] = contrast(
+                        sel[k], sel[j], True
                     )
     if official:
         result["astra"] = external(folder, questions, rows)

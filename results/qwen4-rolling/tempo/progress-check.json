@@ -1,0 +1,543 @@
+{
+ "any_edit": {
+  "by_pair": {
+   "04": 7,
+   "25": 5,
+   "40": 2,
+   "51": 2,
+   "52": 5,
+   "64": 1
+  },
+  "rescued_failures": 22
+ },
+ "carry": {
+  "both": 30,
+  "by_pair": {
+   "02": 8,
+   "04": 4,
+   "15": 8,
+   "16": 8,
+   "20": 7,
+   "25": 4,
+   "40": 4,
+   "46": 4,
+   "51": 8,
+   "52": 5,
+   "61": 7,
+   "64": 7
+  },
+  "changes": 93,
+  "charged_s": 17.2677,
+  "correct": 74,
+  "cost": 5,
+  "eligible": 88,
+  "extra": 7,
+  "failure_at_open": {
+   "low": 0,
+   "low_xy_mm": [
+    null,
+    null
+   ],
+   "n": 14,
+   "xy_mm": [
+    26.327,
+    -26.4325
+   ]
+  },
+  "held": 72,
+  "mismatched_frames": 0,
+  "n": 96,
+  "overridden": 93,
+  "paired": {
+   "ci_pp": [
+    1.0417,
+    19.7917
+   ],
+   "ci_ratio": [
+    0.9805,
+    1.0
+   ],
+   "ci_s": [
+    -2.4224,
+    -0.4812
+   ],
+   "cost_s": -1.4448,
+   "joint": 59,
+   "layouts": 48,
+   "loss": 5,
+   "n": 96,
+   "pp": 10.417,
+   "ratio": 0.9935,
+   "undefined_draws": 0,
+   "win": 15
+  },
+  "prior": 88,
+  "raw_below": 30,
+  "rescue": 15,
+  "skip": 0,
+  "success_at_open": {
+   "low": 0,
+   "low_xy_mm": [
+    null,
+    null
+   ],
+   "n": 74,
+   "xy_mm": [
+    26.5565,
+    -24.7805
+   ]
+  },
+  "successful_s": 15.0,
+  "weight_below": 0
+ },
+ "e": {
+  "both": 8,
+  "by_pair": {
+   "02": 3,
+   "04": 3,
+   "15": 4,
+   "16": 7,
+   "20": 4,
+   "25": 4,
+   "40": 1,
+   "46": 0,
+   "51": 3,
+   "52": 1,
+   "61": 7,
+   "64": 1
+  },
+  "changes": 89,
+  "charged_s": 21.3056,
+  "correct": 38,
+  "cost": 35,
+  "eligible": {
+   "ready": 89
+  },
+  "extra": 3,
+  "failed_z": 23,
+  "failed_z_only": 23,
+  "held": 37,
+  "median_dx": 25.184,
+  "median_dy": 0.099,
+  "missed_after_lift": 51,
+  "n": 89,
+  "pair_contact": 28,
+  "rescue": 9,
+  "successful_s": 15.2,
+  "touched": 65
+ },
+ "id": {
+  "both": 21,
+  "by_pair": {
+   "02": 8,
+   "04": 0,
+   "15": 8,
+   "16": 8,
+   "20": 7,
+   "25": 2,
+   "40": 5,
+   "46": 8,
+   "51": 5,
+   "52": 0,
+   "61": 7,
+   "64": 6
+  },
+  "changes": 0,
+  "charged_s": 18.7125,
+  "correct": 64,
+  "cost": 0,
+  "eligible": {
+   "first": 4,
+   "ready": 89,
+   "second": 3
+  },
+  "extra": 6,
+  "failed_z": 24,
+  "failed_z_only": 23,
+  "held": 59,
+  "median_dx": 0.0,
+  "median_dy": 0.0,
+  "missed_after_lift": 25,
+  "n": 96,
+  "pair_contact": 24,
+  "rescue": 0,
+  "successful_s": 15.4,
+  "touched": 75
+ },
+ "leak": {
+  "both": 25,
+  "by_pair": {
+   "02": 8,
+   "04": 1,
+   "15": 8,
+   "16": 8,
+   "20": 7,
+   "25": 5,
+   "40": 5,
+   "46": 4,
+   "51": 7,
+   "52": 2,
+   "61": 7,
+   "64": 6
+  },
+  "changes": 91,
+  "charged_s": 18.1104,
+  "correct": 68,
+  "cost": 4,
+  "eligible": 88,
+  "extra": 6,
+  "failure_at_open": {
+   "low": 0,
+   "low_xy_mm": [
+    null,
+    null
+   ],
+   "n": 20,
+   "xy_mm": [
+    17.9575,
+    -19.1645
+   ]
+  },
+  "held": 65,
+  "mismatched_frames": 0,
+  "n": 96,
+  "overridden": 91,
+  "paired": {
+   "ci_pp": [
+    -3.125,
+    11.4583
+   ],
+   "ci_ratio": [
+    0.9877,
+    1.0033
+   ],
+   "ci_s": [
+    -1.4109,
+    0.1771
+   ],
+   "cost_s": -0.6021,
+   "joint": 60,
+   "layouts": 48,
+   "loss": 4,
+   "n": 96,
+   "pp": 4.167,
+   "ratio": 0.9969,
+   "undefined_draws": 0,
+   "win": 8
+  },
+  "prior": 88,
+  "raw_below": 38,
+  "rescue": 8,
+  "skip": 1,
+  "success_at_open": {
+   "low": 0,
+   "low_xy_mm": [
+    null,
+    null
+   ],
+   "n": 68,
+   "xy_mm": [
+    20.3445,
+    -18.4625
+   ]
+  },
+  "successful_s": 15.075,
+  "weight_below": 0
+ },
+ "ne": {
+  "both": 12,
+  "by_pair": {
+   "02": 6,
+   "04": 4,
+   "15": 7,
+   "16": 6,
+   "20": 6,
+   "25": 5,
+   "40": 1,
+   "46": 2,
+   "51": 1,
+   "52": 1,
+   "61": 4,
+   "64": 0
+  },
+  "changes": 89,
+  "charged_s": 20.5511,
+  "correct": 43,
+  "cost": 31,
+  "eligible": {
+   "ready": 89
+  },
+  "extra": 2,
+  "failed_z": 32,
+  "failed_z_only": 31,
+  "held": 42,
+  "median_dx": 18.195,
+  "median_dy": 18.18,
+  "missed_after_lift": 46,
+  "n": 89,
+  "pair_contact": 37,
+  "rescue": 10,
+  "successful_s": 15.05,
+  "touched": 78
+ },
+ "nw": {
+  "both": 2,
+  "by_pair": {
+   "02": 1,
+   "04": 0,
+   "15": 2,
+   "16": 1,
+   "20": 6,
+   "25": 2,
+   "40": 0,
+   "46": 2,
+   "51": 0,
+   "52": 1,
+   "61": 0,
+   "64": 2
+  },
+  "changes": 89,
+  "charged_s": 23.9725,
+  "correct": 17,
+  "cost": 49,
+  "eligible": {
+   "ready": 89
+  },
+  "extra": 1,
+  "failed_z": 30,
+  "failed_z_only": 29,
+  "held": 16,
+  "median_dx": -17.995,
+  "median_dy": 18.022,
+  "missed_after_lift": 72,
+  "n": 89,
+  "pair_contact": 51,
+  "rescue": 2,
+  "successful_s": 15.5,
+  "touched": 83
+ },
+ "s": {
+  "both": 12,
+  "by_pair": {
+   "02": 4,
+   "04": 1,
+   "15": 5,
+   "16": 7,
+   "20": 5,
+   "25": 3,
+   "40": 0,
+   "46": 5,
+   "51": 4,
+   "52": 4,
+   "61": 5,
+   "64": 3
+  },
+  "changes": 89,
+  "charged_s": 20.1708,
+  "correct": 46,
+  "cost": 26,
+  "eligible": {
+   "ready": 89
+  },
+  "extra": 0,
+  "failed_z": 18,
+  "failed_z_only": 18,
+  "held": 46,
+  "median_dx": -0.119,
+  "median_dy": -25.097,
+  "missed_after_lift": 43,
+  "n": 89,
+  "pair_contact": 24,
+  "rescue": 8,
+  "successful_s": 15.125,
+  "touched": 61
+ },
+ "se": {
+  "both": 18,
+  "by_pair": {
+   "02": 5,
+   "04": 5,
+   "15": 7,
+   "16": 6,
+   "20": 6,
+   "25": 5,
+   "40": 2,
+   "46": 1,
+   "51": 4,
+   "52": 5,
+   "61": 7,
+   "64": 2
+  },
+  "changes": 89,
+  "charged_s": 19.1365,
+  "correct": 55,
+  "cost": 26,
+  "eligible": {
+   "ready": 89
+  },
+  "extra": 0,
+  "failed_z": 12,
+  "failed_z_only": 12,
+  "held": 55,
+  "median_dx": 18.022,
+  "median_dy": -18.003,
+  "missed_after_lift": 34,
+  "n": 89,
+  "pair_contact": 17,
+  "rescue": 17,
+  "successful_s": 15.25,
+  "touched": 57
+ },
+ "sw": {
+  "both": 1,
+  "by_pair": {
+   "02": 1,
+   "04": 0,
+   "15": 3,
+   "16": 1,
+   "20": 5,
+   "25": 3,
+   "40": 0,
+   "46": 5,
+   "51": 5,
+   "52": 0,
+   "61": 0,
+   "64": 4
+  },
+  "changes": 89,
+  "charged_s": 22.5545,
+  "correct": 27,
+  "cost": 39,
+  "eligible": {
+   "ready": 89
+  },
+  "extra": 1,
+  "failed_z": 24,
+  "failed_z_only": 24,
+  "held": 26,
+  "median_dx": -18.151,
+  "median_dy": -18.139,
+  "missed_after_lift": 62,
+  "n": 89,
+  "pair_contact": 47,
+  "rescue": 2,
+  "successful_s": 14.95,
+  "touched": 71
+ },
+ "watch": {
+  "both": 21,
+  "by_pair": {
+   "02": 8,
+   "04": 0,
+   "15": 8,
+   "16": 8,
+   "20": 7,
+   "25": 2,
+   "40": 5,
+   "46": 8,
+   "51": 5,
+   "52": 0,
+   "61": 7,
+   "64": 6
+  },
+  "changes": 0,
+  "charged_s": 18.7125,
+  "correct": 64,
+  "cost": 0,
+  "eligible": 89,
+  "extra": 6,
+  "failure_at_open": {
+   "low": 8,
+   "low_xy_mm": [
+    -2.928,
+    5.5755
+   ],
+   "n": 25,
+   "xy_mm": [
+    5.41,
+    -1.712
+   ]
+  },
+  "held": 59,
+  "mismatched_frames": 0,
+  "n": 96,
+  "overridden": 0,
+  "paired": {
+   "ci_pp": [
+    0.0,
+    0.0
+   ],
+   "ci_ratio": [
+    1.0,
+    1.0
+   ],
+   "ci_s": [
+    0.0,
+    0.0
+   ],
+   "cost_s": 0.0,
+   "joint": 64,
+   "layouts": 48,
+   "loss": 0,
+   "n": 96,
+   "pp": 0.0,
+   "ratio": 1.0,
+   "undefined_draws": 0,
+   "win": 0
+  },
+  "prior": 89,
+  "raw_below": 48,
+  "rescue": 0,
+  "skip": 0,
+  "success_at_open": {
+   "low": 40,
+   "low_xy_mm": [
+    -16.1995,
+    15.3835
+   ],
+   "n": 64,
+   "xy_mm": [
+    -6.9125,
+    7.872
+   ]
+  },
+  "successful_s": 15.4,
+  "weight_below": 48
+ },
+ "wide": {
+  "both": 11,
+  "by_pair": {
+   "02": 6,
+   "04": 5,
+   "15": 4,
+   "16": 6,
+   "20": 5,
+   "25": 4,
+   "40": 0,
+   "46": 0,
+   "51": 2,
+   "52": 5,
+   "61": 7,
+   "64": 0
+  },
+  "changes": 89,
+  "charged_s": 20.3298,
+  "correct": 44,
+  "cost": 35,
+  "eligible": {
+   "ready": 89
+  },
+  "extra": 0,
+  "failed_z": 22,
+  "failed_z_only": 21,
+  "held": 43,
+  "median_dx": 30.068,
+  "median_dy": -30.004,
+  "missed_after_lift": 45,
+  "n": 89,
+  "pair_contact": 10,
+  "rescue": 15,
+  "successful_s": 15.075,
+  "touched": 45
+ }
+}

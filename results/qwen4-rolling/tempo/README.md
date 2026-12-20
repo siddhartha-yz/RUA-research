@@ -1,5 +1,7 @@
 # 能不能先拿起酒瓶，边走边想放在哪里
 
+**[先拿第一件商品，再按顾客到达顺序推断第二件](grocery.md)**　768 次实测，边想边动平均省 1.07 秒，未见成功率提升。交换语言隐状态后，原题成功从 50/96 变成 1/96，对方题从 2/96 变成 54/96。[约 58 秒录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-orders-2026-12-21) · [复算方法](grocery_reproduce.md)
+
 **[伸手时把黄油挪动 3 厘米](slip.md)**　沿 Y 轴挪，照旧执行做成 4/48，持续更新做成 38/48。换方向和时机会得到很不一样的答案。[三栏视频](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-shift-2026-12-21) · [纠偏与并行推理的论文、代码及复现争议](feedback_work.md)
 
 **[一边想一边动手，改令之后的 1,008 次实测](amend.md)**　保留上下文比重读平均省 0.92 秒，最终成功数没有增加。已知答案的 π0.5 也会伸向旧物。另有 1,142 次[重放](effect.json)检查动作会不会跟着语言决定改变。[34.7 秒原速录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-change-2026-12-21)
