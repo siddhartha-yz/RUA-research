@@ -220,7 +220,7 @@ def labels(root):
     return {"fits": student, "demonstrations": bank, "substitutions": examples}
 
 
-def export(root, dirs, head="read48.npz", require_audit=False):
+def export(root, dirs, head="read48.npz", require_audit=False, *, check_twins=True):
     results = {}
     for sub in dirs:
         folder = root / sub
@@ -236,7 +236,7 @@ def export(root, dirs, head="read48.npz", require_audit=False):
                 d.update(at=k)
                 key = (d["case"], k, int(d["goal"] >= 3))
                 sig = frozen(z["states"][: k + 1])
-                if key in stemmap:
+                if check_twins and key in stemmap:
                     assert stemmap[key] == sig
                 stemmap[key] = sig
                 d["prefix"] = sig[:16]
