@@ -1,0 +1,1009 @@
+{
+ "all": {
+  "at": 80,
+  "complete": {
+   "contrast": {
+    "ci": [
+     -7.8125,
+     14.0625
+    ],
+    "pp": 3.125
+   },
+   "own": {
+    "ci": [
+     3.125,
+     21.875
+    ],
+    "pp": 12.5
+   },
+   "placebo": {
+    "ci": [
+     0.0,
+     28.125
+    ],
+    "pp": 9.375
+   },
+   "reordered": {
+    "ci": [
+     -28.125,
+     9.375
+    ],
+    "pp": -6.25
+   }
+  },
+  "goal": {
+   "contrast": {
+    "ci": [
+     40.625,
+     50.0
+    ],
+    "pp": 46.875
+   },
+   "own": {
+    "ci": [
+     34.375,
+     68.75
+    ],
+    "pp": 53.125
+   },
+   "placebo": {
+    "ci": [
+     0.0,
+     37.5
+    ],
+    "pp": 15.625
+   },
+   "reordered": {
+    "ci": [
+     31.25,
+     50.0
+    ],
+    "pp": 40.625
+   }
+  },
+  "layouts": 4,
+  "modes": {
+   "counter": {
+    "answers": 28,
+    "held": 5,
+    "ok": 5,
+    "other": 17,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "other": {
+    "answers": 25,
+    "held": 6,
+    "ok": 6,
+    "other": 14,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "same": {
+    "answers": 29,
+    "held": 23,
+    "ok": 23,
+    "other": 1,
+    "restored": 0,
+    "same_prefix": 32,
+    "site_words": 0
+   },
+   "shuffle": {
+    "answers": 26,
+    "held": 16,
+    "ok": 18,
+    "other": 3,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   }
+  },
+  "n": 32,
+  "opposite": {
+   "contrast": {
+    "ci": [
+     -56.25,
+     -29.6875
+    ],
+    "pp": -42.1875
+   },
+   "own": {
+    "ci": [
+     -62.5,
+     -18.75
+    ],
+    "pp": -40.625
+   },
+   "placebo": {
+    "ci": [
+     -18.75,
+     0.0
+    ],
+    "pp": -6.25
+   },
+   "reordered": {
+    "ci": [
+     -62.5,
+     -25.0
+    ],
+    "pp": -43.75
+   }
+  },
+  "other_counter": {
+   "back": 3,
+   "both": 25,
+   "changed_readout": 14,
+   "lost": 4,
+   "new": 5,
+   "switched": 5,
+   "unchanged_actions": 5
+  },
+  "right": {
+   "contrast": {
+    "ci": [
+     46.875,
+     56.25
+    ],
+    "pp": 51.5625
+   },
+   "own": {
+    "ci": [
+     43.75,
+     62.5
+    ],
+    "pp": 56.25
+   },
+   "placebo": {
+    "ci": [
+     -12.5,
+     34.375
+    ],
+    "pp": 6.25
+   },
+   "reordered": {
+    "ci": [
+     31.25,
+     65.625
+    ],
+    "pp": 46.875
+   }
+  },
+  "same_other": {
+   "back": 0,
+   "both": 23,
+   "changed_readout": 23,
+   "lost": 0,
+   "new": 17,
+   "switched": 11,
+   "unchanged_actions": 1
+  },
+  "same_shuffle": {
+   "back": 1,
+   "both": 26,
+   "changed_readout": 11,
+   "lost": 2,
+   "new": 7,
+   "switched": 3,
+   "unchanged_actions": 7
+  },
+  "shuffle_counter": {
+   "back": 1,
+   "both": 22,
+   "changed_readout": 25,
+   "lost": 1,
+   "new": 14,
+   "switched": 10,
+   "unchanged_actions": 0
+  },
+  "strict": {
+   "contrast": {
+    "ci": [
+     35.9375,
+     50.0
+    ],
+    "pp": 43.75
+   },
+   "own": {
+    "ci": [
+     34.375,
+     68.75
+    ],
+    "pp": 53.125
+   },
+   "placebo": {
+    "ci": [
+     6.25,
+     40.625
+    ],
+    "pp": 21.875
+   },
+   "reordered": {
+    "ci": [
+     28.125,
+     37.5
+    ],
+    "pp": 34.375
+   }
+  },
+  "word": {
+   "contrast": {
+    "ci": [
+     9.375,
+     53.125
+    ],
+    "pp": 31.25
+   },
+   "own": {
+    "ci": [
+     9.375,
+     62.5
+    ],
+    "pp": 34.375
+   },
+   "placebo": {
+    "ci": [
+     -25.0,
+     31.25
+    ],
+    "pp": 3.125
+   },
+   "reordered": {
+    "ci": [
+     0.0,
+     65.625
+    ],
+    "pp": 28.125
+   }
+  }
+ },
+ "bottle": {
+  "at": 80,
+  "complete": {
+   "contrast": {
+    "ci": null,
+    "pp": 12.5
+   },
+   "own": {
+    "ci": null,
+    "pp": 18.75
+   },
+   "placebo": {
+    "ci": null,
+    "pp": 0.0
+   },
+   "reordered": {
+    "ci": null,
+    "pp": 6.25
+   }
+  },
+  "goal": {
+   "contrast": {
+    "ci": null,
+    "pp": 43.75
+   },
+   "own": {
+    "ci": null,
+    "pp": 37.5
+   },
+   "placebo": {
+    "ci": null,
+    "pp": 6.25
+   },
+   "reordered": {
+    "ci": null,
+    "pp": 50.0
+   }
+  },
+  "layouts": 2,
+  "modes": {
+   "counter": {
+    "answers": 12,
+    "held": 0,
+    "ok": 0,
+    "other": 7,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "other": {
+    "answers": 10,
+    "held": 3,
+    "ok": 3,
+    "other": 3,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "same": {
+    "answers": 13,
+    "held": 9,
+    "ok": 9,
+    "other": 0,
+    "restored": 0,
+    "same_prefix": 16,
+    "site_words": 0
+   },
+   "shuffle": {
+    "answers": 13,
+    "held": 6,
+    "ok": 8,
+    "other": 0,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   }
+  },
+  "n": 16,
+  "opposite": {
+   "contrast": {
+    "ci": null,
+    "pp": -31.25
+   },
+   "own": {
+    "ci": null,
+    "pp": -18.75
+   },
+   "placebo": {
+    "ci": null,
+    "pp": 0.0
+   },
+   "reordered": {
+    "ci": null,
+    "pp": -43.75
+   }
+  },
+  "other_counter": {
+   "back": 0,
+   "both": 10,
+   "changed_readout": 6,
+   "lost": 0,
+   "new": 3,
+   "switched": 3,
+   "unchanged_actions": 4
+  },
+  "right": {
+   "contrast": {
+    "ci": null,
+    "pp": 56.25
+   },
+   "own": {
+    "ci": null,
+    "pp": 50.0
+   },
+   "placebo": {
+    "ci": null,
+    "pp": -6.25
+   },
+   "reordered": {
+    "ci": null,
+    "pp": 62.5
+   }
+  },
+  "same_other": {
+   "back": 0,
+   "both": 8,
+   "changed_readout": 10,
+   "lost": 0,
+   "new": 6,
+   "switched": 1,
+   "unchanged_actions": 1
+  },
+  "same_shuffle": {
+   "back": 0,
+   "both": 13,
+   "changed_readout": 3,
+   "lost": 0,
+   "new": 1,
+   "switched": 0,
+   "unchanged_actions": 7
+  },
+  "shuffle_counter": {
+   "back": 0,
+   "both": 9,
+   "changed_readout": 15,
+   "lost": 0,
+   "new": 8,
+   "switched": 4,
+   "unchanged_actions": 0
+  },
+  "strict": {
+   "contrast": {
+    "ci": null,
+    "pp": 37.5
+   },
+   "own": {
+    "ci": null,
+    "pp": 37.5
+   },
+   "placebo": {
+    "ci": null,
+    "pp": 18.75
+   },
+   "reordered": {
+    "ci": null,
+    "pp": 37.5
+   }
+  },
+  "word": {
+   "contrast": {
+    "ci": null,
+    "pp": 28.125
+   },
+   "own": {
+    "ci": null,
+    "pp": 12.5
+   },
+   "placebo": {
+    "ci": null,
+    "pp": -25.0
+   },
+   "reordered": {
+    "ci": null,
+    "pp": 43.75
+   }
+  }
+ },
+ "bowl": {
+  "at": 80,
+  "complete": {
+   "contrast": {
+    "ci": null,
+    "pp": -6.25
+   },
+   "own": {
+    "ci": null,
+    "pp": 6.25
+   },
+   "placebo": {
+    "ci": null,
+    "pp": 18.75
+   },
+   "reordered": {
+    "ci": null,
+    "pp": -18.75
+   }
+  },
+  "goal": {
+   "contrast": {
+    "ci": null,
+    "pp": 50.0
+   },
+   "own": {
+    "ci": null,
+    "pp": 68.75
+   },
+   "placebo": {
+    "ci": null,
+    "pp": 25.0
+   },
+   "reordered": {
+    "ci": null,
+    "pp": 31.25
+   }
+  },
+  "layouts": 2,
+  "modes": {
+   "counter": {
+    "answers": 16,
+    "held": 5,
+    "ok": 5,
+    "other": 10,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "other": {
+    "answers": 15,
+    "held": 3,
+    "ok": 3,
+    "other": 11,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "same": {
+    "answers": 16,
+    "held": 14,
+    "ok": 14,
+    "other": 1,
+    "restored": 0,
+    "same_prefix": 16,
+    "site_words": 0
+   },
+   "shuffle": {
+    "answers": 13,
+    "held": 10,
+    "ok": 10,
+    "other": 3,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   }
+  },
+  "n": 16,
+  "opposite": {
+   "contrast": {
+    "ci": null,
+    "pp": -53.125
+   },
+   "own": {
+    "ci": null,
+    "pp": -62.5
+   },
+   "placebo": {
+    "ci": null,
+    "pp": -12.5
+   },
+   "reordered": {
+    "ci": null,
+    "pp": -43.75
+   }
+  },
+  "other_counter": {
+   "back": 3,
+   "both": 15,
+   "changed_readout": 8,
+   "lost": 4,
+   "new": 2,
+   "switched": 2,
+   "unchanged_actions": 1
+  },
+  "right": {
+   "contrast": {
+    "ci": null,
+    "pp": 46.875
+   },
+   "own": {
+    "ci": null,
+    "pp": 62.5
+   },
+   "placebo": {
+    "ci": null,
+    "pp": 18.75
+   },
+   "reordered": {
+    "ci": null,
+    "pp": 31.25
+   }
+  },
+  "same_other": {
+   "back": 0,
+   "both": 15,
+   "changed_readout": 13,
+   "lost": 0,
+   "new": 11,
+   "switched": 10,
+   "unchanged_actions": 0
+  },
+  "same_shuffle": {
+   "back": 1,
+   "both": 13,
+   "changed_readout": 8,
+   "lost": 2,
+   "new": 6,
+   "switched": 3,
+   "unchanged_actions": 0
+  },
+  "shuffle_counter": {
+   "back": 1,
+   "both": 13,
+   "changed_readout": 10,
+   "lost": 1,
+   "new": 6,
+   "switched": 6,
+   "unchanged_actions": 0
+  },
+  "strict": {
+   "contrast": {
+    "ci": null,
+    "pp": 50.0
+   },
+   "own": {
+    "ci": null,
+    "pp": 68.75
+   },
+   "placebo": {
+    "ci": null,
+    "pp": 25.0
+   },
+   "reordered": {
+    "ci": null,
+    "pp": 31.25
+   }
+  },
+  "word": {
+   "contrast": {
+    "ci": null,
+    "pp": 34.375
+   },
+   "own": {
+    "ci": null,
+    "pp": 56.25
+   },
+   "placebo": {
+    "ci": null,
+    "pp": 31.25
+   },
+   "reordered": {
+    "ci": null,
+    "pp": 12.5
+   }
+  }
+ },
+ "fee": {
+  "at": 80,
+  "complete": {
+   "contrast": {
+    "ci": null,
+    "pp": 3.125
+   },
+   "own": {
+    "ci": null,
+    "pp": 18.75
+   },
+   "placebo": {
+    "ci": null,
+    "pp": 18.75
+   },
+   "reordered": {
+    "ci": null,
+    "pp": -12.5
+   }
+  },
+  "goal": {
+   "contrast": {
+    "ci": null,
+    "pp": 50.0
+   },
+   "own": {
+    "ci": null,
+    "pp": 56.25
+   },
+   "placebo": {
+    "ci": null,
+    "pp": 25.0
+   },
+   "reordered": {
+    "ci": null,
+    "pp": 43.75
+   }
+  },
+  "layouts": 2,
+  "modes": {
+   "counter": {
+    "answers": 12,
+    "held": 0,
+    "ok": 0,
+    "other": 9,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "other": {
+    "answers": 10,
+    "held": 2,
+    "ok": 2,
+    "other": 7,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "same": {
+    "answers": 13,
+    "held": 11,
+    "ok": 11,
+    "other": 0,
+    "restored": 0,
+    "same_prefix": 16,
+    "site_words": 0
+   },
+   "shuffle": {
+    "answers": 10,
+    "held": 6,
+    "ok": 7,
+    "other": 2,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   }
+  },
+  "n": 16,
+  "opposite": {
+   "contrast": {
+    "ci": null,
+    "pp": -43.75
+   },
+   "own": {
+    "ci": null,
+    "pp": -43.75
+   },
+   "placebo": {
+    "ci": null,
+    "pp": -12.5
+   },
+   "reordered": {
+    "ci": null,
+    "pp": -43.75
+   }
+  },
+  "other_counter": {
+   "back": 0,
+   "both": 10,
+   "changed_readout": 5,
+   "lost": 0,
+   "new": 2,
+   "switched": 2,
+   "unchanged_actions": 5
+  },
+  "right": {
+   "contrast": {
+    "ci": null,
+    "pp": 53.125
+   },
+   "own": {
+    "ci": null,
+    "pp": 62.5
+   },
+   "placebo": {
+    "ci": null,
+    "pp": 25.0
+   },
+   "reordered": {
+    "ci": null,
+    "pp": 43.75
+   }
+  },
+  "same_other": {
+   "back": 0,
+   "both": 8,
+   "changed_readout": 13,
+   "lost": 0,
+   "new": 9,
+   "switched": 4,
+   "unchanged_actions": 1
+  },
+  "same_shuffle": {
+   "back": 0,
+   "both": 10,
+   "changed_readout": 6,
+   "lost": 1,
+   "new": 5,
+   "switched": 2,
+   "unchanged_actions": 4
+  },
+  "shuffle_counter": {
+   "back": 0,
+   "both": 6,
+   "changed_readout": 14,
+   "lost": 0,
+   "new": 7,
+   "switched": 3,
+   "unchanged_actions": 0
+  },
+  "strict": {
+   "contrast": {
+    "ci": null,
+    "pp": 46.875
+   },
+   "own": {
+    "ci": null,
+    "pp": 56.25
+   },
+   "placebo": {
+    "ci": null,
+    "pp": 31.25
+   },
+   "reordered": {
+    "ci": null,
+    "pp": 37.5
+   }
+  },
+  "word": {
+   "contrast": {
+    "ci": null,
+    "pp": 9.375
+   },
+   "own": {
+    "ci": null,
+    "pp": 18.75
+   },
+   "placebo": {
+    "ci": null,
+    "pp": 12.5
+   },
+   "reordered": {
+    "ci": null,
+    "pp": 0.0
+   }
+  }
+ },
+ "race": {
+  "at": 80,
+  "complete": {
+   "contrast": {
+    "ci": null,
+    "pp": 3.125
+   },
+   "own": {
+    "ci": null,
+    "pp": 6.25
+   },
+   "placebo": {
+    "ci": null,
+    "pp": 0.0
+   },
+   "reordered": {
+    "ci": null,
+    "pp": 0.0
+   }
+  },
+  "goal": {
+   "contrast": {
+    "ci": null,
+    "pp": 43.75
+   },
+   "own": {
+    "ci": null,
+    "pp": 50.0
+   },
+   "placebo": {
+    "ci": null,
+    "pp": 6.25
+   },
+   "reordered": {
+    "ci": null,
+    "pp": 37.5
+   }
+  },
+  "layouts": 2,
+  "modes": {
+   "counter": {
+    "answers": 16,
+    "held": 5,
+    "ok": 5,
+    "other": 8,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "other": {
+    "answers": 15,
+    "held": 4,
+    "ok": 4,
+    "other": 7,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "same": {
+    "answers": 16,
+    "held": 12,
+    "ok": 12,
+    "other": 1,
+    "restored": 0,
+    "same_prefix": 16,
+    "site_words": 0
+   },
+   "shuffle": {
+    "answers": 16,
+    "held": 10,
+    "ok": 11,
+    "other": 1,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   }
+  },
+  "n": 16,
+  "opposite": {
+   "contrast": {
+    "ci": null,
+    "pp": -40.625
+   },
+   "own": {
+    "ci": null,
+    "pp": -37.5
+   },
+   "placebo": {
+    "ci": null,
+    "pp": 0.0
+   },
+   "reordered": {
+    "ci": null,
+    "pp": -43.75
+   }
+  },
+  "other_counter": {
+   "back": 3,
+   "both": 15,
+   "changed_readout": 9,
+   "lost": 4,
+   "new": 3,
+   "switched": 3,
+   "unchanged_actions": 0
+  },
+  "right": {
+   "contrast": {
+    "ci": null,
+    "pp": 50.0
+   },
+   "own": {
+    "ci": null,
+    "pp": 50.0
+   },
+   "placebo": {
+    "ci": null,
+    "pp": -12.5
+   },
+   "reordered": {
+    "ci": null,
+    "pp": 50.0
+   }
+  },
+  "same_other": {
+   "back": 0,
+   "both": 15,
+   "changed_readout": 10,
+   "lost": 0,
+   "new": 8,
+   "switched": 7,
+   "unchanged_actions": 0
+  },
+  "same_shuffle": {
+   "back": 1,
+   "both": 16,
+   "changed_readout": 5,
+   "lost": 1,
+   "new": 2,
+   "switched": 1,
+   "unchanged_actions": 3
+  },
+  "shuffle_counter": {
+   "back": 1,
+   "both": 16,
+   "changed_readout": 11,
+   "lost": 1,
+   "new": 7,
+   "switched": 7,
+   "unchanged_actions": 0
+  },
+  "strict": {
+   "contrast": {
+    "ci": null,
+    "pp": 40.625
+   },
+   "own": {
+    "ci": null,
+    "pp": 50.0
+   },
+   "placebo": {
+    "ci": null,
+    "pp": 12.5
+   },
+   "reordered": {
+    "ci": null,
+    "pp": 31.25
+   }
+  },
+  "word": {
+   "contrast": {
+    "ci": null,
+    "pp": 53.125
+   },
+   "own": {
+    "ci": null,
+    "pp": 50.0
+   },
+   "placebo": {
+    "ci": null,
+    "pp": -6.25
+   },
+   "reordered": {
+    "ci": null,
+    "pp": 56.25
+   }
+  }
+ }
+}

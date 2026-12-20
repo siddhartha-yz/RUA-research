@@ -84,7 +84,9 @@ def run(a):
                 assert set(ev) <= {"pick", "dest"}
                 used = {}
                 if "pick" in ev:
-                    assert ev["pick"][0] < 40
+                    # A stalled server can deliver the initial pickup after
+                    # the second view. Keep its measured time in all arms.
+                    assert 0 <= ev["pick"][0] < r["steps"]
                     used[ev["pick"][0]] = ev["pick"][2]
                 actual = ev["dest"][0] if "dest" in ev else r["steps"]
                 assert actual >= 40
@@ -118,6 +120,9 @@ def run(a):
                         sent = target(head, features, x)
                         state = x["state"]
                         if sent is not None:
+                            # A complete goal supersedes a late pickup, just
+                            # as it supersedes an already active pickup.
+                            plan = {t: v for t, v in plan.items() if t < a.at}
                             plan[a.at] = sent
                         cut = a.at
                         same = min(actual, cut)
