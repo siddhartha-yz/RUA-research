@@ -1,0 +1,406 @@
+{
+ "accelerated": {
+  "clock_earlier": 23,
+  "delay": {
+   "both": 38,
+   "both_other": 0,
+   "charged_s": 9.56979,
+   "command_change": 139,
+   "live_matches": 136,
+   "n": 144,
+   "other": 3,
+   "pairs": 72,
+   "passes": 106,
+   "read_right": 127,
+   "still": 84,
+   "success_s": 8.55,
+   "trials_replaced": 0,
+   "views_replaced": 0,
+   "wrong_lift": 5,
+   "wrong_released": 13
+  },
+  "delay_effect": {
+   "gain": 0,
+   "held": [
+    -0.05556,
+    -0.10417,
+    -0.00694
+   ],
+   "layout_count": 36,
+   "loss": 8,
+   "n": 144,
+   "pass": [
+    -0.05556,
+    -0.09722,
+    -0.02083
+   ],
+   "seconds": [
+    0.66424,
+    0.50521,
+    0.83993
+   ]
+  },
+  "delay_keep": {
+   "gain": 0,
+   "held": [
+    -0.05556,
+    -0.13889,
+    0.01389
+   ],
+   "layout_count": 36,
+   "loss": 3,
+   "n": 72,
+   "pass": [
+    -0.04167,
+    -0.09722,
+    0.0
+   ],
+   "seconds": [
+    0.78333,
+    0.52778,
+    1.02778
+   ]
+  },
+  "delay_switch": {
+   "gain": 0,
+   "held": [
+    -0.05556,
+    -0.125,
+    0.0
+   ],
+   "layout_count": 36,
+   "loss": 5,
+   "n": 72,
+   "pass": [
+    -0.06944,
+    -0.125,
+    -0.01389
+   ],
+   "seconds": [
+    0.54514,
+    0.39722,
+    0.72988
+   ]
+  },
+  "exchange": {
+   "both": 24,
+   "both_other": 0,
+   "charged_s": 9.59773,
+   "command_change": 129,
+   "live_matches": 110,
+   "n": 132,
+   "other": 3,
+   "pairs": 60,
+   "passes": 88,
+   "read_right": 120,
+   "still": 77,
+   "success_s": 8.15,
+   "trials_replaced": 0,
+   "views_replaced": 0,
+   "wrong_lift": 4,
+   "wrong_released": 11
+  },
+  "exchange_effect": {
+   "gain": 0,
+   "held": [
+    -0.08333,
+    -0.15625,
+    -0.01471
+   ],
+   "layout_count": 36,
+   "loss": 22,
+   "n": 132,
+   "pass": [
+    -0.16667,
+    -0.23438,
+    -0.1037
+   ],
+   "seconds": [
+    0.87652,
+    0.61641,
+    1.14405
+   ]
+  },
+  "exchange_keep": {
+   "gain": 0,
+   "held": [
+    -0.04286,
+    -0.12676,
+    0.04225
+   ],
+   "layout_count": 36,
+   "loss": 5,
+   "n": 70,
+   "pass": [
+    -0.07143,
+    -0.13235,
+    -0.01429
+   ],
+   "seconds": [
+    0.85286,
+    0.50352,
+    1.18696
+   ]
+  },
+  "exchange_switch": {
+   "gain": 0,
+   "held": [
+    -0.12903,
+    -0.23438,
+    -0.03125
+   ],
+   "layout_count": 33,
+   "loss": 17,
+   "n": 62,
+   "pass": [
+    -0.27419,
+    -0.40323,
+    -0.15873
+   ],
+   "seconds": [
+    0.90323,
+    0.60311,
+    1.23607
+   ]
+  },
+  "identical": {
+   "both": 44,
+   "both_other": 0,
+   "charged_s": 8.90556,
+   "command_change": 0,
+   "live_matches": 144,
+   "n": 144,
+   "other": 3,
+   "pairs": 72,
+   "passes": 114,
+   "read_right": 127,
+   "still": 92,
+   "success_s": 7.975,
+   "trials_replaced": 2,
+   "views_replaced": 2,
+   "wrong_lift": 5,
+   "wrong_released": 14
+  },
+  "median_move_s": 0.9,
+  "shared": {
+   "both": 41,
+   "both_other": 0,
+   "charged_s": 8.72121,
+   "command_change": 0,
+   "live_matches": 132,
+   "n": 132,
+   "other": 3,
+   "pairs": 60,
+   "passes": 110,
+   "read_right": 120,
+   "still": 88,
+   "success_s": 7.9,
+   "trials_replaced": 2,
+   "views_replaced": 2,
+   "wrong_lift": 4,
+   "wrong_released": 13
+  }
+ },
+ "plain": {
+  "clock_earlier": 106,
+  "delay": {
+   "both": 23,
+   "both_other": 0,
+   "charged_s": 10.23056,
+   "command_change": 135,
+   "live_matches": 132,
+   "n": 144,
+   "other": 0,
+   "pairs": 72,
+   "passes": 81,
+   "read_right": 131,
+   "still": 69,
+   "success_s": 9.0,
+   "trials_replaced": 0,
+   "views_replaced": 0,
+   "wrong_lift": 0,
+   "wrong_released": 3
+  },
+  "delay_effect": {
+   "gain": 0,
+   "held": [
+    -0.07639,
+    -0.125,
+    -0.02778
+   ],
+   "layout_count": 36,
+   "loss": 12,
+   "n": 144,
+   "pass": [
+    -0.08333,
+    -0.125,
+    -0.04861
+   ],
+   "seconds": [
+    0.52882,
+    0.42951,
+    0.63299
+   ]
+  },
+  "delay_keep": {
+   "gain": 0,
+   "held": [
+    -0.05556,
+    -0.125,
+    0.01389
+   ],
+   "layout_count": 36,
+   "loss": 4,
+   "n": 72,
+   "pass": [
+    -0.05556,
+    -0.11111,
+    -0.01389
+   ],
+   "seconds": [
+    0.66111,
+    0.52917,
+    0.78611
+   ]
+  },
+  "delay_switch": {
+   "gain": 0,
+   "held": [
+    -0.09722,
+    -0.18056,
+    -0.02778
+   ],
+   "layout_count": 36,
+   "loss": 8,
+   "n": 72,
+   "pass": [
+    -0.11111,
+    -0.18056,
+    -0.04167
+   ],
+   "seconds": [
+    0.39653,
+    0.24792,
+    0.56597
+   ]
+  },
+  "exchange": {
+   "both": 48,
+   "both_other": 0,
+   "charged_s": 8.62083,
+   "command_change": 129,
+   "live_matches": 104,
+   "n": 132,
+   "other": 0,
+   "pairs": 60,
+   "passes": 118,
+   "read_right": 127,
+   "still": 95,
+   "success_s": 8.075,
+   "trials_replaced": 0,
+   "views_replaced": 0,
+   "wrong_lift": 0,
+   "wrong_released": 5
+  },
+  "exchange_effect": {
+   "gain": 27,
+   "held": [
+    0.12121,
+    0.06475,
+    0.1811
+   ],
+   "layout_count": 36,
+   "loss": 1,
+   "n": 132,
+   "pass": [
+    0.19697,
+    0.12879,
+    0.26667
+   ],
+   "seconds": [
+    -0.88333,
+    -1.15448,
+    -0.61948
+   ]
+  },
+  "exchange_keep": {
+   "gain": 7,
+   "held": [
+    0.07143,
+    0.0,
+    0.14286
+   ],
+   "layout_count": 36,
+   "loss": 1,
+   "n": 70,
+   "pass": [
+    0.08571,
+    0.01408,
+    0.16176
+   ],
+   "seconds": [
+    -0.89,
+    -1.23209,
+    -0.5507
+   ]
+  },
+  "exchange_switch": {
+   "gain": 20,
+   "held": [
+    0.17742,
+    0.07937,
+    0.2807
+   ],
+   "layout_count": 33,
+   "loss": 0,
+   "n": 62,
+   "pass": [
+    0.32258,
+    0.20635,
+    0.44444
+   ],
+   "seconds": [
+    -0.87581,
+    -1.21148,
+    -0.56587
+   ]
+  },
+  "identical": {
+   "both": 30,
+   "both_other": 0,
+   "charged_s": 9.70174,
+   "command_change": 0,
+   "live_matches": 144,
+   "n": 144,
+   "other": 0,
+   "pairs": 72,
+   "passes": 93,
+   "read_right": 131,
+   "still": 80,
+   "success_s": 8.15,
+   "trials_replaced": 3,
+   "views_replaced": 3,
+   "wrong_lift": 0,
+   "wrong_released": 4
+  },
+  "median_move_s": -0.9,
+  "shared": {
+   "both": 29,
+   "both_other": 0,
+   "charged_s": 9.50417,
+   "command_change": 0,
+   "live_matches": 132,
+   "n": 132,
+   "other": 0,
+   "pairs": 60,
+   "passes": 92,
+   "read_right": 127,
+   "still": 79,
+   "success_s": 8.15,
+   "trials_replaced": 3,
+   "views_replaced": 3,
+   "wrong_lift": 0,
+   "wrong_released": 4
+  }
+ }
+}

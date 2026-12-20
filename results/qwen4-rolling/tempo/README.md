@@ -1,5 +1,7 @@
 # 能不能先拿起酒瓶，边走边想放在哪里
 
+**[同一个决定早送到，为什么成功率就高了](grace.md)**　按原时间表 12 秒内做成 92/132，借用加速版的时间做成 118/132。继续观察到 20 秒，两者分别做成 121 和 122 次。[40.7 秒对照视频](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-clock-2026-12-21)
+
 **[黄油突然移开 3 厘米，纠偏动作从哪里学](grip.md)**　同一起点、同样训练量，教过如何接着抓后，从 63/96 提高到 94/96。换成牛奶从 9/96 降到 3/96。直接给目标，单测动作端。[48 秒录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-grip-2026-12-21)
 
 **[先拿第一件商品，再按顾客到达顺序推断第二件](grocery.md)**　768 次实测，边想边动平均省 1.07 秒，未见成功率提升。交换语言隐状态后，原题成功从 50/96 变成 1/96，对方题从 2/96 变成 54/96。[约 58 秒录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-orders-2026-12-21) · [复算方法](grocery_reproduce.md)

@@ -84,7 +84,7 @@ def program(head, r, ev, offer, mode):
     return changes, last
 
 
-def play(t, net, head, f, mode, alternate=None):
+def play(t, net, head, f, mode, alternate=None, *, clock_source=None, extend=0):
     r, ev = states(f, head)
     other, offer = states(f.with_name(str(1 - r["pair"])), head)
     assert r["goal"] != other["goal"] and r["change"] != other["change"]
@@ -99,7 +99,43 @@ def play(t, net, head, f, mode, alternate=None):
         v, _ = alternate("dest", x)
         ev["dest"] = (at, x, v)
         score = v.tolist()
-    stream, last = program(head, r, ev, offer, mode)
+    timed = mode in ("exchange", "delay")
+    original_cut = ev["dest"][0] if "dest" in ev else r["limit"]
+    special = None
+    if timed:
+        assert r["mode"] == "brief"
+        if mode == "exchange":
+            peer = read(clock_source)
+            assert peer["mode"] == "brief"
+            assert all(
+                peer[k] == r[k]
+                for k in (
+                    "family",
+                    "case",
+                    "layout",
+                    "pair",
+                    "goal",
+                    "init",
+                    "when",
+                    "start",
+                    "was",
+                    "change",
+                )
+            )
+            moments = [
+                v["tick"]
+                for v in peer["signals"]
+                if v["active"] and v["stage"] == "dest"
+            ]
+            if not moments or "dest" not in ev:
+                return None, None
+            (special,) = moments
+        elif "dest" in ev:
+            special = min(r["limit"], original_cut + 20)
+        if special is not None:
+            assert special > ev.get("pick", (r["when"],))[0]
+            ev["dest"] = (special, *ev["dest"][1:])
+    stream, last = program(head, r, ev, offer, "identical" if timed else mode)
     if stream is None:
         return None, None
     with np.load(f.with_suffix(".npz")) as z:
@@ -119,6 +155,8 @@ def play(t, net, head, f, mode, alternate=None):
         "mean": min(n, last),
         "wait": 0,
     }.get(mode, at)
+    if timed:
+        through = min(n, last, original_cut)
     obs = t.reset(initial)
     history = [t.snapshot()]
     assert np.array_equal(history[0], poses[0])
@@ -134,7 +172,9 @@ def play(t, net, head, f, mode, alternate=None):
     changed = None
     differences = []
     g, y = r["goal"], other["goal"]
-    for i in range(n if mode == "identical" else r["limit"]):
+    if extend:
+        assert mode in ("identical", "exchange") and "dest" in ev
+    for i in range((n if mode == "identical" else r["limit"]) + extend):
         for k, (tick, v) in enumerate(stream):
             if tick == i:
                 generation = k
@@ -179,9 +219,11 @@ def play(t, net, head, f, mode, alternate=None):
         history.append(t.snapshot())
         if i < through:
             np.testing.assert_array_equal(history[-1], poses[i + 1])
-        if mode != "identical" and (t.end[g] > 0 or (mode == "flip" and t.end[y] > 0)):
+        if (mode != "identical" or extend) and (
+            t.end[g] > 0 or (mode == "flip" and t.end[y] > 0)
+        ):
             break
-    if mode == "identical":
+    if mode == "identical" and not extend:
         assert changed is None and j == len(calls) and t.end.tolist() == r["stable"]
     if mode not in ("wait", "identical"):
         assert len(rows) >= through
@@ -209,6 +251,8 @@ def play(t, net, head, f, mode, alternate=None):
     )
     if mode == "mean":
         meta["mean_value"] = score
+    if timed:
+        meta.update(original_cut=original_cut, assigned_cut=last)
     return meta, {
         "initial": initial,
         "actions": rows,

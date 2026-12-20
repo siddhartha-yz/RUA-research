@@ -1,5 +1,7 @@
 # 冻结 Qwen4，直接让动作头控制 LIBERO
 
+**[同一个决定早送到，为什么成功率就高了](tempo/grace.md)**　按原时间表 12 秒内做成 92/132，借用加速版的时间做成 118/132。继续观察到 20 秒，两者分别做成 121 和 122 次。[40.7 秒对照视频](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-clock-2026-12-21)
+
 **[黄油突然移开 3 厘米，纠偏动作从哪里学](tempo/grip.md)**　同一起点、同样训练量，教过如何接着抓后，从 63/96 提高到 94/96。换成牛奶从 9/96 降到 3/96。直接给目标，单测动作端。[48 秒录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-grip-2026-12-21)
 
 **[边伸手边推断第二个顾客要买什么](tempo/grocery.md)**　未训练过的两件商品组合，Qwen4 提前动手按顺序放稳 50/96，等到想完 52/96。提前平均省 1.07 秒。只换第二个语言向量，完成同场另一道题从 2 次变成 54 次。[约 58 秒录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-orders-2026-12-21)

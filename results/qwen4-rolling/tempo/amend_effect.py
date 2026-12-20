@@ -15,7 +15,7 @@ from extract import checked, read, save
 MODES = ("identical", "flip", "coast", "defer", "instant", "correct", "wait")
 
 
-def collect(root, source, folder, rows, modes=None):
+def collect(root, source, folder, rows, modes=None, *, log_mode="role", clocks=None):
     if modes is None:
         modes = (*MODES, "mean") if (root / folder / "mean").is_dir() else MODES
     output = {m: [] for m in modes}
@@ -25,7 +25,7 @@ def collect(root, source, folder, rows, modes=None):
         avg = Latent(root / "depth/temporal.npz", factor=True)
         assert avg.temporal_site
     for x in rows:
-        f = keys(x, "role")
+        f = keys(x, log_mode)
         with np.load((root / source / f).with_suffix(".npz")) as live:
             state, u = live["states"], live["actions"]
             assert frozen(u)[:16] == x["actions"]
@@ -37,9 +37,26 @@ def collect(root, source, folder, rows, modes=None):
             if mode == "flip" and ("choice" not in x or "choice" not in other):
                 assert not (root / file).with_suffix(".json").exists()
                 continue
+            if mode == "exchange" and (
+                "choice" not in x or "choice" not in clocks[key(x)]
+            ):
+                assert not (root / file).with_suffix(".json").exists()
+                continue
             r = read((root / file).with_suffix(".json"))
             assert r["method"] == mode and r["other"] == other["goal"]
-            assert r["cut"] == x.get("choice_at", 240)
+            original = x.get("choice_at", 240)
+            if mode in ("exchange", "delay"):
+                assigned = (
+                    clocks[key(x)]["choice_at"]
+                    if mode == "exchange"
+                    else min(240, original + 20)
+                )
+                assert (
+                    r["original_cut"] == original
+                    and r["assigned_cut"] == r["cut"] == assigned
+                )
+            else:
+                assert r["cut"] == original
             assert all(
                 r[k] == x[k]
                 for k in (
@@ -69,6 +86,8 @@ def collect(root, source, folder, rows, modes=None):
                 "mean": min(x["steps"], r["cut"]),
                 "identical": x["steps"],
             }.get(mode, x["when"])
+            if mode in ("exchange", "delay"):
+                end = min(x["steps"], original, r["cut"])
             with z:
                 new = z["actions"]
                 s = z["states"]
@@ -119,6 +138,8 @@ def collect(root, source, folder, rows, modes=None):
                     readout=x.get("choice"),
                     sent_early="item" in x,
                 )
+                if mode in ("exchange", "delay"):
+                    d["original_cut"] = original
             if mode == "mean":
                 if "choice" in x:
                     stem = root / source / f
