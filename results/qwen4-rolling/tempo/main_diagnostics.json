@@ -1,0 +1,704 @@
+{
+  "counterfactual": {
+    "flip": {
+      "aligned_with_donor": 56,
+      "both_choices_right": 74,
+      "changed_if_different": 74,
+      "changed_if_same": 0,
+      "correct_both_source": 0,
+      "correct_both_swapped": 54,
+      "differs": 74,
+      "first_change_ticks": {
+        "1": 74
+      },
+      "full_prefix": 78,
+      "matched_if_correct": 57,
+      "n": 78,
+      "paired": 25,
+      "paired_target": 55,
+      "pixel_repeat_differences": 0,
+      "ready": 79,
+      "requested": 1,
+      "same_choice": 4
+    },
+    "identical": {
+      "aligned_with_donor": 2,
+      "both_choices_right": 74,
+      "correct_both_source": 57,
+      "correct_both_swapped": 0,
+      "differs": 0,
+      "n": 80,
+      "paired_target": 1,
+      "pixel_repeat_differences": 0,
+      "requested": 58
+    },
+    "mute": {
+      "aligned_with_donor": 0,
+      "both_choices_right": 74,
+      "correct_both_source": 0,
+      "correct_both_swapped": 0,
+      "differs": 79,
+      "n": 79,
+      "paired_target": 0,
+      "pixel_repeat_differences": 0,
+      "requested": 0
+    },
+    "wait": {
+      "aligned_with_donor": 2,
+      "both_choices_right": 74,
+      "correct_both_source": 53,
+      "correct_both_swapped": 0,
+      "differs": 79,
+      "n": 79,
+      "paired_target": 1,
+      "pixel_repeat_differences": 0,
+      "requested": 55
+    }
+  },
+  "holdo/off": {
+    "action_age_ms": [
+      100.0513,
+      204.7969,
+      205.3251
+    ],
+    "bottle": {
+      "arrived": 32,
+      "before_decision": 0,
+      "both": 0,
+      "correct": 16,
+      "correct_not_done": 0,
+      "first_before": 0,
+      "lift_no_predicate": 0,
+      "n": 32,
+      "native_only": 0,
+      "no_lift": 0,
+      "ok": 16,
+      "pick_wrong": 0,
+      "t_answer_ms": 150.4653,
+      "t_first_ms": 100.2392
+    },
+    "bowl": {
+      "arrived": 48,
+      "before_decision": 0,
+      "both": 1,
+      "correct": 20,
+      "correct_not_done": 6,
+      "first_before": 0,
+      "lift_no_predicate": 1,
+      "n": 48,
+      "native_only": 0,
+      "no_lift": 5,
+      "ok": 14,
+      "pick_wrong": 0,
+      "t_answer_ms": 150.4598,
+      "t_first_ms": 99.8691
+    },
+    "count_by_goal": [
+      4,
+      6,
+      4,
+      15,
+      1
+    ],
+    "decision": {
+      "arrived": 80,
+      "before_decision": 0,
+      "both": 1,
+      "correct": 36,
+      "correct_not_done": 6,
+      "first_before": 0,
+      "lift_no_predicate": 1,
+      "n": 80,
+      "native_only": 0,
+      "no_lift": 5,
+      "ok": 30,
+      "pick_wrong": 0,
+      "t_answer_ms": 150.4644,
+      "t_first_ms": 100.0207
+    },
+    "late_causes": {
+      "ok": 29,
+      "touch": 1
+    },
+    "motion_start": 200.3417,
+    "n": 80,
+    "native_still": 30,
+    "open": 30,
+    "over_cm": 0,
+    "passed": 30,
+    "still_final": 29,
+    "until_end": 28
+  },
+  "holdo/parallel": {
+    "action_age_ms": [
+      100.0934,
+      204.8752,
+      205.3796
+    ],
+    "bottle": {
+      "arrived": 32,
+      "before_decision": 32,
+      "both": 3,
+      "correct": 18,
+      "correct_not_done": 3,
+      "first_before": 28,
+      "lift_no_predicate": 0,
+      "n": 32,
+      "native_only": 1,
+      "no_lift": 2,
+      "ok": 15,
+      "pick_wrong": 0,
+      "t_answer_ms": 4150.3833,
+      "t_first_ms": 99.329
+    },
+    "bowl": {
+      "arrived": 48,
+      "before_decision": 48,
+      "both": 6,
+      "correct": 25,
+      "correct_not_done": 13,
+      "first_before": 25,
+      "lift_no_predicate": 1,
+      "n": 48,
+      "native_only": 0,
+      "no_lift": 12,
+      "ok": 12,
+      "pick_wrong": 0,
+      "t_answer_ms": 4675.4729,
+      "t_first_ms": 99.9792
+    },
+    "count_by_goal": [
+      2,
+      7,
+      3,
+      12,
+      3
+    ],
+    "decision": {
+      "arrived": 80,
+      "before_decision": 80,
+      "both": 9,
+      "correct": 43,
+      "correct_not_done": 16,
+      "first_before": 53,
+      "lift_no_predicate": 1,
+      "n": 80,
+      "native_only": 1,
+      "no_lift": 14,
+      "ok": 27,
+      "pick_wrong": 0,
+      "t_answer_ms": 4325.4032,
+      "t_first_ms": 99.5101
+    },
+    "late_causes": {
+      "ok": 26,
+      "touch": 1
+    },
+    "motion_start": 175.3877,
+    "n": 80,
+    "native_still": 27,
+    "open": 27,
+    "over_cm": 0,
+    "passed": 27,
+    "still_final": 26,
+    "until_end": 26
+  },
+  "holdob/parallel": {
+    "action_age_ms": [
+      100.0887,
+      204.8003,
+      205.3276
+    ],
+    "bottle": {
+      "arrived": 26,
+      "before_decision": 26,
+      "both": 0,
+      "correct": 13,
+      "correct_not_done": 2,
+      "first_before": 16,
+      "lift_no_predicate": 2,
+      "n": 32,
+      "native_only": 0,
+      "no_lift": 0,
+      "ok": 11,
+      "pick_wrong": 0,
+      "t_answer_ms": 3125.5235,
+      "t_first_ms": 100.6248
+    },
+    "bowl": {
+      "arrived": 44,
+      "before_decision": 44,
+      "both": 0,
+      "correct": 14,
+      "correct_not_done": 5,
+      "first_before": 21,
+      "lift_no_predicate": 1,
+      "n": 48,
+      "native_only": 0,
+      "no_lift": 4,
+      "ok": 9,
+      "pick_wrong": 0,
+      "t_answer_ms": 4625.552,
+      "t_first_ms": 99.8344
+    },
+    "count_by_goal": [
+      4,
+      5,
+      0,
+      11,
+      0
+    ],
+    "decision": {
+      "arrived": 70,
+      "before_decision": 70,
+      "both": 0,
+      "correct": 27,
+      "correct_not_done": 7,
+      "first_before": 37,
+      "lift_no_predicate": 3,
+      "n": 80,
+      "native_only": 0,
+      "no_lift": 4,
+      "ok": 20,
+      "pick_wrong": 0,
+      "t_answer_ms": 3875.4455,
+      "t_first_ms": 100.0542
+    },
+    "late_causes": {
+      "ok": 20
+    },
+    "motion_start": 200.3614,
+    "n": 80,
+    "native_still": 20,
+    "open": 20,
+    "over_cm": 0,
+    "passed": 20,
+    "still_final": 20,
+    "until_end": 19
+  },
+  "holdp/direct-skip": {
+    "action_age_ms": [
+      200.0083,
+      300.0659,
+      300.1542
+    ],
+    "count_by_goal": [
+      16,
+      16,
+      16,
+      16,
+      14
+    ],
+    "late_causes": {
+      "ok": 75,
+      "touch": 3
+    },
+    "motion_start": 100.347,
+    "n": 80,
+    "native_still": 78,
+    "open": 78,
+    "over_cm": 3,
+    "passed": 78,
+    "still_final": 75,
+    "until_end": 72
+  },
+  "holdp/options-skip": {
+    "action_age_ms": [
+      200.0085,
+      300.0669,
+      300.1549
+    ],
+    "count_by_goal": [
+      3,
+      0,
+      0,
+      2,
+      9
+    ],
+    "late_causes": {
+      "ok": 14
+    },
+    "motion_start": 100.3481,
+    "n": 80,
+    "native_still": 14,
+    "open": 14,
+    "over_cm": 0,
+    "passed": 14,
+    "still_final": 14,
+    "until_end": 14
+  },
+  "holdp/raw-skip": {
+    "action_age_ms": [
+      200.0086,
+      300.0671,
+      300.1542
+    ],
+    "count_by_goal": [
+      16,
+      0,
+      0,
+      1,
+      11
+    ],
+    "late_causes": {
+      "ok": 27,
+      "touch": 1
+    },
+    "motion_start": 100.35,
+    "n": 80,
+    "native_still": 28,
+    "open": 27,
+    "over_cm": 2,
+    "passed": 28,
+    "still_final": 27,
+    "until_end": 25
+  },
+  "holdq/off": {
+    "action_age_ms": [
+      100.0411,
+      204.8349,
+      205.3448
+    ],
+    "bottle": {
+      "arrived": 32,
+      "before_decision": 0,
+      "both": 0,
+      "correct": 8,
+      "correct_not_done": 0,
+      "first_before": 0,
+      "lift_no_predicate": 0,
+      "n": 32,
+      "native_only": 0,
+      "no_lift": 0,
+      "ok": 10,
+      "pick_wrong": 0,
+      "t_answer_ms": 200.4506,
+      "t_first_ms": 169.2044
+    },
+    "bowl": {
+      "arrived": 48,
+      "before_decision": 0,
+      "both": 3,
+      "correct": 19,
+      "correct_not_done": 9,
+      "first_before": 0,
+      "lift_no_predicate": 2,
+      "n": 48,
+      "native_only": 0,
+      "no_lift": 7,
+      "ok": 10,
+      "pick_wrong": 0,
+      "t_answer_ms": 200.4543,
+      "t_first_ms": 169.293
+    },
+    "count_by_goal": [
+      3,
+      3,
+      4,
+      0,
+      10
+    ],
+    "decision": {
+      "arrived": 80,
+      "before_decision": 0,
+      "both": 3,
+      "correct": 27,
+      "correct_not_done": 9,
+      "first_before": 0,
+      "lift_no_predicate": 2,
+      "n": 80,
+      "native_only": 0,
+      "no_lift": 7,
+      "ok": 20,
+      "pick_wrong": 0,
+      "t_answer_ms": 200.4528,
+      "t_first_ms": 169.293
+    },
+    "late_causes": {
+      "ok": 17,
+      "touch": 3
+    },
+    "motion_start": 250.3598,
+    "n": 80,
+    "native_still": 20,
+    "open": 20,
+    "over_cm": 0,
+    "passed": 20,
+    "still_final": 17,
+    "until_end": 17
+  },
+  "holdq/parallel": {
+    "action_age_ms": [
+      100.0856,
+      204.8135,
+      205.3572
+    ],
+    "bottle": {
+      "arrived": 31,
+      "before_decision": 31,
+      "both": 14,
+      "correct": 30,
+      "correct_not_done": 2,
+      "first_before": 13,
+      "lift_no_predicate": 1,
+      "n": 32,
+      "native_only": 0,
+      "no_lift": 1,
+      "ok": 28,
+      "pick_wrong": 1,
+      "t_answer_ms": 2400.5124,
+      "t_first_ms": 168.0272
+    },
+    "bowl": {
+      "arrived": 48,
+      "before_decision": 48,
+      "both": 23,
+      "correct": 47,
+      "correct_not_done": 17,
+      "first_before": 11,
+      "lift_no_predicate": 3,
+      "n": 48,
+      "native_only": 1,
+      "no_lift": 13,
+      "ok": 30,
+      "pick_wrong": 0,
+      "t_answer_ms": 2475.4049,
+      "t_first_ms": 168.5915
+    },
+    "count_by_goal": [
+      7,
+      11,
+      12,
+      14,
+      14
+    ],
+    "decision": {
+      "arrived": 79,
+      "before_decision": 79,
+      "both": 37,
+      "correct": 77,
+      "correct_not_done": 19,
+      "first_before": 24,
+      "lift_no_predicate": 4,
+      "n": 80,
+      "native_only": 1,
+      "no_lift": 14,
+      "ok": 58,
+      "pick_wrong": 1,
+      "t_answer_ms": 2450.4296,
+      "t_first_ms": 168.4606
+    },
+    "late_causes": {
+      "ok": 45,
+      "site": 1,
+      "touch": 12
+    },
+    "motion_start": 250.3762,
+    "n": 80,
+    "native_still": 57,
+    "open": 58,
+    "over_cm": 1,
+    "passed": 58,
+    "still_final": 45,
+    "until_end": 45
+  },
+  "holdq/short": {
+    "action_age_ms": [
+      100.038,
+      204.8501,
+      205.3222
+    ],
+    "bottle": {
+      "arrived": 32,
+      "before_decision": 0,
+      "both": 16,
+      "correct": 32,
+      "correct_not_done": 1,
+      "first_before": 0,
+      "lift_no_predicate": 0,
+      "n": 32,
+      "native_only": 0,
+      "no_lift": 1,
+      "ok": 31,
+      "pick_wrong": 0,
+      "t_answer_ms": 200.4381,
+      "t_first_ms": 168.5992
+    },
+    "bowl": {
+      "arrived": 48,
+      "before_decision": 0,
+      "both": 24,
+      "correct": 48,
+      "correct_not_done": 21,
+      "first_before": 0,
+      "lift_no_predicate": 2,
+      "n": 48,
+      "native_only": 0,
+      "no_lift": 19,
+      "ok": 27,
+      "pick_wrong": 0,
+      "t_answer_ms": 200.4424,
+      "t_first_ms": 167.7699
+    },
+    "count_by_goal": [
+      8,
+      8,
+      11,
+      15,
+      16
+    ],
+    "decision": {
+      "arrived": 80,
+      "before_decision": 0,
+      "both": 40,
+      "correct": 80,
+      "correct_not_done": 22,
+      "first_before": 0,
+      "lift_no_predicate": 2,
+      "n": 80,
+      "native_only": 0,
+      "no_lift": 20,
+      "ok": 58,
+      "pick_wrong": 0,
+      "t_answer_ms": 200.4403,
+      "t_first_ms": 167.8567
+    },
+    "late_causes": {
+      "ok": 50,
+      "touch": 8
+    },
+    "motion_start": 250.3528,
+    "n": 80,
+    "native_still": 58,
+    "open": 58,
+    "over_cm": 1,
+    "passed": 58,
+    "still_final": 50,
+    "until_end": 49
+  },
+  "holdq/wait": {
+    "action_age_ms": [
+      100.0396,
+      204.8621,
+      205.3287
+    ],
+    "bottle": {
+      "arrived": 32,
+      "before_decision": 0,
+      "both": 15,
+      "correct": 31,
+      "correct_not_done": 4,
+      "first_before": 0,
+      "lift_no_predicate": 2,
+      "n": 32,
+      "native_only": 1,
+      "no_lift": 1,
+      "ok": 27,
+      "pick_wrong": 1,
+      "t_answer_ms": 2400.4434,
+      "t_first_ms": 168.865
+    },
+    "bowl": {
+      "arrived": 48,
+      "before_decision": 0,
+      "both": 23,
+      "correct": 47,
+      "correct_not_done": 21,
+      "first_before": 0,
+      "lift_no_predicate": 4,
+      "n": 48,
+      "native_only": 0,
+      "no_lift": 17,
+      "ok": 26,
+      "pick_wrong": 0,
+      "t_answer_ms": 2400.4429,
+      "t_first_ms": 168.1062
+    },
+    "count_by_goal": [
+      9,
+      7,
+      10,
+      13,
+      14
+    ],
+    "decision": {
+      "arrived": 80,
+      "before_decision": 0,
+      "both": 38,
+      "correct": 78,
+      "correct_not_done": 25,
+      "first_before": 0,
+      "lift_no_predicate": 6,
+      "n": 80,
+      "native_only": 1,
+      "no_lift": 18,
+      "ok": 53,
+      "pick_wrong": 1,
+      "t_answer_ms": 2400.4429,
+      "t_first_ms": 168.5596
+    },
+    "late_causes": {
+      "ok": 46,
+      "touch": 7
+    },
+    "motion_start": 2450.395,
+    "n": 80,
+    "native_still": 53,
+    "open": 53,
+    "over_cm": 1,
+    "passed": 53,
+    "still_final": 46,
+    "until_end": 45
+  },
+  "holdr/direct-skip": {
+    "action_age_ms": [
+      200.0082,
+      300.0661,
+      300.1566
+    ],
+    "count_by_goal": [
+      16,
+      16,
+      16,
+      15,
+      16
+    ],
+    "late_causes": {
+      "ok": 71,
+      "touch": 8
+    },
+    "motion_start": 100.3468,
+    "n": 80,
+    "native_still": 79,
+    "open": 79,
+    "over_cm": 0,
+    "passed": 79,
+    "still_final": 71,
+    "until_end": 71
+  },
+  "holdr/raw-skip": {
+    "action_age_ms": [
+      200.0084,
+      300.0659,
+      300.1556
+    ],
+    "count_by_goal": [
+      1,
+      0,
+      0,
+      2,
+      0
+    ],
+    "late_causes": {
+      "ok": 3
+    },
+    "motion_start": 100.3473,
+    "n": 80,
+    "native_still": 3,
+    "open": 3,
+    "over_cm": 0,
+    "passed": 3,
+    "still_final": 3,
+    "until_end": 3
+  }
+}

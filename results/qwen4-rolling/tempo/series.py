@@ -140,6 +140,8 @@ def series(root, kind, check=True):
                     assert all(r.get("clear", True) for r in rows)
         book.update(group)
     out = {"runs": book}
+    if kind == "main" and check:
+        lasting(root, book, book)
     if kind == "development":
         out["original"] = recheck(root, book, check)
         cross_check(root, book)
