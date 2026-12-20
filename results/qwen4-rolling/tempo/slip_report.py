@@ -90,6 +90,12 @@ def verify(root, path, tag, j, name, side, reference, *, conditions=CONDITIONS):
         assert changed is None or changed >= when
         if side != -1:
             assert not np.array_equal(s[tick + 1], original[tick + 1])
+        # Retrospective diagnostics. Compare the first four executed commands
+        # with fresh visual evidence to this policy's stationary-world commands.
+        assert common >= when + 4
+        delta = (u[when : when + 4, :3] - commands[when : when + 4, :3]).astype(float)
+        reference_close = first(commands[:, 6] > 0)
+        actual_close = first(u[:, 6] > 0)
         return {
             "layout": j,
             "tag": tag,
@@ -108,7 +114,10 @@ def verify(root, path, tag, j, name, side, reference, *, conditions=CONDITIONS):
             "overlap": e["overlap"],
             "first_new": when,
             "first_change": changed,
-            "close": first(u[:, 6] > 0),
+            "close": actual_close,
+            "normal_close": reference_close,
+            "reaction": round(float(delta[:, :2].mean(0) @ (xy(side) / 0.030)), 6),
+            "vertical": round(float(delta[:, 2].mean()), 6),
             "contact": first(touch[:, item]),
             "lift": first(lift[:, item]),
             "extra": meta["extra_lift"],
@@ -158,6 +167,19 @@ def summarize(rows, expected):
         "success_median_s": q(z["ticks"] * 0.05 for z in rows if z["ok"]),
         "delay": q(z["first_new"] - z["tick"] for z in rows),
         "pixel_disagreement": sum(z["frames_before_different"] for z in rows),
+        "first_close": q(z["close"] for z in rows),
+        "never_close": sum(z["close"] is None for z in rows),
+        "pair_close": sum(
+            z["normal_close"] is not None and z["close"] is not None for z in rows
+        ),
+        "delay_close": q(
+            z["close"] - z["normal_close"]
+            for z in rows
+            if z["normal_close"] is not None and z["close"] is not None
+        ),
+        "during_change": q(z.get("reaction") for z in rows),
+        "positive": sum(z["reaction"] > 0 for z in rows),
+        "vertical": q(z["vertical"] for z in rows),
     }
 
 

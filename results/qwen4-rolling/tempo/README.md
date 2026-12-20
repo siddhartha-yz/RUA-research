@@ -1,5 +1,7 @@
 # 能不能先拿起酒瓶，边走边想放在哪里
 
+**[黄油突然移开 3 厘米，纠偏动作从哪里学](grip.md)**　同一起点、同样训练量，教过如何接着抓后，从 63/96 提高到 94/96。换成牛奶从 9/96 降到 3/96。直接给目标，单测动作端。[48 秒录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-grip-2026-12-21)
+
 **[先拿第一件商品，再按顾客到达顺序推断第二件](grocery.md)**　768 次实测，边想边动平均省 1.07 秒，未见成功率提升。交换语言隐状态后，原题成功从 50/96 变成 1/96，对方题从 2/96 变成 54/96。[约 58 秒录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-orders-2026-12-21) · [复算方法](grocery_reproduce.md)
 
 **[伸手时把黄油挪动 3 厘米](slip.md)**　沿 Y 轴挪，照旧执行做成 4/48，持续更新做成 38/48。换方向和时机会得到很不一样的答案。[三栏视频](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-shift-2026-12-21) · [纠偏与并行推理的论文、代码及复现争议](feedback_work.md)

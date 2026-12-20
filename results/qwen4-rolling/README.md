@@ -1,5 +1,7 @@
 # 冻结 Qwen4，直接让动作头控制 LIBERO
 
+**[黄油突然移开 3 厘米，纠偏动作从哪里学](tempo/grip.md)**　同一起点、同样训练量，教过如何接着抓后，从 63/96 提高到 94/96。换成牛奶从 9/96 降到 3/96。直接给目标，单测动作端。[48 秒录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-grip-2026-12-21)
+
 **[边伸手边推断第二个顾客要买什么](tempo/grocery.md)**　未训练过的两件商品组合，Qwen4 提前动手按顺序放稳 50/96，等到想完 52/96。提前平均省 1.07 秒。只换第二个语言向量，完成同场另一道题从 2 次变成 54 次。[约 58 秒录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-orders-2026-12-21)
 
 **[伸手时把黄油挪动 3 厘米](tempo/slip.md)**　同一批 24 个起点。第 1.20 秒沿 Y 轴挪，照旧发命令成功 4/48，更新动作成功 38/48。沿 X 轴挪，照旧也成功 41/48。直接给目标，单测动作端。[三栏视频](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-shift-2026-12-21)
