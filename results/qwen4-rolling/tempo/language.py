@@ -192,6 +192,20 @@ class Talk:
                         cached=int(meta.get("cached_tokens", 0)),
                     )
                 h = np.array(meta["hidden_states"], dtype=np.float32)
+                # StreamingSession._trim_overshoot truncates req.output_ids
+                # before the hidden-state hook sees an accepted NEXTN block.
+                # Only a completed final packet can lose a 1..draft suffix.
+                count, trailing = divmod(h.size, self.width)
+                if (
+                    os.getenv("TEMPO_SPEC_EVENT") == "1"
+                    and "session_params" in options
+                    and meta.get("finish_reason")
+                    and not trailing
+                    and 0 < count - (n - last) <= int(os.environ["TEMPO_NDRAFT"])
+                ):
+                    if measure is not None:
+                        measure["overshoot"] = count - (n - last)
+                    h = h[: (n - last) * self.width]
                 assert h.shape == ((n - last) * self.width,) and np.isfinite(h).all(), (
                     h.shape,
                     last,

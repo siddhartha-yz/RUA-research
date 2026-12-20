@@ -1,0 +1,635 @@
+{
+ "brief": {
+  "actual_s": 11.50581,
+  "beyond_arm": 81,
+  "by_s": {
+   "3": {
+    "done": 2,
+    "right": 2,
+    "sent": 3
+   },
+   "4": {
+    "done": 3,
+    "right": 3,
+    "sent": 4
+   },
+   "5": {
+    "done": 7,
+    "right": 7,
+    "sent": 8
+   },
+   "6": {
+    "done": 15,
+    "right": 15,
+    "sent": 20
+   },
+   "7": {
+    "done": 25,
+    "right": 26,
+    "sent": 31
+   },
+   "8": {
+    "done": 37,
+    "right": 42,
+    "sent": 50
+   },
+   "9": {
+    "done": 44,
+    "right": 55,
+    "sent": 70
+   },
+   "10": {
+    "done": 44,
+    "right": 69,
+    "sent": 86
+   },
+   "11": {
+    "done": 44,
+    "right": 90,
+    "sent": 109
+   },
+   "12": {
+    "done": 44,
+    "right": 95,
+    "sent": 119
+   }
+  },
+  "charged_s": 11.50575,
+  "complete": 44,
+  "cost_to_drain_s": 12.77708,
+  "missed_by_time": 11,
+  "missing": 73,
+  "n": 192,
+  "other_done": 0,
+  "right": 95,
+  "right_failed": 51,
+  "success_with_early": 39,
+  "text_active_after_12": 81,
+  "worker_or_arm_median_s": 12.0001,
+  "wrong": 24
+ },
+ "direct": {
+  "actual_s": 6.37327,
+  "charged_s": 6.37326,
+  "complete": 179,
+  "n": 192
+ },
+ "last": {
+  "actual_s": 10.88264,
+  "beyond_arm": 11,
+  "by_s": {
+   "3": {
+    "done": 0,
+    "right": 0,
+    "sent": 0
+   },
+   "4": {
+    "done": 1,
+    "right": 1,
+    "sent": 2
+   },
+   "5": {
+    "done": 11,
+    "right": 11,
+    "sent": 16
+   },
+   "6": {
+    "done": 44,
+    "right": 45,
+    "sent": 99
+   },
+   "7": {
+    "done": 72,
+    "right": 72,
+    "sent": 151
+   },
+   "8": {
+    "done": 78,
+    "right": 78,
+    "sent": 163
+   },
+   "9": {
+    "done": 82,
+    "right": 82,
+    "sent": 172
+   },
+   "10": {
+    "done": 84,
+    "right": 84,
+    "sent": 175
+   },
+   "11": {
+    "done": 84,
+    "right": 87,
+    "sent": 179
+   },
+   "12": {
+    "done": 84,
+    "right": 89,
+    "sent": 182
+   }
+  },
+  "charged_s": 10.88259,
+  "complete": 84,
+  "cost_to_drain_s": 11.04106,
+  "missed_by_time": 0,
+  "missing": 10,
+  "n": 192,
+  "other_done": 1,
+  "right": 89,
+  "right_failed": 6,
+  "success_with_early": 68,
+  "text_active_after_12": 11,
+  "worker_or_arm_median_s": 12.0001,
+  "wrong": 93
+ },
+ "movie": {
+  "actual_s": 11.76571,
+  "beyond_arm": 75,
+  "by_s": {
+   "3": {
+    "done": 0,
+    "right": 0,
+    "sent": 0
+   },
+   "4": {
+    "done": 0,
+    "right": 0,
+    "sent": 0
+   },
+   "5": {
+    "done": 0,
+    "right": 0,
+    "sent": 0
+   },
+   "6": {
+    "done": 1,
+    "right": 1,
+    "sent": 1
+   },
+   "7": {
+    "done": 12,
+    "right": 14,
+    "sent": 16
+   },
+   "8": {
+    "done": 26,
+    "right": 39,
+    "sent": 50
+   },
+   "9": {
+    "done": 37,
+    "right": 59,
+    "sent": 79
+   },
+   "10": {
+    "done": 38,
+    "right": 76,
+    "sent": 100
+   },
+   "11": {
+    "done": 38,
+    "right": 86,
+    "sent": 113
+   },
+   "12": {
+    "done": 38,
+    "right": 98,
+    "sent": 133
+   }
+  },
+  "charged_s": 11.76564,
+  "complete": 38,
+  "cost_to_drain_s": 12.72559,
+  "missed_by_time": 16,
+  "missing": 59,
+  "n": 192,
+  "other_done": 0,
+  "right": 98,
+  "right_failed": 60,
+  "success_with_early": 34,
+  "text_active_after_12": 75,
+  "worker_or_arm_median_s": 12.0001,
+  "wrong": 35
+ },
+ "mtp": {
+  "actual_s": 10.34436,
+  "beyond_arm": 18,
+  "by_s": {
+   "3": {
+    "done": 5,
+    "right": 5,
+    "sent": 7
+   },
+   "4": {
+    "done": 16,
+    "right": 17,
+    "sent": 19
+   },
+   "5": {
+    "done": 37,
+    "right": 38,
+    "sent": 43
+   },
+   "6": {
+    "done": 69,
+    "right": 72,
+    "sent": 80
+   },
+   "7": {
+    "done": 95,
+    "right": 102,
+    "sent": 116
+   },
+   "8": {
+    "done": 107,
+    "right": 115,
+    "sent": 131
+   },
+   "9": {
+    "done": 115,
+    "right": 123,
+    "sent": 146
+   },
+   "10": {
+    "done": 116,
+    "right": 130,
+    "sent": 157
+   },
+   "11": {
+    "done": 116,
+    "right": 136,
+    "sent": 164
+   },
+   "12": {
+    "done": 116,
+    "right": 138,
+    "sent": 168
+   }
+  },
+  "charged_s": 10.34432,
+  "complete": 116,
+  "cost_to_drain_s": 10.45337,
+  "missed_by_time": 6,
+  "missing": 24,
+  "n": 192,
+  "other_done": 1,
+  "right": 138,
+  "right_failed": 23,
+  "success_with_early": 89,
+  "text_active_after_12": 17,
+  "worker_or_arm_median_s": 11.1501,
+  "wrong": 30
+ },
+ "off": {
+  "actual_s": 9.48446,
+  "beyond_arm": 1,
+  "by_s": {
+   "3": {
+    "done": 82,
+    "right": 85,
+    "sent": 191
+   },
+   "4": {
+    "done": 82,
+    "right": 85,
+    "sent": 191
+   },
+   "5": {
+    "done": 82,
+    "right": 85,
+    "sent": 191
+   },
+   "6": {
+    "done": 82,
+    "right": 85,
+    "sent": 191
+   },
+   "7": {
+    "done": 82,
+    "right": 85,
+    "sent": 191
+   },
+   "8": {
+    "done": 82,
+    "right": 85,
+    "sent": 191
+   },
+   "9": {
+    "done": 82,
+    "right": 85,
+    "sent": 191
+   },
+   "10": {
+    "done": 82,
+    "right": 85,
+    "sent": 191
+   },
+   "11": {
+    "done": 82,
+    "right": 85,
+    "sent": 191
+   },
+   "12": {
+    "done": 82,
+    "right": 85,
+    "sent": 191
+   }
+  },
+  "charged_s": 9.48441,
+  "complete": 82,
+  "cost_to_drain_s": 9.48578,
+  "missed_by_time": 0,
+  "missing": 1,
+  "n": 192,
+  "other_done": 0,
+  "right": 85,
+  "right_failed": 3,
+  "success_with_early": 65,
+  "text_active_after_12": 1,
+  "worker_or_arm_median_s": 12.0001,
+  "wrong": 106
+ },
+ "ora": {
+  "actual_s": 11.6079,
+  "beyond_arm": 97,
+  "by_s": {
+   "3": {
+    "done": 0,
+    "right": 0,
+    "sent": 0
+   },
+   "4": {
+    "done": 3,
+    "right": 3,
+    "sent": 6
+   },
+   "5": {
+    "done": 4,
+    "right": 4,
+    "sent": 9
+   },
+   "6": {
+    "done": 11,
+    "right": 11,
+    "sent": 22
+   },
+   "7": {
+    "done": 16,
+    "right": 16,
+    "sent": 36
+   },
+   "8": {
+    "done": 24,
+    "right": 24,
+    "sent": 53
+   },
+   "9": {
+    "done": 28,
+    "right": 29,
+    "sent": 65
+   },
+   "10": {
+    "done": 29,
+    "right": 33,
+    "sent": 69
+   },
+   "11": {
+    "done": 29,
+    "right": 35,
+    "sent": 77
+   },
+   "12": {
+    "done": 29,
+    "right": 38,
+    "sent": 81
+   }
+  },
+  "charged_s": 11.60783,
+  "complete": 29,
+  "cost_to_drain_s": 16.88316,
+  "missed_by_time": 2,
+  "missing": 111,
+  "n": 192,
+  "other_done": 0,
+  "right": 38,
+  "right_failed": 9,
+  "success_with_early": 29,
+  "text_active_after_12": 97,
+  "worker_or_arm_median_s": 12.1043,
+  "wrong": 43
+ },
+ "raw": {
+  "actual_s": 10.33134,
+  "charged_s": 10.33128,
+  "complete": 61,
+  "n": 192
+ },
+ "role": {
+  "actual_s": 10.32352,
+  "beyond_arm": 31,
+  "by_s": {
+   "3": {
+    "done": 12,
+    "right": 13,
+    "sent": 16
+   },
+   "4": {
+    "done": 29,
+    "right": 31,
+    "sent": 40
+   },
+   "5": {
+    "done": 47,
+    "right": 48,
+    "sent": 61
+   },
+   "6": {
+    "done": 62,
+    "right": 64,
+    "sent": 79
+   },
+   "7": {
+    "done": 83,
+    "right": 86,
+    "sent": 103
+   },
+   "8": {
+    "done": 94,
+    "right": 99,
+    "sent": 122
+   },
+   "9": {
+    "done": 98,
+    "right": 107,
+    "sent": 132
+   },
+   "10": {
+    "done": 99,
+    "right": 117,
+    "sent": 147
+   },
+   "11": {
+    "done": 99,
+    "right": 125,
+    "sent": 159
+   },
+   "12": {
+    "done": 99,
+    "right": 129,
+    "sent": 165
+   }
+  },
+  "charged_s": 10.32348,
+  "complete": 99,
+  "cost_to_drain_s": 10.70288,
+  "missed_by_time": 11,
+  "missing": 27,
+  "n": 192,
+  "other_done": 1,
+  "right": 129,
+  "right_failed": 31,
+  "success_with_early": 78,
+  "text_active_after_12": 31,
+  "worker_or_arm_median_s": 11.9001,
+  "wrong": 36
+ },
+ "stale": {
+  "actual_s": 10.76525,
+  "beyond_arm": 15,
+  "by_s": {
+   "3": {
+    "done": 0,
+    "right": 1,
+    "sent": 6
+   },
+   "4": {
+    "done": 13,
+    "right": 14,
+    "sent": 33
+   },
+   "5": {
+    "done": 31,
+    "right": 33,
+    "sent": 68
+   },
+   "6": {
+    "done": 51,
+    "right": 53,
+    "sent": 110
+   },
+   "7": {
+    "done": 65,
+    "right": 68,
+    "sent": 143
+   },
+   "8": {
+    "done": 71,
+    "right": 76,
+    "sent": 163
+   },
+   "9": {
+    "done": 73,
+    "right": 79,
+    "sent": 168
+   },
+   "10": {
+    "done": 73,
+    "right": 79,
+    "sent": 170
+   },
+   "11": {
+    "done": 73,
+    "right": 81,
+    "sent": 173
+   },
+   "12": {
+    "done": 73,
+    "right": 81,
+    "sent": 175
+   }
+  },
+  "charged_s": 10.76514,
+  "complete": 73,
+  "cost_to_drain_s": 11.06232,
+  "missed_by_time": 2,
+  "missing": 17,
+  "n": 192,
+  "other_done": 1,
+  "right": 81,
+  "right_failed": 9,
+  "success_with_early": 62,
+  "text_active_after_12": 15,
+  "worker_or_arm_median_s": 12.0001,
+  "wrong": 94
+ },
+ "stream": {
+  "actual_s": 10.93759,
+  "beyond_arm": 38,
+  "by_s": {
+   "3": {
+    "done": 0,
+    "right": 1,
+    "sent": 3
+   },
+   "4": {
+    "done": 2,
+    "right": 4,
+    "sent": 7
+   },
+   "5": {
+    "done": 18,
+    "right": 21,
+    "sent": 29
+   },
+   "6": {
+    "done": 40,
+    "right": 44,
+    "sent": 52
+   },
+   "7": {
+    "done": 62,
+    "right": 67,
+    "sent": 77
+   },
+   "8": {
+    "done": 74,
+    "right": 85,
+    "sent": 101
+   },
+   "9": {
+    "done": 85,
+    "right": 101,
+    "sent": 120
+   },
+   "10": {
+    "done": 87,
+    "right": 117,
+    "sent": 136
+   },
+   "11": {
+    "done": 87,
+    "right": 125,
+    "sent": 152
+   },
+   "12": {
+    "done": 87,
+    "right": 131,
+    "sent": 160
+   }
+  },
+  "charged_s": 10.93754,
+  "complete": 87,
+  "cost_to_drain_s": 11.40147,
+  "missed_by_time": 13,
+  "missing": 32,
+  "n": 192,
+  "other_done": 0,
+  "right": 131,
+  "right_failed": 44,
+  "success_with_early": 73,
+  "text_active_after_12": 38,
+  "worker_or_arm_median_s": 12.0001,
+  "wrong": 29
+ }
+}

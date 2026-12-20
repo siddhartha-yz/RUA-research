@@ -91,6 +91,15 @@ def play(t, net, head, f, info, other, mode):
     end = n if mode == "identical" else 240
     same = n if mode == "identical" else cut
     assert 40 <= same <= n
+    return execute(t, net, f, r, alt, mode, used, sent, cut, same, end)
+
+
+def execute(t, net, f, r, alt, mode, used, sent, cut, same, end):
+    """Replay one fixed delivery schedule. After the cut new motor requests
+    use live images; a previously unobserved request takes one tick.
+    """
+    n = r["steps"]
+    assert 0 <= same <= n <= end <= 240
     with np.load(f.with_suffix(".npz")) as z:
         init, poses, orig, trace, calls, rgb = [
             z[k]

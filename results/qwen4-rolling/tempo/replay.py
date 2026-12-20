@@ -8,22 +8,22 @@ import numpy as np
 from scene import NEUTRAL, SUITE_IDS, Table, frozen
 
 
-def observer(sim, size):
+def observer(sim, size, front=False):
     """Temporary spectator camera. Never used to create policy observations."""
     j = sim.model.camera_name2id("agentview")
     xyz = sim.data.cam_xpos[j].copy()
     basis = sim.data.cam_xmat[j].copy()
     fov = sim.model.cam_fovy[j]
     try:
-        eye = np.array([0.62, -0.30, 1.78])
-        z = eye - np.array([-0.058, -0.15, 1.06])
+        eye = np.array([-0.08, 0.78, 1.67] if front else [0.62, -0.30, 1.78])
+        z = eye - np.array([-0.087, -0.105, 1.105] if front else [-0.058, -0.15, 1.06])
         z /= np.linalg.norm(z)
         x = np.cross([0.0, 0.0, 1.0], z)
         x /= np.linalg.norm(x)
         y = np.cross(z, x)
         sim.data.cam_xpos[j] = eye
         sim.data.cam_xmat[j] = np.stack((x, y, z), axis=1).reshape(-1)
-        sim.model.cam_fovy[j] = 45.0
+        sim.model.cam_fovy[j] = 39.0 if front else 45.0
         return sim.render(width=size, height=size, camera_name="agentview")
     finally:
         sim.data.cam_xpos[j] = xyz
@@ -84,7 +84,7 @@ def play(t, stem, after, frames, size, record_pixels=False, overview=False):
                 assert img == framesig[i], (stem, i)
         if frames:
             img = (
-                observer(t.sim, size)
+                observer(t.sim, size, front=overview == "front")
                 if overview
                 else t.sim.render(width=size, height=size, camera_name="agentview")
             )

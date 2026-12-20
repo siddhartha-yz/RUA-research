@@ -26,6 +26,10 @@ plug="$w/plugin"
 ep="$plug/tempo_capture-0.1.dist-info"
 mkdir -p "$ep"
 cp "$source_dir/stream_event.py" "$d/capture.py" "$d/accepted_states.py" "$plug/"
+if [[ "${TEMPO_SPEC_EVENT:-0}" == 1 ]]; then
+    [[ "${TEMPO_MTP:-0}" == 1 && "${TEMPO_ORA:-0}" == 0 && "${Q4_EVENT:-0}" == 0 ]]
+    cp "$d/spec_pause.py" "$plug/"
+fi
 printf 'Metadata-Version: 2.1\nName: tempo-capture\nVersion: 0.1\n' >"$ep/METADATA"
 printf '[sglang.srt.plugins]\ntempo_capture = capture:activate\n' >"$ep/entry_points.txt"
 export PYTHONPATH="$plug:${PYTHONPATH:-}" SGLANG_PLUGINS=tempo_capture
@@ -42,8 +46,17 @@ args=(--enable-streaming-session --cuda-graph-max-bs-decode 4 --max-running-requ
 if [[ "${TEMPO_MTP:-0}" == 1 ]]; then
     [[ "${Q4_EVENT:-1}" == 0 ]]
     draft="${TEMPO_NDRAFT:-2}"
-    args=(--cuda-graph-max-bs-decode 1 --max-running-requests 1 --speculative-algorithm NEXTN
+    slots=1
+    # A streaming session parks its request row between turns. With only
+    # one row, admission can stop before the next turn borrows that row.
+    if [[ "${TEMPO_SPEC_EVENT:-0}" == 1 ]]; then
+        slots=2
+    fi
+    args=(--cuda-graph-max-bs-decode 1 --max-running-requests "$slots" --speculative-algorithm NEXTN
           --speculative-num-steps "$draft" --speculative-eagle-topk 1 --speculative-num-draft-tokens "$((draft+1))")
+    if [[ "${TEMPO_SPEC_EVENT:-0}" == 1 ]]; then
+        args+=(--disable-overlap-schedule --enable-streaming-session)
+    fi
 fi
 exec python -m sglang.launch_server --model-path "$Q4" --served-model-name Qwen4-35B-A3B-FP8 \
  --host 127.0.0.1 --port "$Q4_DECISION_PORT" --tp-size 1 --context-length "${TEMPO_CONTEXT:-32768}" \

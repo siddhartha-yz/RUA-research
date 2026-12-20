@@ -60,7 +60,9 @@ def perform(c, pipe, job):
     continuous = mode in ("stream", "brief", "stale", "role", "burst", "tape")
     paced = continuous and mode not in ("brief", "burst", "tape")
     assert not continuous or not c.ora
-    assert not paced or os.getenv("TEMPO_MTP", "0") == "0"
+    sync_spec = os.getenv("TEMPO_SPEC_EVENT") == "1"
+    if continuous and os.getenv("TEMPO_MTP") == "1":
+        assert paced and sync_spec
     assert continuous or mode in ("movie", "wait", "still", "off", "last")
     gate = event_module() if paced else None
     begin = NOW()
@@ -196,6 +198,7 @@ def perform(c, pipe, job):
             prev, cut = turn(ids, pic, cap, j, False)
             if continuous and (
                 cut >= 0
+                or (sync_spec and turns[-1]["interrupted"] is None)
                 or (committed - 1) % 4
                 or (len(prev) < turns[-1]["cap"] and not turns[-1]["interrupted"])
             ):

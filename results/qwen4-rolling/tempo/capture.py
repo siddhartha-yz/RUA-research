@@ -13,6 +13,10 @@ def activate():
         from accepted_states import activate_spec
 
         activate_spec()
+        if os.getenv("TEMPO_SPEC_EVENT") == "1":
+            from spec_pause import install
+
+            install()
     if not (ora or speculative):
         from stream_event import activate as events
 

@@ -1,5 +1,7 @@
 # 冻结 Qwen4，直接让动作头控制 LIBERO
 
+**[多做成 29 次，是因为算得更对还是送得更早](tempo/pulse_speed.md)**　五帧算账题实时从 87/192 到 116/192。保持语言决定不动，模拟中只换送达时刻，常规版 83/142 变 99/142，加速版 99/142 变 78/142。[44 秒录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-fast-2026-12-21)
+
 **[新组合的预定实验](tempo/pro_plan.md)**　酒瓶放盘子从未示范过。把物品和地点分开读，在官方场景里分别测新组合、换说法和换布局。
 
 **[边算票款边看两次闪光](tempo/pulse.md)**　同一批 192 道新题，图到齐再重读做成 38 次，图间少算 44 次，推理中持续插图 87 次。另有 934 次重放检查语言决定是否改变手的落点。[60 秒录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-pulse-2026-12-21)
