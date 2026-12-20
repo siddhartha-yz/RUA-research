@@ -108,6 +108,15 @@ def run(a):
             "readout": digest(a.readout),
             "gate_tag": digest(a.gate) if a.gate else None,
         }
+        if a.split == "test":
+            assert base["weights"] == "896f035a2affad73"
+            if os.getenv("TEMPO_ORA") == "1":
+                assert base["readout"] == "0ad4c0af71101081"
+            else:
+                assert base["readout"] == "9d550e9ea045f58b"
+                assert base["gate_tag"] == "cd0d88afe5acf5c4"
+                if "off" in modes:
+                    assert digest(a.off) == "fe21a23d789652b7"
     worker = Client(a) if using else pi(10, 10)
     table = motor = None
     try:
