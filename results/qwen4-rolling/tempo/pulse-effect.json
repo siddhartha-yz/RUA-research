@@ -1,0 +1,295 @@
+{
+ "both_lights": {
+  "all": {
+   "commands_changed": 119,
+   "hidden_argmax_changed": 46,
+   "lag_to_first_change": 1.0,
+   "layouts": 24,
+   "n": 136,
+   "original_after": 82,
+   "original_done": 77,
+   "other_after": 82,
+   "other_done": 77,
+   "other_effect": [
+    0.03676,
+    0.0,
+    0.07246
+   ],
+   "source_effect": [
+    0.03676,
+    0.0,
+    0.07246
+   ],
+   "switches": 0,
+   "treated": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "both_decisions_correct": {
+   "commands_changed": 71,
+   "hidden_argmax_changed": 0,
+   "lag_to_first_change": 1.0,
+   "layouts": 22,
+   "n": 88,
+   "original_after": 67,
+   "original_done": 65,
+   "other_after": 67,
+   "other_done": 65,
+   "other_effect": [
+    0.02273,
+    0.0,
+    0.05952
+   ],
+   "source_effect": [
+    0.02273,
+    0.0,
+    0.05952
+   ],
+   "switches": 0,
+   "treated": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "rescans": 1
+ },
+ "drop": {
+  "all": {
+   "commands_changed": 160,
+   "hidden_argmax_changed": 0,
+   "lag_to_first_change": 0.0,
+   "layouts": 24,
+   "n": 160,
+   "original_after": 0,
+   "original_done": 88,
+   "other_after": 0,
+   "other_done": 88,
+   "other_effect": [
+    -0.55,
+    -0.6536,
+    -0.44371
+   ],
+   "source_effect": [
+    -0.55,
+    -0.6536,
+    -0.44371
+   ],
+   "switches": 0,
+   "treated": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "both_decisions_correct": {
+   "commands_changed": 131,
+   "hidden_argmax_changed": 0,
+   "lag_to_first_change": 0.0,
+   "layouts": 24,
+   "n": 131,
+   "original_after": 0,
+   "original_done": 88,
+   "other_after": 0,
+   "other_done": 88,
+   "other_effect": [
+    -0.67176,
+    -0.76596,
+    -0.56589
+   ],
+   "source_effect": [
+    -0.67176,
+    -0.76596,
+    -0.56589
+   ],
+   "switches": 0,
+   "treated": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "rescans": 1
+ },
+ "first_light": {
+  "all": {
+   "commands_changed": 127,
+   "hidden_argmax_changed": 94,
+   "lag_to_first_change": 1.0,
+   "layouts": 23,
+   "n": 132,
+   "original_after": 11,
+   "original_done": 77,
+   "other_after": 81,
+   "other_done": 12,
+   "other_effect": [
+    0.52273,
+    0.38462,
+    0.65756
+   ],
+   "source_effect": [
+    -0.5,
+    -0.63492,
+    -0.36232
+   ],
+   "switches": 65,
+   "treated": [
+    0.49242,
+    0.36207,
+    0.62333
+   ]
+  },
+  "both_decisions_correct": {
+   "commands_changed": 90,
+   "hidden_argmax_changed": 90,
+   "lag_to_first_change": 1.0,
+   "layouts": 21,
+   "n": 90,
+   "original_after": 0,
+   "original_done": 67,
+   "other_after": 70,
+   "other_done": 0,
+   "other_effect": [
+    0.77778,
+    0.67857,
+    0.86251
+   ],
+   "source_effect": [
+    -0.74444,
+    -0.82653,
+    -0.64286
+   ],
+   "switches": 65,
+   "treated": [
+    0.72222,
+    0.61842,
+    0.81111
+   ]
+  },
+  "rescans": 1
+ },
+ "numbers": {
+  "all": {
+   "commands_changed": 130,
+   "hidden_argmax_changed": 100,
+   "lag_to_first_change": 1.0,
+   "layouts": 23,
+   "n": 132,
+   "original_after": 15,
+   "original_done": 75,
+   "other_after": 77,
+   "other_done": 16,
+   "other_effect": [
+    0.46212,
+    0.3254,
+    0.60156
+   ],
+   "source_effect": [
+    -0.45455,
+    -0.59029,
+    -0.32031
+   ],
+   "switches": 60,
+   "treated": [
+    0.45455,
+    0.32639,
+    0.59167
+   ]
+  },
+  "both_decisions_correct": {
+   "commands_changed": 92,
+   "hidden_argmax_changed": 92,
+   "lag_to_first_change": 1.0,
+   "layouts": 21,
+   "n": 92,
+   "original_after": 0,
+   "original_done": 63,
+   "other_after": 64,
+   "other_done": 0,
+   "other_effect": [
+    0.69565,
+    0.5625,
+    0.81395
+   ],
+   "source_effect": [
+    -0.68478,
+    -0.79349,
+    -0.56098
+   ],
+   "switches": 60,
+   "treated": [
+    0.65217,
+    0.52326,
+    0.76923
+   ]
+  },
+  "rescans": 1
+ },
+ "original": {
+  "core": 192,
+  "live": 126,
+  "n": 240,
+  "replaced_rgb": 2,
+  "scenes": 2,
+  "ticks_only": 127
+ },
+ "second_light": {
+  "all": {
+   "commands_changed": 125,
+   "hidden_argmax_changed": 96,
+   "lag_to_first_change": 1.0,
+   "layouts": 23,
+   "n": 134,
+   "original_after": 13,
+   "original_done": 75,
+   "other_after": 76,
+   "other_done": 12,
+   "other_effect": [
+    0.47761,
+    0.34615,
+    0.61113
+   ],
+   "source_effect": [
+    -0.46269,
+    -0.59848,
+    -0.33328
+   ],
+   "switches": 61,
+   "treated": [
+    0.45522,
+    0.33333,
+    0.58451
+   ]
+  },
+  "both_decisions_correct": {
+   "commands_changed": 92,
+   "hidden_argmax_changed": 92,
+   "lag_to_first_change": 1.0,
+   "layouts": 22,
+   "n": 92,
+   "original_after": 0,
+   "original_done": 63,
+   "other_after": 65,
+   "other_done": 0,
+   "other_effect": [
+    0.70652,
+    0.58506,
+    0.81522
+   ],
+   "source_effect": [
+    -0.68478,
+    -0.79592,
+    -0.55952
+   ],
+   "switches": 61,
+   "treated": [
+    0.66304,
+    0.54054,
+    0.77451
+   ]
+  },
+  "rescans": 1
+ }
+}
