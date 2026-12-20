@@ -20,6 +20,7 @@ class Latent:
             self.i, self.bi = z["item"], z["b1"]
             self.u, self.bu = z["place"], z["b0"]
             self.history = int(z["history"]) if "history" in z else 1
+            self.temporal_site = bool(z.get("temporal_site", False))
             self.window = int(z["window"]) if "window" in z else 0
             if self.window:
                 self.coef, self.shift = z["coef"], float(z["shift"])
@@ -61,7 +62,7 @@ class Latent:
         assert stage == "dest"
         if self.factor:
             a = self.i @ recent + self.bi
-            z = self.u @ h + self.bu
+            z = self.u @ (recent if self.temporal_site else h) + self.bu
             # Motor dimensions for (bowl x plate/stove/cabinet)
             # and (bottle x rack/cabinet), in training order.
             logits = a[[0, 0, 0, 1, 1]] + z[[0, 1, 2, 3, 2]]

@@ -15,7 +15,17 @@ from intervene import read
 from motor_map import Latent
 from scene import NEUTRAL, Table, frozen
 
-MODES = ("identical", "flip", "coast", "defer", "instant", "correct", "ignore", "wait")
+MODES = (
+    "identical",
+    "flip",
+    "coast",
+    "defer",
+    "instant",
+    "correct",
+    "ignore",
+    "wait",
+    "mean",
+)
 
 
 def states(src, head):
@@ -74,7 +84,7 @@ def program(head, r, ev, offer, mode):
     return changes, last
 
 
-def play(t, net, head, f, mode):
+def play(t, net, head, f, mode, alternate=None):
     r, ev = states(f, head)
     other, offer = states(f.with_name(str(1 - r["pair"])), head)
     assert r["goal"] != other["goal"] and r["change"] != other["change"]
@@ -82,6 +92,13 @@ def play(t, net, head, f, mode):
         r[k] == other[k]
         for k in ("init", "start", "when", "image", "case", "family", "was", "old")
     )
+    score = None
+    if mode == "mean" and "dest" in ev:
+        assert alternate.temporal_site and not head.temporal_site
+        at, x, _ = ev["dest"]
+        v, _ = alternate("dest", x)
+        ev["dest"] = (at, x, v)
+        score = v.tolist()
     stream, last = program(head, r, ev, offer, mode)
     if stream is None:
         return None, None
@@ -99,6 +116,7 @@ def play(t, net, head, f, mode):
         "identical": n,
         "flip": min(n, last),
         "correct": min(n, last),
+        "mean": min(n, last),
         "wait": 0,
     }.get(mode, at)
     obs = t.reset(initial)
@@ -189,6 +207,8 @@ def play(t, net, head, f, mode):
         prefix=frozen(history[: through + 1])[:16],
         init=r["init"],
     )
+    if mode == "mean":
+        meta["mean_value"] = score
     return meta, {
         "initial": initial,
         "actions": rows,
@@ -201,6 +221,9 @@ def run(a):
     table = Table()
     net = Infer(a.weights)
     head = Latent(a.readout, factor=True)
+    alternate = (
+        Latent(a.alternate, factor=True) if "mean" in a.modes.split(",") else None
+    )
     try:
         cases = sorted(a.source.glob("*/*/*/*.json"))
         assert cases
@@ -211,7 +234,7 @@ def run(a):
                 out = a.dest / m / f.relative_to(a.source).with_suffix("")
                 if out.with_suffix(".json").exists():
                     continue
-                r, z = play(table, net, head, f, m)
+                r, z = play(table, net, head, f, m, alternate)
                 if r is not None:
                     store(out, r, z)
                     print(
@@ -234,6 +257,7 @@ if __name__ == "__main__":
     p.add_argument("dest", type=Path)
     p.add_argument("weights", type=Path)
     p.add_argument("--readout", type=Path, default=Path("depth/smooth.npz"))
+    p.add_argument("--alternate", type=Path, default=Path("depth/temporal.npz"))
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--rank", type=int, default=0)
     p.add_argument("--modes", default="identical,flip,coast,defer,instant")

@@ -1,0 +1,267 @@
+{
+  "cards": {
+    "all": {
+      "answer": [
+        320,
+        320
+      ],
+      "mean": [
+        320,
+        320
+      ],
+      "n": 320,
+      "place_correct": 251,
+      "previous": [
+        320,
+        320
+      ],
+      "short": 0
+    },
+    "rack": {
+      "answer": [
+        0,
+        0
+      ],
+      "mean": [
+        0,
+        0
+      ],
+      "n": 0,
+      "place_correct": 0,
+      "previous": [
+        0,
+        0
+      ],
+      "short": 0
+    },
+    "wine": {
+      "answer": [
+        63,
+        63
+      ],
+      "mean": [
+        63,
+        63
+      ],
+      "n": 63,
+      "place_correct": 63,
+      "previous": [
+        63,
+        63
+      ],
+      "short": 0
+    }
+  },
+  "dev_fresh": {
+    "all": {
+      "answer": [
+        63,
+        64
+      ],
+      "mean": [
+        70,
+        71
+      ],
+      "n": 72,
+      "place_correct": 71,
+      "previous": [
+        70,
+        70
+      ],
+      "short": 0
+    },
+    "rack": {
+      "answer": [
+        6,
+        6
+      ],
+      "mean": [
+        13,
+        13
+      ],
+      "n": 14,
+      "place_correct": 13,
+      "previous": [
+        13,
+        13
+      ],
+      "short": 0
+    },
+    "wine": {
+      "answer": [
+        10,
+        10
+      ],
+      "mean": [
+        10,
+        10
+      ],
+      "n": 10,
+      "place_correct": 10,
+      "previous": [
+        10,
+        10
+      ],
+      "short": 0
+    }
+  },
+  "dev_role": {
+    "all": {
+      "answer": [
+        62,
+        61
+      ],
+      "mean": [
+        64,
+        66
+      ],
+      "n": 72,
+      "place_correct": 68,
+      "previous": [
+        63,
+        65
+      ],
+      "short": 0
+    },
+    "rack": {
+      "answer": [
+        9,
+        6
+      ],
+      "mean": [
+        14,
+        14
+      ],
+      "n": 14,
+      "place_correct": 14,
+      "previous": [
+        14,
+        14
+      ],
+      "short": 0
+    },
+    "wine": {
+      "answer": [
+        10,
+        10
+      ],
+      "mean": [
+        9,
+        9
+      ],
+      "n": 10,
+      "place_correct": 9,
+      "previous": [
+        9,
+        9
+      ],
+      "short": 0
+    }
+  },
+  "role": {
+    "all": {
+      "answer": [
+        111,
+        111
+      ],
+      "mean": [
+        121,
+        124
+      ],
+      "n": 139,
+      "place_correct": 124,
+      "previous": [
+        120,
+        122
+      ],
+      "short": 1
+    },
+    "rack": {
+      "answer": [
+        6,
+        5
+      ],
+      "mean": [
+        17,
+        17
+      ],
+      "n": 21,
+      "place_correct": 17,
+      "previous": [
+        17,
+        17
+      ],
+      "short": 0
+    },
+    "wine": {
+      "answer": [
+        15,
+        15
+      ],
+      "mean": [
+        15,
+        15
+      ],
+      "n": 16,
+      "place_correct": 15,
+      "previous": [
+        15,
+        15
+      ],
+      "short": 0
+    }
+  },
+  "train": {
+    "all": {
+      "answer": [
+        398,
+        398
+      ],
+      "mean": [
+        398,
+        398
+      ],
+      "n": 398,
+      "place_correct": 395,
+      "previous": [
+        398,
+        398
+      ],
+      "short": 0
+    },
+    "rack": {
+      "answer": [
+        0,
+        0
+      ],
+      "mean": [
+        0,
+        0
+      ],
+      "n": 0,
+      "place_correct": 0,
+      "previous": [
+        0,
+        0
+      ],
+      "short": 0
+    },
+    "wine": {
+      "answer": [
+        79,
+        79
+      ],
+      "mean": [
+        79,
+        79
+      ],
+      "n": 79,
+      "place_correct": 79,
+      "previous": [
+        79,
+        79
+      ],
+      "short": 0
+    }
+  }
+}
