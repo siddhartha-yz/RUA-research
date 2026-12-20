@@ -1,0 +1,4283 @@
+{
+  "earlier": {
+    "delayed/same/16": {
+      "all": {
+        "difference": {
+          "better_starts": 2,
+          "ci95pp": [
+            0.0,
+            8.333
+          ],
+          "gains": 4,
+          "losses": 0,
+          "n": 120,
+          "pp": 3.333,
+          "starts": 24,
+          "worse_starts": 0
+        },
+        "durable_difference": {
+          "better_starts": 4,
+          "ci95pp": [
+            -2.5,
+            5.833
+          ],
+          "gains": 4,
+          "losses": 2,
+          "n": 120,
+          "pp": 1.667,
+          "starts": 24,
+          "worse_starts": 2
+        },
+        "original": {
+          "before_contact_or_lift": 0,
+          "by_goal": [
+            [
+              24,
+              24
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              21,
+              24
+            ],
+            [
+              21,
+              24
+            ]
+          ],
+          "charged_sim": 5.7433,
+          "first": 114,
+          "held": 99,
+          "last": 101,
+          "median_sim": 5.3,
+          "n": 120,
+          "ok": 114,
+          "ok_after_contact": 0,
+          "ok_despite_wrong_lift": 0,
+          "other_gripped": 0,
+          "requested_lift": 114,
+          "wrong_drop": 0,
+          "wrong_lift_after_clear": 0,
+          "wrong_place_only": 0
+        },
+        "replacement": {
+          "before_contact_or_lift": 0,
+          "by_goal": [
+            [
+              24,
+              24
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              23,
+              24
+            ]
+          ],
+          "charged_sim": 5.5429,
+          "first": 118,
+          "held": 101,
+          "last": 103,
+          "median_sim": 5.35,
+          "n": 120,
+          "ok": 118,
+          "ok_after_contact": 0,
+          "ok_despite_wrong_lift": 0,
+          "other_gripped": 0,
+          "requested_lift": 118,
+          "wrong_drop": 0,
+          "wrong_lift_after_clear": 0,
+          "wrong_place_only": 0
+        },
+        "retention": {
+          "original": {
+            "by_goal": [
+              {
+                "held": 24,
+                "last": 24,
+                "n": 24,
+                "ok": 24
+              },
+              {
+                "held": 24,
+                "last": 24,
+                "n": 24,
+                "ok": 24
+              },
+              {
+                "held": 24,
+                "last": 24,
+                "n": 24,
+                "ok": 24
+              },
+              {
+                "held": 21,
+                "last": 21,
+                "n": 24,
+                "ok": 21
+              },
+              {
+                "held": 6,
+                "last": 8,
+                "n": 24,
+                "ok": 21
+              }
+            ],
+            "previous_contact": 0,
+            "previous_lift": 0
+          },
+          "replacement": {
+            "by_goal": [
+              {
+                "held": 24,
+                "last": 24,
+                "n": 24,
+                "ok": 24
+              },
+              {
+                "held": 24,
+                "last": 24,
+                "n": 24,
+                "ok": 24
+              },
+              {
+                "held": 24,
+                "last": 24,
+                "n": 24,
+                "ok": 24
+              },
+              {
+                "held": 23,
+                "last": 23,
+                "n": 24,
+                "ok": 23
+              },
+              {
+                "held": 6,
+                "last": 8,
+                "n": 24,
+                "ok": 23
+              }
+            ],
+            "previous_contact": 0,
+            "previous_lift": 0
+          }
+        }
+      },
+      "each": [
+        {
+          "difference": {
+            "better_starts": 2,
+            "ci95pp": [
+              0.0,
+              8.333
+            ],
+            "gains": 4,
+            "losses": 0,
+            "n": 120,
+            "pp": 3.333,
+            "starts": 24,
+            "worse_starts": 0
+          },
+          "original": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                21,
+                24
+              ],
+              [
+                21,
+                24
+              ]
+            ],
+            "charged_sim": 5.7433,
+            "first": 114,
+            "held": 99,
+            "last": 101,
+            "median_sim": 5.3,
+            "n": 120,
+            "ok": 114,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 114,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                23,
+                24
+              ]
+            ],
+            "charged_sim": 5.5429,
+            "first": 118,
+            "held": 101,
+            "last": 103,
+            "median_sim": 5.35,
+            "n": 120,
+            "ok": 118,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 118,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          }
+        }
+      ]
+    },
+    "delayed/same/32": {
+      "all": {
+        "difference": {
+          "better_starts": 0,
+          "ci95pp": [
+            -5.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 2,
+          "n": 120,
+          "pp": -1.667,
+          "starts": 24,
+          "worse_starts": 1
+        },
+        "durable_difference": {
+          "better_starts": 4,
+          "ci95pp": [
+            -4.167,
+            5.833
+          ],
+          "gains": 4,
+          "losses": 3,
+          "n": 120,
+          "pp": 0.833,
+          "starts": 24,
+          "worse_starts": 2
+        },
+        "original": {
+          "before_contact_or_lift": 17,
+          "by_goal": [
+            [
+              24,
+              24
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              24,
+              24
+            ]
+          ],
+          "charged_sim": 6.0425,
+          "first": 120,
+          "held": 102,
+          "last": 109,
+          "median_sim": 6.0,
+          "n": 120,
+          "ok": 120,
+          "ok_after_contact": 17,
+          "ok_despite_wrong_lift": 0,
+          "other_gripped": 0,
+          "requested_lift": 120,
+          "wrong_drop": 0,
+          "wrong_lift_after_clear": 0,
+          "wrong_place_only": 0
+        },
+        "replacement": {
+          "before_contact_or_lift": 17,
+          "by_goal": [
+            [
+              24,
+              24
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              23,
+              24
+            ]
+          ],
+          "charged_sim": 6.1454,
+          "first": 118,
+          "held": 103,
+          "last": 109,
+          "median_sim": 6.0,
+          "n": 120,
+          "ok": 118,
+          "ok_after_contact": 17,
+          "ok_despite_wrong_lift": 0,
+          "other_gripped": 0,
+          "requested_lift": 118,
+          "wrong_drop": 0,
+          "wrong_lift_after_clear": 0,
+          "wrong_place_only": 0
+        },
+        "retention": {
+          "original": {
+            "by_goal": [
+              {
+                "held": 24,
+                "last": 24,
+                "n": 24,
+                "ok": 24
+              },
+              {
+                "held": 24,
+                "last": 24,
+                "n": 24,
+                "ok": 24
+              },
+              {
+                "held": 24,
+                "last": 24,
+                "n": 24,
+                "ok": 24
+              },
+              {
+                "held": 24,
+                "last": 24,
+                "n": 24,
+                "ok": 24
+              },
+              {
+                "held": 6,
+                "last": 13,
+                "n": 24,
+                "ok": 24
+              }
+            ],
+            "previous_contact": 17,
+            "previous_lift": 0
+          },
+          "replacement": {
+            "by_goal": [
+              {
+                "held": 24,
+                "last": 24,
+                "n": 24,
+                "ok": 24
+              },
+              {
+                "held": 24,
+                "last": 24,
+                "n": 24,
+                "ok": 24
+              },
+              {
+                "held": 24,
+                "last": 24,
+                "n": 24,
+                "ok": 24
+              },
+              {
+                "held": 23,
+                "last": 23,
+                "n": 24,
+                "ok": 23
+              },
+              {
+                "held": 8,
+                "last": 14,
+                "n": 24,
+                "ok": 23
+              }
+            ],
+            "previous_contact": 17,
+            "previous_lift": 0
+          }
+        }
+      },
+      "each": [
+        {
+          "difference": {
+            "better_starts": 0,
+            "ci95pp": [
+              -5.0,
+              0.0
+            ],
+            "gains": 0,
+            "losses": 2,
+            "n": 120,
+            "pp": -1.667,
+            "starts": 24,
+            "worse_starts": 1
+          },
+          "original": {
+            "before_contact_or_lift": 17,
+            "by_goal": [
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ]
+            ],
+            "charged_sim": 6.0425,
+            "first": 120,
+            "held": 102,
+            "last": 109,
+            "median_sim": 6.0,
+            "n": 120,
+            "ok": 120,
+            "ok_after_contact": 17,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 120,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 17,
+            "by_goal": [
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                23,
+                24
+              ]
+            ],
+            "charged_sim": 6.1454,
+            "first": 118,
+            "held": 103,
+            "last": 109,
+            "median_sim": 6.0,
+            "n": 120,
+            "ok": 118,
+            "ok_after_contact": 17,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 118,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          }
+        }
+      ]
+    },
+    "delayed/wrong/16": {
+      "all": {
+        "difference": {
+          "better_starts": 8,
+          "ci95pp": [
+            -9.167,
+            10.0
+          ],
+          "gains": 14,
+          "losses": 13,
+          "n": 120,
+          "pp": 0.833,
+          "starts": 24,
+          "worse_starts": 7
+        },
+        "durable_difference": {
+          "better_starts": 3,
+          "ci95pp": [
+            -9.167,
+            4.167
+          ],
+          "gains": 8,
+          "losses": 11,
+          "n": 120,
+          "pp": -2.5,
+          "starts": 24,
+          "worse_starts": 5
+        },
+        "original": {
+          "before_contact_or_lift": 0,
+          "by_goal": [
+            [
+              19,
+              24
+            ],
+            [
+              22,
+              24
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              1,
+              24
+            ],
+            [
+              11,
+              24
+            ]
+          ],
+          "charged_sim": 8.2858,
+          "first": 84,
+          "held": 70,
+          "last": 70,
+          "median_sim": 5.9,
+          "n": 120,
+          "ok": 77,
+          "ok_after_contact": 0,
+          "ok_despite_wrong_lift": 0,
+          "other_gripped": 2,
+          "requested_lift": 103,
+          "wrong_drop": 0,
+          "wrong_lift_after_clear": 2,
+          "wrong_place_only": 0
+        },
+        "replacement": {
+          "before_contact_or_lift": 0,
+          "by_goal": [
+            [
+              20,
+              24
+            ],
+            [
+              21,
+              24
+            ],
+            [
+              22,
+              24
+            ],
+            [
+              5,
+              24
+            ],
+            [
+              10,
+              24
+            ]
+          ],
+          "charged_sim": 8.1092,
+          "first": 85,
+          "held": 67,
+          "last": 71,
+          "median_sim": 5.85,
+          "n": 120,
+          "ok": 78,
+          "ok_after_contact": 0,
+          "ok_despite_wrong_lift": 0,
+          "other_gripped": 0,
+          "requested_lift": 100,
+          "wrong_drop": 0,
+          "wrong_lift_after_clear": 0,
+          "wrong_place_only": 0
+        },
+        "retention": {
+          "original": {
+            "by_goal": [
+              {
+                "held": 19,
+                "last": 19,
+                "n": 24,
+                "ok": 19
+              },
+              {
+                "held": 22,
+                "last": 22,
+                "n": 24,
+                "ok": 22
+              },
+              {
+                "held": 24,
+                "last": 24,
+                "n": 24,
+                "ok": 24
+              },
+              {
+                "held": 1,
+                "last": 1,
+                "n": 24,
+                "ok": 1
+              },
+              {
+                "held": 4,
+                "last": 4,
+                "n": 24,
+                "ok": 11
+              }
+            ],
+            "previous_contact": 0,
+            "previous_lift": 0
+          },
+          "replacement": {
+            "by_goal": [
+              {
+                "held": 20,
+                "last": 20,
+                "n": 24,
+                "ok": 20
+              },
+              {
+                "held": 21,
+                "last": 21,
+                "n": 24,
+                "ok": 21
+              },
+              {
+                "held": 22,
+                "last": 22,
+                "n": 24,
+                "ok": 22
+              },
+              {
+                "held": 3,
+                "last": 4,
+                "n": 24,
+                "ok": 5
+              },
+              {
+                "held": 1,
+                "last": 4,
+                "n": 24,
+                "ok": 10
+              }
+            ],
+            "previous_contact": 0,
+            "previous_lift": 0
+          }
+        }
+      },
+      "each": [
+        {
+          "difference": {
+            "better_starts": 8,
+            "ci95pp": [
+              -9.167,
+              10.0
+            ],
+            "gains": 14,
+            "losses": 13,
+            "n": 120,
+            "pp": 0.833,
+            "starts": 24,
+            "worse_starts": 7
+          },
+          "original": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                19,
+                24
+              ],
+              [
+                22,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                1,
+                24
+              ],
+              [
+                11,
+                24
+              ]
+            ],
+            "charged_sim": 8.2858,
+            "first": 84,
+            "held": 70,
+            "last": 70,
+            "median_sim": 5.9,
+            "n": 120,
+            "ok": 77,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 2,
+            "requested_lift": 103,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 2,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                20,
+                24
+              ],
+              [
+                21,
+                24
+              ],
+              [
+                22,
+                24
+              ],
+              [
+                5,
+                24
+              ],
+              [
+                10,
+                24
+              ]
+            ],
+            "charged_sim": 8.1092,
+            "first": 85,
+            "held": 67,
+            "last": 71,
+            "median_sim": 5.85,
+            "n": 120,
+            "ok": 78,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 100,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          }
+        }
+      ]
+    },
+    "delayed/wrong/32": {
+      "all": {
+        "difference": {
+          "better_starts": 3,
+          "ci95pp": [
+            -3.333,
+            10.0
+          ],
+          "gains": 6,
+          "losses": 3,
+          "n": 120,
+          "pp": 2.5,
+          "starts": 24,
+          "worse_starts": 3
+        },
+        "durable_difference": {
+          "better_starts": 3,
+          "ci95pp": [
+            -3.333,
+            10.0
+          ],
+          "gains": 6,
+          "losses": 3,
+          "n": 120,
+          "pp": 2.5,
+          "starts": 24,
+          "worse_starts": 3
+        },
+        "original": {
+          "before_contact_or_lift": 18,
+          "by_goal": [
+            [
+              0,
+              24
+            ],
+            [
+              3,
+              24
+            ],
+            [
+              7,
+              24
+            ],
+            [
+              0,
+              24
+            ],
+            [
+              0,
+              24
+            ]
+          ],
+          "charged_sim": 11.6796,
+          "first": 10,
+          "held": 10,
+          "last": 10,
+          "median_sim": 7.55,
+          "n": 120,
+          "ok": 10,
+          "ok_after_contact": 0,
+          "ok_despite_wrong_lift": 2,
+          "other_gripped": 100,
+          "requested_lift": 26,
+          "wrong_drop": 37,
+          "wrong_lift_after_clear": 82,
+          "wrong_place_only": 0
+        },
+        "replacement": {
+          "before_contact_or_lift": 18,
+          "by_goal": [
+            [
+              2,
+              24
+            ],
+            [
+              4,
+              24
+            ],
+            [
+              7,
+              24
+            ],
+            [
+              0,
+              24
+            ],
+            [
+              0,
+              24
+            ]
+          ],
+          "charged_sim": 11.5033,
+          "first": 13,
+          "held": 13,
+          "last": 13,
+          "median_sim": 6.5,
+          "n": 120,
+          "ok": 13,
+          "ok_after_contact": 3,
+          "ok_despite_wrong_lift": 4,
+          "other_gripped": 99,
+          "requested_lift": 28,
+          "wrong_drop": 37,
+          "wrong_lift_after_clear": 81,
+          "wrong_place_only": 0
+        },
+        "retention": {
+          "original": {
+            "by_goal": [
+              {
+                "held": 0,
+                "last": 0,
+                "n": 24,
+                "ok": 0
+              },
+              {
+                "held": 3,
+                "last": 3,
+                "n": 24,
+                "ok": 3
+              },
+              {
+                "held": 7,
+                "last": 7,
+                "n": 24,
+                "ok": 7
+              },
+              {
+                "held": 0,
+                "last": 0,
+                "n": 24,
+                "ok": 0
+              },
+              {
+                "held": 0,
+                "last": 0,
+                "n": 24,
+                "ok": 0
+              }
+            ],
+            "previous_contact": 18,
+            "previous_lift": 0
+          },
+          "replacement": {
+            "by_goal": [
+              {
+                "held": 2,
+                "last": 2,
+                "n": 24,
+                "ok": 2
+              },
+              {
+                "held": 4,
+                "last": 4,
+                "n": 24,
+                "ok": 4
+              },
+              {
+                "held": 7,
+                "last": 7,
+                "n": 24,
+                "ok": 7
+              },
+              {
+                "held": 0,
+                "last": 0,
+                "n": 24,
+                "ok": 0
+              },
+              {
+                "held": 0,
+                "last": 0,
+                "n": 24,
+                "ok": 0
+              }
+            ],
+            "previous_contact": 18,
+            "previous_lift": 0
+          }
+        }
+      },
+      "each": [
+        {
+          "difference": {
+            "better_starts": 3,
+            "ci95pp": [
+              -3.333,
+              10.0
+            ],
+            "gains": 6,
+            "losses": 3,
+            "n": 120,
+            "pp": 2.5,
+            "starts": 24,
+            "worse_starts": 3
+          },
+          "original": {
+            "before_contact_or_lift": 18,
+            "by_goal": [
+              [
+                0,
+                24
+              ],
+              [
+                3,
+                24
+              ],
+              [
+                7,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ]
+            ],
+            "charged_sim": 11.6796,
+            "first": 10,
+            "held": 10,
+            "last": 10,
+            "median_sim": 7.55,
+            "n": 120,
+            "ok": 10,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 2,
+            "other_gripped": 100,
+            "requested_lift": 26,
+            "wrong_drop": 37,
+            "wrong_lift_after_clear": 82,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 18,
+            "by_goal": [
+              [
+                2,
+                24
+              ],
+              [
+                4,
+                24
+              ],
+              [
+                7,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ]
+            ],
+            "charged_sim": 11.5033,
+            "first": 13,
+            "held": 13,
+            "last": 13,
+            "median_sim": 6.5,
+            "n": 120,
+            "ok": 13,
+            "ok_after_contact": 3,
+            "ok_despite_wrong_lift": 4,
+            "other_gripped": 99,
+            "requested_lift": 28,
+            "wrong_drop": 37,
+            "wrong_lift_after_clear": 81,
+            "wrong_place_only": 0
+          }
+        }
+      ]
+    },
+    "same/16": {
+      "all": {
+        "difference": {
+          "better_starts": 2,
+          "ci95pp": [
+            -2.222,
+            5.556
+          ],
+          "gains": 12,
+          "losses": 8,
+          "n": 360,
+          "pp": 1.111,
+          "starts": 24,
+          "worse_starts": 3
+        },
+        "durable_difference": {
+          "better_starts": 7,
+          "ci95pp": [
+            -5.556,
+            3.056
+          ],
+          "gains": 15,
+          "losses": 19,
+          "n": 360,
+          "pp": -1.111,
+          "starts": 24,
+          "worse_starts": 8
+        },
+        "original": {
+          "before_contact_or_lift": 0,
+          "by_goal": [
+            [
+              68,
+              72
+            ],
+            [
+              71,
+              72
+            ],
+            [
+              72,
+              72
+            ],
+            [
+              67,
+              72
+            ],
+            [
+              68,
+              72
+            ]
+          ],
+          "charged_sim": 5.7103,
+          "first": 347,
+          "held": 306,
+          "last": 312,
+          "median_sim": 5.3,
+          "n": 360,
+          "ok": 346,
+          "ok_after_contact": 0,
+          "ok_despite_wrong_lift": 0,
+          "other_gripped": 0,
+          "requested_lift": 352,
+          "wrong_drop": 0,
+          "wrong_lift_after_clear": 0,
+          "wrong_place_only": 0
+        },
+        "replacement": {
+          "before_contact_or_lift": 0,
+          "by_goal": [
+            [
+              71,
+              72
+            ],
+            [
+              72,
+              72
+            ],
+            [
+              72,
+              72
+            ],
+            [
+              67,
+              72
+            ],
+            [
+              68,
+              72
+            ]
+          ],
+          "charged_sim": 5.595,
+          "first": 350,
+          "held": 302,
+          "last": 311,
+          "median_sim": 5.3,
+          "n": 360,
+          "ok": 350,
+          "ok_after_contact": 0,
+          "ok_despite_wrong_lift": 0,
+          "other_gripped": 0,
+          "requested_lift": 351,
+          "wrong_drop": 0,
+          "wrong_lift_after_clear": 0,
+          "wrong_place_only": 0
+        },
+        "retention": {
+          "original": {
+            "by_goal": [
+              {
+                "held": 68,
+                "last": 68,
+                "n": 72,
+                "ok": 68
+              },
+              {
+                "held": 71,
+                "last": 71,
+                "n": 72,
+                "ok": 71
+              },
+              {
+                "held": 72,
+                "last": 72,
+                "n": 72,
+                "ok": 72
+              },
+              {
+                "held": 67,
+                "last": 67,
+                "n": 72,
+                "ok": 67
+              },
+              {
+                "held": 28,
+                "last": 34,
+                "n": 72,
+                "ok": 68
+              }
+            ],
+            "previous_contact": 0,
+            "previous_lift": 0
+          },
+          "replacement": {
+            "by_goal": [
+              {
+                "held": 71,
+                "last": 71,
+                "n": 72,
+                "ok": 71
+              },
+              {
+                "held": 72,
+                "last": 72,
+                "n": 72,
+                "ok": 72
+              },
+              {
+                "held": 72,
+                "last": 72,
+                "n": 72,
+                "ok": 72
+              },
+              {
+                "held": 67,
+                "last": 67,
+                "n": 72,
+                "ok": 67
+              },
+              {
+                "held": 20,
+                "last": 29,
+                "n": 72,
+                "ok": 68
+              }
+            ],
+            "previous_contact": 0,
+            "previous_lift": 0
+          }
+        }
+      },
+      "each": [
+        {
+          "difference": {
+            "better_starts": 2,
+            "ci95pp": [
+              -4.167,
+              5.833
+            ],
+            "gains": 3,
+            "losses": 2,
+            "n": 120,
+            "pp": 0.833,
+            "starts": 24,
+            "worse_starts": 1
+          },
+          "original": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                22,
+                24
+              ],
+              [
+                22,
+                24
+              ]
+            ],
+            "charged_sim": 5.6733,
+            "first": 116,
+            "held": 103,
+            "last": 106,
+            "median_sim": 5.3,
+            "n": 120,
+            "ok": 116,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 116,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                22,
+                24
+              ],
+              [
+                23,
+                24
+              ]
+            ],
+            "charged_sim": 5.5667,
+            "first": 117,
+            "held": 99,
+            "last": 100,
+            "median_sim": 5.3,
+            "n": 120,
+            "ok": 117,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 117,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          }
+        },
+        {
+          "difference": {
+            "better_starts": 3,
+            "ci95pp": [
+              -5.0,
+              6.667
+            ],
+            "gains": 4,
+            "losses": 3,
+            "n": 120,
+            "pp": 0.833,
+            "starts": 24,
+            "worse_starts": 2
+          },
+          "original": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                23,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                22,
+                24
+              ],
+              [
+                23,
+                24
+              ]
+            ],
+            "charged_sim": 5.7071,
+            "first": 115,
+            "held": 100,
+            "last": 101,
+            "median_sim": 5.35,
+            "n": 120,
+            "ok": 115,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 117,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                23,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                22,
+                24
+              ],
+              [
+                23,
+                24
+              ]
+            ],
+            "charged_sim": 5.62,
+            "first": 116,
+            "held": 98,
+            "last": 104,
+            "median_sim": 5.3,
+            "n": 120,
+            "ok": 116,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 117,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          }
+        },
+        {
+          "difference": {
+            "better_starts": 2,
+            "ci95pp": [
+              -3.333,
+              8.333
+            ],
+            "gains": 5,
+            "losses": 3,
+            "n": 120,
+            "pp": 1.667,
+            "starts": 24,
+            "worse_starts": 2
+          },
+          "original": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                21,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                23,
+                24
+              ]
+            ],
+            "charged_sim": 5.7504,
+            "first": 116,
+            "held": 103,
+            "last": 105,
+            "median_sim": 5.3,
+            "n": 120,
+            "ok": 115,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 119,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                22,
+                24
+              ]
+            ],
+            "charged_sim": 5.5983,
+            "first": 117,
+            "held": 105,
+            "last": 107,
+            "median_sim": 5.3,
+            "n": 120,
+            "ok": 117,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 117,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          }
+        }
+      ]
+    },
+    "same/32": {
+      "all": {
+        "difference": {
+          "better_starts": 2,
+          "ci95pp": [
+            -1.389,
+            5.0
+          ],
+          "gains": 10,
+          "losses": 6,
+          "n": 360,
+          "pp": 1.111,
+          "starts": 24,
+          "worse_starts": 3
+        },
+        "durable_difference": {
+          "better_starts": 7,
+          "ci95pp": [
+            -1.667,
+            5.278
+          ],
+          "gains": 20,
+          "losses": 14,
+          "n": 360,
+          "pp": 1.667,
+          "starts": 24,
+          "worse_starts": 5
+        },
+        "original": {
+          "before_contact_or_lift": 51,
+          "by_goal": [
+            [
+              71,
+              72
+            ],
+            [
+              72,
+              72
+            ],
+            [
+              72,
+              72
+            ],
+            [
+              67,
+              72
+            ],
+            [
+              68,
+              72
+            ]
+          ],
+          "charged_sim": 5.6228,
+          "first": 352,
+          "held": 308,
+          "last": 315,
+          "median_sim": 5.3,
+          "n": 360,
+          "ok": 350,
+          "ok_after_contact": 49,
+          "ok_despite_wrong_lift": 0,
+          "other_gripped": 0,
+          "requested_lift": 353,
+          "wrong_drop": 0,
+          "wrong_lift_after_clear": 0,
+          "wrong_place_only": 0
+        },
+        "replacement": {
+          "before_contact_or_lift": 51,
+          "by_goal": [
+            [
+              71,
+              72
+            ],
+            [
+              72,
+              72
+            ],
+            [
+              72,
+              72
+            ],
+            [
+              69,
+              72
+            ],
+            [
+              70,
+              72
+            ]
+          ],
+          "charged_sim": 5.5311,
+          "first": 357,
+          "held": 314,
+          "last": 321,
+          "median_sim": 5.25,
+          "n": 360,
+          "ok": 354,
+          "ok_after_contact": 50,
+          "ok_despite_wrong_lift": 0,
+          "other_gripped": 0,
+          "requested_lift": 358,
+          "wrong_drop": 0,
+          "wrong_lift_after_clear": 0,
+          "wrong_place_only": 0
+        },
+        "retention": {
+          "original": {
+            "by_goal": [
+              {
+                "held": 71,
+                "last": 71,
+                "n": 72,
+                "ok": 71
+              },
+              {
+                "held": 72,
+                "last": 72,
+                "n": 72,
+                "ok": 72
+              },
+              {
+                "held": 72,
+                "last": 72,
+                "n": 72,
+                "ok": 72
+              },
+              {
+                "held": 66,
+                "last": 67,
+                "n": 72,
+                "ok": 67
+              },
+              {
+                "held": 27,
+                "last": 33,
+                "n": 72,
+                "ok": 68
+              }
+            ],
+            "previous_contact": 51,
+            "previous_lift": 0
+          },
+          "replacement": {
+            "by_goal": [
+              {
+                "held": 71,
+                "last": 71,
+                "n": 72,
+                "ok": 71
+              },
+              {
+                "held": 72,
+                "last": 72,
+                "n": 72,
+                "ok": 72
+              },
+              {
+                "held": 72,
+                "last": 72,
+                "n": 72,
+                "ok": 72
+              },
+              {
+                "held": 68,
+                "last": 68,
+                "n": 72,
+                "ok": 69
+              },
+              {
+                "held": 31,
+                "last": 38,
+                "n": 72,
+                "ok": 70
+              }
+            ],
+            "previous_contact": 51,
+            "previous_lift": 0
+          }
+        }
+      },
+      "each": [
+        {
+          "difference": {
+            "better_starts": 2,
+            "ci95pp": [
+              -1.667,
+              5.833
+            ],
+            "gains": 3,
+            "losses": 1,
+            "n": 120,
+            "pp": 1.667,
+            "starts": 24,
+            "worse_starts": 1
+          },
+          "original": {
+            "before_contact_or_lift": 17,
+            "by_goal": [
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                22,
+                24
+              ],
+              [
+                23,
+                24
+              ]
+            ],
+            "charged_sim": 5.5971,
+            "first": 118,
+            "held": 103,
+            "last": 106,
+            "median_sim": 5.3,
+            "n": 120,
+            "ok": 117,
+            "ok_after_contact": 16,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 118,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 17,
+            "by_goal": [
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                24,
+                24
+              ]
+            ],
+            "charged_sim": 5.4508,
+            "first": 120,
+            "held": 106,
+            "last": 108,
+            "median_sim": 5.25,
+            "n": 120,
+            "ok": 119,
+            "ok_after_contact": 17,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 120,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          }
+        },
+        {
+          "difference": {
+            "better_starts": 4,
+            "ci95pp": [
+              -0.833,
+              8.333
+            ],
+            "gains": 5,
+            "losses": 1,
+            "n": 120,
+            "pp": 3.333,
+            "starts": 24,
+            "worse_starts": 1
+          },
+          "original": {
+            "before_contact_or_lift": 17,
+            "by_goal": [
+              [
+                23,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                22,
+                24
+              ],
+              [
+                22,
+                24
+              ]
+            ],
+            "charged_sim": 5.7296,
+            "first": 116,
+            "held": 100,
+            "last": 102,
+            "median_sim": 5.3,
+            "n": 120,
+            "ok": 115,
+            "ok_after_contact": 16,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 117,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 17,
+            "by_goal": [
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                24,
+                24
+              ]
+            ],
+            "charged_sim": 5.5046,
+            "first": 120,
+            "held": 105,
+            "last": 109,
+            "median_sim": 5.3,
+            "n": 120,
+            "ok": 119,
+            "ok_after_contact": 17,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 120,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          }
+        },
+        {
+          "difference": {
+            "better_starts": 1,
+            "ci95pp": [
+              -6.667,
+              3.333
+            ],
+            "gains": 2,
+            "losses": 4,
+            "n": 120,
+            "pp": -1.667,
+            "starts": 24,
+            "worse_starts": 3
+          },
+          "original": {
+            "before_contact_or_lift": 17,
+            "by_goal": [
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                23,
+                24
+              ]
+            ],
+            "charged_sim": 5.5417,
+            "first": 118,
+            "held": 105,
+            "last": 107,
+            "median_sim": 5.275,
+            "n": 120,
+            "ok": 118,
+            "ok_after_contact": 17,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 118,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 17,
+            "by_goal": [
+              [
+                23,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                22,
+                24
+              ]
+            ],
+            "charged_sim": 5.6379,
+            "first": 117,
+            "held": 103,
+            "last": 104,
+            "median_sim": 5.25,
+            "n": 120,
+            "ok": 116,
+            "ok_after_contact": 16,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 118,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          }
+        }
+      ]
+    },
+    "wait/16": {
+      "all": {
+        "difference": {
+          "better_starts": 4,
+          "ci95pp": [
+            -5.833,
+            2.222
+          ],
+          "gains": 10,
+          "losses": 17,
+          "n": 360,
+          "pp": -1.944,
+          "starts": 24,
+          "worse_starts": 9
+        },
+        "durable_difference": {
+          "better_starts": 6,
+          "ci95pp": [
+            -5.556,
+            1.389
+          ],
+          "gains": 17,
+          "losses": 25,
+          "n": 360,
+          "pp": -2.222,
+          "starts": 24,
+          "worse_starts": 11
+        },
+        "original": {
+          "before_contact_or_lift": 0,
+          "by_goal": [
+            [
+              72,
+              72
+            ],
+            [
+              72,
+              72
+            ],
+            [
+              69,
+              72
+            ],
+            [
+              66,
+              72
+            ],
+            [
+              70,
+              72
+            ]
+          ],
+          "charged_sim": 6.2753,
+          "first": 349,
+          "held": 307,
+          "last": 311,
+          "median_sim": 5.9,
+          "n": 360,
+          "ok": 349,
+          "ok_after_contact": 0,
+          "ok_despite_wrong_lift": 0,
+          "other_gripped": 0,
+          "requested_lift": 352,
+          "wrong_drop": 0,
+          "wrong_lift_after_clear": 0,
+          "wrong_place_only": 0
+        },
+        "replacement": {
+          "before_contact_or_lift": 0,
+          "by_goal": [
+            [
+              68,
+              72
+            ],
+            [
+              72,
+              72
+            ],
+            [
+              70,
+              72
+            ],
+            [
+              66,
+              72
+            ],
+            [
+              66,
+              72
+            ]
+          ],
+          "charged_sim": 6.3921,
+          "first": 345,
+          "held": 299,
+          "last": 307,
+          "median_sim": 5.95,
+          "n": 360,
+          "ok": 342,
+          "ok_after_contact": 0,
+          "ok_despite_wrong_lift": 0,
+          "other_gripped": 0,
+          "requested_lift": 351,
+          "wrong_drop": 0,
+          "wrong_lift_after_clear": 0,
+          "wrong_place_only": 0
+        },
+        "retention": {
+          "original": {
+            "by_goal": [
+              {
+                "held": 72,
+                "last": 72,
+                "n": 72,
+                "ok": 72
+              },
+              {
+                "held": 72,
+                "last": 72,
+                "n": 72,
+                "ok": 72
+              },
+              {
+                "held": 69,
+                "last": 69,
+                "n": 72,
+                "ok": 69
+              },
+              {
+                "held": 65,
+                "last": 65,
+                "n": 72,
+                "ok": 66
+              },
+              {
+                "held": 29,
+                "last": 33,
+                "n": 72,
+                "ok": 70
+              }
+            ],
+            "previous_contact": 0,
+            "previous_lift": 0
+          },
+          "replacement": {
+            "by_goal": [
+              {
+                "held": 68,
+                "last": 68,
+                "n": 72,
+                "ok": 68
+              },
+              {
+                "held": 72,
+                "last": 72,
+                "n": 72,
+                "ok": 72
+              },
+              {
+                "held": 70,
+                "last": 70,
+                "n": 72,
+                "ok": 70
+              },
+              {
+                "held": 65,
+                "last": 66,
+                "n": 72,
+                "ok": 66
+              },
+              {
+                "held": 24,
+                "last": 31,
+                "n": 72,
+                "ok": 66
+              }
+            ],
+            "previous_contact": 0,
+            "previous_lift": 0
+          }
+        }
+      },
+      "each": [
+        {
+          "difference": {
+            "better_starts": 2,
+            "ci95pp": [
+              -8.333,
+              2.5
+            ],
+            "gains": 3,
+            "losses": 7,
+            "n": 120,
+            "pp": -3.333,
+            "starts": 24,
+            "worse_starts": 7
+          },
+          "original": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                22,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                23,
+                24
+              ]
+            ],
+            "charged_sim": 6.2833,
+            "first": 116,
+            "held": 101,
+            "last": 103,
+            "median_sim": 5.9,
+            "n": 120,
+            "ok": 116,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 118,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                22,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                21,
+                24
+              ],
+              [
+                22,
+                24
+              ]
+            ],
+            "charged_sim": 6.4571,
+            "first": 114,
+            "held": 97,
+            "last": 97,
+            "median_sim": 5.9,
+            "n": 120,
+            "ok": 112,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 117,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          }
+        },
+        {
+          "difference": {
+            "better_starts": 2,
+            "ci95pp": [
+              -4.167,
+              2.5
+            ],
+            "gains": 3,
+            "losses": 4,
+            "n": 120,
+            "pp": -0.833,
+            "starts": 24,
+            "worse_starts": 3
+          },
+          "original": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                22,
+                24
+              ],
+              [
+                24,
+                24
+              ]
+            ],
+            "charged_sim": 6.2342,
+            "first": 117,
+            "held": 103,
+            "last": 104,
+            "median_sim": 5.9,
+            "n": 120,
+            "ok": 117,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 118,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                23,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                22,
+                24
+              ]
+            ],
+            "charged_sim": 6.3208,
+            "first": 116,
+            "held": 100,
+            "last": 106,
+            "median_sim": 5.95,
+            "n": 120,
+            "ok": 116,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 117,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          }
+        },
+        {
+          "difference": {
+            "better_starts": 3,
+            "ci95pp": [
+              -7.5,
+              4.167
+            ],
+            "gains": 4,
+            "losses": 6,
+            "n": 120,
+            "pp": -1.667,
+            "starts": 24,
+            "worse_starts": 5
+          },
+          "original": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                21,
+                24
+              ],
+              [
+                23,
+                24
+              ]
+            ],
+            "charged_sim": 6.3083,
+            "first": 116,
+            "held": 103,
+            "last": 104,
+            "median_sim": 5.95,
+            "n": 120,
+            "ok": 116,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 116,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                23,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                22,
+                24
+              ],
+              [
+                22,
+                24
+              ]
+            ],
+            "charged_sim": 6.3983,
+            "first": 115,
+            "held": 102,
+            "last": 104,
+            "median_sim": 5.95,
+            "n": 120,
+            "ok": 114,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 117,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          }
+        }
+      ]
+    },
+    "wait/32": {
+      "all": {
+        "difference": {
+          "better_starts": 2,
+          "ci95pp": [
+            -5.278,
+            4.444
+          ],
+          "gains": 10,
+          "losses": 13,
+          "n": 360,
+          "pp": -0.833,
+          "starts": 24,
+          "worse_starts": 8
+        },
+        "durable_difference": {
+          "better_starts": 6,
+          "ci95pp": [
+            -8.611,
+            1.389
+          ],
+          "gains": 18,
+          "losses": 31,
+          "n": 360,
+          "pp": -3.611,
+          "starts": 24,
+          "worse_starts": 12
+        },
+        "original": {
+          "before_contact_or_lift": 0,
+          "by_goal": [
+            [
+              72,
+              72
+            ],
+            [
+              72,
+              72
+            ],
+            [
+              70,
+              72
+            ],
+            [
+              67,
+              72
+            ],
+            [
+              69,
+              72
+            ]
+          ],
+          "charged_sim": 7.0171,
+          "first": 350,
+          "held": 315,
+          "last": 319,
+          "median_sim": 6.75,
+          "n": 360,
+          "ok": 350,
+          "ok_after_contact": 0,
+          "ok_despite_wrong_lift": 0,
+          "other_gripped": 0,
+          "requested_lift": 352,
+          "wrong_drop": 0,
+          "wrong_lift_after_clear": 0,
+          "wrong_place_only": 0
+        },
+        "replacement": {
+          "before_contact_or_lift": 0,
+          "by_goal": [
+            [
+              71,
+              72
+            ],
+            [
+              71,
+              72
+            ],
+            [
+              71,
+              72
+            ],
+            [
+              63,
+              72
+            ],
+            [
+              71,
+              72
+            ]
+          ],
+          "charged_sim": 7.0717,
+          "first": 349,
+          "held": 302,
+          "last": 311,
+          "median_sim": 6.75,
+          "n": 360,
+          "ok": 347,
+          "ok_after_contact": 0,
+          "ok_despite_wrong_lift": 0,
+          "other_gripped": 0,
+          "requested_lift": 354,
+          "wrong_drop": 0,
+          "wrong_lift_after_clear": 0,
+          "wrong_place_only": 0
+        },
+        "retention": {
+          "original": {
+            "by_goal": [
+              {
+                "held": 72,
+                "last": 72,
+                "n": 72,
+                "ok": 72
+              },
+              {
+                "held": 72,
+                "last": 72,
+                "n": 72,
+                "ok": 72
+              },
+              {
+                "held": 70,
+                "last": 70,
+                "n": 72,
+                "ok": 70
+              },
+              {
+                "held": 67,
+                "last": 67,
+                "n": 72,
+                "ok": 67
+              },
+              {
+                "held": 34,
+                "last": 38,
+                "n": 72,
+                "ok": 69
+              }
+            ],
+            "previous_contact": 0,
+            "previous_lift": 0
+          },
+          "replacement": {
+            "by_goal": [
+              {
+                "held": 71,
+                "last": 71,
+                "n": 72,
+                "ok": 71
+              },
+              {
+                "held": 71,
+                "last": 71,
+                "n": 72,
+                "ok": 71
+              },
+              {
+                "held": 71,
+                "last": 71,
+                "n": 72,
+                "ok": 71
+              },
+              {
+                "held": 62,
+                "last": 63,
+                "n": 72,
+                "ok": 63
+              },
+              {
+                "held": 27,
+                "last": 35,
+                "n": 72,
+                "ok": 71
+              }
+            ],
+            "previous_contact": 0,
+            "previous_lift": 0
+          }
+        }
+      },
+      "each": [
+        {
+          "difference": {
+            "better_starts": 1,
+            "ci95pp": [
+              -10.0,
+              1.667
+            ],
+            "gains": 2,
+            "losses": 7,
+            "n": 120,
+            "pp": -4.167,
+            "starts": 24,
+            "worse_starts": 6
+          },
+          "original": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                23,
+                24
+              ]
+            ],
+            "charged_sim": 6.9688,
+            "first": 118,
+            "held": 107,
+            "last": 108,
+            "median_sim": 6.725,
+            "n": 120,
+            "ok": 118,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 118,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                23,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                21,
+                24
+              ],
+              [
+                23,
+                24
+              ]
+            ],
+            "charged_sim": 7.1571,
+            "first": 114,
+            "held": 98,
+            "last": 101,
+            "median_sim": 6.75,
+            "n": 120,
+            "ok": 113,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 118,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          }
+        },
+        {
+          "difference": {
+            "better_starts": 2,
+            "ci95pp": [
+              -4.167,
+              6.667
+            ],
+            "gains": 4,
+            "losses": 3,
+            "n": 120,
+            "pp": 0.833,
+            "starts": 24,
+            "worse_starts": 3
+          },
+          "original": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                22,
+                24
+              ],
+              [
+                23,
+                24
+              ]
+            ],
+            "charged_sim": 7.0317,
+            "first": 116,
+            "held": 103,
+            "last": 105,
+            "median_sim": 6.725,
+            "n": 120,
+            "ok": 116,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 117,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                21,
+                24
+              ],
+              [
+                24,
+                24
+              ]
+            ],
+            "charged_sim": 7.0479,
+            "first": 118,
+            "held": 104,
+            "last": 108,
+            "median_sim": 6.75,
+            "n": 120,
+            "ok": 117,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 118,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          }
+        },
+        {
+          "difference": {
+            "better_starts": 2,
+            "ci95pp": [
+              -4.167,
+              6.667
+            ],
+            "gains": 4,
+            "losses": 3,
+            "n": 120,
+            "pp": 0.833,
+            "starts": 24,
+            "worse_starts": 3
+          },
+          "original": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                22,
+                24
+              ],
+              [
+                23,
+                24
+              ]
+            ],
+            "charged_sim": 7.0508,
+            "first": 116,
+            "held": 105,
+            "last": 106,
+            "median_sim": 6.75,
+            "n": 120,
+            "ok": 116,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 117,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                21,
+                24
+              ],
+              [
+                24,
+                24
+              ]
+            ],
+            "charged_sim": 7.01,
+            "first": 117,
+            "held": 100,
+            "last": 102,
+            "median_sim": 6.7,
+            "n": 120,
+            "ok": 117,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 0,
+            "requested_lift": 118,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 0,
+            "wrong_place_only": 0
+          }
+        }
+      ]
+    },
+    "wrong/16": {
+      "all": {
+        "difference": {
+          "better_starts": 24,
+          "ci95pp": [
+            62.222,
+            73.333
+          ],
+          "gains": 245,
+          "losses": 0,
+          "n": 360,
+          "pp": 68.056,
+          "starts": 24,
+          "worse_starts": 0
+        },
+        "durable_difference": {
+          "better_starts": 24,
+          "ci95pp": [
+            56.111,
+            64.444
+          ],
+          "gains": 218,
+          "losses": 0,
+          "n": 360,
+          "pp": 60.556,
+          "starts": 24,
+          "worse_starts": 0
+        },
+        "original": {
+          "before_contact_or_lift": 0,
+          "by_goal": [
+            [
+              2,
+              72
+            ],
+            [
+              0,
+              72
+            ],
+            [
+              0,
+              72
+            ],
+            [
+              0,
+              72
+            ],
+            [
+              0,
+              72
+            ]
+          ],
+          "charged_sim": 11.9812,
+          "first": 2,
+          "held": 2,
+          "last": 2,
+          "median_sim": 8.625,
+          "n": 360,
+          "ok": 2,
+          "ok_after_contact": 0,
+          "ok_despite_wrong_lift": 0,
+          "other_gripped": 350,
+          "requested_lift": 6,
+          "wrong_drop": 243,
+          "wrong_lift_after_clear": 350,
+          "wrong_place_only": 0
+        },
+        "replacement": {
+          "before_contact_or_lift": 0,
+          "by_goal": [
+            [
+              64,
+              72
+            ],
+            [
+              68,
+              72
+            ],
+            [
+              69,
+              72
+            ],
+            [
+              7,
+              72
+            ],
+            [
+              39,
+              72
+            ]
+          ],
+          "charged_sim": 7.9469,
+          "first": 252,
+          "held": 220,
+          "last": 229,
+          "median_sim": 5.75,
+          "n": 360,
+          "ok": 247,
+          "ok_after_contact": 0,
+          "ok_despite_wrong_lift": 0,
+          "other_gripped": 5,
+          "requested_lift": 278,
+          "wrong_drop": 0,
+          "wrong_lift_after_clear": 5,
+          "wrong_place_only": 0
+        },
+        "retention": {
+          "original": {
+            "by_goal": [
+              {
+                "held": 2,
+                "last": 2,
+                "n": 72,
+                "ok": 2
+              },
+              {
+                "held": 0,
+                "last": 0,
+                "n": 72,
+                "ok": 0
+              },
+              {
+                "held": 0,
+                "last": 0,
+                "n": 72,
+                "ok": 0
+              },
+              {
+                "held": 0,
+                "last": 0,
+                "n": 72,
+                "ok": 0
+              },
+              {
+                "held": 0,
+                "last": 0,
+                "n": 72,
+                "ok": 0
+              }
+            ],
+            "previous_contact": 0,
+            "previous_lift": 0
+          },
+          "replacement": {
+            "by_goal": [
+              {
+                "held": 64,
+                "last": 64,
+                "n": 72,
+                "ok": 64
+              },
+              {
+                "held": 68,
+                "last": 68,
+                "n": 72,
+                "ok": 68
+              },
+              {
+                "held": 69,
+                "last": 69,
+                "n": 72,
+                "ok": 69
+              },
+              {
+                "held": 7,
+                "last": 7,
+                "n": 72,
+                "ok": 7
+              },
+              {
+                "held": 12,
+                "last": 21,
+                "n": 72,
+                "ok": 39
+              }
+            ],
+            "previous_contact": 0,
+            "previous_lift": 0
+          }
+        }
+      },
+      "each": [
+        {
+          "difference": {
+            "better_starts": 24,
+            "ci95pp": [
+              60.833,
+              75.0
+            ],
+            "gains": 82,
+            "losses": 0,
+            "n": 120,
+            "pp": 68.333,
+            "starts": 24,
+            "worse_starts": 0
+          },
+          "original": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ]
+            ],
+            "charged_sim": 12.0,
+            "first": 0,
+            "held": 0,
+            "last": 0,
+            "median_sim": null,
+            "n": 120,
+            "ok": 0,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 116,
+            "requested_lift": 2,
+            "wrong_drop": 77,
+            "wrong_lift_after_clear": 116,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                21,
+                24
+              ],
+              [
+                22,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                2,
+                24
+              ],
+              [
+                14,
+                24
+              ]
+            ],
+            "charged_sim": 7.9171,
+            "first": 85,
+            "held": 72,
+            "last": 76,
+            "median_sim": 5.725,
+            "n": 120,
+            "ok": 82,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 1,
+            "requested_lift": 94,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 1,
+            "wrong_place_only": 0
+          }
+        },
+        {
+          "difference": {
+            "better_starts": 24,
+            "ci95pp": [
+              61.667,
+              74.167
+            ],
+            "gains": 82,
+            "losses": 0,
+            "n": 120,
+            "pp": 68.333,
+            "starts": 24,
+            "worse_starts": 0
+          },
+          "original": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ]
+            ],
+            "charged_sim": 12.0,
+            "first": 0,
+            "held": 0,
+            "last": 0,
+            "median_sim": null,
+            "n": 120,
+            "ok": 0,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 117,
+            "requested_lift": 2,
+            "wrong_drop": 80,
+            "wrong_lift_after_clear": 117,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                21,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                3,
+                24
+              ],
+              [
+                12,
+                24
+              ]
+            ],
+            "charged_sim": 7.9721,
+            "first": 83,
+            "held": 74,
+            "last": 76,
+            "median_sim": 5.7,
+            "n": 120,
+            "ok": 82,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 1,
+            "requested_lift": 91,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 1,
+            "wrong_place_only": 0
+          }
+        },
+        {
+          "difference": {
+            "better_starts": 24,
+            "ci95pp": [
+              60.833,
+              74.167
+            ],
+            "gains": 81,
+            "losses": 0,
+            "n": 120,
+            "pp": 67.5,
+            "starts": 24,
+            "worse_starts": 0
+          },
+          "original": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                2,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ]
+            ],
+            "charged_sim": 11.9437,
+            "first": 2,
+            "held": 2,
+            "last": 2,
+            "median_sim": 8.625,
+            "n": 120,
+            "ok": 2,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 117,
+            "requested_lift": 2,
+            "wrong_drop": 86,
+            "wrong_lift_after_clear": 117,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 0,
+            "by_goal": [
+              [
+                22,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                2,
+                24
+              ],
+              [
+                13,
+                24
+              ]
+            ],
+            "charged_sim": 7.9517,
+            "first": 84,
+            "held": 74,
+            "last": 77,
+            "median_sim": 5.75,
+            "n": 120,
+            "ok": 83,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 3,
+            "requested_lift": 93,
+            "wrong_drop": 0,
+            "wrong_lift_after_clear": 3,
+            "wrong_place_only": 0
+          }
+        }
+      ]
+    },
+    "wrong/32": {
+      "all": {
+        "difference": {
+          "better_starts": 12,
+          "ci95pp": [
+            5.0,
+            16.667
+          ],
+          "gains": 37,
+          "losses": 0,
+          "n": 360,
+          "pp": 10.278,
+          "starts": 24,
+          "worse_starts": 0
+        },
+        "durable_difference": {
+          "better_starts": 12,
+          "ci95pp": [
+            5.0,
+            16.667
+          ],
+          "gains": 37,
+          "losses": 0,
+          "n": 360,
+          "pp": 10.278,
+          "starts": 24,
+          "worse_starts": 0
+        },
+        "original": {
+          "before_contact_or_lift": 54,
+          "by_goal": [
+            [
+              0,
+              72
+            ],
+            [
+              0,
+              72
+            ],
+            [
+              0,
+              72
+            ],
+            [
+              0,
+              72
+            ],
+            [
+              0,
+              72
+            ]
+          ],
+          "charged_sim": 12.0,
+          "first": 0,
+          "held": 0,
+          "last": 0,
+          "median_sim": null,
+          "n": 360,
+          "ok": 0,
+          "ok_after_contact": 0,
+          "ok_despite_wrong_lift": 0,
+          "other_gripped": 355,
+          "requested_lift": 4,
+          "wrong_drop": 258,
+          "wrong_lift_after_clear": 301,
+          "wrong_place_only": 0
+        },
+        "replacement": {
+          "before_contact_or_lift": 54,
+          "by_goal": [
+            [
+              6,
+              72
+            ],
+            [
+              17,
+              72
+            ],
+            [
+              14,
+              72
+            ],
+            [
+              0,
+              72
+            ],
+            [
+              0,
+              72
+            ]
+          ],
+          "charged_sim": 11.559,
+          "first": 39,
+          "held": 37,
+          "last": 37,
+          "median_sim": 6.8,
+          "n": 360,
+          "ok": 37,
+          "ok_after_contact": 4,
+          "ok_despite_wrong_lift": 3,
+          "other_gripped": 291,
+          "requested_lift": 67,
+          "wrong_drop": 121,
+          "wrong_lift_after_clear": 238,
+          "wrong_place_only": 0
+        },
+        "retention": {
+          "original": {
+            "by_goal": [
+              {
+                "held": 0,
+                "last": 0,
+                "n": 72,
+                "ok": 0
+              },
+              {
+                "held": 0,
+                "last": 0,
+                "n": 72,
+                "ok": 0
+              },
+              {
+                "held": 0,
+                "last": 0,
+                "n": 72,
+                "ok": 0
+              },
+              {
+                "held": 0,
+                "last": 0,
+                "n": 72,
+                "ok": 0
+              },
+              {
+                "held": 0,
+                "last": 0,
+                "n": 72,
+                "ok": 0
+              }
+            ],
+            "previous_contact": 54,
+            "previous_lift": 0
+          },
+          "replacement": {
+            "by_goal": [
+              {
+                "held": 6,
+                "last": 6,
+                "n": 72,
+                "ok": 6
+              },
+              {
+                "held": 17,
+                "last": 17,
+                "n": 72,
+                "ok": 17
+              },
+              {
+                "held": 14,
+                "last": 14,
+                "n": 72,
+                "ok": 14
+              },
+              {
+                "held": 0,
+                "last": 0,
+                "n": 72,
+                "ok": 0
+              },
+              {
+                "held": 0,
+                "last": 0,
+                "n": 72,
+                "ok": 0
+              }
+            ],
+            "previous_contact": 54,
+            "previous_lift": 0
+          }
+        }
+      },
+      "each": [
+        {
+          "difference": {
+            "better_starts": 5,
+            "ci95pp": [
+              1.667,
+              14.167
+            ],
+            "gains": 9,
+            "losses": 0,
+            "n": 120,
+            "pp": 7.5,
+            "starts": 24,
+            "worse_starts": 0
+          },
+          "original": {
+            "before_contact_or_lift": 18,
+            "by_goal": [
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ]
+            ],
+            "charged_sim": 12.0,
+            "first": 0,
+            "held": 0,
+            "last": 0,
+            "median_sim": null,
+            "n": 120,
+            "ok": 0,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 119,
+            "requested_lift": 1,
+            "wrong_drop": 85,
+            "wrong_lift_after_clear": 101,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 18,
+            "by_goal": [
+              [
+                1,
+                24
+              ],
+              [
+                5,
+                24
+              ],
+              [
+                3,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ]
+            ],
+            "charged_sim": 11.6258,
+            "first": 9,
+            "held": 9,
+            "last": 9,
+            "median_sim": 6.45,
+            "n": 120,
+            "ok": 9,
+            "ok_after_contact": 1,
+            "ok_despite_wrong_lift": 1,
+            "other_gripped": 100,
+            "requested_lift": 18,
+            "wrong_drop": 42,
+            "wrong_lift_after_clear": 82,
+            "wrong_place_only": 0
+          }
+        },
+        {
+          "difference": {
+            "better_starts": 10,
+            "ci95pp": [
+              5.833,
+              18.333
+            ],
+            "gains": 14,
+            "losses": 0,
+            "n": 120,
+            "pp": 11.667,
+            "starts": 24,
+            "worse_starts": 0
+          },
+          "original": {
+            "before_contact_or_lift": 18,
+            "by_goal": [
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ]
+            ],
+            "charged_sim": 12.0,
+            "first": 0,
+            "held": 0,
+            "last": 0,
+            "median_sim": null,
+            "n": 120,
+            "ok": 0,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 118,
+            "requested_lift": 2,
+            "wrong_drop": 89,
+            "wrong_lift_after_clear": 100,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 18,
+            "by_goal": [
+              [
+                2,
+                24
+              ],
+              [
+                6,
+                24
+              ],
+              [
+                6,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ]
+            ],
+            "charged_sim": 11.57,
+            "first": 14,
+            "held": 14,
+            "last": 14,
+            "median_sim": 7.825,
+            "n": 120,
+            "ok": 14,
+            "ok_after_contact": 2,
+            "ok_despite_wrong_lift": 1,
+            "other_gripped": 96,
+            "requested_lift": 25,
+            "wrong_drop": 41,
+            "wrong_lift_after_clear": 79,
+            "wrong_place_only": 0
+          }
+        },
+        {
+          "difference": {
+            "better_starts": 9,
+            "ci95pp": [
+              5.0,
+              19.167
+            ],
+            "gains": 14,
+            "losses": 0,
+            "n": 120,
+            "pp": 11.667,
+            "starts": 24,
+            "worse_starts": 0
+          },
+          "original": {
+            "before_contact_or_lift": 18,
+            "by_goal": [
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ]
+            ],
+            "charged_sim": 12.0,
+            "first": 0,
+            "held": 0,
+            "last": 0,
+            "median_sim": null,
+            "n": 120,
+            "ok": 0,
+            "ok_after_contact": 0,
+            "ok_despite_wrong_lift": 0,
+            "other_gripped": 118,
+            "requested_lift": 1,
+            "wrong_drop": 84,
+            "wrong_lift_after_clear": 100,
+            "wrong_place_only": 0
+          },
+          "replacement": {
+            "before_contact_or_lift": 18,
+            "by_goal": [
+              [
+                3,
+                24
+              ],
+              [
+                6,
+                24
+              ],
+              [
+                5,
+                24
+              ],
+              [
+                0,
+                24
+              ],
+              [
+                0,
+                24
+              ]
+            ],
+            "charged_sim": 11.4812,
+            "first": 16,
+            "held": 14,
+            "last": 14,
+            "median_sim": 7.225,
+            "n": 120,
+            "ok": 14,
+            "ok_after_contact": 1,
+            "ok_despite_wrong_lift": 1,
+            "other_gripped": 95,
+            "requested_lift": 24,
+            "wrong_drop": 38,
+            "wrong_lift_after_clear": 77,
+            "wrong_place_only": 0
+          }
+        }
+      ]
+    }
+  },
+  "new_training": {
+    "distinct_initial": 288,
+    "same": {
+      "before_contact_or_lift": 95,
+      "by_goal": [
+        [
+          145,
+          147
+        ],
+        [
+          147,
+          147
+        ],
+        [
+          145,
+          147
+        ],
+        [
+          133,
+          141
+        ],
+        [
+          137,
+          141
+        ]
+      ],
+      "charged_sim": 5.8404,
+      "first": 711,
+      "held": 621,
+      "last": 634,
+      "median_sim": 5.6,
+      "n": 723,
+      "ok": 707,
+      "ok_after_contact": 90,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 716,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "same/10-19": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          34,
+          34
+        ],
+        [
+          34,
+          34
+        ],
+        [
+          32,
+          34
+        ],
+        [
+          32,
+          34
+        ],
+        [
+          34,
+          34
+        ]
+      ],
+      "charged_sim": 5.8826,
+      "first": 167,
+      "held": 143,
+      "last": 146,
+      "median_sim": 5.6,
+      "n": 170,
+      "ok": 166,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 169,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "same/20-28": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          43,
+          44
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          32,
+          34
+        ],
+        [
+          33,
+          34
+        ]
+      ],
+      "charged_sim": 5.8087,
+      "first": 198,
+      "held": 175,
+      "last": 179,
+      "median_sim": 5.6,
+      "n": 200,
+      "ok": 196,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 199,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "same/29-34": {
+      "before_contact_or_lift": 39,
+      "by_goal": [
+        [
+          51,
+          51
+        ],
+        [
+          51,
+          51
+        ],
+        [
+          51,
+          51
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          47,
+          48
+        ]
+      ],
+      "charged_sim": 5.7586,
+      "first": 247,
+      "held": 221,
+      "last": 224,
+      "median_sim": 5.6,
+      "n": 249,
+      "ok": 247,
+      "ok_after_contact": 37,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 247,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "same/35-38": {
+      "before_contact_or_lift": 56,
+      "by_goal": [
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          22,
+          25
+        ],
+        [
+          23,
+          25
+        ]
+      ],
+      "charged_sim": 6.0279,
+      "first": 99,
+      "held": 82,
+      "last": 85,
+      "median_sim": 5.575,
+      "n": 104,
+      "ok": 98,
+      "ok_after_contact": 53,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 101,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "wrong": {
+      "before_contact_or_lift": 100,
+      "by_goal": [
+        [
+          136,
+          141
+        ],
+        [
+          140,
+          141
+        ],
+        [
+          136,
+          141
+        ],
+        [
+          144,
+          147
+        ],
+        [
+          136,
+          147
+        ]
+      ],
+      "charged_sim": 6.8913,
+      "first": 703,
+      "held": 604,
+      "last": 623,
+      "median_sim": 6.65,
+      "n": 717,
+      "ok": 692,
+      "ok_after_contact": 96,
+      "ok_despite_wrong_lift": 2,
+      "other_gripped": 2,
+      "requested_lift": 710,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "wrong/10-19": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          30,
+          34
+        ],
+        [
+          34,
+          34
+        ],
+        [
+          34,
+          34
+        ],
+        [
+          34,
+          34
+        ],
+        [
+          33,
+          34
+        ]
+      ],
+      "charged_sim": 6.2379,
+      "first": 167,
+      "held": 147,
+      "last": 153,
+      "median_sim": 6.05,
+      "n": 170,
+      "ok": 165,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 169,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "wrong/20-28": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          34,
+          34
+        ],
+        [
+          34,
+          34
+        ],
+        [
+          32,
+          34
+        ],
+        [
+          42,
+          44
+        ],
+        [
+          40,
+          44
+        ]
+      ],
+      "charged_sim": 6.8866,
+      "first": 184,
+      "held": 154,
+      "last": 160,
+      "median_sim": 6.6,
+      "n": 190,
+      "ok": 182,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 186,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "wrong/29-34": {
+      "before_contact_or_lift": 46,
+      "by_goal": [
+        [
+          47,
+          48
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          45,
+          48
+        ],
+        [
+          51,
+          51
+        ],
+        [
+          49,
+          51
+        ]
+      ],
+      "charged_sim": 7.1266,
+      "first": 241,
+      "held": 209,
+      "last": 215,
+      "median_sim": 6.9,
+      "n": 246,
+      "ok": 239,
+      "ok_after_contact": 44,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 244,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "wrong/35-38": {
+      "before_contact_or_lift": 54,
+      "by_goal": [
+        [
+          25,
+          25
+        ],
+        [
+          25,
+          25
+        ],
+        [
+          25,
+          25
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          14,
+          18
+        ]
+      ],
+      "charged_sim": 7.3784,
+      "first": 111,
+      "held": 94,
+      "last": 95,
+      "median_sim": 7.05,
+      "n": 111,
+      "ok": 106,
+      "ok_after_contact": 52,
+      "ok_despite_wrong_lift": 2,
+      "other_gripped": 2,
+      "requested_lift": 111,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    }
+  }
+}
