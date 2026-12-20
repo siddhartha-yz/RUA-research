@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ora 怎样边执行边取动作</title>
+<style>
+:root{--ink:#172f2a;--g:#006d59;--rust:#ac4319;--rule:#d7e1d9}
+body{margin:0;background:#f7f7f2;color:var(--ink);font:15px/1.65 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:30px 4vw}h1{margin:18px 0 8px;line-height:1.2;font-size:clamp(24px,4vw,39px);text-wrap:balance}h2{font-size:18px;margin:0}p{margin:6px 0;color:#43514c}a{color:#096a59}
+header,.ctrl,nav,.metrics,.axis,.track{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+header,.hint,footer{font-size:13px;color:#54675e}
+button,select{font:inherit;font-size:14px;color:var(--ink);border:1px solid #c3d0c9;background:white;border-radius:6px;padding:6px 13px;cursor:pointer}
+button[aria-pressed=true]{background:#153f37;color:white;border-color:#153f37}button:disabled{opacity:.4}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8aafec}
+section{border:1px solid var(--rule);border-radius:13px;background:#fffffc;overflow:hidden;margin:16px 0}
+.ctrl{margin:23px 0 8px}.ctrl label{font-size:14px}.top{padding:14px 19px;background:#e9f1e8;color:#1a493d}
+.metrics{gap:0;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule)}
+.metrics>div{padding:15px 19px}.metrics>div+div{border-left:1px solid var(--rule)}.metrics b{display:block;font-size:clamp(17px,2.8vw,28px);line-height:1.45;white-space:nowrap}.metrics small{font-size:14px}
+.g{color:var(--g)}.r{color:var(--rust)}
+.graph{padding:21px 25px 16px}
+.plot{position:relative;margin:0 8px 0 104px; padding-top:15px}
+.track{height:54px;position:relative;flex-wrap:nowrap;gap:0}
+.track b{position:absolute;right:calc(100% + 16px);white-space:nowrap;font-size:14px}
+.bg{width:100%;background:#ebefeb;height:12px;border-radius:3px}
+.dot{position:absolute;top:50%;transform:translate(-50%,-50%);width:3px;height:24px;border-radius:2px;background:var(--g)}
+.new{background:white;width:7px;height:22px;border:2px solid var(--g)}
+.seg{position:absolute;top:calc(50% - 7px);height:14px;background:#3070a0;border-radius:2px}
+#late .seg{background:#bb552a}
+.axis{position:relative;border-top:1px solid #c8d4ce;height:33px}
+.axis span{font-size:12px;position:absolute;transform:translateX(-50%);top:6px;color:#566961}
+#due{position:absolute;top:14px;bottom:33px;border-left:1.5px dashed var(--rust);z-index:1}
+.legend{font-size:13px;color:#53665c;margin-top:6px}
+.dash{color:var(--rust);margin-right:4px;font-weight:700}
+.events{padding:11px 20px;border-top:1px solid var(--rule);font-size:14px}
+.event{display:grid;grid-template-columns:106px 1fr;align-items:baseline;gap:10px;padding:3px 0}
+.event span:first-child{text-align:right;font-weight:700}
+.event span:nth-child(2){border-left:1px solid var(--rule);padding-left:12px}
+.switch{display:flex;align-items:center;gap:10px;margin:11px 0}.switch input{accent-color:var(--g);flex:1;width:40px;min-width:40px}
+footer{margin:22px 0 0;padding:11px 0 0;border-top:1px solid var(--rule)}
+@media(max-width:620px){main{padding-top:20px}.ctrl{align-items:start}.graph{padding:12px 19px 10px 12px}.metrics>div{padding:10px 8px}.metrics small{font-size:12px}.metrics b{font-size:16px}.plot{margin-left:75px}.track b{font-size:12px;right:calc(100% + 9px)}.track{height:41px}.axis span{font-size:10px}.dot{width:2px;height:19px}.new{width:4px}.event{grid-template-columns:70px 1fr;gap:6px;font-size:12px}.events{padding:10px}.event span:nth-child(2){padding-left:8px}.switch button,select,button{font-size:13px;padding:6px 9px}.hint{font-size:12px}.top{font-size:14px;padding:12px}}
+</style>
+<main><header><b>RoboColosseum　/　11 组双臂机器人真机日志</b><span>2026.12.20</span></header>
+<h1>这组动作还在执行，下一组何时请求？</h1>
+<p>Ora 的底模是 Qwen3.5-9B。11 次尝试中，1,590 次后续请求全部在上一组最后一步之前发出。按每秒 30 步算，没有一次在第 6 步该下发时拿到新结果。</p>
+<div class="ctrl"><nav><button id="ora" aria-pressed="true">Ora</button><button id="peer" aria-pressed="false">同题对手</button></nav>
+<label>同题记录　<select id="trial"></select></label></div>
+<div class="switch"><button id="prev">上一次</button><input id="index" type="range" aria-label="选择后续请求" min="1" value="1"><button id="next">下一次</button></div>
+<div class="hint" id="selection"></div>
+<section>
+<div class="top" id="message" aria-live="polite"></div>
+<div class="metrics">
+<div><small>发出新请求</small><b class="g" id="sent"></b></div><div><small>下一步应下发</small><b id="expected"></b></div><div><small>收到新动作</small><b class="r" id="received"></b></div>
+</div>
+<div class="graph">
+<div class="plot">
+<div class="track" id="cmd"><b>下发动作</b><div class="bg"></div></div>
+<div class="track" id="request"><b>请求到返回</b><div class="bg"></div></div>
+<div class="track" id="late"><b>返回晚了</b><div class="bg"></div></div>
+<div id="due"></div><div class="axis" id="axis"></div>
+</div>
+<div class="legend"><span class="g">实线短刻度</span>是这一组的每一步。空心刻度是下一组第一步。<span class="dash">┊</span>虚线是假设维持 30 Hz 时，最后一步再过 33.3 毫秒的时刻。</div>
+</div>
+<div class="events" id="events"></div></section>
+<h2>记录里能看出什么</h2>
+<p id="motion"></p>
+<p>下发时刻取同一步左右臂首次成功命令中较晚的那个。蓝条包含传输、排队和计算。橙条只表示结果晚到的时间，手可能还在移动。看不到服务端何时开始计算。</p>
+<footer>每条记录有独立时钟。对手与 Ora 的按钮展示同一任务各自的尝试，不把两个模型的不同请求强行对齐。<a href="https://github.com/siddhartha-yz/RUA-research/blob/main/results/qwen4-rolling/decision/action_overlap.md">统计口径与代码</a> · <a href="https://robocolosseum.ai/evals?robot=yam&amp;track=open&amp;policy=Ora">公开评测</a></footer></main>
+<script type="application/json" id="records">__DATA__</script>
+<script>
+const $=x=>document.getElementById(x),data=JSON.parse($('records').textContent).pairs
+let side='ora'
+const opponent=r=>r.opponent==='pi05-yam'?'π0.5':'GR00T N1.7'
+data.forEach((r,i)=>$('trial').add(new Option(r.id+'　对 '+opponent(r),i)))
+function show(){
+ const pair=data[+$('trial').value],rows=pair[side],peer=opponent(pair)
+ const model=side==='ora'?'Ora':peer,slider=$('index')
+ slider.max=rows.length
+ const i=Number(slider.value)
+ $('prev').disabled=i===1;$('next').disabled=i===rows.length
+ $('peer').textContent=peer
+ $('ora').setAttribute('aria-pressed',String(side==='ora'))
+ $('peer').setAttribute('aria-pressed',String(side==='peer'))
+ const [send,recv,first,last,next,number,early,late,ticks]=rows[i-1]
+ const due=last+1000/30,mx=Math.ceil((Math.max(next||recv,recv)-first)/100)*100
+ const pct=x=>100*(x-first)/mx+'%',ms=x=>x.toFixed(1)+' ms',time=x=>ms(x-first)
+ $('selection').textContent=model+'　第 '+i+' / '+rows.length+' 次后续请求　·　横轴单位为毫秒　·　从这组第 1 步开始计时'
+ $('message').textContent=(send<last?'第 '+number+' 步和第 '+(number+1)+' 步之间就请求了下一组。':'全部 '+ticks.length+' 步下发后才请求下一组。')+'从请求到返回用了 '+ms(recv-send)+'，比按原节奏接上下一步晚了 '+ms(recv-due)+'。'
+ $('sent').textContent=time(send);$('received').textContent=time(recv);$('expected').textContent=time(due)
+ document.querySelectorAll('.dot,.seg').forEach(x=>x.remove())
+ function bar(id,kind,t,u){
+   const marker=document.createElement('i');marker.className=kind;marker.style.left=pct(t)
+   if(u)marker.style.width=(100*(u-t)/mx)+'%'
+   $(id).append(marker)
+ }
+ ticks.forEach(t=>bar('cmd','dot',t))
+ if(next!=null)bar('cmd','dot new',next)
+ bar('request','seg',send,recv);bar('late','seg',due,recv)
+ $('due').style.left=pct(due);$('axis').replaceChildren()
+ let scale=window.innerWidth>600?(mx%500===0?5:6):4
+ for(let j=0;j<=scale;j++){
+  const tick=document.createElement('span');tick.style.left=(100*j/scale)+'%';tick.textContent=Math.round(mx*j/scale)
+  $('axis').append(tick)
+ }
+ const vals=[[first,'本组第 1 步'],[last,'本组第 '+ticks.length+' 步'],[send,'客户端发出下一组请求'],[recv,'客户端拿到返回结果'],[due,'按 30 Hz 应该下发下一步']]
+ if(next!=null)vals.push([next,'实际下发下一组第 1 步'])
+ $('events').innerHTML=vals.sort((a,b)=>a[0]-b[0]).map(([t,z])=>'<div class="event"><span>'+time(t)+'</span><span>'+z+'</span></div>').join('')
+ if(next==null)$('events').innerHTML+='<div class="hint">记录到此结束，未下发下一组的第 1 步。</div>'
+ $('motion').textContent=side==='ora'?'本次请求刚发出时，取第一个完整的 100 毫秒窗口，双手中移动较多的一只净位移 '+early.toFixed(2)+' 毫米。返回前最后一个 100 毫秒窗口为 '+late.toFixed(2)+' 毫米。两个窗口各自取较大值。':'这 11 对中的 π0.5 和 GR00T 后续请求都在前一段最后一步之后发出。这里没有为对手计算手的净位移。'
+}
+for(const k of ['ora','peer'])$(k).onclick=()=>{side=k;$('index').value=1;show()}
+$('index').oninput=show
+$('trial').onchange=()=>{$('index').value=1;show()}
+$('prev').onclick=()=>{$('index').stepDown();show()}
+$('next').onclick=()=>{$('index').stepUp();show()}
+window.onresize=show
+show()
+</script>
+</html>

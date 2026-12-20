@@ -2,6 +2,8 @@
 
 2026 年 12 月 20 日　[第三方真机记录和社区讨论](community.md) · [时间线与逐任务数据](audit.html) · [Qwen4 实验](README.md) · [复算](reproduce.md)
 
+**Ora 从 [Qwen/Qwen3.5-9B](https://huggingface.co/Amazon-FAR/Ora-BF16) 初始化。** 在 RoboColosseum 有完整命令日志的 11 次运行里，1,590 次后续请求全部早于上一组最后一步，返回仍赶不上 30 Hz 下一个控制时刻。[逐步计时与源码](action_overlap.md)
+
 **先看一个反例。** 第三方真机盲测里，Ora 接到交换两块积木的要求，移动了其中一块又撞桌急停，仍获评测者偏好。它比对手多做了一步。知道谁赢，仍然不知道它能否在动作中接收新要求。[现场记录汇总](community.md)中可按 `04a45f` 回查。
 
 这里读的是 Amazon FAR、Berkeley 和 CMU 发布的 [Ora 项目长文](https://ora-omni.github.io/)、[公开源码](https://github.com/amazon-far/Ora/blob/c7198cb8c6ff0d595ae7601c99a8643bfa03511e/README.md)、[权重配置](https://huggingface.co/Amazon-FAR/Ora-BF16/blob/88b958391af7f29bcbbd166727d104d45391b713/ora_config.json)和[展示日志](https://ora-omni.github.io/gallery/index.json)。截至检查时，技术报告、完整训练流程和 RL 部分仍标作后续开放。以下把原作者报告、读代码、我对公开数值的复算及待验证的想法分开。

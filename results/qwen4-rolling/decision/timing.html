@@ -61,7 +61,7 @@ function paint(){
  $('title').textContent='Ora 与 '+peer+' 的任务用时'
  $('lead').textContent=mode==='both'?'只看同一题、双方都拿满分的尝试。切换计时方式，可以比较真实用时与录像长度。':'每行比较两个模型做同一个任务的用时。失败也可能提前结束。'
  $('status').textContent=rows.length+' 对计分　·　'+ok.length+' 对有计时　·　当前 '+n+' 对　·　单位为秒'
- $('note').innerHTML='<h2>计时从哪里开始？</h2><p>标为“末次观测”的记录从录制开始算到最后一条动作对应的观测，包含中途等待，可能漏掉最后一个动作的执行和收尾。标为“完整起止”的记录直接取客户端结束与开始事件之差。两种口径都不含下一次任务的场景重置。</p><p>公开的 64 组可比记录中，53 组采用末次观测，11 组采用完整起止。两组 Astra 对照缺少一侧或两侧记录，仅在计分时保留。编号为公开评测编号的末六位。</p>'
+ $('note').innerHTML='<h2>执行这组动作时，可以先取下一组吗？</h2><p>Ora 的底模是 Qwen3.5-9B。11 组完整事件中，1,590 次后续请求全在前一组最后一步前发出。请求到返回中位数 518.7 毫秒，超过 5 步约 167 毫秒的周期。<a href="https://github.com/siddhartha-yz/RUA-research/blob/main/results/qwen4-rolling/decision/action_overlap.md">查看请求与执行的时间线</a>。</p><h2>计时从哪里开始？</h2><p>标为“末次观测”的记录从录制开始算到最后一条动作对应的观测，包含中途等待，可能漏掉最后一个动作的执行和收尾。标为“完整起止”的记录直接取客户端结束与开始事件之差。两种口径都不含下一次任务的场景重置。</p><p>公开的 64 组可比记录中，53 组采用末次观测，11 组采用完整起止。两组 Astra 对照缺少一侧或两侧记录，仅在计分时保留。编号为公开评测编号的末六位。</p>'
  if(!n){$('totals').hidden=true;$('plot').innerHTML='';$('info').textContent='这一筛选下没有可用的同题对照。选择“含未完成”可以查看该对手全部可比记录。';return}
  $('totals').innerHTML=stat('Ora 累计',time(a),'平均 '+fmt(a/n),'teal')+stat(peer+' 累计',time(b),'平均 '+fmt(b/n),'rust')+stat('总时长之比',(a/b).toFixed(2)+' 倍','Ora ÷ '+short)
  let exact=selected.filter(r=>r.ora.method==='episode').length

@@ -2,7 +2,7 @@
 
 2026 年 12 月 20 日　[三段实验录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/qwen4-explicit-decisions-2026-12-20) · [实验复算](reproduce.md) · [项目历史](../README.md)
 
-**研究背景**　[Ora 和对手的真机任务总耗时](task_time.md) · [Ora 的 199 份现场反馈、其中与 π0.5 同题的 23 份逐条分析](community.md) · [Ora 的动作码、时钟和重发旧图](ora.md) · [真机记录和对手对照图，下载到本地打开](audit.html) · [最近有哪些方案和反例](field.md)
+**研究背景**　[Ora 执行动作时有没有在请求下一组](action_overlap.md) · [Ora 和对手的真机任务总耗时](task_time.md) · [Ora 的 199 份现场反馈、其中与 π0.5 同题的 23 份逐条分析](community.md) · [Ora 的动作码、时钟和重发旧图](ora.md) · [真机记录和对手对照图，下载到本地打开](audit.html) · [最近有哪些方案和反例](field.md)
 
 手里已经夹住黄油。现在要求放回去，再给 Mina 装她最后订的那件东西。有人在途中互换了几次订单。手可以立刻往回走，选哪一件却需要算。我们的测试问了三件事。
 

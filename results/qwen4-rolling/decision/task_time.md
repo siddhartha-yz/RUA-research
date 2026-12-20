@@ -1,8 +1,10 @@
 # Ora 做完一道真机任务要多久
 
-[同题计时图，下载到本地打开](timing.html) · [逐次数据与汇总](results/task_time.json) · [任务表现与评语](community.md) · [回到 Qwen4 实验](README.md)
+[请求与执行如何重叠](action_overlap.md) · [同题计时图，下载到本地打开](timing.html) · [逐次数据与汇总](results/task_time.json) · [任务表现与评语](community.md) · [回到 Qwen4 实验](README.md)
 
-**Ora 和 GPT-6.2 Astra 都完成的 5 道题，Ora 用了约 17 分 41 秒，Astra 约 7 分 29 秒。** 时间比为 2.36。只看录像会把先后顺序看反。这 5 题的录像合起来，Ora 只有 34.2 秒，Astra 有 63.6 秒。两者等待下一批动作的时间都没有按原速显示。
+**计时更正**　Ora 的底模为 [Qwen3.5-9B](https://huggingface.co/Amazon-FAR/Ora-BF16)。有命令时间的 11 次运行中，1,590 次后续请求全部在上一组最后一步前发出。92.4% 表示请求从观测到返回覆盖的时间占比，里面包含机械臂仍在执行动作的时间，不能解读成停等比例。[按次展开](action_overlap.md)
+
+**Ora 和 GPT-6.2 Astra 都完成的 5 道题，Ora 用了约 17 分 41 秒，Astra 约 7 分 29 秒。** 时间比为 2.36。只看录像会把先后顺序看反。这 5 题的录像合起来，Ora 只有 34.2 秒，Astra 有 63.6 秒。两者等待下一批动作的时间都没有按原速显示。这里的 5 对没有逐次请求时刻，无法区分提前请求后响应晚到与执行完再请求。
 
 ## 同一道题，两边都完成
 
@@ -48,7 +50,7 @@ Astra 在其中 4 道题较早结束。最接近的绿方块相差 2.3 秒，最
 
 另外四道同获满分的 Astra 对照也有这个现象。5 题合计 1,025 步，200 个跨组间隔都超过 1 秒，820 个组内间隔都短于 1 秒。跨组间隔占 995.36 / 1,061.46 秒，约 93.8%。64 份可查的 Ora 配置均标为 `rl169-yam-linear-fp8-20261204`，每次最多给 5 步，控制频率配置为 30 Hz。配置只能说明这批部署如何请求动作。
 
-**另外 11 对有请求日志**，共 6 对 π0.5 和 5 对 GR00T，没有 Astra。Ora 总耗时 1,063.64 秒。从观测就绪到客户端拿到动作的 1,601 个时段互不重叠，合计 982.66 秒，占 92.4%。其中 1,600 次给出 5 步，1 次给出 1 步。这个时间含传输、排队、推理等环节。没有设备侧计时，无法算出模型计算独占了几秒。
+**另外 11 对有请求日志**，共 6 对 π0.5 和 5 对 GR00T，没有 Astra。Ora 总耗时 1,063.64 秒。从观测就绪到客户端拿到动作的 1,601 个时段互不重叠，合计 982.66 秒，占 92.4%。其中 1,600 次给出 5 步，1 次给出 1 步。这段时间可与前一组动作执行重叠，含传输、排队、推理等环节。没有设备侧计时，无法算出模型计算独占了几秒。
 
 其中有 9 对两边都正好执行了 800 步，下面比较同一批任务中相同的动作步数。时间均为每次尝试的平均秒数。
 
@@ -57,7 +59,7 @@ Astra 在其中 4 道题较早结束。最接近的绿方块相差 2.3 秒，最
 | Ora 与 π0.5 | 5 | 160 / 27 | 98.1 / 6.2 | 106.1 / 33.0 |
 | Ora 与 GR00T N1.7 | 4 | 160 / 50 | 95.3 / 11.4 | 103.1 / 37.6 |
 
-π0.5 每次可给 30 步，GR00T 每次可给 16 步。Ora 的单次请求也更久。这 9 对说明批次大小和每次请求耗时都值得看。它们没有把硬件、网络或提前停下来的条件统一，无法据此断定把 Ora 改成 30 步会加快多少，或者是否还能及时改令。
+π0.5 每次可给 30 步，GR00T 每次可给 16 步。Ora 的单次请求也更久。这 9 对说明批次大小和每次请求耗时都值得看。日志里 Ora 提前发起请求，另两种模型在上一组下发后才发起请求。它们没有把硬件、网络或提前停下来的条件统一，无法据此断定把 Ora 改成 30 步会加快多少，或者是否还能及时改令。
 
 ## RoboCurve 单独算
 
@@ -77,7 +79,7 @@ Astra 在其中 4 道题较早结束。最接近的绿方块相差 2.3 秒，最
 
 [RoboColosseum 公开数据说明](https://huggingface.co/datasets/RoboColosseum/RoboColosseum-25K)解释了每步取一帧的格式。该批打包数据只到 12 月 1 日。此次直接取评测展示页中每对的公开数据，如[拿勺子对照的两侧记录索引](https://robocolosseum.ai/api/eval/review/assignments/ev_81600f601cce2ac74771f0455062b0de/datasets)，核对两侧策略、得分、真实执行标记和各自的 `meta/colosseum.json`。
 
-1. 对逐步记录，`captured_at` 以开始录制为零点。[录制时钟](https://github.com/RoboColosseum/robocolosseum-client/blob/6f98f003bce945c067366bd1f23c799c7772d1d9/src/colosseum_client/recording.py#L99-L131)和[控制循环](https://github.com/RoboColosseum/robocolosseum-client/blob/6f98f003bce945c067366bd1f23c799c7772d1d9/src/colosseum_client/evaluation.py#L523-L572)显示，观测打点在请求动作之前。用末次时间戳，保留第一次观测之前计入的等待和中间停顿。[导出代码](https://github.com/RoboColosseum/robocolosseum-client/blob/6f98f003bce945c067366bd1f23c799c7772d1d9/src/colosseum_client/lerobot_export.py#L70-L76)会去掉没有动作的最后一帧。因此可能漏掉最后一次推理、执行与停止等待，无法推出精确结束或评判时间。客户端源码取 12 月 17 日版本，用于解释数据格式，无法确认所有部署均使用同一提交。
+1. 对逐步记录，`captured_at` 以开始录制为零点。[录制时钟](https://github.com/RoboColosseum/robocolosseum-client/blob/6f98f003bce945c067366bd1f23c799c7772d1d9/src/colosseum_client/recording.py#L99-L131)和[通用控制循环](https://github.com/RoboColosseum/robocolosseum-client/blob/6f98f003bce945c067366bd1f23c799c7772d1d9/src/colosseum_client/evaluation.py#L523-L572)描述了一种记录方式。实际 Ora 的请求顺序与该通用循环存在差异，不能从逐步记录单独恢复请求时刻。用末次时间戳，保留第一次观测之前计入的等待和中间停顿。[导出代码](https://github.com/RoboColosseum/robocolosseum-client/blob/6f98f003bce945c067366bd1f23c799c7772d1d9/src/colosseum_client/lerobot_export.py#L70-L76)会去掉没有动作的最后一帧。因此可能漏掉最后一次推理、执行与停止等待，无法推出精确结束或评判时间。客户端源码取 12 月 17 日版本，用于解释数据格式，无法确认所有部署均使用同一提交。
 2. 连续记录的 30 Hz 视频从首次成功发出动作后才起算。使用[客户端事件时钟](https://github.com/RoboColosseum/robocolosseum-client/blob/6f98f003bce945c067366bd1f23c799c7772d1d9/src/colosseum_client/roboeval_shared.py#L86-L103)的 `episode_end − episode_start`，与公开 Parquet 中的同名事件交叉验证。每次响应取 `action_ready_monotonic_s − observation_monotonic_s`，只在同一台机器的同一次运行内相减。
 3. 129 份有记录的尝试各有三个机位。另取 387 个公开视频的文件头独立核对，均为 30 帧每秒，各机位帧数与相应动作记录一致。录像时长仅用来演示播放速度的偏差。
 4. 结果保存比较编号、相对秒数、计数、得分和分类。复算无需图像、账户或 GPU。公开页面会更新，离线入口固定在这 66 对和 360 轮运行。
