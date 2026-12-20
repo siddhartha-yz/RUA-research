@@ -87,7 +87,7 @@ def source(root, spec):
                         len(raw["signals"]),
                         w * (1 + (r["history"] > 1)),
                     )
-                    if r["history"] > 1 and "pick" in r:
+                    if r["history"] > 1 and "pick" in r and "released_at" not in r:
                         np.testing.assert_array_equal(h[0, :w], h[0, w:])
                     if r["choice_live"]:
                         j = next(
@@ -176,7 +176,7 @@ def pack(root, split="dev", spec=None, fx=None):
     spec = spec or DEV
     trials, info = source(root, spec)
     act = {"combined": summary(root / "combined/fit.json")}
-    if "devraw16" in spec:
+    if set(spec) & {"devraw16", "billraw"}:
         cfg = read(root / "verifiedraw/fit.json")
         act["verifiedraw"] = {
             **summary(root / "verifiedraw/fit.json"),
