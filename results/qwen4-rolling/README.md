@@ -1,5 +1,11 @@
 # 冻结 Qwen4，直接让动作头控制 LIBERO
 
+**[只练其他物品，能追上滑走的牛奶吗](tempo/transfer.md)**　6,000 次仿真。四件轮流留出的商品，普通加练 136/320，练其他商品的纠偏 168/320，直接练过该商品的纠偏 286/320。[两段实测录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-transfer-2026-12-21)
+
+**[给 π0.5 同一批装篮示范再比](tempo/pi_adapt.md)**　说清两件商品和顺序，按序放稳从 17/96 到 44/96。让它自己推断到店顺序，从 10/96 到 8/96。
+
+**[只给最终要拿的物品，能学会何时动手吗](tempo/hazard_note.md)**　两个训练种子都在 40 道积分开发题上提前选对 40 次。改成必须等新图时仍会抢跑。[双帧评测方案](tempo/contest_plan.md)
+
 **[Qwen4 答了酒架，手却把碗放上盘子](tempo/alias.md)**　同一次推理只改手怎么读地点，仿真重放从 104/144 到 116/144。独立实测是 111/144。[两组原速录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-rack-2026-12-21)
 
 **[第一件已经放好，手还需要重新判断吗](tempo/rank.md)**　48 对新题，给动作网络保留进度，Qwen4 从 48/96 到 55/96，成功率差值区间跨零，失败计满平均快 1.07 秒。另查 Ora 关思考只有 1/96 按序完成的原因。
