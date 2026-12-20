@@ -99,6 +99,9 @@ def collect(root):
                         "wall_s": round(m["wall_duration_s"], 6),
                         "physical_s": n / 20,
                         "calls": m["tool_requests"],
+                        "arm": b["robot_start"]["arm_qpos_from_init_state"],
+                        "task_digest": b["files"]["bddl_loaded_sha256"][:24],
+                        "init_digest": b["files"]["init_sha256"][:24],
                     }
                 )
     rows.sort(key=lambda x: (x["task"], x["index"]))
@@ -138,11 +141,46 @@ def summarize(rows):
     }
 
 
+def verify(info, root):
+    """Check benchmark files and each saved state. Never loads a model."""
+    import numpy as np
+    from bag_world import official
+    from libero.libero import benchmark
+
+    suite = benchmark.get_benchmark_dict()["libero_10"]()
+    for i, (world, _, text) in enumerate(CASES):
+        task = Path(suite.get_task_bddl_file_path(i))
+        init = (
+            task.parents[2] / "init_files" / "libero_10" / (task.stem + ".pruned_init")
+        )
+        cases = official(suite, i)
+        assert suite.get_task(i).language == text
+        selected = [x for x in info["runs"] if x["task"] == i]
+        assert {x["index"] for x in selected} == set(range(10)) and len(selected) == 10
+        for x in selected:
+            assert x["world"] == world
+            for k, p in [("task_digest", task), ("init_digest", init)]:
+                assert hashlib.sha256(p.read_bytes()).hexdigest()[:24] == x[k]
+            v = cases[x["index"]]
+            np.testing.assert_allclose(v[1:8], x["arm"], atol=0.00000051, rtol=0)
+            for name in (
+                "nativepi/raw",
+                "nativeo/run",
+                "nativeqoff/run",
+                "nativem/run",
+            ):
+                path = root / name / str(25000 + 100 * i + x["index"]) / "0.npz"
+                with np.load(path) as z:
+                    np.testing.assert_array_equal(z["init"], v)
+        print("checked", world, len(selected))
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("file", type=Path)
     p.add_argument("--collect", type=Path)
     p.add_argument("--tasks", type=Path)
+    p.add_argument("--verify", type=Path)
     a = p.parse_args()
     if a.collect:
         a.file.write_text(
@@ -150,6 +188,8 @@ if __name__ == "__main__":
         )
     info = json.loads(a.file.read_bytes())
     print(json.dumps(summarize(info["runs"]), indent=2))
+    if a.verify:
+        verify(info, a.verify)
     if a.tasks:
         a.tasks.mkdir(exist_ok=True, parents=True)
         for w, _, _ in CASES:
