@@ -35,6 +35,11 @@ FULL = {
     "targets_joint": ("bagjoint/target", None),
 }
 EXTRA = {"ora_off": ("bagooff/run", OO)}
+ADAPT = {
+    **{k: FULL[k] for k in ("qwen", "targets", "pi_targets", "pi_problem")},
+    "adapt_targets": ("bag_adapter/direct", None),
+    "adapt_problem": ("bag_adapter/raw", None),
+}
 RANK = {
     "targets": ("ranktar/target", None),
     "memory_targets": ("rankmem/target", None),
@@ -153,7 +158,7 @@ def reader(path):
     return Slots(path)
 
 
-def rollout(r, z, d, head):
+def timing(r, z, d):
     t, u, c, p = (z[k] for k in ("trace", "actions", "calls", "plans"))
     n = len(t)
     assert n == d["ticks"] <= r["limit"] == 520
@@ -209,6 +214,11 @@ def rollout(r, z, d, head):
     )
     if d["turns"]:
         d["turns"] = r["alpha"][d["turns"] - 1][0]
+    return t, c, n, tick, rows
+
+
+def rollout(r, z, d, head):
+    t, c, n, tick, rows = timing(r, z, d)
     if not head:
         assert r["base"] in ("openpi", "given") and not r.get("language")
         return
@@ -220,7 +230,8 @@ def rollout(r, z, d, head):
         and dec.effort == meta["effort"]
         and meta["cached"] == 0
     )
-    assert r["mode"] in ("run", "wait") and meta["style"] == "reverse"
+    assert r["mode"] in ("run", "wait") and meta["style"] == dec.style
+    assert dec.style in ("reverse", "commit")
     assert r["minimum"] == 0.0
     vector = z["activations"]
     active = np.full(n, -1)
@@ -265,8 +276,14 @@ def rollout(r, z, d, head):
     assert len(str(d["monitor"])) <= 4
 
 
-def collect(root, folder, head, qs):
+def collect(root, folder, head, qs, progress=None):
     rows = []
+    adapter = None
+    if folder.startswith("bag_adapter/"):
+        fit = read(root / "piFitA" / "fit.json")
+        assert fit["history"][-1]["step"] == 4000
+        adapter = fit["4000"]
+        assert len(adapter) == 16
     for q in qs:
         path = Path(folder) / str(q["layout"]) / str(q["pair"])
         r = read((root / path).with_suffix(".json"))
@@ -281,7 +298,11 @@ def collect(root, folder, head, qs):
         with np.load((root / path).with_suffix(".npz")) as z:
             d = history(root, path, z, r)
             rollout(r, z, d, root / head if head else None)
-            if q["split"] in ("rank", "test"):
+            assert r.get("adapter") == adapter
+            if adapter is not None:
+                assert r["base"] == "openpi" and r["chunk"] == 5
+                d.update(adapter=adapter)
+            if q["split"] in ("rank", "test") or progress is not None:
                 d["progress"] = r.get("progress", "none")
                 expect = (
                     "carry"
@@ -289,7 +310,7 @@ def collect(root, folder, head, qs):
                     in ("rankmem", "rankqm", "rankoff", "rankora")
                     else "none"
                 )
-                assert d["progress"] == expect
+                assert d["progress"] == (expect if progress is None else progress)
                 if r["base"] != "openpi":
                     attention(r, z, d)
         d.update(
@@ -300,6 +321,8 @@ def collect(root, folder, head, qs):
 
 
 def experiments(section):
+    if section == "adapt":
+        return ADAPT, problems("test", 8)
     if section == "official":
         return AUTHORS, tasks("soup") + tasks("butter")
     if section == "dev":
@@ -317,7 +340,7 @@ if __name__ == "__main__":
     p.add_argument("--root", type=Path, default=Path.cwd())
     p.add_argument(
         "--section",
-        choices=("main", "official", "extra", "dev", "rank"),
+        choices=("main", "official", "extra", "dev", "rank", "adapt"),
         default="official",
     )
     p.add_argument("--only", nargs="*")

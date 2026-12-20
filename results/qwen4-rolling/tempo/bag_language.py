@@ -47,8 +47,10 @@ class Shop(Talk):
         self.style = style
 
     def tokenize(self, question, effort):
-        line = "\n" + request(question, self.style)
+        cue = self.style == "commit"
+        line = "\n" + request(question, "reverse" if cue else self.style)
         if self.ora:
+            assert not cue
             stream = self.encoder.tok.apply_chat_template(
                 [
                     {
@@ -66,7 +68,14 @@ class Shop(Talk):
             )
             return ids
         pre, post = self.forms[effort]
-        return pre + self.encoder.chars(line, allow_special=False) + post
+        ids = pre + self.encoder.chars(line, allow_special=False) + post
+        if cue and effort != "off":
+            # Same open clause for every trial. It contains no object or
+            # action label. Read the hidden state before the next word.
+            ids += self.encoder.chars(
+                "The first product to put in the basket is the", allow_special=False
+            )
+        return ids
 
     def solve(self, frame, question, effort, limit, hook=None):
         tick = time.perf_counter_ns()
@@ -187,7 +196,9 @@ if __name__ == "__main__":
     p.add_argument("dest", type=Path)
     p.add_argument("source", type=Path)
     p.add_argument("--views", type=Path, default=Path("bag-views"))
-    p.add_argument("--style", default="reverse", choices=("reverse", "normal"))
+    p.add_argument(
+        "--style", default="reverse", choices=("reverse", "normal", "commit")
+    )
     p.add_argument("--limit", type=int, default=1536)
     p.add_argument("--efforts", nargs="+", default=["high", "off"])
     p.add_argument("--jobs", type=int, default=4)

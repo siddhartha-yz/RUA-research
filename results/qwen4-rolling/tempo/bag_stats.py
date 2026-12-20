@@ -215,7 +215,9 @@ def analyze(blob, folder, partial=False):
             key = v["layout"]
             reset = v["state"], v["reset"]
             assert same.setdefault(key, reset) == reset
-            text = r["direct" if name == "pi_targets" else "question"]
+            text = r[
+                "direct" if name in ("pi_targets", "adapt_targets") else "question"
+            ]
             from scene import frozen
 
             assert v["text"] == frozen(np.frombuffer(text.encode(), dtype="u1"))[:16]
@@ -223,7 +225,12 @@ def analyze(blob, folder, partial=False):
             assert not v["ok"] or v["in"]
     assert len(set(same.values())) == len(same)
     subsets = {"all": lambda x: True}
-    if section in ("main", "extra", "rank"):
+    if section == "adapt" and not partial:
+        weights = {
+            v["adapter"] for k in ("adapt_targets", "adapt_problem") for v in rows[k]
+        }
+        assert len(weights) == 1
+    if section in ("main", "extra", "rank", "adapt"):
         assert Counter(q["code"] for q in questions) == {k: 8 for k in OMIT}
         subsets.update(
             clean=lambda x: x["code"] in CLEAN,
@@ -246,6 +253,10 @@ def analyze(blob, folder, partial=False):
         if subset in ("all", "both_clean"):
             for k, j in [
                 ("targets", "targets_joint"),
+                ("adapt_targets", "pi_targets"),
+                ("adapt_problem", "pi_problem"),
+                ("adapt_targets", "adapt_problem"),
+                ("targets", "adapt_targets"),
                 ("memory_targets", "targets"),
                 ("memory_qwen", "qwen"),
                 ("memory_qwen", "off"),
