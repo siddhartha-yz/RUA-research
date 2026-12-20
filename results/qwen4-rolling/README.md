@@ -1,5 +1,7 @@
 # 冻结 Qwen4，直接让动作头控制 LIBERO
 
+**[提前碰到东西后，值得让模型重新预测吗](revision.md)**　让 Qwen4 重看现场，动作头重写尚未发出的命令。52 次触发中，立即重算救回 2 次，也使 2 次未达标，另 48 次两种做法都未完成。计入 43 次未触发，稳定放对都是 4/95。另按墙钟复跑第一秒，45 次赶得上改写动作。[黄油与奶油奶酪录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/contact-replan-2026-12-20) · [数据与复算](revision_reproduce.md)
+
 **[手指提前碰到东西，马上减弱动作有用吗](touch.md)**　单独重放固定的成功示范，移动待抓物体。在提前碰到的 58 次里，确认接触就减弱顶压，比等到下一拍再改，随后 100 毫秒的平均接触冲量低约 38%。任务救回 1 次、损失 4 次。另测只要碰一下就反应和只减一半的效果。这里没有调用 Qwen4。[两部对照录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/action-contact-2026-12-20) · [复算](touch_reproduce.md)
 
 **[让 Qwen4 决定拿什么，手会听它的吗](decision/README.md)**　同一局只替换选物回答，72 条轨迹都先跟着换，原要求成功从 62 次降到 1 次。另一组 12 道订单题、三个仿真起点，固定 24 份真实生成的答案和等待时间，边放回边算在 14 秒内做成 17 份，放完才算做成 5 份。使用单独定位器和带手写规则的控制器，推理途中未插入新画面。[Ora 真机评语和开发者讨论](decision/community.md) · [源码和计时](decision/ora.md) · [近期相关研究](decision/field.md) · [复算](decision/reproduce.md) · [三段录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/qwen4-explicit-decisions-2026-12-20)

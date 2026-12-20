@@ -1,5 +1,7 @@
 # 手指提前碰到东西，马上减弱动作有用吗
 
+本页只改变当前控制目标或下一条平移命令，后面的示范命令固定。它没有检验降低对旧动作块的信任能否让模型重算得更好。这个问题另见[让 Qwen4 和动作头重新预测剩余动作](revision.md)。
+
 **可以减少接下来继续顶压的程度。只靠这一下，没看到抓放成功率稳定提高。** 同样是奶油奶酪挪了 30 毫米，两个起点的结果正好相反。第一次，早 82 毫秒改目标，原本能抓起来的盒子留在了桌上。第二次，早 90 毫秒改，原本没抓住的盒子进了篮子。
 
 [两次奶油奶酪对照，约 29 秒](https://github.com/siddhartha-yz/RUA-research/releases/download/action-contact-2026-12-20/contact-immediate.mp4) · [三种动作对照，约 39 秒](https://github.com/siddhartha-yz/RUA-research/releases/download/action-contact-2026-12-20/contact-directions.mp4) · [复算与选例](touch_reproduce.md)
