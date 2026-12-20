@@ -30,7 +30,20 @@ def prefix(model, x, mode):
     return result
 
 
-def branch(t, model, case, y, reveal, mode, cap=240, chunk=4, pre=None, repeat=None):
+def branch(
+    t,
+    model,
+    case,
+    y,
+    reveal,
+    mode,
+    cap=240,
+    chunk=4,
+    pre=None,
+    repeat=None,
+    site_delay=0,
+):
+    assert 0 <= site_delay < cap - reveal
     if repeat is not None:
         assert len(repeat) == reveal
     obs = t.reset(case)
@@ -39,8 +52,14 @@ def branch(t, model, case, y, reveal, mode, cap=240, chunk=4, pre=None, repeat=N
     queue = []
     logs = {"states": [t.snapshot()], "checks": [], "actions": [], "initial": case}
     for i in range(cap):
-        x, hand = form(obs, hand, prev, known(y) if i >= reveal else np.zeros(7, "f"))
-        if not queue or i == reveal:
+        if i < reveal:
+            v = np.zeros(7, "f")
+        elif i < reveal + site_delay:
+            v = prep(int(y >= 3))
+        else:
+            v = known(y)
+        x, hand = form(obs, hand, prev, v)
+        if not queue or i in (reveal, reveal + site_delay):
             if i >= reveal:
                 plan = model.predict(x)
             elif repeat is not None:
@@ -84,6 +103,10 @@ def main(a):
                     for y in range(5):
                         path = a.out / mode / f"t{tick}" / str(k) / str(y)
                         if path.with_suffix(".json").exists():
+                            import json
+
+                            old = json.loads(path.with_suffix(".json").read_bytes())
+                            assert old.get("site_delay", 0) == a.site_delay
                             with np.load(path.with_suffix(".npz")) as f:
                                 np.testing.assert_array_equal(case, f["initial"])
                                 u = f["actions"][:tick]
@@ -94,7 +117,15 @@ def main(a):
                                 np.testing.assert_array_equal(u, repeat)
                             continue
                         data = branch(
-                            t, net, case, y, tick, mode, pre=prologue, repeat=repeat
+                            t,
+                            net,
+                            case,
+                            y,
+                            tick,
+                            mode,
+                            pre=prologue,
+                            repeat=repeat,
+                            site_delay=a.site_delay,
                         )
                         sig = frozen(np.asarray(data["states"][: tick + 1]))
                         if common is None:
@@ -111,6 +142,8 @@ def main(a):
                             prefix_hash=sig[:16],
                             success=bool(t.end[y] > 0),
                         )
+                        if a.site_delay:
+                            row["site_delay"] = a.site_delay
                         store(path, row, data)
                         print(
                             mode,
@@ -134,6 +167,7 @@ if __name__ == "__main__":
     p.add_argument("--sigma", type=float, default=0.020)
     p.add_argument("--salt", type=int, default=982005)
     p.add_argument("--arrive", default="16,32,48")
+    p.add_argument("--site-delay", type=int, default=0)
     p.add_argument("--labels", default="01234")
     p.add_argument("--modes", default=",".join(OPTIONS))
     p.add_argument("--pre", type=Path)

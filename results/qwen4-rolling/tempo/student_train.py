@@ -301,6 +301,19 @@ def loss(net, z, b, masked):
     stop = torch.arange(LENGTH, device="cuda")[None, :] >= z["until"][u[:n], None]
     label[:n, :, :6].masked_fill_(stop[:, :, None], 0.0)
     label[:n, :, 6].masked_fill_(stop, 1.0)
+    if z.get("blind_count", 0):
+        # The item has changed but its destination still requires reasoning.
+        # Same random indices and same supervision budget as the full-target run.
+        count = z["blind_count"]
+        assert count <= take and "vectors" not in z
+        left = z["until"][u[-count:]]
+        active = left > 0
+        cond[-count:, 2:].masked_fill_(active[:, None], 0.0)
+        future = (
+            torch.arange(LENGTH, device="cuda")[None, :] >= left[:, None]
+        ) & active[:, None]
+        label[-count:, :, :6].masked_fill_(future[:, :, None], 0.0)
+        label[-count:, :, 6].masked_fill_(future, 1.0)
     dx = torch.rand(b, 1, device="cuda") < 0.22
     x[:, 9:18].masked_fill_(dx, 0.0)
     x[:, 18:].masked_fill_(torch.rand(b, 1, device="cuda") < 0.35, 0.0)
@@ -321,7 +334,7 @@ def loss(net, z, b, masked):
     return e @ torch.tensor([1.0, 0.35, 0.8, 0.05], device="cuda"), e.detach()
 
 
-def train(a):
+def train(a, preloaded=None):
     torch.set_num_threads(2)
     torch.manual_seed(a.seed)
     np.random.seed(a.seed)
@@ -329,7 +342,15 @@ def train(a):
     torch.backends.cudnn.allow_tf32 = True
     a.dest.mkdir(exist_ok=False, parents=True)
     start = time.monotonic()
-    z, meta = data(a)
+    z, meta = data(a) if preloaded is None else preloaded
+    z, meta = dict(z), dict(meta)
+    if getattr(a, "blind_count", 0):
+        assert (
+            a.corrections
+            and not a.language_samples
+            and 0 < a.blind_count <= round(a.bs * a.corrective)
+        )
+        z["blind_count"] = meta["blind_count"] = a.blind_count
     width = 7
     if a.language_samples:
         from alignment import bank
@@ -420,7 +441,7 @@ def train(a):
             )
 
 
-if __name__ == "__main__":
+def arguments():
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path)
     p.add_argument("dest", type=Path)
@@ -439,6 +460,7 @@ if __name__ == "__main__":
     p.add_argument("--train-cases", type=int, default=288)
     p.add_argument("--span", type=int, default=28)
     p.add_argument("--corrective", type=float, default=0.25)
+    p.add_argument("--blind-count", type=int, default=0)
     p.add_argument("--require-replay", action="store_true")
     p.add_argument(
         "--rack",
@@ -462,4 +484,8 @@ if __name__ == "__main__":
     p.add_argument("--pickup", default="mean32")
     p.add_argument("--include-cards", action="store_true")
     p.add_argument("--intersection", action="store_true")
-    train(p.parse_args())
+    return p
+
+
+if __name__ == "__main__":
+    train(arguments().parse_args())

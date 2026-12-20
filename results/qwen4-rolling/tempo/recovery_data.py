@@ -76,6 +76,7 @@ def subset(f, r, n):
     assert indx.min() == k and mask[:, 0].all()
     targets = np.c_[act[:, :6] / GAIN, grip][indx.clip(0, len(act) - 1)]
     obj = int(y >= 3)
+    lift = int(np.flatnonzero(flags[:, 2 + obj])[0]) + 1
     result = {
         "x": proprio(hand[now], hand[past], act[past]),
         "c": np.tile(known(y), (n, 1)),
@@ -83,9 +84,9 @@ def subset(f, r, n):
         "mask": mask,
         "xyz": (xyz - OBJECT) / SIZE,
         "phase": np.c_[flags[now, obj], flags[now, 2 + obj], grip[now]],
-        "until": np.zeros(n, dtype="i8"),
-        # Even if a future task has the same object, we never use the corrective
-        # suffix as a blind pickup. The actor sees the revised decision at k.
+        "until": lift - k - np.arange(n),
+        # The normal early pool never samples these rows. In a separately
+        # selected condition, only pre-lift corrections may hide the site.
         "early": np.zeros(n, dtype=bool),
     }
     assert all(np.isfinite(v).all() for v in result.values())
