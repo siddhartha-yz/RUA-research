@@ -12,7 +12,7 @@ from replay import play
 
 class Check(Display):
     def record(self, observation):
-        if self.see and self.n in (0, 10, 20, 30, 40):
+        if self.see and self.n in self.sample_times:
             self.pics.append(np.concatenate(pixels(observation), axis=1))
 
     def reset(self, initial):
@@ -41,6 +41,7 @@ def run(a):
     assert rows
     table = Check(a.movie or a.rgb)
     table.see = a.movie or a.rgb
+    table.sample_times = (0, 40) if a.two_views else (0, 10, 20, 30, 40)
     try:
         for j, src in enumerate(rows):
             if j % a.workers != a.rank:
@@ -51,13 +52,21 @@ def run(a):
                 continue
             r = json.loads(src.with_suffix(".json").read_bytes())
             table.configure(r["windows"], r["colors"], r["tint"])
+            # Counterfactual replays contain physical states and actions,
+            # but no live RGB archive or real-time query schedule.
             score = play(
-                table, src, 50, dest if a.movie else None, a.size, record_pixels=a.movie
+                table,
+                src,
+                50,
+                dest if a.movie else None,
+                a.size,
+                record_pixels=a.movie and "method" not in r,
+                overview=a.overview,
             )
             if table.see and "views" in r:
                 with np.load(src.with_suffix(".npz")) as f:
                     ref = f["samples"]
-                assert len(table.pics) == len(ref) == 5
+                assert len(table.pics) == len(ref) == len(table.sample_times)
                 score["sample_errors"] = [
                     int(np.count_nonzero(x != y))
                     for x, y in zip(table.pics, ref, strict=True)
@@ -83,6 +92,8 @@ if __name__ == "__main__":
     p.add_argument("out", type=Path)
     p.add_argument("sources", type=Path, nargs="+")
     p.add_argument("--movie", action="store_true")
+    p.add_argument("--overview", action="store_true")
+    p.add_argument("--two-views", action="store_true")
     p.add_argument("--rgb", action="store_true")
     p.add_argument("--size", type=int, default=704)
     p.add_argument("--workers", type=int, default=1)
