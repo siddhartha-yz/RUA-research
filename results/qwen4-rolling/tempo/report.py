@@ -106,6 +106,12 @@ def metrics(rows, ref):
             emit_ms=q(x.get("answer_ms") for x in rows),
             p95_emit_ms=q((x.get("answer_ms") for x in rows), 0.95),
         )
+        if "base" in rows[0]:
+            out["decided_live"] = sum(x.get("choice_live", False) for x in rows)
+            out["correct_live"] = sum(
+                x.get("choice_live", False) and x.get("choice") == x["goal"]
+                for x in rows
+            )
     return out
 
 

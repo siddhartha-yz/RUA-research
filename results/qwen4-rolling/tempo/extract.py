@@ -112,6 +112,9 @@ def trial(file, readout):
                 )
                 d.update(
                     choice=target,
+                    choice_live=bool(
+                        evt["active"] and evt["received"] <= 50 * r["limit"]
+                    ),
                     answer_ms=evt["ms"],
                     accepted_ms=evt["received"],
                     answer_tick=idx,
@@ -134,6 +137,11 @@ def trial(file, readout):
         )
         if m["formatted"] >= 0 and "choice" in d:
             d["align"] = bool(d["choice"] == m["formatted"])
+        d.update(
+            base=r.get("base", "qwen4"),
+            clear=bool(r.get("flush", False)),
+            template=r.get("prompt", "base"),
+        )
     d.update(
         family=r["family"],
         pair=r["pair"],

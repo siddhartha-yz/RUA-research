@@ -54,6 +54,8 @@ def extract(d):
             "stable",
         )
         r = {k: value[k] for k in keys}
+        if "image_differences" in value:
+            r["image_differences"] = value["image_differences"]
         assert r["method"] == file.parts[-4] and int(file.stem) == r["pair"]
         rows.append(r)
     return rows

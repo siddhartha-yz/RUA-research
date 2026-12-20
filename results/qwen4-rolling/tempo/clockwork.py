@@ -228,7 +228,7 @@ def baseline(a):
     jobs = []
     for method in a.methods.split(","):
         for prompt in a.prompts.split(","):
-            assert prompt in ("direct", "raw")
+            assert prompt in ("direct", "raw", "options")
             for row in tasks:
                 jobs.append((method, prompt, row))
     random.Random(18741).shuffle(jobs)
@@ -246,6 +246,10 @@ def baseline(a):
                 continue
             first, seed = initial(table, q, a.spread)
             msg = STOCK[q["goal"]] if prompt == "direct" else q["question"]
+            if prompt == "options":
+                msg += (
+                    " Choose and perform one possible action. " + ". ".join(STOCK) + "."
+                )
             actor = Baseline(server, method, a.chunk)
             row, data = timed(table, actor, q, first, seed, msg, a.limit)
             row.update(kind=kind, ode=a.steps, execute=a.chunk, device=server.meta)

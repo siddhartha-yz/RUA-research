@@ -62,6 +62,8 @@ def run(t, net, head, stem, mode):
         states = f["states"]
         calls = f["calls"]
         trace = f["trace"]
+        frames = f.get("motor_rgb")
+    differences = []
     assert np.all(calls[:, 1] - calls[:, 0] >= 1)
     delay = {i: int(j - i) for i, j in calls[:, :2]}
     obs = t.reset(case)
@@ -94,6 +96,17 @@ def run(t, net, head, stem, mode):
         values.append(code)
         data, past = form(obs, past, prev, code)
         if vec is not None and pending is None and len(q) <= 1:
+            if frames is not None and (
+                mode == "identical" or (mode in ("flip", "mute") and i <= change)
+            ):
+                ix = len(queries)
+                if ix < len(calls) and calls[ix, 0] == i:
+                    if not np.array_equal(data[0], frames[ix]):
+                        differences.append(i)
+                    # Use the actual received frame only while the physical state is identical.
+                    # A swapped run must never use original images after its first changed action.
+                    np.testing.assert_array_equal(z[-1], states[i])
+                    data = (frames[ix], data[1], data[2])
             plan = net.predict(data)
             idx = len(queries)
             skip = int(len(q) if inp["skip"] else 0)
@@ -143,6 +156,7 @@ def run(t, net, head, stem, mode):
         choice=choice,
         donor=other_choice,
         arrival=change,
+        image_differences=differences,
         request=g,
         assigned=y,
         success=bool(t.end[g] > 0),

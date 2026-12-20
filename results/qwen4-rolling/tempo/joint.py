@@ -105,6 +105,7 @@ class Shared:
         self.last_hand = None
         self.commands = []
         self.plans = []
+        self.frames = [] if os.getenv("TEMPO_SAVE_INPUTS") == "1" else None
         assert not self.motor.busy and not self.stream.live
 
     def inputs(self, t, clock, drain=False):
@@ -156,6 +157,8 @@ class Shared:
             packet, self.last_hand = form(obs, self.last_hand, previous, self.language)
             self.pending = (t, self.ref, len(self.out))
             self.motor.send([packet], None)
+            if self.frames is not None:
+                self.frames.append(packet[0])
         else:
             self.last_hand = np.concatenate(
                 [
@@ -184,7 +187,14 @@ class Shared:
             "calls": len(calls),
             "model_ms": [cap(y - x) for x, y in calls[:, 6:8]],
         }
+        buffers = {}
+        if self.frames is not None:
+            assert len(self.frames) == len(calls)
+            buffers["motor_rgb"] = np.asarray(self.frames, dtype=np.uint8).reshape(
+                -1, 2, 128, 128, 3
+            )
         return log, {
+            **buffers,
             "plans": np.asarray(self.plans, dtype="f").reshape(-1, 8, 7),
             "activations": np.asarray(self.h, dtype="f").reshape(
                 -1, self.readout.width
