@@ -279,7 +279,7 @@ def rollout(r, z, d, head):
 def collect(root, folder, head, qs, progress=None):
     rows = []
     adapter = None
-    if folder.startswith("bag_adapter/"):
+    if folder.startswith(("bag_adapter/", "releaseAdapter/")):
         fit = read(root / "piFitA" / "fit.json")
         assert fit["history"][-1]["step"] == 4000
         adapter = fit["4000"]
