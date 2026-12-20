@@ -188,7 +188,13 @@ class Talk:
                         cached=int(meta.get("cached_tokens", 0)),
                     )
                 h = np.array(meta["hidden_states"], dtype=np.float32)
-                assert h.shape == (self.width,) and np.isfinite(h).all()
+                assert h.shape == ((n - last) * self.width,) and np.isfinite(h).all(), (
+                    h.shape,
+                    last,
+                    n,
+                )
+                if n - last > 1:
+                    assert os.getenv("TEMPO_MTP") == "1"
                 if last == 0:
                     local = msg["prompt_token_ids"]
                     if image is not None:
@@ -200,8 +206,9 @@ class Talk:
                         )
                     else:
                         assert local == ids
+                for offset, row in enumerate(h.reshape(-1, self.width)):
+                    yield ts, tokens[: last + offset + 1], row
                 last = n
-                yield ts, tokens, h
         assert last > 0
 
     def ask(self, picture, question, effort="low", cap=640, callback=None):

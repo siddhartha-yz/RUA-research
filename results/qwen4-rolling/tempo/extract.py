@@ -100,6 +100,13 @@ def trial(file, readout):
 
         decoder = Latent(readout, r["scale"], r["factor"])
         assert decoder.style == r["prompt"] and decoder.cut == r["read_at"]
+        if decoder.window:
+            from stream_gate import check_log
+
+            measures = r["language"]["rolling"]
+            released = check_log(decoder, measures)
+            assert (released >= 0) == any(v["stage"] == "pick" for v in s)
+            d.update(evidence_count=len(measures), released_at=released)
     if s:
         generation = np.full(n, -1)
         assert len(s) == len(z["activations"])
@@ -115,7 +122,18 @@ def trial(file, readout):
                 np.testing.assert_allclose(predicted, code, rtol=2e-4, atol=2e-4)
                 assert abs(gap - evt["score"]) < 1e-4
                 if evt["stage"] == "pick":
-                    assert evt["token"] == decoder.cut
+                    assert evt["token"] == (released if decoder.window else decoder.cut)
+                    if decoder.window:
+                        assert abs(gap - measures[-1][1]) < 1e-4
+                        assert (
+                            released < r["language"]["thinking"]
+                            or not r["language"]["decision_at"]
+                        )
+                        w = decoder.model_width
+                        np.testing.assert_array_equal(
+                            h[w:],
+                            np.zeros_like(h[:w]) if released > decoder.cut else h[:w],
+                        )
                     d["picked_live"] = evt["active"]
                     d["pick_margin"] = evt["score"]
                 else:

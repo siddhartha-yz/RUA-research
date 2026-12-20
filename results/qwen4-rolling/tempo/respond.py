@@ -9,7 +9,7 @@ import numpy as np
 from language import CODES, Talk
 
 
-def answer(client, image, problem, effort, limit, cut, emit, history=1):
+def answer(client, image, problem, effort, limit, cut, emit, history=1, adaptive=None):
     start = time.perf_counter_ns()
     ids = client.tokenize(problem, effort)
     pool = np.zeros(client.width, dtype="f")
@@ -20,6 +20,10 @@ def answer(client, image, problem, effort, limit, cut, emit, history=1):
     seen = 0
     picked = False
     tail = deque(maxlen=history)
+    if adaptive is not None:
+        from stream_gate import Decision
+
+        gate = Decision(adaptive)
     for now, tok, h in client.stream(ids, image, limit):
         seen += 1
         n = len(tok)
@@ -29,7 +33,12 @@ def answer(client, image, problem, effort, limit, cut, emit, history=1):
             first = now
         if stop is None and client.stop in tok:
             stop = tok.index(client.stop) + 1
-        if stop is None and n <= cut:
+        if stop is None and adaptive is not None:
+            early = gate.update(n, h)
+            if early is not None:
+                emit("pick", now, n, early)
+                picked = True
+        elif stop is None and n <= cut:
             pool += h
             nfill += 1
             if n == cut:
@@ -61,6 +70,7 @@ def answer(client, image, problem, effort, limit, cut, emit, history=1):
             code = CODES.index(response)
     assert seen == n
     return {
+        **({"rolling": gate.observations} if adaptive is not None else {}),
         "off": effort == "off",
         "first_token": first,
         "begin": start,
@@ -78,6 +88,11 @@ def answer(client, image, problem, effort, limit, cut, emit, history=1):
 def serve(a):
     conn = Connection(a.sock)
     try:
+        adaptive = None
+        if a.adaptive:
+            from motor_map import Latent
+
+            adaptive = Latent(a.adaptive, factor=True)
         if a.style:
             from ground import Natural
 
@@ -114,7 +129,9 @@ def serve(a):
                 conn.send("clear")
                 continue
             pic, text, effort, limit = job
-            result = answer(client, pic, text, effort, limit, a.cut, emit, a.history)
+            result = answer(
+                client, pic, text, effort, limit, a.cut, emit, a.history, adaptive
+            )
             conn.send(("end", result))
     except (EOFError, BrokenPipeError):
         pass
@@ -127,5 +144,6 @@ if __name__ == "__main__":
     p.add_argument("--sock", type=int, required=True)
     p.add_argument("--cut", type=int, required=True)
     p.add_argument("--style")
+    p.add_argument("--adaptive")
     p.add_argument("--history", type=int, default=1)
     serve(p.parse_args())

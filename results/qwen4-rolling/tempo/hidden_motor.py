@@ -33,7 +33,11 @@ def run(a, tasks=None, table_class=Table, start=initial, run_trial=timed):
         tasks = spec(a)
     jobs = [(mode, q) for mode in a.modes.split(",") for q in tasks]
     random.Random(934506).shuffle(jobs)
-    stream = Stream(read.cut, read.style, read.history)
+    stream = Stream(
+        read.cut, read.style, read.history, a.readout if read.window else None
+    )
+    if read.window:
+        assert a.minimum == 0.0 and a.factor
     actor = env = None
     try:
         actor = open_actor(a.weights)

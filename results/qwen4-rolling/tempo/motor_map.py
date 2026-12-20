@@ -20,6 +20,15 @@ class Latent:
             self.i, self.bi = z["item"], z["b1"]
             self.u, self.bu = z["place"], z["b0"]
             self.history = int(z["history"]) if "history" in z else 1
+            self.window = int(z["window"]) if "window" in z else 0
+            if self.window:
+                self.coef, self.shift = z["coef"], float(z["shift"])
+                self.stride, self.span = int(z["stride"]), int(z["span"])
+                self.threshold, self.immediate = (
+                    float(z["threshold"]),
+                    float(z["immediate"]),
+                )
+                assert self.history > 1
             assert self.pickup.startswith("mean") and str(z["phase"]) == "answer"
         self.model_width = self.p.shape[1]
         assert self.history >= 1
@@ -43,7 +52,10 @@ class Latent:
         h = h[: self.model_width]
         c = np.zeros(7, "f")
         if stage == "pick":
-            v = self.p @ h + self.d
+            if self.window and not recent.any():
+                v = np.array([0, h @ self.coef + self.shift], dtype="f")
+            else:
+                v = self.p @ h + self.d
             c[:2] = soften(v, self.beta)
             return c, float(v[1] - v[0])
         assert stage == "dest"

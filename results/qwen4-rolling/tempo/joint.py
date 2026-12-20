@@ -46,11 +46,12 @@ class Readout:
 
 
 class Stream:
-    def __init__(self, cut, style=None, history=1):
+    def __init__(self, cut, style=None, history=1, adaptive=None):
         self.remote = Remote(
             "respond.py",
             ["--cut", cut, "--history", history]
-            + (["--style", style] if style else []),
+            + (["--style", style] if style else [])
+            + (["--adaptive", adaptive] if adaptive else []),
             os.environ["QLM_PY"],
             os.environ["PYTHONPATH"],
             {"CUDA_VISIBLE_DEVICES": ""},

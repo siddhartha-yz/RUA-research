@@ -25,7 +25,7 @@ fi
 plug="$w/plugin"
 ep="$plug/tempo_capture-0.1.dist-info"
 mkdir -p "$ep"
-cp "$source_dir/stream_event.py" "$d/capture.py" "$plug/"
+cp "$source_dir/stream_event.py" "$d/capture.py" "$d/accepted_states.py" "$plug/"
 printf 'Metadata-Version: 2.1\nName: tempo-capture\nVersion: 0.1\n' >"$ep/METADATA"
 printf '[sglang.srt.plugins]\ntempo_capture = capture:activate\n' >"$ep/entry_points.txt"
 export PYTHONPATH="$plug:${PYTHONPATH:-}" SGLANG_PLUGINS=tempo_capture
@@ -38,11 +38,18 @@ if [[ "${TEMPO_ORA:-0}" == 1 ]]; then
     --chunked-prefill-size -1 --cuda-graph-max-bs-decode 4 --max-running-requests 4 \
     --return-hidden-states-mode last --disable-prefill-cuda-graph
 fi
+args=(--enable-streaming-session --cuda-graph-max-bs-decode 4 --max-running-requests 4)
+if [[ "${TEMPO_MTP:-0}" == 1 ]]; then
+    [[ "${Q4_EVENT:-1}" == 0 ]]
+    draft="${TEMPO_NDRAFT:-2}"
+    args=(--cuda-graph-max-bs-decode 1 --max-running-requests 1 --speculative-algorithm NEXTN
+          --speculative-num-steps "$draft" --speculative-eagle-topk 1 --speculative-num-draft-tokens "$((draft+1))")
+fi
 exec python -m sglang.launch_server --model-path "$Q4" --served-model-name Qwen4-35B-A3B-FP8 \
- --host 127.0.0.1 --port "$Q4_DECISION_PORT" --tp-size 1 --context-length 32768 \
+ --host 127.0.0.1 --port "$Q4_DECISION_PORT" --tp-size 1 --context-length "${TEMPO_CONTEXT:-32768}" \
  --mem-fraction-static "${T_STATIC:-0.85}" --ple-offload-embedding --attention-backend triton \
  --sampling-backend pytorch --linear-attn-prefill-backend triton \
  --linear-attn-decode-backend triton --mamba-ssm-dtype float32 \
- --config "$w/access.yaml" --mm-preprocess-cache-size-mb 0 --enable-streaming-session \
- --chunked-prefill-size -1 --cuda-graph-max-bs-decode 4 --max-running-requests 4 \
+ --config "$w/access.yaml" --mm-preprocess-cache-size-mb 0 "${args[@]}" \
+ --chunked-prefill-size -1 \
  --return-hidden-states-mode last --disable-prefill-cuda-graph --trust-remote-code

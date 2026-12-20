@@ -1,0 +1,3241 @@
+{
+  "alignment": {
+    "mtp": {
+      "choices": 8,
+      "first": 171.724,
+      "near": 2247,
+      "rate": 189.9596,
+      "same": 2247,
+      "total": 2247,
+      "worst": 0.0
+    },
+    "serial": {
+      "choices": 8,
+      "first": 174.9105,
+      "near": 2184,
+      "rate": 121.6029,
+      "same": 2184,
+      "total": 2184,
+      "worst": 0.0
+    }
+  },
+  "dev": {
+    "interval": {
+      "mtpsmooth/parallel,hsmooth/parallel/all": {
+        "charged_seconds": [
+          -0.9906,
+          -0.2344
+        ],
+        "pair_pp": [
+          -12.5,
+          17.5
+        ],
+        "ratio": [
+          0.8953,
+          0.958
+        ],
+        "success_pp": [
+          -6.25,
+          8.75
+        ]
+      },
+      "mtpsmooth/parallel,hsmooth/parallel/dispatch": {
+        "charged_seconds": [
+          -1.055,
+          -0.1563
+        ],
+        "pair_pp": [
+          -25.0,
+          15.0
+        ],
+        "ratio": [
+          0.8625,
+          0.9226
+        ],
+        "success_pp": [
+          -12.5,
+          7.5
+        ]
+      },
+      "mtpsmooth/parallel,hsmooth/parallel/quote": {
+        "charged_seconds": [
+          -1.2087,
+          -0.01
+        ],
+        "pair_pp": [
+          -10.0,
+          30.0
+        ],
+        "ratio": [
+          0.9433,
+          0.9872
+        ],
+        "success_pp": [
+          -5.0,
+          15.0
+        ]
+      },
+      "rollplay/parallel,hsmooth/parallel/all": {
+        "charged_seconds": [
+          -0.545,
+          0.2156
+        ],
+        "pair_pp": [
+          -7.5,
+          25.0
+        ],
+        "ratio": [
+          0.9368,
+          1.0
+        ],
+        "success_pp": [
+          -6.25,
+          11.25
+        ]
+      },
+      "rollplay/parallel,hsmooth/parallel/dispatch": {
+        "charged_seconds": [
+          -0.685,
+          0.22
+        ],
+        "pair_pp": [
+          -20.0,
+          30.0
+        ],
+        "ratio": [
+          0.9102,
+          0.988
+        ],
+        "success_pp": [
+          -10.0,
+          15.0
+        ]
+      },
+      "rollplay/parallel,hsmooth/parallel/quote": {
+        "charged_seconds": [
+          -0.675,
+          0.515
+        ],
+        "pair_pp": [
+          -10.0,
+          30.0
+        ],
+        "ratio": [
+          0.9622,
+          1.0611
+        ],
+        "success_pp": [
+          -7.5,
+          12.5
+        ]
+      }
+    },
+    "metrics": {
+      "mtpsmooth/parallel/all": {
+        "after": 64,
+        "answered": 79,
+        "before_answer_ms": -58.1387,
+        "by_deadline": [
+          15,
+          63,
+          72,
+          72
+        ],
+        "call_ms": [
+          0.6733,
+          6.4059
+        ],
+        "calls": 2301,
+        "charged": 7.3176,
+        "choice": 75,
+        "correct_live": 75,
+        "correct_pick": 62,
+        "decided_live": 79,
+        "disagree": 0,
+        "distractor": 6,
+        "emit_ms": 1828.9854,
+        "first_activations": 80,
+        "first_move_ms": 1650.427,
+        "first_on": 72,
+        "gaps": 267,
+        "knew_but_failed": 3,
+        "lift": 76,
+        "matched": 67,
+        "missed_steps": 2,
+        "moved_over_1cm": 0,
+        "n": 80,
+        "p95_emit_ms": 3149.5426,
+        "p95_move_ms": 3220.372,
+        "pairs": 40,
+        "passed": 72,
+        "ratio": 0.9426,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 6.7751,
+        "semantic": {
+          "accepted_ms": 1850.5465,
+          "accepted_p95_ms": 3170.5553,
+          "brief": 0,
+          "decided": 79,
+          "decided_right": 75,
+          "early_ms": 281.1356,
+          "end_overrides_early": 2,
+          "finished_right": 72,
+          "first_after_one_tick": 79,
+          "n": 80,
+          "no_later_motor": 0,
+          "picked": 27,
+          "place_named": 69,
+          "rescued": 0,
+          "right_early": 25,
+          "right_early_wrong_end": 0,
+          "right_when_still": 48
+        },
+        "sim_to_wall": 0.999988,
+        "started_before_decision": 27,
+        "think_tokens": 305.5,
+        "total_steps": 11708,
+        "two": 32,
+        "two_choices": 35,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 11.3013
+      },
+      "mtpsmooth/parallel/dispatch": {
+        "after": 31,
+        "answered": 39,
+        "before_answer_ms": -71.2806,
+        "by_deadline": [
+          0,
+          25,
+          34,
+          34
+        ],
+        "call_ms": [
+          0.6589,
+          0.9373
+        ],
+        "calls": 1172,
+        "charged": 8.1576,
+        "choice": 37,
+        "correct_live": 37,
+        "correct_pick": 22,
+        "decided_live": 39,
+        "disagree": 0,
+        "distractor": 4,
+        "emit_ms": 1894.0028,
+        "first_activations": 40,
+        "first_move_ms": 1900.4269,
+        "first_on": 34,
+        "gaps": 242,
+        "knew_but_failed": 3,
+        "lift": 36,
+        "matched": 32,
+        "missed_steps": 1,
+        "moved_over_1cm": 0,
+        "n": 40,
+        "p95_emit_ms": 3620.1128,
+        "p95_move_ms": 3710.3666,
+        "pairs": 20,
+        "passed": 34,
+        "ratio": 0.8859,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 7.3501,
+        "semantic": {
+          "accepted_ms": 1900.5531,
+          "accepted_p95_ms": 3660.544,
+          "brief": 0,
+          "decided": 39,
+          "decided_right": 37,
+          "early_ms": 333.8971,
+          "end_overrides_early": 2,
+          "finished_right": 34,
+          "first_after_one_tick": 39,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 2,
+          "place_named": 34,
+          "rescued": 0,
+          "right_early": 0,
+          "right_early_wrong_end": 0,
+          "right_when_still": 35
+        },
+        "sim_to_wall": 0.999989,
+        "started_before_decision": 2,
+        "think_tokens": 317.5,
+        "total_steps": 6526,
+        "two": 14,
+        "two_choices": 17,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 11.2168
+      },
+      "mtpsmooth/parallel/quote": {
+        "after": 33,
+        "answered": 40,
+        "before_answer_ms": 1085.0282,
+        "by_deadline": [
+          15,
+          38,
+          38,
+          38
+        ],
+        "call_ms": [
+          0.6887,
+          6.7248
+        ],
+        "calls": 1129,
+        "charged": 6.4776,
+        "choice": 38,
+        "correct_live": 38,
+        "correct_pick": 40,
+        "decided_live": 40,
+        "disagree": 0,
+        "distractor": 2,
+        "emit_ms": 1798.2245,
+        "first_activations": 40,
+        "first_move_ms": 425.39,
+        "first_on": 38,
+        "gaps": 25,
+        "knew_but_failed": 0,
+        "lift": 40,
+        "matched": 35,
+        "missed_steps": 1,
+        "moved_over_1cm": 0,
+        "n": 40,
+        "p95_emit_ms": 2894.2944,
+        "p95_move_ms": 2712.9154,
+        "pairs": 20,
+        "passed": 38,
+        "ratio": 0.9565,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 6.2501,
+        "semantic": {
+          "accepted_ms": 1825.5476,
+          "accepted_p95_ms": 2913.0731,
+          "brief": 0,
+          "decided": 40,
+          "decided_right": 38,
+          "early_ms": 281.1356,
+          "end_overrides_early": 0,
+          "finished_right": 38,
+          "first_after_one_tick": 40,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 25,
+          "place_named": 35,
+          "rescued": 0,
+          "right_early": 25,
+          "right_early_wrong_end": 0,
+          "right_when_still": 13
+        },
+        "sim_to_wall": 0.999986,
+        "started_before_decision": 25,
+        "think_tokens": 300.5,
+        "total_steps": 5182,
+        "two": 18,
+        "two_choices": 18,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 11.3013
+      },
+      "rollplay/parallel/all": {
+        "after": 64,
+        "answered": 80,
+        "before_answer_ms": 851.2696,
+        "by_deadline": [
+          6,
+          52,
+          71,
+          73
+        ],
+        "call_ms": [
+          0.7621,
+          6.7776
+        ],
+        "calls": 2361,
+        "charged": 7.7745,
+        "choice": 75,
+        "correct_live": 75,
+        "correct_pick": 58,
+        "decided_live": 80,
+        "disagree": 0,
+        "distractor": 5,
+        "emit_ms": 2726.9802,
+        "first_activations": 58,
+        "first_move_ms": 1750.3989,
+        "first_on": 73,
+        "gaps": 58,
+        "knew_but_failed": 2,
+        "lift": 78,
+        "matched": 66,
+        "missed_steps": 0,
+        "moved_over_1cm": 1,
+        "n": 80,
+        "p95_emit_ms": 4823.1242,
+        "p95_move_ms": 4552.8685,
+        "pairs": 40,
+        "passed": 73,
+        "ratio": 0.9862,
+        "sampled_after_start": {
+          "correct": 45,
+          "lead_ms": 1015.3662,
+          "n": 45,
+          "passed": 40
+        },
+        "seconds": 7.1001,
+        "semantic": {
+          "accepted_ms": 2750.6098,
+          "accepted_p95_ms": 4860.6073,
+          "brief": 0,
+          "decided": 80,
+          "decided_right": 75,
+          "early_ms": 1504.2809,
+          "end_overrides_early": 0,
+          "finished_right": 73,
+          "first_after_one_tick": 80,
+          "n": 80,
+          "no_later_motor": 0,
+          "picked": 58,
+          "place_named": 68,
+          "rescued": 0,
+          "right_early": 58,
+          "right_early_wrong_end": 4,
+          "right_when_still": 21
+        },
+        "sim_to_wall": 0.999989,
+        "started_before_decision": 58,
+        "think_tokens": 306.0,
+        "total_steps": 12439,
+        "two": 34,
+        "two_choices": 36,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 7.9967
+      },
+      "rollplay/parallel/dispatch": {
+        "after": 32,
+        "answered": 40,
+        "before_answer_ms": -57.9643,
+        "by_deadline": [
+          0,
+          15,
+          34,
+          36
+        ],
+        "call_ms": [
+          0.736,
+          6.3443
+        ],
+        "calls": 1156,
+        "charged": 8.5201,
+        "choice": 38,
+        "correct_live": 38,
+        "correct_pick": 18,
+        "decided_live": 40,
+        "disagree": 0,
+        "distractor": 2,
+        "emit_ms": 2896.2035,
+        "first_activations": 18,
+        "first_move_ms": 2825.3412,
+        "first_on": 36,
+        "gaps": 18,
+        "knew_but_failed": 2,
+        "lift": 38,
+        "matched": 32,
+        "missed_steps": 0,
+        "moved_over_1cm": 1,
+        "n": 40,
+        "p95_emit_ms": 5275.3854,
+        "p95_move_ms": 4962.8933,
+        "pairs": 20,
+        "passed": 36,
+        "ratio": 0.9471,
+        "sampled_after_start": {
+          "correct": 18,
+          "lead_ms": 945.8313,
+          "n": 18,
+          "passed": 16
+        },
+        "seconds": 8.1751,
+        "semantic": {
+          "accepted_ms": 2925.394,
+          "accepted_p95_ms": 5313.0923,
+          "brief": 0,
+          "decided": 40,
+          "decided_right": 38,
+          "early_ms": 2165.5651,
+          "end_overrides_early": 0,
+          "finished_right": 36,
+          "first_after_one_tick": 40,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 18,
+          "place_named": 34,
+          "rescued": 0,
+          "right_early": 18,
+          "right_early_wrong_end": 1,
+          "right_when_still": 21
+        },
+        "sim_to_wall": 0.99999,
+        "started_before_decision": 18,
+        "think_tokens": 323.5,
+        "total_steps": 6816,
+        "two": 16,
+        "two_choices": 18,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 7.1444
+      },
+      "rollplay/parallel/quote": {
+        "after": 32,
+        "answered": 40,
+        "before_answer_ms": 1226.1064,
+        "by_deadline": [
+          6,
+          37,
+          37,
+          37
+        ],
+        "call_ms": [
+          0.7911,
+          6.9598
+        ],
+        "calls": 1205,
+        "charged": 7.0288,
+        "choice": 37,
+        "correct_live": 37,
+        "correct_pick": 40,
+        "decided_live": 40,
+        "disagree": 0,
+        "distractor": 3,
+        "emit_ms": 2624.0222,
+        "first_activations": 40,
+        "first_move_ms": 1475.3711,
+        "first_on": 37,
+        "gaps": 40,
+        "knew_but_failed": 0,
+        "lift": 40,
+        "matched": 34,
+        "missed_steps": 0,
+        "moved_over_1cm": 0,
+        "n": 40,
+        "p95_emit_ms": 4163.0174,
+        "p95_move_ms": 1950.3534,
+        "pairs": 20,
+        "passed": 37,
+        "ratio": 1.0,
+        "sampled_after_start": {
+          "correct": 27,
+          "lead_ms": 1103.3897,
+          "n": 27,
+          "passed": 24
+        },
+        "seconds": 6.6501,
+        "semantic": {
+          "accepted_ms": 2650.6028,
+          "accepted_p95_ms": 4208.056,
+          "brief": 0,
+          "decided": 40,
+          "decided_right": 37,
+          "early_ms": 1394.0697,
+          "end_overrides_early": 0,
+          "finished_right": 37,
+          "first_after_one_tick": 40,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 40,
+          "place_named": 34,
+          "rescued": 0,
+          "right_early": 40,
+          "right_early_wrong_end": 3,
+          "right_when_still": 0
+        },
+        "sim_to_wall": 0.999988,
+        "started_before_decision": 40,
+        "think_tokens": 293.0,
+        "total_steps": 5623,
+        "two": 18,
+        "two_choices": 18,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 7.9967
+      }
+    }
+  },
+  "test": {
+    "interval": {
+      "billhigh/wait,offq2/off/all": {
+        "charged_seconds": [
+          -1.3956,
+          -0.0293
+        ],
+        "pair_pp": [
+          30.0,
+          65.0
+        ],
+        "ratio": [
+          1.3009,
+          1.4528
+        ],
+        "success_pp": [
+          23.75,
+          48.75
+        ]
+      },
+      "billhigh/wait,offq2/off/dispatch": {
+        "charged_seconds": [
+          -1.4037,
+          0.64
+        ],
+        "pair_pp": [
+          20.0,
+          60.0
+        ],
+        "ratio": [
+          1.2411,
+          1.4727
+        ],
+        "success_pp": [
+          10.0,
+          50.0
+        ]
+      },
+      "billhigh/wait,offq2/off/quote": {
+        "charged_seconds": [
+          -1.94,
+          -0.1174
+        ],
+        "pair_pp": [
+          30.0,
+          80.0
+        ],
+        "ratio": [
+          1.2961,
+          1.4449
+        ],
+        "success_pp": [
+          25.0,
+          57.5
+        ]
+      },
+      "billmtp/parallel,billhigh/parallel/all": {
+        "charged_seconds": [
+          -0.9594,
+          0.0575
+        ],
+        "pair_pp": [
+          -15.0,
+          15.0
+        ],
+        "ratio": [
+          0.9231,
+          1.0
+        ],
+        "success_pp": [
+          -6.25,
+          15.0
+        ]
+      },
+      "billmtp/parallel,billhigh/parallel/dispatch": {
+        "charged_seconds": [
+          -1.5,
+          0.1025
+        ],
+        "pair_pp": [
+          -25.0,
+          25.0
+        ],
+        "ratio": [
+          0.8519,
+          0.8962
+        ],
+        "success_pp": [
+          -10.0,
+          27.5
+        ]
+      },
+      "billmtp/parallel,billhigh/parallel/quote": {
+        "charged_seconds": [
+          -0.81,
+          0.4063
+        ],
+        "pair_pp": [
+          -20.0,
+          20.0
+        ],
+        "ratio": [
+          0.985,
+          1.0168
+        ],
+        "success_pp": [
+          -10.0,
+          10.0
+        ]
+      },
+      "billmtp/parallel,billmtp/wait/all": {
+        "charged_seconds": [
+          -0.5969,
+          0.3281
+        ],
+        "pair_pp": [
+          -20.0,
+          10.0
+        ],
+        "ratio": [
+          0.8868,
+          0.9704
+        ],
+        "success_pp": [
+          -12.5,
+          5.0
+        ]
+      },
+      "billmtp/parallel,billmtp/wait/dispatch": {
+        "charged_seconds": [
+          -0.3037,
+          1.1525
+        ],
+        "pair_pp": [
+          -30.0,
+          20.0
+        ],
+        "ratio": [
+          0.9785,
+          1.0
+        ],
+        "success_pp": [
+          -20.0,
+          10.0
+        ]
+      },
+      "billmtp/parallel,billmtp/wait/quote": {
+        "charged_seconds": [
+          -1.2675,
+          -0.1025
+        ],
+        "pair_pp": [
+          -20.0,
+          10.0
+        ],
+        "ratio": [
+          0.84,
+          0.9003
+        ],
+        "success_pp": [
+          -10.0,
+          5.0
+        ]
+      },
+      "billmtp/wait,billhigh/wait/all": {
+        "charged_seconds": [
+          -1.5856,
+          -0.7475
+        ],
+        "pair_pp": [
+          -5.0,
+          30.0
+        ],
+        "ratio": [
+          0.8831,
+          0.9074
+        ],
+        "success_pp": [
+          1.25,
+          21.25
+        ]
+      },
+      "billmtp/wait,billhigh/wait/dispatch": {
+        "charged_seconds": [
+          -1.7475,
+          -0.4849
+        ],
+        "pair_pp": [
+          -20.0,
+          30.0
+        ],
+        "ratio": [
+          0.8462,
+          0.9258
+        ],
+        "success_pp": [
+          -5.0,
+          27.5
+        ]
+      },
+      "billmtp/wait,billhigh/wait/quote": {
+        "charged_seconds": [
+          -1.7713,
+          -0.6625
+        ],
+        "pair_pp": [
+          0.0,
+          40.0
+        ],
+        "ratio": [
+          0.8831,
+          0.9044
+        ],
+        "success_pp": [
+          0.0,
+          25.0
+        ]
+      },
+      "billmtp/wait,offq2/off/all": {
+        "charged_seconds": [
+          -2.4706,
+          -1.3025
+        ],
+        "pair_pp": [
+          45.0,
+          75.0
+        ],
+        "ratio": [
+          1.1942,
+          1.283
+        ],
+        "success_pp": [
+          37.5,
+          57.5
+        ]
+      },
+      "billmtp/wait,offq2/off/dispatch": {
+        "charged_seconds": [
+          -2.3075,
+          -0.6812
+        ],
+        "pair_pp": [
+          25.0,
+          65.0
+        ],
+        "ratio": [
+          1.2069,
+          1.336
+        ],
+        "success_pp": [
+          25.0,
+          55.0
+        ]
+      },
+      "billmtp/wait,offq2/off/quote": {
+        "charged_seconds": [
+          -3.1037,
+          -1.4287
+        ],
+        "pair_pp": [
+          55.0,
+          90.0
+        ],
+        "ratio": [
+          1.1524,
+          1.2454
+        ],
+        "success_pp": [
+          40.0,
+          67.5
+        ]
+      },
+      "billora/parallel,offora2/off/all": {
+        "charged_seconds": [
+          1.1719,
+          2.2706
+        ],
+        "pair_pp": [
+          -7.5,
+          7.5
+        ],
+        "ratio": [
+          1.2533,
+          1.7258
+        ],
+        "success_pp": [
+          -28.75,
+          -6.25
+        ]
+      },
+      "billora/parallel,offora2/off/dispatch": {
+        "charged_seconds": [
+          0.84,
+          2.1962
+        ],
+        "pair_pp": [
+          0.0,
+          0.0
+        ],
+        "ratio": [
+          1.1716,
+          1.2571
+        ],
+        "success_pp": [
+          -32.5,
+          -7.5
+        ]
+      },
+      "billora/parallel,offora2/off/quote": {
+        "charged_seconds": [
+          1.06,
+          2.7688
+        ],
+        "pair_pp": [
+          -15.0,
+          15.0
+        ],
+        "ratio": [
+          1.2533,
+          2.1509
+        ],
+        "success_pp": [
+          -32.5,
+          5.0
+        ]
+      },
+      "billroll/parallel,billhigh/parallel/all": {
+        "charged_seconds": [
+          -0.4294,
+          0.5657
+        ],
+        "pair_pp": [
+          -20.0,
+          10.0
+        ],
+        "ratio": [
+          0.9855,
+          1.1068
+        ],
+        "success_pp": [
+          -7.5,
+          12.5
+        ]
+      },
+      "billroll/parallel,billhigh/parallel/dispatch": {
+        "charged_seconds": [
+          -0.95,
+          0.4538
+        ],
+        "pair_pp": [
+          -35.0,
+          15.0
+        ],
+        "ratio": [
+          0.9417,
+          1.0253
+        ],
+        "success_pp": [
+          -10.0,
+          25.0
+        ]
+      },
+      "billroll/parallel,billhigh/parallel/quote": {
+        "charged_seconds": [
+          -0.3062,
+          1.1125
+        ],
+        "pair_pp": [
+          -20.0,
+          20.0
+        ],
+        "ratio": [
+          1.0,
+          1.1455
+        ],
+        "success_pp": [
+          -12.5,
+          7.5
+        ]
+      },
+      "billroller/parallel,billhigh/parallel/all": {
+        "charged_seconds": [
+          -0.8425,
+          0.0212
+        ],
+        "pair_pp": [
+          -20.0,
+          10.0
+        ],
+        "ratio": [
+          0.9111,
+          1.0
+        ],
+        "success_pp": [
+          -7.5,
+          11.25
+        ]
+      },
+      "billroller/parallel,billhigh/parallel/dispatch": {
+        "charged_seconds": [
+          -1.465,
+          -0.1913
+        ],
+        "pair_pp": [
+          -25.0,
+          15.0
+        ],
+        "ratio": [
+          0.809,
+          0.9124
+        ],
+        "success_pp": [
+          -10.0,
+          20.0
+        ]
+      },
+      "billroller/parallel,billhigh/parallel/quote": {
+        "charged_seconds": [
+          -0.5925,
+          0.5787
+        ],
+        "pair_pp": [
+          -25.0,
+          15.0
+        ],
+        "ratio": [
+          0.985,
+          1.0477
+        ],
+        "success_pp": [
+          -12.5,
+          7.5
+        ]
+      },
+      "billroller/parallel,billmtp/parallel/all": {
+        "charged_seconds": [
+          -0.3781,
+          0.4994
+        ],
+        "pair_pp": [
+          -20.0,
+          10.0
+        ],
+        "ratio": [
+          0.9854,
+          1.0424
+        ],
+        "success_pp": [
+          -12.5,
+          5.0
+        ]
+      },
+      "billroller/parallel,billmtp/parallel/dispatch": {
+        "charged_seconds": [
+          -0.6725,
+          0.5013
+        ],
+        "pair_pp": [
+          -25.0,
+          15.0
+        ],
+        "ratio": [
+          0.9167,
+          1.0159
+        ],
+        "success_pp": [
+          -17.5,
+          7.5
+        ]
+      },
+      "billroller/parallel,billmtp/parallel/quote": {
+        "charged_seconds": [
+          -0.435,
+          0.8562
+        ],
+        "pair_pp": [
+          -25.0,
+          15.0
+        ],
+        "ratio": [
+          0.9955,
+          1.0642
+        ],
+        "success_pp": [
+          -12.5,
+          7.5
+        ]
+      },
+      "billroller/parallel,billpi/direct-skip/all": {
+        "charged_seconds": [
+          1.2537,
+          2.585
+        ],
+        "pair_pp": [
+          -47.5,
+          -12.5
+        ],
+        "ratio": [
+          1.1781,
+          1.2376
+        ],
+        "success_pp": [
+          -30.0,
+          -7.5
+        ]
+      },
+      "billroller/parallel,billpi/direct-skip/dispatch": {
+        "charged_seconds": [
+          1.6112,
+          3.6287
+        ],
+        "pair_pp": [
+          -70.0,
+          -20.0
+        ],
+        "ratio": [
+          1.1835,
+          1.3617
+        ],
+        "success_pp": [
+          -47.5,
+          -12.5
+        ]
+      },
+      "billroller/parallel,billpi/direct-skip/quote": {
+        "charged_seconds": [
+          0.3325,
+          2.0612
+        ],
+        "pair_pp": [
+          -40.0,
+          10.0
+        ],
+        "ratio": [
+          1.1038,
+          1.2059
+        ],
+        "success_pp": [
+          -20.0,
+          5.0
+        ]
+      },
+      "offora2/off,billora/off/all": {
+        "charged_seconds": [
+          -0.6294,
+          0.585
+        ],
+        "pair_pp": [
+          -7.5,
+          7.5
+        ],
+        "ratio": [
+          0.9923,
+          1.0194
+        ],
+        "success_pp": [
+          -8.75,
+          8.75
+        ]
+      },
+      "offora2/off,billora/off/dispatch": {
+        "charged_seconds": [
+          -1.0012,
+          0.6163
+        ],
+        "pair_pp": [
+          0.0,
+          0.0
+        ],
+        "ratio": [
+          1.0,
+          1.0194
+        ],
+        "success_pp": [
+          -10.0,
+          15.0
+        ]
+      },
+      "offora2/off,billora/off/quote": {
+        "charged_seconds": [
+          -0.7375,
+          1.035
+        ],
+        "pair_pp": [
+          -15.0,
+          15.0
+        ],
+        "ratio": [
+          0.9803,
+          1.0226
+        ],
+        "success_pp": [
+          -15.0,
+          10.0
+        ]
+      },
+      "offq2/off,billlow/off/all": {
+        "charged_seconds": [
+          -0.7794,
+          0.7306
+        ],
+        "pair_pp": [
+          -5.0,
+          12.5
+        ],
+        "ratio": [
+          0.9752,
+          1.0043
+        ],
+        "success_pp": [
+          -11.25,
+          13.75
+        ]
+      },
+      "offq2/off,billlow/off/dispatch": {
+        "charged_seconds": [
+          -0.8013,
+          0.6813
+        ],
+        "pair_pp": [
+          0.0,
+          15.0
+        ],
+        "ratio": [
+          0.9673,
+          1.034
+        ],
+        "success_pp": [
+          -10.0,
+          15.0
+        ]
+      },
+      "offq2/off,billlow/off/quote": {
+        "charged_seconds": [
+          -1.33,
+          1.3025
+        ],
+        "pair_pp": [
+          -15.0,
+          15.0
+        ],
+        "ratio": [
+          0.9779,
+          0.9856
+        ],
+        "success_pp": [
+          -20.0,
+          20.0
+        ]
+      },
+      "offq2/short,billlow/short/all": {
+        "charged_seconds": [
+          -2.9088,
+          -1.3393
+        ],
+        "pair_pp": [
+          30.0,
+          65.0
+        ],
+        "ratio": [
+          0.9907,
+          1.0
+        ],
+        "success_pp": [
+          20.0,
+          45.0
+        ]
+      },
+      "offq2/short,billlow/short/dispatch": {
+        "charged_seconds": [
+          -2.9112,
+          -0.8837
+        ],
+        "pair_pp": [
+          20.0,
+          60.0
+        ],
+        "ratio": [
+          0.9907,
+          1.0
+        ],
+        "success_pp": [
+          12.5,
+          45.0
+        ]
+      },
+      "offq2/short,billlow/short/quote": {
+        "charged_seconds": [
+          -3.59,
+          -1.23
+        ],
+        "pair_pp": [
+          30.0,
+          80.0
+        ],
+        "ratio": [
+          0.9833,
+          1.0105
+        ],
+        "success_pp": [
+          20.0,
+          55.0
+        ]
+      }
+    },
+    "metrics": {
+      "billmtp/parallel/all": {
+        "after": 59,
+        "all50": 58,
+        "answered": 79,
+        "before_answer_ms": -55.9075,
+        "by_deadline": [
+          21,
+          52,
+          61,
+          63
+        ],
+        "call_ms": [
+          0.7302,
+          6.5743
+        ],
+        "calls": 2609,
+        "charged": 7.8469,
+        "choice": 67,
+        "correct_live": 67,
+        "correct_pick": 59,
+        "decided_live": 79,
+        "disagree": 0,
+        "distractor": 13,
+        "emit_ms": 1673.526,
+        "first_activations": 80,
+        "first_move_ms": 1400.2578,
+        "first_on": 65,
+        "gaps": 277,
+        "knew_but_failed": 4,
+        "lift": 74,
+        "matched": 59,
+        "missed_steps": 6,
+        "moved_over_1cm": 2,
+        "n": 80,
+        "p95_emit_ms": 5101.1874,
+        "p95_move_ms": 3025.4375,
+        "pairs": 40,
+        "passed": 63,
+        "ratio": 1.1485,
+        "right_lift": 74,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 6.5501,
+        "semantic": {
+          "accepted_ms": 1700.8347,
+          "accepted_p95_ms": 5120.5519,
+          "brief": 0,
+          "decided": 79,
+          "decided_right": 67,
+          "early_ms": 283.4376,
+          "end_overrides_early": 1,
+          "finished_right": 63,
+          "first_after_one_tick": 79,
+          "n": 80,
+          "no_later_motor": 0,
+          "picked": 37,
+          "place_named": 52,
+          "rescued": 0,
+          "right_early": 36,
+          "right_early_wrong_end": 3,
+          "right_when_still": 33
+        },
+        "sim_to_wall": 0.999989,
+        "stages": {
+          "done": 63,
+          "no_decision": 1,
+          "no_lift": 2,
+          "not_stable": 2,
+          "wrong_choice": 12
+        },
+        "started_before_decision": 37,
+        "think_tokens": 270.0,
+        "total_steps": 12555,
+        "two": 25,
+        "two_choices": 28,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 9.0029
+      },
+      "billmtp/parallel/dispatch": {
+        "after": 26,
+        "all50": 25,
+        "answered": 39,
+        "before_answer_ms": -75.3535,
+        "by_deadline": [
+          0,
+          18,
+          25,
+          27
+        ],
+        "call_ms": [
+          0.7228,
+          0.9573
+        ],
+        "calls": 1352,
+        "charged": 9.0501,
+        "choice": 31,
+        "correct_live": 31,
+        "correct_pick": 19,
+        "decided_live": 39,
+        "disagree": 0,
+        "distractor": 9,
+        "emit_ms": 1792.611,
+        "first_activations": 40,
+        "first_move_ms": 1850.4294,
+        "first_on": 29,
+        "gaps": 241,
+        "knew_but_failed": 4,
+        "lift": 34,
+        "matched": 25,
+        "missed_steps": 2,
+        "moved_over_1cm": 2,
+        "n": 40,
+        "p95_emit_ms": 5351.3637,
+        "p95_move_ms": 5415.4136,
+        "pairs": 20,
+        "passed": 27,
+        "ratio": 1.3269,
+        "right_lift": 34,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 7.1001,
+        "semantic": {
+          "accepted_ms": 1800.5745,
+          "accepted_p95_ms": 5365.5732,
+          "brief": 0,
+          "decided": 39,
+          "decided_right": 31,
+          "early_ms": 278.5634,
+          "end_overrides_early": 1,
+          "finished_right": 27,
+          "first_after_one_tick": 39,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 1,
+          "place_named": 25,
+          "rescued": 0,
+          "right_early": 0,
+          "right_early_wrong_end": 0,
+          "right_when_still": 30
+        },
+        "sim_to_wall": 0.99999,
+        "stages": {
+          "done": 27,
+          "no_decision": 1,
+          "no_lift": 2,
+          "not_stable": 2,
+          "wrong_choice": 8
+        },
+        "started_before_decision": 1,
+        "think_tokens": 290.0,
+        "total_steps": 7240,
+        "two": 9,
+        "two_choices": 12,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 9.0029
+      },
+      "billmtp/parallel/quote": {
+        "after": 33,
+        "all50": 33,
+        "answered": 40,
+        "before_answer_ms": 1144.7229,
+        "by_deadline": [
+          21,
+          34,
+          36,
+          36
+        ],
+        "call_ms": [
+          0.752,
+          6.885
+        ],
+        "calls": 1257,
+        "charged": 6.6438,
+        "choice": 36,
+        "correct_live": 36,
+        "correct_pick": 40,
+        "decided_live": 40,
+        "disagree": 0,
+        "distractor": 4,
+        "emit_ms": 1521.7148,
+        "first_activations": 40,
+        "first_move_ms": 350.3944,
+        "first_on": 36,
+        "gaps": 36,
+        "knew_but_failed": 0,
+        "lift": 40,
+        "matched": 34,
+        "missed_steps": 4,
+        "moved_over_1cm": 0,
+        "n": 40,
+        "p95_emit_ms": 4828.379,
+        "p95_move_ms": 1902.7663,
+        "pairs": 20,
+        "passed": 36,
+        "ratio": 1.1044,
+        "right_lift": 40,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 5.8251,
+        "semantic": {
+          "accepted_ms": 1550.6668,
+          "accepted_p95_ms": 4863.035,
+          "brief": 0,
+          "decided": 40,
+          "decided_right": 36,
+          "early_ms": 283.5415,
+          "end_overrides_early": 0,
+          "finished_right": 36,
+          "first_after_one_tick": 40,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 36,
+          "place_named": 27,
+          "rescued": 0,
+          "right_early": 36,
+          "right_early_wrong_end": 3,
+          "right_when_still": 3
+        },
+        "sim_to_wall": 0.999987,
+        "stages": {
+          "done": 36,
+          "wrong_choice": 4
+        },
+        "started_before_decision": 36,
+        "think_tokens": 247.0,
+        "total_steps": 5315,
+        "two": 16,
+        "two_choices": 16,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 7.8802
+      },
+      "billmtp/wait/all": {
+        "after": 61,
+        "all50": 58,
+        "answered": 79,
+        "before_answer_ms": -80.4127,
+        "by_deadline": [
+          0,
+          59,
+          64,
+          66
+        ],
+        "call_ms": [
+          0.7068,
+          0.9379
+        ],
+        "calls": 2384,
+        "charged": 7.9826,
+        "choice": 71,
+        "correct_live": 71,
+        "correct_pick": 60,
+        "decided_live": 79,
+        "disagree": 0,
+        "distractor": 8,
+        "emit_ms": 1668.2901,
+        "first_activations": 80,
+        "first_move_ms": 1750.3951,
+        "first_on": 69,
+        "gaps": 240,
+        "knew_but_failed": 5,
+        "lift": 75,
+        "matched": 61,
+        "missed_steps": 0,
+        "moved_over_1cm": 1,
+        "n": 80,
+        "p95_emit_ms": 3672.7594,
+        "p95_move_ms": 3735.4244,
+        "pairs": 40,
+        "passed": 66,
+        "ratio": 1.3,
+        "right_lift": 75,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 6.9001,
+        "semantic": {
+          "accepted_ms": 1700.5455,
+          "accepted_p95_ms": 3685.5738,
+          "brief": 0,
+          "decided": 79,
+          "decided_right": 71,
+          "early_ms": null,
+          "end_overrides_early": 0,
+          "finished_right": 66,
+          "first_after_one_tick": 79,
+          "n": 80,
+          "no_later_motor": 0,
+          "picked": 0,
+          "place_named": 59,
+          "rescued": 0,
+          "right_early": 0,
+          "right_early_wrong_end": 0,
+          "right_when_still": 71
+        },
+        "sim_to_wall": 0.999989,
+        "stages": {
+          "done": 66,
+          "no_decision": 1,
+          "no_place": 2,
+          "not_stable": 3,
+          "wrong_choice": 8
+        },
+        "started_before_decision": 0,
+        "think_tokens": 271.5,
+        "total_steps": 12772,
+        "two": 27,
+        "two_choices": 31,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 9.22
+      },
+      "billmtp/wait/dispatch": {
+        "after": 27,
+        "all50": 26,
+        "answered": 39,
+        "before_answer_ms": -82.4065,
+        "by_deadline": [
+          0,
+          24,
+          28,
+          29
+        ],
+        "call_ms": [
+          0.7099,
+          0.935
+        ],
+        "calls": 1245,
+        "charged": 8.6188,
+        "choice": 34,
+        "correct_live": 34,
+        "correct_pick": 20,
+        "decided_live": 39,
+        "disagree": 0,
+        "distractor": 5,
+        "emit_ms": 1897.4606,
+        "first_activations": 40,
+        "first_move_ms": 1950.4422,
+        "first_on": 32,
+        "gaps": 240,
+        "knew_but_failed": 5,
+        "lift": 35,
+        "matched": 26,
+        "missed_steps": 0,
+        "moved_over_1cm": 1,
+        "n": 40,
+        "p95_emit_ms": 4926.2208,
+        "p95_move_ms": 4995.3138,
+        "pairs": 20,
+        "passed": 29,
+        "ratio": 1.3622,
+        "right_lift": 35,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 7.4001,
+        "semantic": {
+          "accepted_ms": 1900.6028,
+          "accepted_p95_ms": 4945.5875,
+          "brief": 0,
+          "decided": 39,
+          "decided_right": 34,
+          "early_ms": null,
+          "end_overrides_early": 0,
+          "finished_right": 29,
+          "first_after_one_tick": 39,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 0,
+          "place_named": 28,
+          "rescued": 0,
+          "right_early": 0,
+          "right_early_wrong_end": 0,
+          "right_when_still": 34
+        },
+        "sim_to_wall": 0.99999,
+        "stages": {
+          "done": 29,
+          "no_decision": 1,
+          "no_place": 2,
+          "not_stable": 3,
+          "wrong_choice": 5
+        },
+        "started_before_decision": 0,
+        "think_tokens": 309.5,
+        "total_steps": 6895,
+        "two": 10,
+        "two_choices": 14,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 9.22
+      },
+      "billmtp/wait/quote": {
+        "after": 34,
+        "all50": 32,
+        "answered": 40,
+        "before_answer_ms": -78.8939,
+        "by_deadline": [
+          0,
+          35,
+          36,
+          37
+        ],
+        "call_ms": [
+          0.7053,
+          0.9459
+        ],
+        "calls": 1139,
+        "charged": 7.3463,
+        "choice": 37,
+        "correct_live": 37,
+        "correct_pick": 40,
+        "decided_live": 40,
+        "disagree": 0,
+        "distractor": 3,
+        "emit_ms": 1506.1174,
+        "first_activations": 40,
+        "first_move_ms": 1575.4052,
+        "first_on": 37,
+        "gaps": 0,
+        "knew_but_failed": 0,
+        "lift": 40,
+        "matched": 35,
+        "missed_steps": 0,
+        "moved_over_1cm": 0,
+        "n": 40,
+        "p95_emit_ms": 3000.3565,
+        "p95_move_ms": 3072.8678,
+        "pairs": 20,
+        "passed": 37,
+        "ratio": 1.2804,
+        "right_lift": 40,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 6.8001,
+        "semantic": {
+          "accepted_ms": 1525.5841,
+          "accepted_p95_ms": 3023.0565,
+          "brief": 0,
+          "decided": 40,
+          "decided_right": 37,
+          "early_ms": null,
+          "end_overrides_early": 0,
+          "finished_right": 37,
+          "first_after_one_tick": 40,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 0,
+          "place_named": 31,
+          "rescued": 0,
+          "right_early": 0,
+          "right_early_wrong_end": 0,
+          "right_when_still": 37
+        },
+        "sim_to_wall": 0.999988,
+        "stages": {
+          "done": 37,
+          "wrong_choice": 3
+        },
+        "started_before_decision": 0,
+        "think_tokens": 249.0,
+        "total_steps": 5877,
+        "two": 17,
+        "two_choices": 17,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 6.0393
+      },
+      "billroll/parallel/all": {
+        "after": 55,
+        "all50": 55,
+        "answered": 79,
+        "before_answer_ms": 1001.9614,
+        "by_deadline": [
+          6,
+          46,
+          59,
+          61
+        ],
+        "call_ms": [
+          0.7762,
+          6.8805
+        ],
+        "calls": 2636,
+        "charged": 8.3832,
+        "choice": 66,
+        "correct_live": 66,
+        "correct_pick": 56,
+        "decided_live": 79,
+        "disagree": 0,
+        "distractor": 14,
+        "emit_ms": 2583.1718,
+        "first_activations": 60,
+        "first_move_ms": 1450.2427,
+        "first_on": 62,
+        "gaps": 300,
+        "knew_but_failed": 5,
+        "lift": 70,
+        "matched": 58,
+        "missed_steps": 7,
+        "moved_over_1cm": 0,
+        "n": 80,
+        "p95_emit_ms": 5513.5163,
+        "p95_move_ms": 4225.2515,
+        "pairs": 40,
+        "passed": 61,
+        "ratio": 1.2912,
+        "right_lift": 70,
+        "sampled_after_start": {
+          "correct": 38,
+          "lead_ms": 1082.6921,
+          "n": 42,
+          "passed": 32
+        },
+        "seconds": 7.1001,
+        "semantic": {
+          "accepted_ms": 2600.6667,
+          "accepted_p95_ms": 5550.316,
+          "brief": 0,
+          "decided": 79,
+          "decided_right": 66,
+          "early_ms": 1226.7605,
+          "end_overrides_early": 2,
+          "finished_right": 61,
+          "first_after_one_tick": 79,
+          "n": 80,
+          "no_later_motor": 0,
+          "picked": 60,
+          "place_named": 44,
+          "rescued": 0,
+          "right_early": 56,
+          "right_early_wrong_end": 6,
+          "right_when_still": 14
+        },
+        "sim_to_wall": 0.99999,
+        "stages": {
+          "done": 61,
+          "no_decision": 1,
+          "no_lift": 2,
+          "no_place": 2,
+          "not_stable": 1,
+          "wrong_choice": 13
+        },
+        "started_before_decision": 60,
+        "think_tokens": 287.5,
+        "total_steps": 13413,
+        "two": 23,
+        "two_choices": 27,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 8.1147
+      },
+      "billroll/parallel/dispatch": {
+        "after": 23,
+        "all50": 23,
+        "answered": 39,
+        "before_answer_ms": 248.6074,
+        "by_deadline": [
+          0,
+          12,
+          24,
+          26
+        ],
+        "call_ms": [
+          0.7743,
+          6.7278
+        ],
+        "calls": 1341,
+        "charged": 9.5313,
+        "choice": 31,
+        "correct_live": 31,
+        "correct_pick": 17,
+        "decided_live": 39,
+        "disagree": 0,
+        "distractor": 9,
+        "emit_ms": 2795.5683,
+        "first_activations": 21,
+        "first_move_ms": 2500.342,
+        "first_on": 27,
+        "gaps": 261,
+        "knew_but_failed": 5,
+        "lift": 30,
+        "matched": 25,
+        "missed_steps": 0,
+        "moved_over_1cm": 0,
+        "n": 40,
+        "p95_emit_ms": 8146.2812,
+        "p95_move_ms": 6040.2763,
+        "pairs": 20,
+        "passed": 26,
+        "ratio": 1.4528,
+        "right_lift": 30,
+        "sampled_after_start": {
+          "correct": 17,
+          "lead_ms": 1077.9292,
+          "n": 21,
+          "passed": 14
+        },
+        "seconds": 8.0001,
+        "semantic": {
+          "accepted_ms": 2800.5637,
+          "accepted_p95_ms": 8160.6381,
+          "brief": 0,
+          "decided": 39,
+          "decided_right": 31,
+          "early_ms": 1822.827,
+          "end_overrides_early": 2,
+          "finished_right": 26,
+          "first_after_one_tick": 39,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 21,
+          "place_named": 18,
+          "rescued": 0,
+          "right_early": 17,
+          "right_early_wrong_end": 1,
+          "right_when_still": 13
+        },
+        "sim_to_wall": 0.999991,
+        "stages": {
+          "done": 26,
+          "no_decision": 1,
+          "no_lift": 2,
+          "no_place": 2,
+          "not_stable": 1,
+          "wrong_choice": 8
+        },
+        "started_before_decision": 21,
+        "think_tokens": 312.0,
+        "total_steps": 7625,
+        "two": 7,
+        "two_choices": 11,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 8.1147
+      },
+      "billroll/parallel/quote": {
+        "after": 32,
+        "all50": 32,
+        "answered": 40,
+        "before_answer_ms": 1268.9552,
+        "by_deadline": [
+          6,
+          34,
+          35,
+          35
+        ],
+        "call_ms": [
+          0.783,
+          6.9979
+        ],
+        "calls": 1295,
+        "charged": 7.2351,
+        "choice": 35,
+        "correct_live": 35,
+        "correct_pick": 39,
+        "decided_live": 40,
+        "disagree": 0,
+        "distractor": 5,
+        "emit_ms": 2345.1026,
+        "first_activations": 39,
+        "first_move_ms": 1150.3909,
+        "first_on": 35,
+        "gaps": 39,
+        "knew_but_failed": 0,
+        "lift": 40,
+        "matched": 33,
+        "missed_steps": 7,
+        "moved_over_1cm": 0,
+        "n": 40,
+        "p95_emit_ms": 4901.8297,
+        "p95_move_ms": 2062.9665,
+        "pairs": 20,
+        "passed": 35,
+        "ratio": 1.2451,
+        "right_lift": 40,
+        "sampled_after_start": {
+          "correct": 21,
+          "lead_ms": 1268.5493,
+          "n": 21,
+          "passed": 18
+        },
+        "seconds": 6.4501,
+        "semantic": {
+          "accepted_ms": 2375.3584,
+          "accepted_p95_ms": 4950.5417,
+          "brief": 0,
+          "decided": 40,
+          "decided_right": 35,
+          "early_ms": 1084.0044,
+          "end_overrides_early": 0,
+          "finished_right": 35,
+          "first_after_one_tick": 40,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 39,
+          "place_named": 26,
+          "rescued": 0,
+          "right_early": 39,
+          "right_early_wrong_end": 5,
+          "right_when_still": 1
+        },
+        "sim_to_wall": 0.999988,
+        "stages": {
+          "done": 35,
+          "wrong_choice": 5
+        },
+        "started_before_decision": 39,
+        "think_tokens": 261.0,
+        "total_steps": 5788,
+        "two": 16,
+        "two_choices": 16,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 6.7696
+      },
+      "billroller/parallel/all": {
+        "after": 54,
+        "all50": 53,
+        "answered": 79,
+        "before_answer_ms": 525.9827,
+        "by_deadline": [
+          17,
+          55,
+          60,
+          60
+        ],
+        "call_ms": [
+          0.7755,
+          6.6806
+        ],
+        "calls": 2726,
+        "charged": 7.9076,
+        "choice": 62,
+        "correct_live": 62,
+        "correct_pick": 56,
+        "decided_live": 79,
+        "disagree": 0,
+        "distractor": 15,
+        "emit_ms": 1699.0145,
+        "first_activations": 62,
+        "first_move_ms": 1050.367,
+        "first_on": 61,
+        "gaps": 61,
+        "knew_but_failed": 3,
+        "lift": 69,
+        "matched": 57,
+        "missed_steps": 4,
+        "moved_over_1cm": 1,
+        "n": 80,
+        "p95_emit_ms": 5048.4481,
+        "p95_move_ms": 3020.3565,
+        "pairs": 40,
+        "passed": 60,
+        "ratio": 1.2021,
+        "right_lift": 69,
+        "sampled_after_start": {
+          "correct": 36,
+          "lead_ms": 672.7458,
+          "n": 42,
+          "passed": 32
+        },
+        "seconds": 6.3751,
+        "semantic": {
+          "accepted_ms": 1700.6728,
+          "accepted_p95_ms": 5080.562,
+          "brief": 0,
+          "decided": 79,
+          "decided_right": 62,
+          "early_ms": 851.5652,
+          "end_overrides_early": 3,
+          "finished_right": 59,
+          "first_after_one_tick": 79,
+          "n": 80,
+          "no_later_motor": 0,
+          "picked": 62,
+          "place_named": 53,
+          "rescued": 0,
+          "right_early": 56,
+          "right_early_wrong_end": 7,
+          "right_when_still": 13
+        },
+        "sim_to_wall": 0.999989,
+        "stages": {
+          "done": 60,
+          "no_decision": 1,
+          "no_lift": 2,
+          "not_stable": 1,
+          "wrong_choice": 16
+        },
+        "started_before_decision": 61,
+        "think_tokens": 281.5,
+        "total_steps": 12652,
+        "two": 23,
+        "two_choices": 25,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 27.8041
+      },
+      "billroller/parallel/dispatch": {
+        "after": 22,
+        "all50": 22,
+        "answered": 39,
+        "before_answer_ms": 206.9933,
+        "by_deadline": [
+          1,
+          21,
+          25,
+          25
+        ],
+        "call_ms": [
+          0.7528,
+          6.4874
+        ],
+        "calls": 1449,
+        "charged": 8.9638,
+        "choice": 27,
+        "correct_live": 27,
+        "correct_pick": 17,
+        "decided_live": 39,
+        "disagree": 0,
+        "distractor": 10,
+        "emit_ms": 1835.952,
+        "first_activations": 23,
+        "first_move_ms": 1600.3855,
+        "first_on": 26,
+        "gaps": 22,
+        "knew_but_failed": 3,
+        "lift": 29,
+        "matched": 24,
+        "missed_steps": 2,
+        "moved_over_1cm": 0,
+        "n": 40,
+        "p95_emit_ms": 6238.5973,
+        "p95_move_ms": 3687.8535,
+        "pairs": 20,
+        "passed": 25,
+        "ratio": 1.2671,
+        "right_lift": 29,
+        "sampled_after_start": {
+          "correct": 17,
+          "lead_ms": 583.1037,
+          "n": 23,
+          "passed": 14
+        },
+        "seconds": 7.1001,
+        "semantic": {
+          "accepted_ms": 1850.6319,
+          "accepted_p95_ms": 6265.5759,
+          "brief": 0,
+          "decided": 39,
+          "decided_right": 27,
+          "early_ms": 1366.8252,
+          "end_overrides_early": 3,
+          "finished_right": 24,
+          "first_after_one_tick": 39,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 23,
+          "place_named": 23,
+          "rescued": 0,
+          "right_early": 17,
+          "right_early_wrong_end": 2,
+          "right_when_still": 12
+        },
+        "sim_to_wall": 0.99999,
+        "stages": {
+          "done": 25,
+          "no_decision": 1,
+          "no_lift": 2,
+          "not_stable": 1,
+          "wrong_choice": 11
+        },
+        "started_before_decision": 22,
+        "think_tokens": 299.5,
+        "total_steps": 7171,
+        "two": 8,
+        "two_choices": 10,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 27.8041
+      },
+      "billroller/parallel/quote": {
+        "after": 32,
+        "all50": 31,
+        "answered": 40,
+        "before_answer_ms": 793.2088,
+        "by_deadline": [
+          16,
+          34,
+          35,
+          35
+        ],
+        "call_ms": [
+          0.8015,
+          6.8372
+        ],
+        "calls": 1277,
+        "charged": 6.8513,
+        "choice": 35,
+        "correct_live": 35,
+        "correct_pick": 39,
+        "decided_live": 40,
+        "disagree": 0,
+        "distractor": 5,
+        "emit_ms": 1583.8041,
+        "first_activations": 39,
+        "first_move_ms": 575.3791,
+        "first_on": 35,
+        "gaps": 39,
+        "knew_but_failed": 0,
+        "lift": 40,
+        "matched": 33,
+        "missed_steps": 2,
+        "moved_over_1cm": 1,
+        "n": 40,
+        "p95_emit_ms": 4240.4995,
+        "p95_move_ms": 1100.3677,
+        "pairs": 20,
+        "passed": 35,
+        "ratio": 1.1837,
+        "right_lift": 40,
+        "sampled_after_start": {
+          "correct": 19,
+          "lead_ms": 714.7675,
+          "n": 19,
+          "passed": 18
+        },
+        "seconds": 6.1501,
+        "semantic": {
+          "accepted_ms": 1600.5488,
+          "accepted_p95_ms": 4285.5765,
+          "brief": 0,
+          "decided": 40,
+          "decided_right": 35,
+          "early_ms": 347.4316,
+          "end_overrides_early": 0,
+          "finished_right": 35,
+          "first_after_one_tick": 40,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 39,
+          "place_named": 30,
+          "rescued": 0,
+          "right_early": 39,
+          "right_early_wrong_end": 5,
+          "right_when_still": 1
+        },
+        "sim_to_wall": 0.999987,
+        "stages": {
+          "done": 35,
+          "wrong_choice": 5
+        },
+        "started_before_decision": 39,
+        "think_tokens": 252.5,
+        "total_steps": 5481,
+        "two": 15,
+        "two_choices": 15,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 8.3395
+      },
+      "offora2/off/all": {
+        "after": 24,
+        "all50": 24,
+        "answered": 80,
+        "before_answer_ms": -54.376,
+        "by_deadline": [
+          17,
+          26,
+          26,
+          26
+        ],
+        "call_ms": [
+          0.7137,
+          0.9062
+        ],
+        "calls": 3961,
+        "charged": 9.92,
+        "choice": 27,
+        "correct_live": 27,
+        "correct_pick": 0,
+        "decided_live": 80,
+        "disagree": 0,
+        "distractor": 52,
+        "emit_ms": 98.4549,
+        "first_activations": 0,
+        "first_move_ms": 150.3782,
+        "first_on": 26,
+        "gaps": 0,
+        "knew_but_failed": 1,
+        "lift": 59,
+        "matched": 23,
+        "missed_steps": 12,
+        "moved_over_1cm": 0,
+        "n": 80,
+        "p95_emit_ms": 113.6668,
+        "p95_move_ms": 200.4307,
+        "pairs": 40,
+        "passed": 26,
+        "ratio": 1.0364,
+        "right_lift": 59,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 5.2751,
+        "semantic": {
+          "accepted_ms": 100.6188,
+          "accepted_p95_ms": 150.6277,
+          "brief": 80,
+          "decided": 80,
+          "decided_right": 27,
+          "early_ms": null,
+          "end_overrides_early": 0,
+          "finished_right": 26,
+          "first_after_one_tick": 80,
+          "n": 80,
+          "no_later_motor": 0,
+          "picked": 0,
+          "place_named": 32,
+          "rescued": 0,
+          "right_early": 0,
+          "right_early_wrong_end": 0,
+          "right_when_still": 27
+        },
+        "sim_to_wall": 0.999992,
+        "stages": {
+          "done": 26,
+          "no_lift": 1,
+          "wrong_choice": 53
+        },
+        "started_before_decision": 0,
+        "think_tokens": 0.0,
+        "total_steps": 15872,
+        "two": 1,
+        "two_choices": 1,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 52.2093
+      },
+      "offora2/off/dispatch": {
+        "after": 9,
+        "all50": 9,
+        "answered": 40,
+        "before_answer_ms": -54.4359,
+        "by_deadline": [
+          7,
+          11,
+          11,
+          11
+        ],
+        "call_ms": [
+          0.7205,
+          0.8979
+        ],
+        "calls": 2051,
+        "charged": 10.27,
+        "choice": 12,
+        "correct_live": 12,
+        "correct_pick": 0,
+        "decided_live": 40,
+        "disagree": 0,
+        "distractor": 27,
+        "emit_ms": 98.5188,
+        "first_activations": 0,
+        "first_move_ms": 150.3852,
+        "first_on": 11,
+        "gaps": 0,
+        "knew_but_failed": 1,
+        "lift": 19,
+        "matched": 10,
+        "missed_steps": 6,
+        "moved_over_1cm": 0,
+        "n": 40,
+        "p95_emit_ms": 114.6863,
+        "p95_move_ms": 200.4307,
+        "pairs": 20,
+        "passed": 11,
+        "ratio": 1.015,
+        "right_lift": 19,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 5.3001,
+        "semantic": {
+          "accepted_ms": 100.6373,
+          "accepted_p95_ms": 150.6278,
+          "brief": 40,
+          "decided": 40,
+          "decided_right": 12,
+          "early_ms": null,
+          "end_overrides_early": 0,
+          "finished_right": 11,
+          "first_after_one_tick": 40,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 0,
+          "place_named": 14,
+          "rescued": 0,
+          "right_early": 0,
+          "right_early_wrong_end": 0,
+          "right_when_still": 12
+        },
+        "sim_to_wall": 0.999992,
+        "stages": {
+          "done": 11,
+          "no_lift": 1,
+          "wrong_choice": 28
+        },
+        "started_before_decision": 0,
+        "think_tokens": 0.0,
+        "total_steps": 8216,
+        "two": 0,
+        "two_choices": 0,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 27.8
+      },
+      "offora2/off/quote": {
+        "after": 15,
+        "all50": 15,
+        "answered": 40,
+        "before_answer_ms": -54.1844,
+        "by_deadline": [
+          10,
+          15,
+          15,
+          15
+        ],
+        "call_ms": [
+          0.709,
+          0.9115
+        ],
+        "calls": 1910,
+        "charged": 9.57,
+        "choice": 15,
+        "correct_live": 15,
+        "correct_pick": 0,
+        "decided_live": 40,
+        "disagree": 0,
+        "distractor": 25,
+        "emit_ms": 98.4339,
+        "first_activations": 0,
+        "first_move_ms": 150.3734,
+        "first_on": 15,
+        "gaps": 0,
+        "knew_but_failed": 0,
+        "lift": 40,
+        "matched": 13,
+        "missed_steps": 6,
+        "moved_over_1cm": 0,
+        "n": 40,
+        "p95_emit_ms": 109.9048,
+        "p95_move_ms": 200.4309,
+        "pairs": 20,
+        "passed": 15,
+        "ratio": 1.0481,
+        "right_lift": 40,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 4.9001,
+        "semantic": {
+          "accepted_ms": 100.6088,
+          "accepted_p95_ms": 150.6269,
+          "brief": 40,
+          "decided": 40,
+          "decided_right": 15,
+          "early_ms": null,
+          "end_overrides_early": 0,
+          "finished_right": 15,
+          "first_after_one_tick": 40,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 0,
+          "place_named": 18,
+          "rescued": 0,
+          "right_early": 0,
+          "right_early_wrong_end": 0,
+          "right_when_still": 15
+        },
+        "sim_to_wall": 0.999991,
+        "stages": {
+          "done": 15,
+          "wrong_choice": 25
+        },
+        "started_before_decision": 0,
+        "think_tokens": 0.0,
+        "total_steps": 7656,
+        "two": 1,
+        "two_choices": 1,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 52.2093
+      },
+      "offora2/short/all": {
+        "after": 74,
+        "all50": 73,
+        "answered": 80,
+        "before_answer_ms": -54.1544,
+        "by_deadline": [
+          57,
+          78,
+          78,
+          78
+        ],
+        "call_ms": [
+          0.7182,
+          0.9058
+        ],
+        "calls": 2265,
+        "charged": 5.7113,
+        "choice": 80,
+        "correct_live": 80,
+        "correct_pick": 0,
+        "decided_live": 80,
+        "disagree": 0,
+        "distractor": 0,
+        "emit_ms": 98.5527,
+        "first_activations": 0,
+        "first_move_ms": 150.3873,
+        "first_on": 78,
+        "gaps": 0,
+        "knew_but_failed": 2,
+        "lift": 79,
+        "matched": 73,
+        "missed_steps": 1,
+        "moved_over_1cm": 0,
+        "n": 80,
+        "p95_emit_ms": 112.5138,
+        "p95_move_ms": 200.4475,
+        "pairs": 40,
+        "passed": 78,
+        "ratio": 1.0198,
+        "right_lift": 79,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 5.3001,
+        "semantic": {
+          "accepted_ms": 100.6131,
+          "accepted_p95_ms": 150.6434,
+          "brief": 80,
+          "decided": 80,
+          "decided_right": 80,
+          "early_ms": null,
+          "end_overrides_early": 0,
+          "finished_right": 78,
+          "first_after_one_tick": 80,
+          "n": 80,
+          "no_later_motor": 0,
+          "picked": 0,
+          "place_named": 65,
+          "rescued": 0,
+          "right_early": 0,
+          "right_early_wrong_end": 0,
+          "right_when_still": 80
+        },
+        "sim_to_wall": 0.999985,
+        "stages": {
+          "done": 78,
+          "no_lift": 1,
+          "no_place": 1
+        },
+        "started_before_decision": 0,
+        "think_tokens": 0.0,
+        "total_steps": 9138,
+        "two": 38,
+        "two_choices": 40,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 5.8164
+      },
+      "offora2/short/dispatch": {
+        "after": 37,
+        "all50": 36,
+        "answered": 40,
+        "before_answer_ms": -53.6652,
+        "by_deadline": [
+          29,
+          39,
+          39,
+          39
+        ],
+        "call_ms": [
+          0.712,
+          0.9008
+        ],
+        "calls": 1129,
+        "charged": 5.6888,
+        "choice": 40,
+        "correct_live": 40,
+        "correct_pick": 0,
+        "decided_live": 40,
+        "disagree": 0,
+        "distractor": 0,
+        "emit_ms": 98.49,
+        "first_activations": 0,
+        "first_move_ms": 150.3822,
+        "first_on": 39,
+        "gaps": 0,
+        "knew_but_failed": 1,
+        "lift": 39,
+        "matched": 36,
+        "missed_steps": 0,
+        "moved_over_1cm": 0,
+        "n": 40,
+        "p95_emit_ms": 112.2875,
+        "p95_move_ms": 200.4386,
+        "pairs": 20,
+        "passed": 39,
+        "ratio": 1.0044,
+        "right_lift": 39,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 5.3001,
+        "semantic": {
+          "accepted_ms": 100.6025,
+          "accepted_p95_ms": 150.6265,
+          "brief": 40,
+          "decided": 40,
+          "decided_right": 40,
+          "early_ms": null,
+          "end_overrides_early": 0,
+          "finished_right": 39,
+          "first_after_one_tick": 40,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 0,
+          "place_named": 33,
+          "rescued": 0,
+          "right_early": 0,
+          "right_early_wrong_end": 0,
+          "right_when_still": 40
+        },
+        "sim_to_wall": 0.999985,
+        "stages": {
+          "done": 39,
+          "no_lift": 1
+        },
+        "started_before_decision": 0,
+        "think_tokens": 0.0,
+        "total_steps": 4551,
+        "two": 19,
+        "two_choices": 20,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 5.8164
+      },
+      "offora2/short/quote": {
+        "after": 37,
+        "all50": 37,
+        "answered": 40,
+        "before_answer_ms": -56.2989,
+        "by_deadline": [
+          28,
+          39,
+          39,
+          39
+        ],
+        "call_ms": [
+          0.7265,
+          0.9064
+        ],
+        "calls": 1136,
+        "charged": 5.7338,
+        "choice": 40,
+        "correct_live": 40,
+        "correct_pick": 0,
+        "decided_live": 40,
+        "disagree": 0,
+        "distractor": 0,
+        "emit_ms": 98.6625,
+        "first_activations": 0,
+        "first_move_ms": 150.4134,
+        "first_on": 39,
+        "gaps": 0,
+        "knew_but_failed": 1,
+        "lift": 40,
+        "matched": 37,
+        "missed_steps": 1,
+        "moved_over_1cm": 0,
+        "n": 40,
+        "p95_emit_ms": 112.5138,
+        "p95_move_ms": 200.4478,
+        "pairs": 20,
+        "passed": 39,
+        "ratio": 1.0297,
+        "right_lift": 40,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 5.3001,
+        "semantic": {
+          "accepted_ms": 100.6517,
+          "accepted_p95_ms": 150.6439,
+          "brief": 40,
+          "decided": 40,
+          "decided_right": 40,
+          "early_ms": null,
+          "end_overrides_early": 0,
+          "finished_right": 39,
+          "first_after_one_tick": 40,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 0,
+          "place_named": 32,
+          "rescued": 0,
+          "right_early": 0,
+          "right_early_wrong_end": 0,
+          "right_when_still": 40
+        },
+        "sim_to_wall": 0.999985,
+        "stages": {
+          "done": 39,
+          "no_place": 1
+        },
+        "started_before_decision": 0,
+        "think_tokens": 0.0,
+        "total_steps": 4587,
+        "two": 19,
+        "two_choices": 20,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 5.8031
+      },
+      "offq2/off/all": {
+        "after": 26,
+        "all50": 26,
+        "answered": 80,
+        "before_answer_ms": -81.8774,
+        "by_deadline": [
+          19,
+          27,
+          27,
+          28
+        ],
+        "call_ms": [
+          0.6799,
+          0.8959
+        ],
+        "calls": 3877,
+        "charged": 9.8675,
+        "choice": 29,
+        "correct_live": 29,
+        "correct_pick": 0,
+        "decided_live": 80,
+        "disagree": 0,
+        "distractor": 50,
+        "emit_ms": 174.4487,
+        "first_activations": 0,
+        "first_move_ms": 250.4243,
+        "first_on": 28,
+        "gaps": 0,
+        "knew_but_failed": 1,
+        "lift": 60,
+        "matched": 25,
+        "missed_steps": 2,
+        "moved_over_1cm": 0,
+        "n": 80,
+        "p95_emit_ms": 265.1364,
+        "p95_move_ms": 350.3492,
+        "pairs": 40,
+        "passed": 28,
+        "ratio": 1.0294,
+        "right_lift": 60,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 5.6251,
+        "semantic": {
+          "accepted_ms": 200.5603,
+          "accepted_p95_ms": 300.5527,
+          "brief": 80,
+          "decided": 80,
+          "decided_right": 29,
+          "early_ms": null,
+          "end_overrides_early": 0,
+          "finished_right": 28,
+          "first_after_one_tick": 80,
+          "n": 80,
+          "no_later_motor": 0,
+          "picked": 0,
+          "place_named": 32,
+          "rescued": 0,
+          "right_early": 0,
+          "right_early_wrong_end": 0,
+          "right_when_still": 29
+        },
+        "sim_to_wall": 0.999991,
+        "stages": {
+          "done": 28,
+          "no_lift": 1,
+          "wrong_choice": 51
+        },
+        "started_before_decision": 0,
+        "think_tokens": 0.0,
+        "total_steps": 15788,
+        "two": 3,
+        "two_choices": 3,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 11.5214
+      },
+      "offq2/off/dispatch": {
+        "after": 11,
+        "all50": 11,
+        "answered": 40,
+        "before_answer_ms": -80.4275,
+        "by_deadline": [
+          7,
+          12,
+          12,
+          13
+        ],
+        "call_ms": [
+          0.6758,
+          0.8871
+        ],
+        "calls": 1987,
+        "charged": 10.1163,
+        "choice": 14,
+        "correct_live": 14,
+        "correct_pick": 0,
+        "decided_live": 40,
+        "disagree": 0,
+        "distractor": 25,
+        "emit_ms": 173.5195,
+        "first_activations": 0,
+        "first_move_ms": 250.4217,
+        "first_on": 13,
+        "gaps": 0,
+        "knew_but_failed": 1,
+        "lift": 20,
+        "matched": 12,
+        "missed_steps": 0,
+        "moved_over_1cm": 0,
+        "n": 40,
+        "p95_emit_ms": 280.8582,
+        "p95_move_ms": 350.3531,
+        "pairs": 20,
+        "passed": 13,
+        "ratio": 0.9051,
+        "right_lift": 20,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 5.9001,
+        "semantic": {
+          "accepted_ms": 200.5591,
+          "accepted_p95_ms": 300.5696,
+          "brief": 40,
+          "decided": 40,
+          "decided_right": 14,
+          "early_ms": null,
+          "end_overrides_early": 0,
+          "finished_right": 13,
+          "first_after_one_tick": 40,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 0,
+          "place_named": 17,
+          "rescued": 0,
+          "right_early": 0,
+          "right_early_wrong_end": 0,
+          "right_when_still": 14
+        },
+        "sim_to_wall": 0.999991,
+        "stages": {
+          "done": 13,
+          "no_lift": 1,
+          "wrong_choice": 26
+        },
+        "started_before_decision": 0,
+        "think_tokens": 0.0,
+        "total_steps": 8093,
+        "two": 1,
+        "two_choices": 1,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 7.2231
+      },
+      "offq2/off/quote": {
+        "after": 15,
+        "all50": 15,
+        "answered": 40,
+        "before_answer_ms": -83.1757,
+        "by_deadline": [
+          12,
+          15,
+          15,
+          15
+        ],
+        "call_ms": [
+          0.6838,
+          0.9018
+        ],
+        "calls": 1890,
+        "charged": 9.6188,
+        "choice": 15,
+        "correct_live": 15,
+        "correct_pick": 0,
+        "decided_live": 40,
+        "disagree": 0,
+        "distractor": 25,
+        "emit_ms": 176.9143,
+        "first_activations": 0,
+        "first_move_ms": 250.4258,
+        "first_on": 15,
+        "gaps": 0,
+        "knew_but_failed": 0,
+        "lift": 40,
+        "matched": 13,
+        "missed_steps": 2,
+        "moved_over_1cm": 0,
+        "n": 40,
+        "p95_emit_ms": 249.5228,
+        "p95_move_ms": 302.9733,
+        "pairs": 20,
+        "passed": 15,
+        "ratio": 1.0294,
+        "right_lift": 40,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 5.3001,
+        "semantic": {
+          "accepted_ms": 200.5668,
+          "accepted_p95_ms": 253.1177,
+          "brief": 40,
+          "decided": 40,
+          "decided_right": 15,
+          "early_ms": null,
+          "end_overrides_early": 0,
+          "finished_right": 15,
+          "first_after_one_tick": 40,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 0,
+          "place_named": 15,
+          "rescued": 0,
+          "right_early": 0,
+          "right_early_wrong_end": 0,
+          "right_when_still": 15
+        },
+        "sim_to_wall": 0.999991,
+        "stages": {
+          "done": 15,
+          "wrong_choice": 25
+        },
+        "started_before_decision": 0,
+        "think_tokens": 0.0,
+        "total_steps": 7695,
+        "two": 2,
+        "two_choices": 2,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 11.5214
+      },
+      "offq2/short/all": {
+        "after": 70,
+        "all50": 69,
+        "answered": 80,
+        "before_answer_ms": -81.4421,
+        "by_deadline": [
+          56,
+          76,
+          76,
+          77
+        ],
+        "call_ms": [
+          0.6762,
+          0.8731
+        ],
+        "calls": 2313,
+        "charged": 5.9195,
+        "choice": 80,
+        "correct_live": 80,
+        "correct_pick": 0,
+        "decided_live": 80,
+        "disagree": 0,
+        "distractor": 0,
+        "emit_ms": 173.5471,
+        "first_activations": 0,
+        "first_move_ms": 250.4323,
+        "first_on": 77,
+        "gaps": 0,
+        "knew_but_failed": 3,
+        "lift": 79,
+        "matched": 72,
+        "missed_steps": 4,
+        "moved_over_1cm": 1,
+        "n": 80,
+        "p95_emit_ms": 243.5907,
+        "p95_move_ms": 302.9444,
+        "pairs": 40,
+        "passed": 77,
+        "ratio": 1.0394,
+        "right_lift": 79,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 5.3501,
+        "semantic": {
+          "accepted_ms": 200.5635,
+          "accepted_p95_ms": 254.0358,
+          "brief": 80,
+          "decided": 80,
+          "decided_right": 80,
+          "early_ms": null,
+          "end_overrides_early": 0,
+          "finished_right": 77,
+          "first_after_one_tick": 80,
+          "n": 80,
+          "no_later_motor": 0,
+          "picked": 0,
+          "place_named": 78,
+          "rescued": 0,
+          "right_early": 0,
+          "right_early_wrong_end": 0,
+          "right_when_still": 80
+        },
+        "sim_to_wall": 0.999985,
+        "stages": {
+          "done": 77,
+          "no_lift": 1,
+          "no_place": 2
+        },
+        "started_before_decision": 0,
+        "think_tokens": 0.0,
+        "total_steps": 9471,
+        "two": 37,
+        "two_choices": 40,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 16.6698
+      },
+      "offq2/short/dispatch": {
+        "after": 35,
+        "all50": 34,
+        "answered": 40,
+        "before_answer_ms": -82.0513,
+        "by_deadline": [
+          27,
+          37,
+          37,
+          38
+        ],
+        "call_ms": [
+          0.6755,
+          0.8538
+        ],
+        "calls": 1185,
+        "charged": 6.0501,
+        "choice": 40,
+        "correct_live": 40,
+        "correct_pick": 0,
+        "decided_live": 40,
+        "disagree": 0,
+        "distractor": 0,
+        "emit_ms": 170.9041,
+        "first_activations": 0,
+        "first_move_ms": 250.4286,
+        "first_on": 38,
+        "gaps": 0,
+        "knew_but_failed": 2,
+        "lift": 39,
+        "matched": 35,
+        "missed_steps": 0,
+        "moved_over_1cm": 1,
+        "n": 40,
+        "p95_emit_ms": 236.9011,
+        "p95_move_ms": 300.4248,
+        "pairs": 20,
+        "passed": 38,
+        "ratio": 1.03,
+        "right_lift": 39,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 5.4251,
+        "semantic": {
+          "accepted_ms": 200.5596,
+          "accepted_p95_ms": 250.5747,
+          "brief": 40,
+          "decided": 40,
+          "decided_right": 40,
+          "early_ms": null,
+          "end_overrides_early": 0,
+          "finished_right": 38,
+          "first_after_one_tick": 40,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 0,
+          "place_named": 39,
+          "rescued": 0,
+          "right_early": 0,
+          "right_early_wrong_end": 0,
+          "right_when_still": 40
+        },
+        "sim_to_wall": 0.999986,
+        "stages": {
+          "done": 38,
+          "no_lift": 1,
+          "no_place": 1
+        },
+        "started_before_decision": 0,
+        "think_tokens": 0.0,
+        "total_steps": 4840,
+        "two": 18,
+        "two_choices": 20,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 5.7879
+      },
+      "offq2/short/quote": {
+        "after": 35,
+        "all50": 35,
+        "answered": 40,
+        "before_answer_ms": -80.4347,
+        "by_deadline": [
+          29,
+          39,
+          39,
+          39
+        ],
+        "call_ms": [
+          0.6767,
+          0.8866
+        ],
+        "calls": 1128,
+        "charged": 5.7888,
+        "choice": 40,
+        "correct_live": 40,
+        "correct_pick": 0,
+        "decided_live": 40,
+        "disagree": 0,
+        "distractor": 0,
+        "emit_ms": 177.2926,
+        "first_activations": 0,
+        "first_move_ms": 250.4346,
+        "first_on": 39,
+        "gaps": 0,
+        "knew_but_failed": 1,
+        "lift": 40,
+        "matched": 37,
+        "missed_steps": 4,
+        "moved_over_1cm": 0,
+        "n": 40,
+        "p95_emit_ms": 309.4555,
+        "p95_move_ms": 400.3533,
+        "pairs": 20,
+        "passed": 39,
+        "ratio": 1.0426,
+        "right_lift": 40,
+        "sampled_after_start": {
+          "correct": 0,
+          "lead_ms": null,
+          "n": 0,
+          "passed": 0
+        },
+        "seconds": 5.3001,
+        "semantic": {
+          "accepted_ms": 200.5746,
+          "accepted_p95_ms": 350.5522,
+          "brief": 40,
+          "decided": 40,
+          "decided_right": 40,
+          "early_ms": null,
+          "end_overrides_early": 0,
+          "finished_right": 39,
+          "first_after_one_tick": 40,
+          "n": 40,
+          "no_later_motor": 0,
+          "picked": 0,
+          "place_named": 39,
+          "rescued": 0,
+          "right_early": 0,
+          "right_early_wrong_end": 0,
+          "right_when_still": 40
+        },
+        "sim_to_wall": 0.999985,
+        "stages": {
+          "done": 39,
+          "no_place": 1
+        },
+        "started_before_decision": 0,
+        "think_tokens": 0.0,
+        "total_steps": 4631,
+        "two": 19,
+        "two_choices": 20,
+        "unconstrained_exact": 0,
+        "unconstrained_valid": 0,
+        "worst_delay_ms": 16.6698
+      }
+    }
+  }
+}

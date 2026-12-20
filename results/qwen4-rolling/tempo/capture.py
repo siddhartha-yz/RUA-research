@@ -7,7 +7,13 @@ def activate():
     from sglang.srt.plugins.hook_registry import HookRegistry, HookType
 
     ora = os.getenv("TEMPO_ORA") == "1"
-    if not ora:
+    speculative = os.getenv("TEMPO_MTP") == "1"
+    if speculative:
+        assert not ora and os.getenv("Q4_EVENT") == "0"
+        from accepted_states import activate_spec
+
+        activate_spec()
+    if not (ora or speculative):
         from stream_event import activate as events
 
         events()
@@ -18,7 +24,7 @@ def activate():
         # This instance has no such predictor. Keep the LM input instead.
         return None
 
-    if not ora:
+    if not (ora or speculative):
         HookRegistry.register(
             "sglang.srt.models.qwen4_exp.Qwen4ExpVLModel._captured_hc_hidden_states",
             keep_lm_input,
