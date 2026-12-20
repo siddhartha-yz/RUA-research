@@ -55,8 +55,10 @@ class Clip:
         self.ass = [ASS]
         if all("init" in m for m in self.meta):
             assert len({m["init"] for m in self.meta}) == 1
-        else:
+        elif all("case" in m for m in self.meta):
             assert len({m["case"] for m in self.meta}) == 1
+        else:
+            assert len({(m["idx"], m["initial"]) for m in self.meta}) == 1
         assert all(
             get((root / "cinema" / p).with_suffix(".json"))["verified"] for p in paths
         )
@@ -79,11 +81,17 @@ class Clip:
             + "\n"
         )
 
-    def title(self, h, caption):
+    def title(self, h, caption, split="开发集"):
         self.label(46, 42, 31, caption, TEAL, align=4)
         self.label(43, 105, 52, h, align=4)
         self.label(
-            1872, 42, 30, "LIBERO    /    20 Hz    /    开发集", MUTED, align=6, bold=0
+            1872,
+            42,
+            30,
+            "LIBERO    /    20 Hz    /    " + split,
+            MUTED,
+            align=6,
+            bold=0,
         )
         self.label(1872, 103, 40, "起点定格", MUTED, b=self.lead, align=6)
         for i in range(self.ticks):

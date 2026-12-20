@@ -117,7 +117,7 @@ class Trace:
         return row, data
 
 
-def main(a):
+def main(a, table_factory=Table):
     world = []
     worker = pi(a.steps, a.chunk, a.batch)
     try:
@@ -127,7 +127,7 @@ def main(a):
         ]
         jobs = [(i, y) for k, (i, y) in enumerate(jobs) if k % a.workers == a.rank]
         for _ in range(a.batch):
-            world.append(Table())
+            world.append(table_factory())
         print("environments", len(world), flush=True)
         for k in range(0, len(jobs), a.batch):
             part = jobs[k : k + a.batch]
@@ -158,6 +158,8 @@ def main(a):
                     ode=a.steps,
                     chunk=a.chunk,
                 )
+                if hasattr(a, "sigma"):
+                    row.update(arm_sigma=a.sigma, arm_salt=a.salt)
                 store(path, row, fields)
                 print(
                     row["idx"],

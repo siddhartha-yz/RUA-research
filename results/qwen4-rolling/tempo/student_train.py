@@ -19,6 +19,8 @@ def read(f):
 
 
 def sources(a):
+    if a.rack in ("resumed", "resume-control", "resume-all"):
+        return resumed_sources(a)
     records = []
     ids = []
     alternate = 0
@@ -80,8 +82,93 @@ def sources(a):
     return records, alternate
 
 
+def resumed_sources(a):
+    # Include no geometry-generated trajectories or eligibility criteria here.
+    seen = set()
+    count = 0
+    items = []
+    for name, start, n in (("teach", 50, a.nominal), ("jitter", 200, a.jitter)):
+        for i in range(start, start + n):
+            p = a.root / name / f"{i:05d}"
+            rows = [read(p / f"{k}.json") for k in range(5)]
+            assert len({(r["initial"], r["start"], r["image"]) for r in rows}) == 1
+            assert rows[0]["initial"] not in seen
+            seen.add(rows[0]["initial"])
+            q = a.root / a.continuations / "34/lift" / f"{i:05d}" / "0.json"
+            eligible = rows[3]["success"]
+            if eligible:
+                z = read(q)
+                assert (
+                    z["initial"] == rows[3]["initial"]
+                    and z["old"] == 3
+                    and z["goal"] == 4
+                )
+                assert (
+                    z["policy"] == "rlinf"
+                    and z["stage"] == "lift"
+                    and z["attempt"] == 0
+                )
+                eligible = z["success"] and (
+                    rows[4]["success"] or a.rack == "resume-all"
+                )
+            for y, r in enumerate(rows):
+                assert r["idx"] == i and r["label"] == y and r["chunk"] == 5
+                if y >= 3 and not eligible:
+                    continue
+                if y == 4 and a.rack != "resume-control":
+                    assert z["stable"][4] == z["steps"]
+                    with np.load(q.with_suffix(".npz")) as w, np.load(p / "3.npz") as v:
+                        k = z["fork"]
+                        assert k == int(np.flatnonzero(v["checks"][:, 3])[0]) + 1
+                        np.testing.assert_array_equal(v["init"], w["init"])
+                        for field in ("states", "hand", "actions", "rgb", "checks"):
+                            j = k + int(field in ("states", "hand"))
+                            assert np.array_equal(v[field][:j], w[field][:j])
+                    items.append((q.with_suffix(".npz"), y, z["steps"]))
+                    count += 1
+                elif r["success"]:
+                    assert r["stable"][y] == r["steps"]
+                    items.append((p / f"{y}.npz", y, r["steps"]))
+    return items, count
+
+
 def data(a):
     rows, alternate = sources(a)
+    shared = {}
+    if a.shared_with:
+        from scene import frozen
+
+        other = copy.copy(a)
+        other.root = a.shared_with
+        secondary, _ = sources(other)
+
+        def key(r):
+            path, label, _ = r
+            return int(path.parent.name), label
+
+        overlap = {key(v) for v in secondary}
+        assert len(overlap) == len(secondary)
+        rows = [row for row in rows if key(row) in overlap]
+        assert len(rows) == len(set(map(key, rows)))
+        ds = {}
+        for r in rows:
+            i, _ = key(r)
+            if i not in ds:
+                name = "teach" if i < 200 else "jitter"
+                signature = []
+                for root in [a.root, other.root]:
+                    f = next((root / name / f"{i:05d}").glob("[01234].npz"))
+                    with np.load(f) as d:
+                        signature.append(d["init"])
+                x, y = signature
+                np.testing.assert_array_equal(x[8:], y[8:])
+                assert x[0] == y[0] and not np.array_equal(x[1:8], y[1:8])
+                ds[i] = frozen(x[8:])[:16]
+        shared = {
+            "paired_layouts": len(ds),
+            "paired_keys": frozen(np.array(sorted(map(key, rows)), dtype="<i4"))[:16],
+        }
+        alternate = sum(y == 3 for _, y, _ in rows) if a.rack == "route" else 0
     total = sum(n for _, _, n in rows)
     pixels = torch.empty((total, 2, 128, 128, 3), dtype=torch.uint8, device="cuda")
     all_ = []
@@ -91,7 +178,9 @@ def data(a):
             if "plans" in z:
                 assert np.array_equal(z["actions"], z["plans"].reshape(-1, 7)[:n])
             else:
-                assert y == 3 and a.rack == "route"
+                assert (y == 3 and a.rack == "route") or (
+                    y == 4 and a.rack in ("resumed", "resume-all")
+                )
             image = z["rgb"]
             pixels[left : left + n].copy_(torch.from_numpy(image))
             hand = z["hand"]
@@ -130,6 +219,7 @@ def data(a):
         all_.append(item)
         left += n
     meta = {
+        **shared,
         "samples": total,
         "episodes": len(rows),
         "alternate": alternate,
@@ -284,9 +374,22 @@ if __name__ == "__main__":
     p.add_argument("--bs", type=int, default=128)
     p.add_argument("--lr", type=float, default=4e-4)
     p.add_argument("--masked", type=float, default=0.32)
-    p.add_argument("--rack", choices=["teacher", "route", "matched"], default="teacher")
+    p.add_argument(
+        "--rack",
+        choices=[
+            "teacher",
+            "route",
+            "matched",
+            "resumed",
+            "resume-control",
+            "resume-all",
+        ],
+        default="teacher",
+    )
+    p.add_argument("--continuations", default="polibranch")
     p.add_argument("--routes", default="routes")
     p.add_argument("--route-limit", type=int, default=3)
     p.add_argument("--only-pairs", action="store_true")
+    p.add_argument("--shared-with", type=Path)
     p.add_argument("--intersection", action="store_true")
     train(p.parse_args())

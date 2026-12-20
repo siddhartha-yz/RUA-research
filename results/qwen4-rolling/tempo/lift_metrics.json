@@ -1,0 +1,461 @@
+{
+  "attempts": 1184,
+  "student": {
+    "auto/resume-control/t0": {
+      "both": 24,
+      "by_goal": [
+        24,
+        24
+      ],
+      "different_prefix": [],
+      "last": 39,
+      "lifted_before_or_at": 0,
+      "mean_penalty_tick": 140.8958,
+      "median_lift_tick": 75.0,
+      "median_success_tick": 144.5,
+      "missing": 0,
+      "n": 48,
+      "ok": 48
+    },
+    "auto/resume-control/t4": {
+      "both": 13,
+      "by_goal": [
+        13,
+        24
+      ],
+      "different_prefix": [],
+      "last": 25,
+      "lifted_before_or_at": 0,
+      "mean_penalty_tick": 157.6042,
+      "median_lift_tick": 57.0,
+      "median_success_tick": 123,
+      "missing": 0,
+      "n": 48,
+      "ok": 37
+    },
+    "auto/resume-control/t65": {
+      "both": 0,
+      "by_goal": [
+        2,
+        22
+      ],
+      "different_prefix": [],
+      "last": 8,
+      "lifted_before_or_at": 44,
+      "mean_penalty_tick": 184.2708,
+      "median_lift_tick": 55.0,
+      "median_success_tick": 127.0,
+      "missing": 0,
+      "n": 48,
+      "ok": 24
+    },
+    "auto/resumed/t0": {
+      "both": 24,
+      "by_goal": [
+        24,
+        24
+      ],
+      "different_prefix": [],
+      "last": 48,
+      "lifted_before_or_at": 0,
+      "mean_penalty_tick": 162.6458,
+      "median_lift_tick": 91.0,
+      "median_success_tick": 158.0,
+      "missing": 0,
+      "n": 48,
+      "ok": 48
+    },
+    "auto/resumed/t4": {
+      "both": 24,
+      "by_goal": [
+        24,
+        24
+      ],
+      "different_prefix": [],
+      "last": 48,
+      "lifted_before_or_at": 0,
+      "mean_penalty_tick": 162.7292,
+      "median_lift_tick": 91.0,
+      "median_success_tick": 158.0,
+      "missing": 0,
+      "n": 48,
+      "ok": 48
+    },
+    "auto/resumed/t65": {
+      "both": 24,
+      "by_goal": [
+        24,
+        24
+      ],
+      "different_prefix": [],
+      "last": 48,
+      "lifted_before_or_at": 0,
+      "mean_penalty_tick": 164.0,
+      "median_lift_tick": 91.0,
+      "median_success_tick": 159.5,
+      "missing": 0,
+      "n": 48,
+      "ok": 48
+    },
+    "autoarm/resume-control/fixed/t0": {
+      "both": 29,
+      "by_goal": [
+        29,
+        32
+      ],
+      "different_prefix": [],
+      "last": 47,
+      "lifted_before_or_at": 0,
+      "mean_penalty_tick": 148.9844,
+      "median_lift_tick": 75,
+      "median_success_tick": 142,
+      "missing": 0,
+      "n": 64,
+      "ok": 61
+    },
+    "autoarm/resume-control/fixed/t65": {
+      "both": 1,
+      "by_goal": [
+        6,
+        25
+      ],
+      "different_prefix": [
+        8102
+      ],
+      "last": 19,
+      "lifted_before_or_at": 44,
+      "mean_penalty_tick": 191.6406,
+      "median_lift_tick": 57.0,
+      "median_success_tick": 129,
+      "missing": 0,
+      "n": 64,
+      "ok": 31
+    },
+    "autoarm/resume-control/varied/t0": {
+      "both": 15,
+      "by_goal": [
+        17,
+        27
+      ],
+      "different_prefix": [],
+      "last": 36,
+      "lifted_before_or_at": 0,
+      "mean_penalty_tick": 170.0312,
+      "median_lift_tick": 56,
+      "median_success_tick": 131.5,
+      "missing": 0,
+      "n": 64,
+      "ok": 44
+    },
+    "autoarm/resume-control/varied/t65": {
+      "both": 0,
+      "by_goal": [
+        10,
+        18
+      ],
+      "different_prefix": [],
+      "last": 23,
+      "lifted_before_or_at": 32,
+      "mean_penalty_tick": 196.8594,
+      "median_lift_tick": 56.0,
+      "median_success_tick": 135.5,
+      "missing": 0,
+      "n": 64,
+      "ok": 28
+    },
+    "autoarm/resumed/fixed/t0": {
+      "both": 31,
+      "by_goal": [
+        31,
+        32
+      ],
+      "different_prefix": [],
+      "last": 63,
+      "lifted_before_or_at": 0,
+      "mean_penalty_tick": 166.0625,
+      "median_lift_tick": 93.0,
+      "median_success_tick": 159,
+      "missing": 0,
+      "n": 64,
+      "ok": 63
+    },
+    "autoarm/resumed/fixed/t65": {
+      "both": 32,
+      "by_goal": [
+        32,
+        32
+      ],
+      "different_prefix": [],
+      "last": 64,
+      "lifted_before_or_at": 0,
+      "mean_penalty_tick": 165.4062,
+      "median_lift_tick": 93.0,
+      "median_success_tick": 160.5,
+      "missing": 0,
+      "n": 64,
+      "ok": 64
+    },
+    "autoarm/resumed/varied/t0": {
+      "both": 24,
+      "by_goal": [
+        25,
+        30
+      ],
+      "different_prefix": [],
+      "last": 54,
+      "lifted_before_or_at": 0,
+      "mean_penalty_tick": 170.5625,
+      "median_lift_tick": 92,
+      "median_success_tick": 155,
+      "missing": 0,
+      "n": 64,
+      "ok": 55
+    },
+    "autoarm/resumed/varied/t65": {
+      "both": 28,
+      "by_goal": [
+        28,
+        28
+      ],
+      "different_prefix": [],
+      "last": 53,
+      "lifted_before_or_at": 0,
+      "mean_penalty_tick": 172.5156,
+      "median_lift_tick": 92.0,
+      "median_success_tick": 159.0,
+      "missing": 0,
+      "n": 64,
+      "ok": 56
+    },
+    "lifted/match1/pause0": {
+      "both": 0,
+      "by_goal": [
+        7,
+        16
+      ],
+      "different_prefix": [],
+      "last": 14,
+      "lifted_before_or_at": 48,
+      "mean_penalty_tick": 192.7708,
+      "median_lift_tick": 60.0,
+      "median_success_tick": 122,
+      "missing": 0,
+      "n": 48,
+      "ok": 23
+    },
+    "lifted/match1/pause15": {
+      "both": 0,
+      "by_goal": [
+        8,
+        16
+      ],
+      "different_prefix": [],
+      "last": 15,
+      "lifted_before_or_at": 48,
+      "mean_penalty_tick": 197.9583,
+      "median_lift_tick": 60.0,
+      "median_success_tick": 138.5,
+      "missing": 0,
+      "n": 48,
+      "ok": 24
+    },
+    "lifted/pair1/pause0": {
+      "both": 22,
+      "by_goal": [
+        22,
+        23
+      ],
+      "different_prefix": [],
+      "last": 34,
+      "lifted_before_or_at": 46,
+      "mean_penalty_tick": 128.7917,
+      "median_lift_tick": 54.0,
+      "median_success_tick": 121,
+      "missing": 2,
+      "n": 48,
+      "ok": 45
+    },
+    "lifted/pair1/pause15": {
+      "both": 22,
+      "by_goal": [
+        22,
+        23
+      ],
+      "different_prefix": [],
+      "last": 33,
+      "lifted_before_or_at": 46,
+      "mean_penalty_tick": 142.4583,
+      "median_lift_tick": 54.0,
+      "median_success_tick": 135,
+      "missing": 2,
+      "n": 48,
+      "ok": 45
+    },
+    "lifted/resume-control/pause0": {
+      "both": 0,
+      "by_goal": [
+        2,
+        22
+      ],
+      "different_prefix": [],
+      "last": 14,
+      "lifted_before_or_at": 48,
+      "mean_penalty_tick": 179.9375,
+      "median_lift_tick": 55.0,
+      "median_success_tick": 116.5,
+      "missing": 0,
+      "n": 48,
+      "ok": 24
+    },
+    "lifted/resume-control/pause15": {
+      "both": 0,
+      "by_goal": [
+        2,
+        22
+      ],
+      "different_prefix": [],
+      "last": 10,
+      "lifted_before_or_at": 48,
+      "mean_penalty_tick": 187.5417,
+      "median_lift_tick": 55.0,
+      "median_success_tick": 132.0,
+      "missing": 0,
+      "n": 48,
+      "ok": 24
+    },
+    "lifted/resumed/pause0": {
+      "both": 24,
+      "by_goal": [
+        24,
+        24
+      ],
+      "different_prefix": [],
+      "last": 48,
+      "lifted_before_or_at": 48,
+      "mean_penalty_tick": 164.3333,
+      "median_lift_tick": 90.5,
+      "median_success_tick": 161.0,
+      "missing": 0,
+      "n": 48,
+      "ok": 48
+    },
+    "lifted/resumed/pause15": {
+      "both": 22,
+      "by_goal": [
+        22,
+        24
+      ],
+      "different_prefix": [],
+      "last": 45,
+      "lifted_before_or_at": 48,
+      "mean_penalty_tick": 178.8958,
+      "median_lift_tick": 90.5,
+      "median_success_tick": 172.0,
+      "missing": 0,
+      "n": 48,
+      "ok": 46
+    }
+  },
+  "teacher": {
+    "all34": [
+      188,
+      201
+    ],
+    "first": {
+      "openpi/33": {
+        "all": [
+          32,
+          40
+        ],
+        "median_fork": 94.0,
+        "overlap": [
+          29,
+          37
+        ]
+      },
+      "openpi/34": {
+        "all": [
+          39,
+          40
+        ],
+        "median_fork": 94.0,
+        "overlap": [
+          36,
+          37
+        ]
+      },
+      "openpi/43": {
+        "all": [
+          6,
+          44
+        ],
+        "median_fork": 56.0,
+        "overlap": [
+          5,
+          37
+        ]
+      },
+      "openpi/44": {
+        "all": [
+          44,
+          44
+        ],
+        "median_fork": 56.0,
+        "overlap": [
+          37,
+          37
+        ]
+      },
+      "rlinf/33": {
+        "all": [
+          38,
+          40
+        ],
+        "median_fork": 94.0,
+        "overlap": [
+          35,
+          37
+        ]
+      },
+      "rlinf/34": {
+        "all": [
+          39,
+          40
+        ],
+        "median_fork": 94.0,
+        "overlap": [
+          36,
+          37
+        ]
+      },
+      "rlinf/43": {
+        "all": [
+          2,
+          44
+        ],
+        "median_fork": 56.0,
+        "overlap": [
+          1,
+          37
+        ]
+      },
+      "rlinf/44": {
+        "all": [
+          44,
+          44
+        ],
+        "median_fork": 56.0,
+        "overlap": [
+          37,
+          37
+        ]
+      }
+    },
+    "matched_pairs": 173,
+    "render_variations": 0,
+    "successful_replayed": {
+      "openpi": 121,
+      "rlinf": 272
+    }
+  }
+}

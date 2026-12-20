@@ -5,10 +5,33 @@ import json
 from pathlib import Path
 
 import numpy as np
-from scene import NEUTRAL, Table, frozen
+from scene import NEUTRAL, SUITE_IDS, Table, frozen
 
 
-def play(t, stem, after, frames, size, record_pixels=False):
+def observer(sim, size):
+    """Temporary spectator camera. Never used to create policy observations."""
+    j = sim.model.camera_name2id("agentview")
+    xyz = sim.data.cam_xpos[j].copy()
+    basis = sim.data.cam_xmat[j].copy()
+    fov = sim.model.cam_fovy[j]
+    try:
+        eye = np.array([0.62, -0.30, 1.78])
+        z = eye - np.array([-0.058, -0.15, 1.06])
+        z /= np.linalg.norm(z)
+        x = np.cross([0.0, 0.0, 1.0], z)
+        x /= np.linalg.norm(x)
+        y = np.cross(z, x)
+        sim.data.cam_xpos[j] = eye
+        sim.data.cam_xmat[j] = np.stack((x, y, z), axis=1).reshape(-1)
+        sim.model.cam_fovy[j] = 45.0
+        return sim.render(width=size, height=size, camera_name="agentview")
+    finally:
+        sim.data.cam_xpos[j] = xyz
+        sim.data.cam_xmat[j] = basis
+        sim.model.cam_fovy[j] = fov
+
+
+def play(t, stem, after, frames, size, record_pixels=False, overview=False):
     r = json.loads(stem.with_suffix(".json").read_bytes())
     if "palette" in r:
         t.schedule(r["when"], r["pair"], r["palette"])
@@ -56,7 +79,11 @@ def play(t, stem, after, frames, size, record_pixels=False):
             else:
                 assert img == framesig[i], (stem, i)
         if frames:
-            img = t.sim.render(width=size, height=size, camera_name="agentview")
+            img = (
+                observer(t.sim, size)
+                if overview
+                else t.sim.render(width=size, height=size, camera_name="agentview")
+            )
             Image.fromarray(img[::-1].copy()).save(
                 frames / f"{i:04d}.jpg", quality=94, subsampling=0
             )
@@ -122,8 +149,19 @@ def run(a):
             rec = dest.with_suffix(".json")
             if rec.exists() and not a.redo:
                 continue
+            origin = json.loads(stem.with_suffix(".json").read_bytes()).get("origin", 8)
+            if SUITE_IDS[t.origin] != origin:
+                assert not a.signal
+                t.close()
+                t = Table(a.movie, origin)
             item = play(
-                t, stem, a.after, dest if a.movie else None, a.size, a.record_pixels
+                t,
+                stem,
+                a.after,
+                dest if a.movie else None,
+                a.size,
+                a.record_pixels,
+                a.overview,
             )
             rec.parent.mkdir(exist_ok=True, parents=True)
             rec.write_text(json.dumps(item, allow_nan=False))
@@ -145,6 +183,9 @@ if __name__ == "__main__":
     p.add_argument("paths", nargs="+", type=Path)
     p.add_argument("--after", type=int, default=50)
     p.add_argument("--movie", action="store_true")
+    p.add_argument(
+        "--overview", action="store_true", help="Extra camera angle for the movie only."
+    )
     p.add_argument("--signal", action="store_true")
     p.add_argument(
         "--record-pixels",
