@@ -33,7 +33,14 @@ class Infer:
         self.condition_width = cfg.get("language_width", 7)
         self.cut = cfg.get("pickup", "none")
         self.style = cfg.get("style", "none")
-        m = Policy(cfg["width"], cfg["blocks"], self.condition_width)
+        self.nstate = 25
+        if cfg.get("decoder") == "basket":
+            from bag_model import NSTATE, BasketPolicy
+
+            self.nstate = NSTATE
+            m = BasketPolicy(cfg["width"], cfg["blocks"], cfg["mode"])
+        else:
+            m = Policy(cfg["width"], cfg["blocks"], self.condition_width)
         m.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
         self.model = (
             m.requires_grad_(False)
@@ -45,7 +52,7 @@ class Infer:
             torch.zeros(shape, dtype=dtype, device="cuda")
             for shape, dtype in (
                 ((1, 2, 128, 128, 3), torch.uint8),
-                ((1, 25), torch.float32),
+                ((1, self.nstate), torch.float32),
                 ((1, self.condition_width), torch.float32),
             )
         ]
@@ -95,7 +102,7 @@ def serve(a):
         policy.predict(
             (
                 np.zeros((2, 128, 128, 3), "u1"),
-                np.zeros(25, "f"),
+                np.zeros(policy.nstate, "f"),
                 np.zeros(policy.condition_width, "f"),
             )
         )
