@@ -294,6 +294,8 @@ def run(a):
                 label=q["code"],
                 message=frozen(np.frombuffer(text.encode(), dtype="u1")),
             )
+            if native and "adapter" in worker.meta:
+                r["adapter"] = worker.meta["adapter"]
             store(folder, r, z)
             h = r.get("language") or {}
             print(

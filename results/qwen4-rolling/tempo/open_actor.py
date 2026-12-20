@@ -41,9 +41,19 @@ class Policy:
         self.torch = (root / "model.safetensors").is_file()
         if not self.torch:
             assert jax.default_backend() == "gpu"
-        self.model = create_trained_policy(
-            c, root.resolve(), sample_kwargs={"num_steps": steps}
-        )
+        adapter = os.getenv("OPENPI_ADAPTER")
+        if adapter:
+            import hashlib
+
+            from pi_adapter import build
+
+            assert not self.torch
+            path = Path(adapter).resolve()
+            self.model = build(root.resolve(), path, steps)
+        else:
+            self.model = create_trained_policy(
+                c, root.resolve(), sample_kwargs={"num_steps": steps}
+            )
         self.rng = np.random.default_rng(0)
         self.meta = {
             "ready": True,
@@ -54,6 +64,8 @@ class Policy:
             "steps": steps,
             "jax": jax.__version__,
         }
+        if adapter:
+            self.meta["adapter"] = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
         print(self.meta, flush=True)
 
     def act(self, x, seed=None):
