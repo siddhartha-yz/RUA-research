@@ -1,0 +1,4933 @@
+{
+  "configs": {
+    "recover32": {
+      "begin_case": 13100,
+      "bs": 128,
+      "corrective": 0.25,
+      "episodes": 2632,
+      "initial": "e113481c6b52d2ef9a98",
+      "labels": [
+        542,
+        544,
+        540,
+        503,
+        503
+      ],
+      "lr": 9e-05,
+      "masked": 0.32,
+      "params": 8074660,
+      "recovery_episodes": 111,
+      "recovery_labels": [
+        23,
+        29,
+        31,
+        10,
+        18
+      ],
+      "recovery_prefixes": 32,
+      "recovery_samples": 3108,
+      "samples": 290920,
+      "seed": 23849,
+      "span": 28,
+      "steps": 5200
+    },
+    "recover_all": {
+      "begin_case": 13100,
+      "bs": 128,
+      "corrective": 0.25,
+      "episodes": 2632,
+      "initial": "e113481c6b52d2ef9a98",
+      "labels": [
+        542,
+        544,
+        540,
+        503,
+        503
+      ],
+      "lr": 9e-05,
+      "masked": 0.32,
+      "params": 8074660,
+      "recovery_episodes": 1071,
+      "recovery_labels": [
+        236,
+        267,
+        269,
+        114,
+        185
+      ],
+      "recovery_prefixes": 288,
+      "recovery_samples": 29988,
+      "samples": 317800,
+      "seed": 23849,
+      "span": 28,
+      "steps": 5200
+    },
+    "recover_control": {
+      "bs": 128,
+      "episodes": 2632,
+      "initial": "e113481c6b52d2ef9a98",
+      "labels": [
+        542,
+        544,
+        540,
+        503,
+        503
+      ],
+      "lr": 9e-05,
+      "masked": 0.32,
+      "params": 8074660,
+      "samples": 287812,
+      "seed": 23849,
+      "steps": 5200
+    }
+  },
+  "metrics": {
+    "heldcorrect": {
+      "16/mean": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            22,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            5,
+            24
+          ],
+          [
+            19,
+            24
+          ]
+        ],
+        "charged_sim": 6.8325,
+        "first": 96,
+        "held": 84,
+        "last": 88,
+        "median_sim": 5.25,
+        "n": 120,
+        "ok": 94,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 105,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/mix": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            22,
+            24
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            9,
+            24
+          ],
+          [
+            18,
+            24
+          ]
+        ],
+        "charged_sim": 6.7746,
+        "first": 98,
+        "held": 83,
+        "last": 89,
+        "median_sim": 5.25,
+        "n": 120,
+        "ok": 96,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 106,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/same": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            23,
+            24
+          ]
+        ],
+        "charged_sim": 5.5667,
+        "first": 117,
+        "held": 99,
+        "last": 100,
+        "median_sim": 5.3,
+        "n": 120,
+        "ok": 117,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 117,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/wait": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            22,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            21,
+            24
+          ],
+          [
+            22,
+            24
+          ]
+        ],
+        "charged_sim": 6.4571,
+        "first": 114,
+        "held": 97,
+        "last": 97,
+        "median_sim": 5.9,
+        "n": 120,
+        "ok": 112,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 117,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/wrong": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            21,
+            24
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            2,
+            24
+          ],
+          [
+            14,
+            24
+          ]
+        ],
+        "charged_sim": 7.9171,
+        "first": 85,
+        "held": 72,
+        "last": 76,
+        "median_sim": 5.725,
+        "n": 120,
+        "ok": 82,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 1,
+        "requested_lift": 94,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 1,
+        "wrong_place_only": 0
+      },
+      "32/mean": {
+        "before_contact_or_lift": 5,
+        "by_goal": [
+          [
+            17,
+            24
+          ],
+          [
+            17,
+            24
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            1,
+            24
+          ]
+        ],
+        "charged_sim": 9.0775,
+        "first": 62,
+        "held": 55,
+        "last": 55,
+        "median_sim": 5.3,
+        "n": 120,
+        "ok": 56,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 34,
+        "requested_lift": 76,
+        "wrong_drop": 5,
+        "wrong_lift_after_clear": 32,
+        "wrong_place_only": 0
+      },
+      "32/mix": {
+        "before_contact_or_lift": 10,
+        "by_goal": [
+          [
+            16,
+            24
+          ],
+          [
+            18,
+            24
+          ],
+          [
+            18,
+            24
+          ],
+          [
+            5,
+            24
+          ],
+          [
+            7,
+            24
+          ]
+        ],
+        "charged_sim": 8.6908,
+        "first": 66,
+        "held": 60,
+        "last": 62,
+        "median_sim": 5.375,
+        "n": 120,
+        "ok": 64,
+        "ok_after_contact": 2,
+        "ok_despite_wrong_lift": 3,
+        "other_gripped": 42,
+        "requested_lift": 75,
+        "wrong_drop": 13,
+        "wrong_lift_after_clear": 37,
+        "wrong_place_only": 0
+      },
+      "32/same": {
+        "before_contact_or_lift": 17,
+        "by_goal": [
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            24,
+            24
+          ]
+        ],
+        "charged_sim": 5.4508,
+        "first": 120,
+        "held": 106,
+        "last": 108,
+        "median_sim": 5.25,
+        "n": 120,
+        "ok": 119,
+        "ok_after_contact": 17,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 120,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "32/wait": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            23,
+            24
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            21,
+            24
+          ],
+          [
+            23,
+            24
+          ]
+        ],
+        "charged_sim": 7.1571,
+        "first": 114,
+        "held": 98,
+        "last": 101,
+        "median_sim": 6.75,
+        "n": 120,
+        "ok": 113,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 118,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "32/wrong": {
+        "before_contact_or_lift": 18,
+        "by_goal": [
+          [
+            1,
+            24
+          ],
+          [
+            5,
+            24
+          ],
+          [
+            3,
+            24
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            24
+          ]
+        ],
+        "charged_sim": 11.6258,
+        "first": 9,
+        "held": 9,
+        "last": 9,
+        "median_sim": 6.45,
+        "n": 120,
+        "ok": 9,
+        "ok_after_contact": 1,
+        "ok_despite_wrong_lift": 1,
+        "other_gripped": 100,
+        "requested_lift": 18,
+        "wrong_drop": 42,
+        "wrong_lift_after_clear": 82,
+        "wrong_place_only": 0
+      }
+    },
+    "heldlonger": {
+      "16/mean": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            4,
+            24
+          ],
+          [
+            2,
+            24
+          ]
+        ],
+        "charged_sim": 8.6133,
+        "first": 66,
+        "held": 65,
+        "last": 65,
+        "median_sim": 5.3,
+        "n": 120,
+        "ok": 66,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 27,
+        "requested_lift": 74,
+        "wrong_drop": 9,
+        "wrong_lift_after_clear": 27,
+        "wrong_place_only": 0
+      },
+      "16/mix": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            14,
+            24
+          ],
+          [
+            19,
+            24
+          ],
+          [
+            18,
+            24
+          ],
+          [
+            7,
+            24
+          ],
+          [
+            5,
+            24
+          ]
+        ],
+        "charged_sim": 8.6675,
+        "first": 66,
+        "held": 61,
+        "last": 62,
+        "median_sim": 5.4,
+        "n": 120,
+        "ok": 63,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 36,
+        "requested_lift": 72,
+        "wrong_drop": 20,
+        "wrong_lift_after_clear": 36,
+        "wrong_place_only": 0
+      },
+      "16/same": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            22,
+            24
+          ]
+        ],
+        "charged_sim": 5.6733,
+        "first": 116,
+        "held": 103,
+        "last": 106,
+        "median_sim": 5.3,
+        "n": 120,
+        "ok": 116,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 116,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/wait": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            23,
+            24
+          ]
+        ],
+        "charged_sim": 6.2833,
+        "first": 116,
+        "held": 101,
+        "last": 103,
+        "median_sim": 5.9,
+        "n": 120,
+        "ok": 116,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 118,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/wrong": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            24
+          ]
+        ],
+        "charged_sim": 12.0,
+        "first": 0,
+        "held": 0,
+        "last": 0,
+        "median_sim": null,
+        "n": 120,
+        "ok": 0,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 116,
+        "requested_lift": 2,
+        "wrong_drop": 77,
+        "wrong_lift_after_clear": 116,
+        "wrong_place_only": 0
+      },
+      "32/mean": {
+        "before_contact_or_lift": 5,
+        "by_goal": [
+          [
+            15,
+            24
+          ],
+          [
+            18,
+            24
+          ],
+          [
+            17,
+            24
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            1,
+            24
+          ]
+        ],
+        "charged_sim": 9.3608,
+        "first": 53,
+        "held": 50,
+        "last": 50,
+        "median_sim": 5.4,
+        "n": 120,
+        "ok": 51,
+        "ok_after_contact": 1,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 40,
+        "requested_lift": 60,
+        "wrong_drop": 21,
+        "wrong_lift_after_clear": 38,
+        "wrong_place_only": 0
+      },
+      "32/mix": {
+        "before_contact_or_lift": 10,
+        "by_goal": [
+          [
+            13,
+            24
+          ],
+          [
+            18,
+            24
+          ],
+          [
+            17,
+            24
+          ],
+          [
+            5,
+            24
+          ],
+          [
+            4,
+            24
+          ]
+        ],
+        "charged_sim": 9.0121,
+        "first": 57,
+        "held": 54,
+        "last": 54,
+        "median_sim": 5.4,
+        "n": 120,
+        "ok": 57,
+        "ok_after_contact": 4,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 46,
+        "requested_lift": 69,
+        "wrong_drop": 31,
+        "wrong_lift_after_clear": 41,
+        "wrong_place_only": 0
+      },
+      "32/same": {
+        "before_contact_or_lift": 17,
+        "by_goal": [
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            23,
+            24
+          ]
+        ],
+        "charged_sim": 5.5971,
+        "first": 118,
+        "held": 103,
+        "last": 106,
+        "median_sim": 5.3,
+        "n": 120,
+        "ok": 117,
+        "ok_after_contact": 16,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 118,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "32/wait": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            23,
+            24
+          ]
+        ],
+        "charged_sim": 6.9688,
+        "first": 118,
+        "held": 107,
+        "last": 108,
+        "median_sim": 6.725,
+        "n": 120,
+        "ok": 118,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 118,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "32/wrong": {
+        "before_contact_or_lift": 18,
+        "by_goal": [
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            24
+          ]
+        ],
+        "charged_sim": 12.0,
+        "first": 0,
+        "held": 0,
+        "last": 0,
+        "median_sim": null,
+        "n": 120,
+        "ok": 0,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 119,
+        "requested_lift": 1,
+        "wrong_drop": 85,
+        "wrong_lift_after_clear": 101,
+        "wrong_place_only": 0
+      }
+    },
+    "heldprior": {
+      "16/mean": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            20,
+            24
+          ],
+          [
+            19,
+            24
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            3,
+            24
+          ],
+          [
+            2,
+            24
+          ]
+        ],
+        "charged_sim": 8.565,
+        "first": 67,
+        "held": 62,
+        "last": 63,
+        "median_sim": 5.2,
+        "n": 120,
+        "ok": 64,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 32,
+        "requested_lift": 77,
+        "wrong_drop": 6,
+        "wrong_lift_after_clear": 32,
+        "wrong_place_only": 0
+      },
+      "16/mix": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            15,
+            24
+          ],
+          [
+            19,
+            24
+          ],
+          [
+            18,
+            24
+          ],
+          [
+            6,
+            24
+          ],
+          [
+            5,
+            24
+          ]
+        ],
+        "charged_sim": 8.5942,
+        "first": 63,
+        "held": 61,
+        "last": 61,
+        "median_sim": 5.3,
+        "n": 120,
+        "ok": 63,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 33,
+        "requested_lift": 72,
+        "wrong_drop": 17,
+        "wrong_lift_after_clear": 33,
+        "wrong_place_only": 1
+      },
+      "16/same": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            22,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            23,
+            24
+          ]
+        ],
+        "charged_sim": 5.7371,
+        "first": 115,
+        "held": 102,
+        "last": 104,
+        "median_sim": 5.3,
+        "n": 120,
+        "ok": 115,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 117,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/wait": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            22,
+            24
+          ]
+        ],
+        "charged_sim": 6.2942,
+        "first": 115,
+        "held": 102,
+        "last": 105,
+        "median_sim": 5.85,
+        "n": 120,
+        "ok": 115,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 116,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/wrong": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            0,
+            24
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            24
+          ]
+        ],
+        "charged_sim": 11.9946,
+        "first": 1,
+        "held": 1,
+        "last": 1,
+        "median_sim": 11.35,
+        "n": 120,
+        "ok": 1,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 117,
+        "requested_lift": 3,
+        "wrong_drop": 86,
+        "wrong_lift_after_clear": 117,
+        "wrong_place_only": 0
+      },
+      "32/mean": {
+        "before_contact_or_lift": 5,
+        "by_goal": [
+          [
+            16,
+            24
+          ],
+          [
+            17,
+            24
+          ],
+          [
+            17,
+            24
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            1,
+            24
+          ]
+        ],
+        "charged_sim": 9.3063,
+        "first": 53,
+        "held": 51,
+        "last": 51,
+        "median_sim": 5.35,
+        "n": 120,
+        "ok": 52,
+        "ok_after_contact": 2,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 37,
+        "requested_lift": 65,
+        "wrong_drop": 21,
+        "wrong_lift_after_clear": 37,
+        "wrong_place_only": 0
+      },
+      "32/mix": {
+        "before_contact_or_lift": 10,
+        "by_goal": [
+          [
+            12,
+            24
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            16,
+            24
+          ],
+          [
+            4,
+            24
+          ],
+          [
+            4,
+            24
+          ]
+        ],
+        "charged_sim": 9.2379,
+        "first": 53,
+        "held": 48,
+        "last": 49,
+        "median_sim": 5.275,
+        "n": 120,
+        "ok": 50,
+        "ok_after_contact": 2,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 49,
+        "requested_lift": 67,
+        "wrong_drop": 31,
+        "wrong_lift_after_clear": 44,
+        "wrong_place_only": 0
+      },
+      "32/same": {
+        "before_contact_or_lift": 17,
+        "by_goal": [
+          [
+            23,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            23,
+            24
+          ]
+        ],
+        "charged_sim": 5.6121,
+        "first": 118,
+        "held": 107,
+        "last": 109,
+        "median_sim": 5.25,
+        "n": 120,
+        "ok": 117,
+        "ok_after_contact": 17,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 118,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "32/wait": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            21,
+            24
+          ]
+        ],
+        "charged_sim": 7.0317,
+        "first": 116,
+        "held": 105,
+        "last": 106,
+        "median_sim": 6.7,
+        "n": 120,
+        "ok": 116,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 116,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "32/wrong": {
+        "before_contact_or_lift": 18,
+        "by_goal": [
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            24
+          ],
+          [
+            0,
+            24
+          ]
+        ],
+        "charged_sim": 12.0,
+        "first": 0,
+        "held": 0,
+        "last": 0,
+        "median_sim": null,
+        "n": 120,
+        "ok": 0,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 118,
+        "requested_lift": 0,
+        "wrong_drop": 87,
+        "wrong_lift_after_clear": 100,
+        "wrong_place_only": 0
+      }
+    },
+    "options": {
+      "16/mean": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            11,
+            12
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            3,
+            12
+          ]
+        ],
+        "charged_sim": 8.3258,
+        "first": 35,
+        "held": 32,
+        "last": 32,
+        "median_sim": 5.25,
+        "n": 60,
+        "ok": 34,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 9,
+        "requested_lift": 39,
+        "wrong_drop": 3,
+        "wrong_lift_after_clear": 9,
+        "wrong_place_only": 0
+      },
+      "16/mix": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            7,
+            12
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            4,
+            12
+          ]
+        ],
+        "charged_sim": 8.9033,
+        "first": 31,
+        "held": 27,
+        "last": 28,
+        "median_sim": 5.275,
+        "n": 60,
+        "ok": 30,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 20,
+        "requested_lift": 33,
+        "wrong_drop": 14,
+        "wrong_lift_after_clear": 20,
+        "wrong_place_only": 0
+      },
+      "16/same": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ]
+        ],
+        "charged_sim": 5.625,
+        "first": 59,
+        "held": 50,
+        "last": 53,
+        "median_sim": 5.45,
+        "n": 60,
+        "ok": 59,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 60,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/wait": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ]
+        ],
+        "charged_sim": 6.0908,
+        "first": 60,
+        "held": 54,
+        "last": 57,
+        "median_sim": 6.0,
+        "n": 60,
+        "ok": 60,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 60,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/wrong": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "charged_sim": 12.0,
+        "first": 0,
+        "held": 0,
+        "last": 0,
+        "median_sim": null,
+        "n": 60,
+        "ok": 0,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 59,
+        "requested_lift": 1,
+        "wrong_drop": 40,
+        "wrong_lift_after_clear": 59,
+        "wrong_place_only": 0
+      },
+      "32/mean": {
+        "before_contact_or_lift": 5,
+        "by_goal": [
+          [
+            9,
+            12
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            1,
+            12
+          ]
+        ],
+        "charged_sim": 9.7825,
+        "first": 25,
+        "held": 23,
+        "last": 23,
+        "median_sim": 6.6,
+        "n": 60,
+        "ok": 24,
+        "ok_after_contact": 2,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 20,
+        "requested_lift": 27,
+        "wrong_drop": 7,
+        "wrong_lift_after_clear": 18,
+        "wrong_place_only": 0
+      },
+      "32/mix": {
+        "before_contact_or_lift": 5,
+        "by_goal": [
+          [
+            6,
+            12
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            5,
+            12
+          ]
+        ],
+        "charged_sim": 9.0967,
+        "first": 31,
+        "held": 26,
+        "last": 27,
+        "median_sim": 5.375,
+        "n": 60,
+        "ok": 28,
+        "ok_after_contact": 2,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 26,
+        "requested_lift": 33,
+        "wrong_drop": 20,
+        "wrong_lift_after_clear": 23,
+        "wrong_place_only": 0
+      },
+      "32/same": {
+        "before_contact_or_lift": 2,
+        "by_goal": [
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ]
+        ],
+        "charged_sim": 5.4708,
+        "first": 60,
+        "held": 52,
+        "last": 54,
+        "median_sim": 5.4,
+        "n": 60,
+        "ok": 60,
+        "ok_after_contact": 2,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 60,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "32/wait": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ]
+        ],
+        "charged_sim": 6.915,
+        "first": 60,
+        "held": 57,
+        "last": 58,
+        "median_sim": 6.775,
+        "n": 60,
+        "ok": 60,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 60,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "32/wrong": {
+        "before_contact_or_lift": 3,
+        "by_goal": [
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "charged_sim": 12.0,
+        "first": 0,
+        "held": 0,
+        "last": 0,
+        "median_sim": null,
+        "n": 60,
+        "ok": 0,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 57,
+        "requested_lift": 1,
+        "wrong_drop": 38,
+        "wrong_lift_after_clear": 54,
+        "wrong_place_only": 0
+      },
+      "48/mean": {
+        "before_contact_or_lift": 60,
+        "by_goal": [
+          [
+            7,
+            12
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            1,
+            12
+          ]
+        ],
+        "charged_sim": 10.2708,
+        "first": 23,
+        "held": 19,
+        "last": 19,
+        "median_sim": 6.875,
+        "n": 60,
+        "ok": 20,
+        "ok_after_contact": 20,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 20,
+        "requested_lift": 29,
+        "wrong_drop": 9,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "48/mix": {
+        "before_contact_or_lift": 50,
+        "by_goal": [
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            4,
+            12
+          ]
+        ],
+        "charged_sim": 9.2833,
+        "first": 26,
+        "held": 21,
+        "last": 22,
+        "median_sim": 5.25,
+        "n": 60,
+        "ok": 25,
+        "ok_after_contact": 23,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 26,
+        "requested_lift": 29,
+        "wrong_drop": 16,
+        "wrong_lift_after_clear": 3,
+        "wrong_place_only": 0
+      },
+      "48/same": {
+        "before_contact_or_lift": 56,
+        "by_goal": [
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ]
+        ],
+        "charged_sim": 5.5158,
+        "first": 60,
+        "held": 52,
+        "last": 54,
+        "median_sim": 5.4,
+        "n": 60,
+        "ok": 60,
+        "ok_after_contact": 56,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 60,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "48/wait": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            12
+          ]
+        ],
+        "charged_sim": 7.8217,
+        "first": 59,
+        "held": 55,
+        "last": 56,
+        "median_sim": 7.6,
+        "n": 60,
+        "ok": 59,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 59,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "48/wrong": {
+        "before_contact_or_lift": 54,
+        "by_goal": [
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "charged_sim": 12.0,
+        "first": 0,
+        "held": 0,
+        "last": 0,
+        "median_sim": null,
+        "n": 60,
+        "ok": 0,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 59,
+        "requested_lift": 0,
+        "wrong_drop": 40,
+        "wrong_lift_after_clear": 5,
+        "wrong_place_only": 0
+      }
+    },
+    "optmatch": {
+      "16/mean": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "charged_sim": 9.2633,
+        "first": 16,
+        "held": 11,
+        "last": 11,
+        "median_sim": 5.275,
+        "n": 30,
+        "ok": 14,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 6,
+        "requested_lift": 17,
+        "wrong_drop": 3,
+        "wrong_lift_after_clear": 6,
+        "wrong_place_only": 0
+      },
+      "16/mix": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "charged_sim": 8.7517,
+        "first": 15,
+        "held": 13,
+        "last": 13,
+        "median_sim": 5.1,
+        "n": 30,
+        "ok": 15,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 14,
+        "requested_lift": 16,
+        "wrong_drop": 8,
+        "wrong_lift_after_clear": 14,
+        "wrong_place_only": 0
+      },
+      "16/same": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "charged_sim": 5.3833,
+        "first": 30,
+        "held": 26,
+        "last": 26,
+        "median_sim": 5.15,
+        "n": 30,
+        "ok": 30,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 30,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/wait": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "charged_sim": 6.2483,
+        "first": 29,
+        "held": 26,
+        "last": 26,
+        "median_sim": 5.8,
+        "n": 30,
+        "ok": 29,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 29,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/wrong": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "charged_sim": 12.0,
+        "first": 0,
+        "held": 0,
+        "last": 0,
+        "median_sim": null,
+        "n": 30,
+        "ok": 0,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 29,
+        "requested_lift": 0,
+        "wrong_drop": 20,
+        "wrong_lift_after_clear": 29,
+        "wrong_place_only": 0
+      },
+      "32/mean": {
+        "before_contact_or_lift": 5,
+        "by_goal": [
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "charged_sim": 9.845,
+        "first": 10,
+        "held": 10,
+        "last": 10,
+        "median_sim": 5.275,
+        "n": 30,
+        "ok": 10,
+        "ok_after_contact": 2,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 11,
+        "requested_lift": 13,
+        "wrong_drop": 5,
+        "wrong_lift_after_clear": 9,
+        "wrong_place_only": 0
+      },
+      "32/mix": {
+        "before_contact_or_lift": 10,
+        "by_goal": [
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "charged_sim": 9.5367,
+        "first": 13,
+        "held": 12,
+        "last": 12,
+        "median_sim": 5.9,
+        "n": 30,
+        "ok": 13,
+        "ok_after_contact": 4,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 11,
+        "requested_lift": 14,
+        "wrong_drop": 5,
+        "wrong_lift_after_clear": 9,
+        "wrong_place_only": 0
+      },
+      "32/same": {
+        "before_contact_or_lift": 5,
+        "by_goal": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "charged_sim": 5.4833,
+        "first": 30,
+        "held": 24,
+        "last": 25,
+        "median_sim": 5.05,
+        "n": 30,
+        "ok": 29,
+        "ok_after_contact": 4,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 30,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "32/wait": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "charged_sim": 6.945,
+        "first": 30,
+        "held": 29,
+        "last": 29,
+        "median_sim": 6.65,
+        "n": 30,
+        "ok": 30,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 30,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "32/wrong": {
+        "before_contact_or_lift": 5,
+        "by_goal": [
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "charged_sim": 12.0,
+        "first": 0,
+        "held": 0,
+        "last": 0,
+        "median_sim": null,
+        "n": 30,
+        "ok": 0,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 28,
+        "requested_lift": 0,
+        "wrong_drop": 19,
+        "wrong_lift_after_clear": 23,
+        "wrong_place_only": 0
+      }
+    },
+    "r_recover32": {
+      "16/mean": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "charged_sim": 6.5267,
+        "first": 27,
+        "held": 22,
+        "last": 23,
+        "median_sim": 5.55,
+        "n": 30,
+        "ok": 27,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 28,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/mix": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "charged_sim": 8.1017,
+        "first": 19,
+        "held": 16,
+        "last": 18,
+        "median_sim": 5.6,
+        "n": 30,
+        "ok": 19,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 2,
+        "requested_lift": 23,
+        "wrong_drop": 1,
+        "wrong_lift_after_clear": 2,
+        "wrong_place_only": 0
+      },
+      "16/same": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "charged_sim": 5.5983,
+        "first": 30,
+        "held": 26,
+        "last": 26,
+        "median_sim": 5.25,
+        "n": 30,
+        "ok": 29,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 30,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/wait": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "charged_sim": 6.4967,
+        "first": 28,
+        "held": 24,
+        "last": 24,
+        "median_sim": 5.8,
+        "n": 30,
+        "ok": 28,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 28,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/wrong": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            0,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "charged_sim": 10.9267,
+        "first": 8,
+        "held": 6,
+        "last": 6,
+        "median_sim": 6.45,
+        "n": 30,
+        "ok": 7,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 8,
+        "requested_lift": 14,
+        "wrong_drop": 2,
+        "wrong_lift_after_clear": 8,
+        "wrong_place_only": 0
+      },
+      "32/mean": {
+        "before_contact_or_lift": 5,
+        "by_goal": [
+          [
+            2,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "charged_sim": 9.2983,
+        "first": 16,
+        "held": 14,
+        "last": 14,
+        "median_sim": 5.4,
+        "n": 30,
+        "ok": 14,
+        "ok_after_contact": 2,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 8,
+        "requested_lift": 20,
+        "wrong_drop": 3,
+        "wrong_lift_after_clear": 6,
+        "wrong_place_only": 0
+      },
+      "32/mix": {
+        "before_contact_or_lift": 10,
+        "by_goal": [
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "charged_sim": 9.3017,
+        "first": 15,
+        "held": 15,
+        "last": 15,
+        "median_sim": 6.7,
+        "n": 30,
+        "ok": 15,
+        "ok_after_contact": 5,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 8,
+        "requested_lift": 16,
+        "wrong_drop": 3,
+        "wrong_lift_after_clear": 7,
+        "wrong_place_only": 0
+      },
+      "32/same": {
+        "before_contact_or_lift": 5,
+        "by_goal": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "charged_sim": 5.3267,
+        "first": 30,
+        "held": 26,
+        "last": 27,
+        "median_sim": 5.125,
+        "n": 30,
+        "ok": 30,
+        "ok_after_contact": 5,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 30,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "32/wait": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "charged_sim": 7.595,
+        "first": 26,
+        "held": 24,
+        "last": 25,
+        "median_sim": 6.6,
+        "n": 30,
+        "ok": 26,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 27,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "32/wrong": {
+        "before_contact_or_lift": 5,
+        "by_goal": [
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "charged_sim": 11.9533,
+        "first": 1,
+        "held": 1,
+        "last": 1,
+        "median_sim": 10.6,
+        "n": 30,
+        "ok": 1,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 22,
+        "requested_lift": 6,
+        "wrong_drop": 11,
+        "wrong_lift_after_clear": 17,
+        "wrong_place_only": 0
+      }
+    },
+    "r_recover_control": {
+      "16/mean": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "charged_sim": 9.705,
+        "first": 15,
+        "held": 10,
+        "last": 11,
+        "median_sim": 5.15,
+        "n": 30,
+        "ok": 13,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 1,
+        "other_gripped": 7,
+        "requested_lift": 16,
+        "wrong_drop": 1,
+        "wrong_lift_after_clear": 7,
+        "wrong_place_only": 0
+      },
+      "16/mix": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "charged_sim": 9.3433,
+        "first": 13,
+        "held": 12,
+        "last": 12,
+        "median_sim": 5.1,
+        "n": 30,
+        "ok": 12,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 14,
+        "requested_lift": 13,
+        "wrong_drop": 8,
+        "wrong_lift_after_clear": 14,
+        "wrong_place_only": 0
+      },
+      "16/same": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "charged_sim": 5.6117,
+        "first": 30,
+        "held": 25,
+        "last": 25,
+        "median_sim": 5.2,
+        "n": 30,
+        "ok": 29,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 30,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/wait": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "charged_sim": 6.2533,
+        "first": 29,
+        "held": 26,
+        "last": 26,
+        "median_sim": 5.8,
+        "n": 30,
+        "ok": 29,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 29,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/wrong": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "charged_sim": 12.0,
+        "first": 0,
+        "held": 0,
+        "last": 0,
+        "median_sim": null,
+        "n": 30,
+        "ok": 0,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 27,
+        "requested_lift": 0,
+        "wrong_drop": 20,
+        "wrong_lift_after_clear": 27,
+        "wrong_place_only": 0
+      },
+      "32/mean": {
+        "before_contact_or_lift": 5,
+        "by_goal": [
+          [
+            2,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "charged_sim": 9.485,
+        "first": 15,
+        "held": 13,
+        "last": 13,
+        "median_sim": 5.45,
+        "n": 30,
+        "ok": 13,
+        "ok_after_contact": 2,
+        "ok_despite_wrong_lift": 1,
+        "other_gripped": 11,
+        "requested_lift": 16,
+        "wrong_drop": 4,
+        "wrong_lift_after_clear": 9,
+        "wrong_place_only": 0
+      },
+      "32/mix": {
+        "before_contact_or_lift": 10,
+        "by_goal": [
+          [
+            4,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "charged_sim": 9.4267,
+        "first": 13,
+        "held": 12,
+        "last": 12,
+        "median_sim": 5.9,
+        "n": 30,
+        "ok": 13,
+        "ok_after_contact": 4,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 10,
+        "requested_lift": 14,
+        "wrong_drop": 8,
+        "wrong_lift_after_clear": 8,
+        "wrong_place_only": 0
+      },
+      "32/same": {
+        "before_contact_or_lift": 5,
+        "by_goal": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "charged_sim": 5.315,
+        "first": 30,
+        "held": 25,
+        "last": 26,
+        "median_sim": 5.1,
+        "n": 30,
+        "ok": 30,
+        "ok_after_contact": 5,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 30,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "32/wait": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "charged_sim": 6.9083,
+        "first": 30,
+        "held": 29,
+        "last": 30,
+        "median_sim": 6.625,
+        "n": 30,
+        "ok": 30,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 30,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "32/wrong": {
+        "before_contact_or_lift": 5,
+        "by_goal": [
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "charged_sim": 12.0,
+        "first": 0,
+        "held": 0,
+        "last": 0,
+        "median_sim": null,
+        "n": 30,
+        "ok": 0,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 28,
+        "requested_lift": 1,
+        "wrong_drop": 23,
+        "wrong_lift_after_clear": 23,
+        "wrong_place_only": 0
+      }
+    },
+    "rebranch": {
+      "16/mean": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "charged_sim": 6.7717,
+        "first": 26,
+        "held": 20,
+        "last": 21,
+        "median_sim": 5.25,
+        "n": 30,
+        "ok": 25,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 29,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/mix": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "charged_sim": 6.4833,
+        "first": 27,
+        "held": 23,
+        "last": 24,
+        "median_sim": 5.45,
+        "n": 30,
+        "ok": 27,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 28,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/same": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "charged_sim": 5.9483,
+        "first": 29,
+        "held": 24,
+        "last": 24,
+        "median_sim": 5.025,
+        "n": 30,
+        "ok": 28,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 30,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/wait": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "charged_sim": 7.0967,
+        "first": 29,
+        "held": 25,
+        "last": 25,
+        "median_sim": 6.075,
+        "n": 30,
+        "ok": 28,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 30,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "16/wrong": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "charged_sim": 8.0167,
+        "first": 23,
+        "held": 20,
+        "last": 21,
+        "median_sim": 5.8,
+        "n": 30,
+        "ok": 23,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 1,
+        "requested_lift": 26,
+        "wrong_drop": 1,
+        "wrong_lift_after_clear": 1,
+        "wrong_place_only": 0
+      },
+      "32/mean": {
+        "before_contact_or_lift": 5,
+        "by_goal": [
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "charged_sim": 8.2467,
+        "first": 20,
+        "held": 19,
+        "last": 19,
+        "median_sim": 5.65,
+        "n": 30,
+        "ok": 19,
+        "ok_after_contact": 3,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 7,
+        "requested_lift": 23,
+        "wrong_drop": 7,
+        "wrong_lift_after_clear": 5,
+        "wrong_place_only": 0
+      },
+      "32/mix": {
+        "before_contact_or_lift": 10,
+        "by_goal": [
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "charged_sim": 9.47,
+        "first": 13,
+        "held": 13,
+        "last": 13,
+        "median_sim": 6.1,
+        "n": 30,
+        "ok": 13,
+        "ok_after_contact": 4,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 11,
+        "requested_lift": 18,
+        "wrong_drop": 7,
+        "wrong_lift_after_clear": 9,
+        "wrong_place_only": 0
+      },
+      "32/same": {
+        "before_contact_or_lift": 5,
+        "by_goal": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "charged_sim": 6.4633,
+        "first": 25,
+        "held": 21,
+        "last": 21,
+        "median_sim": 5.1,
+        "n": 30,
+        "ok": 25,
+        "ok_after_contact": 4,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 30,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "32/wait": {
+        "before_contact_or_lift": 0,
+        "by_goal": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "charged_sim": 7.78,
+        "first": 30,
+        "held": 22,
+        "last": 23,
+        "median_sim": 6.9,
+        "n": 30,
+        "ok": 27,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 0,
+        "requested_lift": 30,
+        "wrong_drop": 0,
+        "wrong_lift_after_clear": 0,
+        "wrong_place_only": 0
+      },
+      "32/wrong": {
+        "before_contact_or_lift": 5,
+        "by_goal": [
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "charged_sim": 10.635,
+        "first": 8,
+        "held": 8,
+        "last": 8,
+        "median_sim": 6.25,
+        "n": 30,
+        "ok": 8,
+        "ok_after_contact": 0,
+        "ok_despite_wrong_lift": 0,
+        "other_gripped": 21,
+        "requested_lift": 9,
+        "wrong_drop": 15,
+        "wrong_lift_after_clear": 16,
+        "wrong_place_only": 0
+      }
+    }
+  },
+  "paired": {
+    "heldlonger": {
+      "16/mean": {
+        "better_starts": 19,
+        "ci95pp": [
+          16.667,
+          30.0
+        ],
+        "gains": 31,
+        "losses": 3,
+        "n": 120,
+        "pp": 23.333,
+        "starts": 24,
+        "worse_starts": 0
+      },
+      "16/mix": {
+        "better_starts": 18,
+        "ci95pp": [
+          16.667,
+          39.167
+        ],
+        "gains": 36,
+        "losses": 3,
+        "n": 120,
+        "pp": 27.5,
+        "starts": 24,
+        "worse_starts": 2
+      },
+      "16/same": {
+        "better_starts": 2,
+        "ci95pp": [
+          -4.167,
+          5.833
+        ],
+        "gains": 3,
+        "losses": 2,
+        "n": 120,
+        "pp": 0.833,
+        "starts": 24,
+        "worse_starts": 1
+      },
+      "16/wait": {
+        "better_starts": 2,
+        "ci95pp": [
+          -8.333,
+          2.5
+        ],
+        "gains": 3,
+        "losses": 7,
+        "n": 120,
+        "pp": -3.333,
+        "starts": 24,
+        "worse_starts": 7
+      },
+      "16/wrong": {
+        "better_starts": 24,
+        "ci95pp": [
+          60.833,
+          75.0
+        ],
+        "gains": 82,
+        "losses": 0,
+        "n": 120,
+        "pp": 68.333,
+        "starts": 24,
+        "worse_starts": 0
+      },
+      "32/mean": {
+        "better_starts": 5,
+        "ci95pp": [
+          -0.833,
+          10.0
+        ],
+        "gains": 9,
+        "losses": 4,
+        "n": 120,
+        "pp": 4.167,
+        "starts": 24,
+        "worse_starts": 2
+      },
+      "32/mix": {
+        "better_starts": 5,
+        "ci95pp": [
+          -3.333,
+          15.833
+        ],
+        "gains": 12,
+        "losses": 5,
+        "n": 120,
+        "pp": 5.833,
+        "starts": 24,
+        "worse_starts": 3
+      },
+      "32/same": {
+        "better_starts": 2,
+        "ci95pp": [
+          -1.667,
+          5.833
+        ],
+        "gains": 3,
+        "losses": 1,
+        "n": 120,
+        "pp": 1.667,
+        "starts": 24,
+        "worse_starts": 1
+      },
+      "32/wait": {
+        "better_starts": 1,
+        "ci95pp": [
+          -10.0,
+          1.667
+        ],
+        "gains": 2,
+        "losses": 7,
+        "n": 120,
+        "pp": -4.167,
+        "starts": 24,
+        "worse_starts": 6
+      },
+      "32/wrong": {
+        "better_starts": 5,
+        "ci95pp": [
+          1.667,
+          14.167
+        ],
+        "gains": 9,
+        "losses": 0,
+        "n": 120,
+        "pp": 7.5,
+        "starts": 24,
+        "worse_starts": 0
+      }
+    },
+    "heldprior": {
+      "16/mean": {
+        "better_starts": 20,
+        "ci95pp": [
+          18.333,
+          31.667
+        ],
+        "gains": 32,
+        "losses": 2,
+        "n": 120,
+        "pp": 25.0,
+        "starts": 24,
+        "worse_starts": 0
+      },
+      "16/mix": {
+        "better_starts": 18,
+        "ci95pp": [
+          16.667,
+          39.167
+        ],
+        "gains": 36,
+        "losses": 3,
+        "n": 120,
+        "pp": 27.5,
+        "starts": 24,
+        "worse_starts": 1
+      },
+      "16/same": {
+        "better_starts": 4,
+        "ci95pp": [
+          -3.333,
+          5.833
+        ],
+        "gains": 4,
+        "losses": 2,
+        "n": 120,
+        "pp": 1.667,
+        "starts": 24,
+        "worse_starts": 1
+      },
+      "16/wait": {
+        "better_starts": 3,
+        "ci95pp": [
+          -8.333,
+          3.333
+        ],
+        "gains": 5,
+        "losses": 8,
+        "n": 120,
+        "pp": -2.5,
+        "starts": 24,
+        "worse_starts": 7
+      },
+      "16/wrong": {
+        "better_starts": 24,
+        "ci95pp": [
+          60.0,
+          74.167
+        ],
+        "gains": 81,
+        "losses": 0,
+        "n": 120,
+        "pp": 67.5,
+        "starts": 24,
+        "worse_starts": 0
+      },
+      "32/mean": {
+        "better_starts": 6,
+        "ci95pp": [
+          -5.0,
+          10.833
+        ],
+        "gains": 9,
+        "losses": 5,
+        "n": 120,
+        "pp": 3.333,
+        "starts": 24,
+        "worse_starts": 3
+      },
+      "32/mix": {
+        "better_starts": 7,
+        "ci95pp": [
+          3.333,
+          21.667
+        ],
+        "gains": 15,
+        "losses": 1,
+        "n": 120,
+        "pp": 11.667,
+        "starts": 24,
+        "worse_starts": 1
+      },
+      "32/same": {
+        "better_starts": 2,
+        "ci95pp": [
+          -1.667,
+          5.833
+        ],
+        "gains": 3,
+        "losses": 1,
+        "n": 120,
+        "pp": 1.667,
+        "starts": 24,
+        "worse_starts": 1
+      },
+      "32/wait": {
+        "better_starts": 3,
+        "ci95pp": [
+          -8.333,
+          3.333
+        ],
+        "gains": 4,
+        "losses": 7,
+        "n": 120,
+        "pp": -2.5,
+        "starts": 24,
+        "worse_starts": 6
+      },
+      "32/wrong": {
+        "better_starts": 5,
+        "ci95pp": [
+          1.667,
+          14.167
+        ],
+        "gains": 9,
+        "losses": 0,
+        "n": 120,
+        "pp": 7.5,
+        "starts": 24,
+        "worse_starts": 0
+      }
+    }
+  },
+  "training": {
+    "mean": {
+      "before_contact_or_lift": 15,
+      "by_goal": [
+        [
+          56,
+          71
+        ],
+        [
+          69,
+          71
+        ],
+        [
+          68,
+          71
+        ],
+        [
+          27,
+          71
+        ],
+        [
+          42,
+          71
+        ]
+      ],
+      "charged_sim": 7.5673,
+      "first": 264,
+      "held": 238,
+      "last": 248,
+      "median_sim": 5.5,
+      "n": 355,
+      "ok": 262,
+      "ok_after_contact": 8,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 44,
+      "requested_lift": 304,
+      "wrong_drop": 30,
+      "wrong_lift_after_clear": 40,
+      "wrong_place_only": 2
+    },
+    "mean/12": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          12,
+          12
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          12
+        ]
+      ],
+      "charged_sim": 5.8567,
+      "first": 59,
+      "held": 53,
+      "last": 55,
+      "median_sim": 5.3,
+      "n": 60,
+      "ok": 59,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 59,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "mean/16": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "charged_sim": 6.3257,
+      "first": 33,
+      "held": 27,
+      "last": 29,
+      "median_sim": 5.65,
+      "n": 35,
+      "ok": 33,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 35,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "mean/20": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "charged_sim": 7.755,
+      "first": 22,
+      "held": 19,
+      "last": 22,
+      "median_sim": 5.7,
+      "n": 30,
+      "ok": 22,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 26,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 1
+    },
+    "mean/24": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          10,
+          12
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          7,
+          12
+        ]
+      ],
+      "charged_sim": 7.8208,
+      "first": 43,
+      "held": 39,
+      "last": 41,
+      "median_sim": 5.45,
+      "n": 60,
+      "ok": 42,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 4,
+      "requested_lift": 55,
+      "wrong_drop": 4,
+      "wrong_lift_after_clear": 4,
+      "wrong_place_only": 0
+    },
+    "mean/28": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          8,
+          12
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "charged_sim": 8.3358,
+      "first": 38,
+      "held": 35,
+      "last": 36,
+      "median_sim": 5.6,
+      "n": 60,
+      "ok": 38,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 12,
+      "requested_lift": 48,
+      "wrong_drop": 7,
+      "wrong_lift_after_clear": 12,
+      "wrong_place_only": 0
+    },
+    "mean/32": {
+      "before_contact_or_lift": 15,
+      "by_goal": [
+        [
+          9,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          1,
+          17
+        ]
+      ],
+      "charged_sim": 8.9835,
+      "first": 44,
+      "held": 43,
+      "last": 43,
+      "median_sim": 5.65,
+      "n": 85,
+      "ok": 43,
+      "ok_after_contact": 8,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 28,
+      "requested_lift": 56,
+      "wrong_drop": 19,
+      "wrong_lift_after_clear": 24,
+      "wrong_place_only": 1
+    },
+    "mean/8": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "charged_sim": 5.918,
+      "first": 25,
+      "held": 22,
+      "last": 22,
+      "median_sim": 5.3,
+      "n": 25,
+      "ok": 25,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 25,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "mix": {
+      "before_contact_or_lift": 5,
+      "by_goal": [
+        [
+          59,
+          72
+        ],
+        [
+          64,
+          72
+        ],
+        [
+          68,
+          72
+        ],
+        [
+          19,
+          72
+        ],
+        [
+          39,
+          72
+        ]
+      ],
+      "charged_sim": 7.7746,
+      "first": 256,
+      "held": 229,
+      "last": 236,
+      "median_sim": 5.4,
+      "n": 360,
+      "ok": 249,
+      "ok_after_contact": 3,
+      "ok_despite_wrong_lift": 1,
+      "other_gripped": 59,
+      "requested_lift": 294,
+      "wrong_drop": 45,
+      "wrong_lift_after_clear": 57,
+      "wrong_place_only": 3
+    },
+    "mix/12": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "charged_sim": 6.241,
+      "first": 48,
+      "held": 41,
+      "last": 43,
+      "median_sim": 5.3,
+      "n": 50,
+      "ok": 47,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 49,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "mix/16": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "charged_sim": 7.1614,
+      "first": 29,
+      "held": 26,
+      "last": 26,
+      "median_sim": 5.2,
+      "n": 35,
+      "ok": 27,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 32,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "mix/20": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          8,
+          10
+        ]
+      ],
+      "charged_sim": 7.698,
+      "first": 38,
+      "held": 33,
+      "last": 34,
+      "median_sim": 5.6,
+      "n": 50,
+      "ok": 37,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 2,
+      "requested_lift": 46,
+      "wrong_drop": 2,
+      "wrong_lift_after_clear": 2,
+      "wrong_place_only": 1
+    },
+    "mix/24": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          11,
+          13
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          6,
+          13
+        ]
+      ],
+      "charged_sim": 7.8331,
+      "first": 45,
+      "held": 41,
+      "last": 44,
+      "median_sim": 5.625,
+      "n": 65,
+      "ok": 44,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 8,
+      "requested_lift": 55,
+      "wrong_drop": 8,
+      "wrong_lift_after_clear": 8,
+      "wrong_place_only": 1
+    },
+    "mix/28": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          3,
+          8
+        ]
+      ],
+      "charged_sim": 8.6387,
+      "first": 22,
+      "held": 21,
+      "last": 21,
+      "median_sim": 5.4,
+      "n": 40,
+      "ok": 22,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 12,
+      "requested_lift": 28,
+      "wrong_drop": 10,
+      "wrong_lift_after_clear": 12,
+      "wrong_place_only": 1
+    },
+    "mix/32": {
+      "before_contact_or_lift": 5,
+      "by_goal": [
+        [
+          16,
+          20
+        ],
+        [
+          16,
+          20
+        ],
+        [
+          18,
+          20
+        ],
+        [
+          0,
+          20
+        ],
+        [
+          5,
+          20
+        ]
+      ],
+      "charged_sim": 8.6735,
+      "first": 57,
+      "held": 52,
+      "last": 52,
+      "median_sim": 5.5,
+      "n": 100,
+      "ok": 55,
+      "ok_after_contact": 3,
+      "ok_despite_wrong_lift": 1,
+      "other_gripped": 37,
+      "requested_lift": 65,
+      "wrong_drop": 25,
+      "wrong_lift_after_clear": 35,
+      "wrong_place_only": 0
+    },
+    "mix/8": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "charged_sim": 6.46,
+      "first": 17,
+      "held": 15,
+      "last": 16,
+      "median_sim": 5.15,
+      "n": 20,
+      "ok": 17,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 19,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "same": {
+      "before_contact_or_lift": 4,
+      "by_goal": [
+        [
+          71,
+          72
+        ],
+        [
+          72,
+          72
+        ],
+        [
+          72,
+          72
+        ],
+        [
+          40,
+          73
+        ],
+        [
+          72,
+          73
+        ]
+      ],
+      "charged_sim": 6.2453,
+      "first": 334,
+      "held": 286,
+      "last": 296,
+      "median_sim": 5.2,
+      "n": 362,
+      "ok": 327,
+      "ok_after_contact": 3,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 361,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 3
+    },
+    "same/12": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "charged_sim": 5.6729,
+      "first": 47,
+      "held": 42,
+      "last": 43,
+      "median_sim": 5.15,
+      "n": 48,
+      "ok": 47,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 48,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "same/16": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          15,
+          15
+        ]
+      ],
+      "charged_sim": 6.4526,
+      "first": 54,
+      "held": 44,
+      "last": 48,
+      "median_sim": 5.5,
+      "n": 57,
+      "ok": 53,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 57,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 1
+    },
+    "same/20": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          13,
+          13
+        ]
+      ],
+      "charged_sim": 6.8255,
+      "first": 48,
+      "held": 34,
+      "last": 36,
+      "median_sim": 5.275,
+      "n": 53,
+      "ok": 44,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 53,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 1
+    },
+    "same/24": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "charged_sim": 6.3431,
+      "first": 46,
+      "held": 39,
+      "last": 41,
+      "median_sim": 5.15,
+      "n": 51,
+      "ok": 44,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 51,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "same/28": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "charged_sim": 6.3524,
+      "first": 35,
+      "held": 34,
+      "last": 34,
+      "median_sim": 5.1,
+      "n": 42,
+      "ok": 35,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 42,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "same/32": {
+      "before_contact_or_lift": 4,
+      "by_goal": [
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "charged_sim": 6.681,
+      "first": 35,
+      "held": 31,
+      "last": 32,
+      "median_sim": 5.1,
+      "n": 42,
+      "ok": 35,
+      "ok_after_contact": 3,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 41,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 1
+    },
+    "same/8": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          12,
+          12
+        ]
+      ],
+      "charged_sim": 5.6239,
+      "first": 69,
+      "held": 62,
+      "last": 62,
+      "median_sim": 5.15,
+      "n": 69,
+      "ok": 69,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 69,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "wrong": {
+      "before_contact_or_lift": 6,
+      "by_goal": [
+        [
+          50,
+          73
+        ],
+        [
+          62,
+          73
+        ],
+        [
+          61,
+          73
+        ],
+        [
+          28,
+          72
+        ],
+        [
+          32,
+          72
+        ]
+      ],
+      "charged_sim": 8.4028,
+      "first": 237,
+      "held": 217,
+      "last": 225,
+      "median_sim": 5.75,
+      "n": 363,
+      "ok": 233,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 97,
+      "requested_lift": 256,
+      "wrong_drop": 69,
+      "wrong_lift_after_clear": 91,
+      "wrong_place_only": 0
+    },
+    "wrong/12": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          10
+        ]
+      ],
+      "charged_sim": 7.216,
+      "first": 41,
+      "held": 39,
+      "last": 40,
+      "median_sim": 5.4,
+      "n": 47,
+      "ok": 41,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 43,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    },
+    "wrong/16": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "charged_sim": 7.1738,
+      "first": 55,
+      "held": 51,
+      "last": 53,
+      "median_sim": 5.625,
+      "n": 63,
+      "ok": 54,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 1,
+      "requested_lift": 58,
+      "wrong_drop": 1,
+      "wrong_lift_after_clear": 1,
+      "wrong_place_only": 0
+    },
+    "wrong/20": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          7,
+          13
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          4,
+          9
+        ]
+      ],
+      "charged_sim": 8.0614,
+      "first": 43,
+      "held": 37,
+      "last": 40,
+      "median_sim": 5.9,
+      "n": 57,
+      "ok": 41,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 5,
+      "requested_lift": 49,
+      "wrong_drop": 3,
+      "wrong_lift_after_clear": 5,
+      "wrong_place_only": 0
+    },
+    "wrong/24": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          6,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "charged_sim": 9.4643,
+      "first": 23,
+      "held": 23,
+      "last": 23,
+      "median_sim": 6.0,
+      "n": 49,
+      "ok": 23,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 24,
+      "requested_lift": 25,
+      "wrong_drop": 22,
+      "wrong_lift_after_clear": 24,
+      "wrong_place_only": 0
+    },
+    "wrong/28": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          1,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "charged_sim": 11.1947,
+      "first": 6,
+      "held": 6,
+      "last": 6,
+      "median_sim": 6.25,
+      "n": 38,
+      "ok": 6,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 30,
+      "requested_lift": 9,
+      "wrong_drop": 22,
+      "wrong_lift_after_clear": 30,
+      "wrong_place_only": 0
+    },
+    "wrong/32": {
+      "before_contact_or_lift": 6,
+      "by_goal": [
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "charged_sim": 11.4302,
+      "first": 6,
+      "held": 6,
+      "last": 6,
+      "median_sim": 7.8,
+      "n": 43,
+      "ok": 6,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 37,
+      "requested_lift": 8,
+      "wrong_drop": 21,
+      "wrong_lift_after_clear": 31,
+      "wrong_place_only": 0
+    },
+    "wrong/8": {
+      "before_contact_or_lift": 0,
+      "by_goal": [
+        [
+          12,
+          12
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          14,
+          15
+        ]
+      ],
+      "charged_sim": 6.3477,
+      "first": 63,
+      "held": 55,
+      "last": 57,
+      "median_sim": 5.4,
+      "n": 66,
+      "ok": 62,
+      "ok_after_contact": 0,
+      "ok_despite_wrong_lift": 0,
+      "other_gripped": 0,
+      "requested_lift": 64,
+      "wrong_drop": 0,
+      "wrong_lift_after_clear": 0,
+      "wrong_place_only": 0
+    }
+  }
+}

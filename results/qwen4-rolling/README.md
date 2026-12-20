@@ -1,5 +1,7 @@
 # 冻结 Qwen4，直接让动作头控制 LIBERO
 
+**[伸错手之后能救回多少](tempo/redirect.md)**　先朝错误物品伸手，0.8 秒后直接给正确目标。只加练普通示范完成 0/120，加入纠偏示范完成 82/120。晚到 1.6 秒再改只完成 9/120。此处隔离动作端，未计语言理解。[两次三栏对照录像](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-redirect-2026-12-20)
+
 **[需要算出拿什么时，抢跑有多贵](tempo/bill_dev.md)**　开发题固定思考内容和答案到达时刻，要求提前拿时做成 20/40，等到最后再拿反而做成 37/40。已知要拿什么时两者都做成 37/40，提前拿平均省 1.90 秒。[预先登记的测试](tempo/bill_lock.md)
 
 **[换单题复测，75/80 按时放稳](tempo/mixed.md)**　共同成功时总耗时中位为提前获知答案的原版 π0.5 的 1.086 倍。计入失败还差 0.75 秒。复测沿用原题。[录像看一次错误抢跑](https://github.com/siddhartha-yz/RUA-research/releases/tag/tempo-mix-2026-12-20) · [下一组留出范围](tempo/unseen.md)
