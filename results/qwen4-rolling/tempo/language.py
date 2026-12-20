@@ -155,8 +155,12 @@ class Talk:
                 "skip_special_tokens": False,
             },
         }
-        if image is not None:
-            data["image_data"] = [pack_unfiltered(Image.fromarray(image))]
+        images = image if isinstance(image, list) else [] if image is None else [image]
+        if images:
+            assert ids.count(248056) == len(images)
+            data["image_data"] = [
+                pack_unfiltered(Image.fromarray(pic)) for pic in images
+            ]
         data.update(options)
         last = 0
         with self.http.post(
@@ -197,15 +201,13 @@ class Talk:
                     assert os.getenv("TEMPO_MTP") == "1"
                 if last == 0:
                     local = msg["prompt_token_ids"]
-                    if image is not None:
-                        slot = ids.index(248056)
-                        assert (
-                            local[:slot] == ids[:slot]
-                            and local[slot + 72 :] == ids[slot + 1 :]
-                            and len(local) == len(ids) + 71
-                        )
-                    else:
-                        assert local == ids
+                    offset = 0
+                    for index, token in enumerate(ids):
+                        if token == 248056 and images:
+                            offset += 71
+                        else:
+                            assert local[index + offset] == token
+                    assert len(local) == len(ids) + 71 * len(images)
                 for offset, row in enumerate(h.reshape(-1, self.width)):
                     yield ts, tokens[: last + offset + 1], row
                 last = n
