@@ -1,0 +1,604 @@
+{
+ "blind": {
+  "all": {
+   "acted": 1434,
+   "active_extra": 9754,
+   "calls": 45985,
+   "diverged_150": 467,
+   "early": 24931,
+   "first_trigger": 272,
+   "hist": [
+    1232,
+    272,
+    423,
+    988,
+    1731,
+    1504,
+    3604
+   ],
+   "median_ms": 250.0,
+   "n": 1728,
+   "pred_ms": 43.972,
+   "skipped": 0
+  },
+  "other": {
+   "acted": 286,
+   "active_extra": 1444,
+   "calls": 7057,
+   "diverged_150": 88,
+   "early": 4077,
+   "first_trigger": 35,
+   "hist": [
+    201,
+    35,
+    69,
+    174,
+    238,
+    213,
+    514
+   ],
+   "median_ms": 250.0,
+   "n": 288,
+   "pred_ms": 37.577,
+   "skipped": 0
+  },
+  "quiet": {
+   "acted": 0,
+   "active_extra": 1372,
+   "calls": 6997,
+   "diverged_150": 0,
+   "early": 4072,
+   "first_trigger": 39,
+   "hist": [
+    201,
+    39,
+    66,
+    178,
+    241,
+    193,
+    454
+   ],
+   "median_ms": null,
+   "n": 288,
+   "pred_ms": 37.754,
+   "skipped": 0
+  },
+  "target": {
+   "acted": 1148,
+   "active_extra": 6938,
+   "calls": 31931,
+   "diverged_150": 379,
+   "early": 16782,
+   "first_trigger": 198,
+   "hist": [
+    830,
+    198,
+    288,
+    636,
+    1252,
+    1098,
+    2636
+   ],
+   "median_ms": 250.0,
+   "n": 1152,
+   "pred_ms": 47.126,
+   "skipped": 0
+  }
+ },
+ "four": {
+  "all": {
+   "acted": 1438,
+   "active_extra": 0,
+   "calls": 62036,
+   "diverged_150": 868,
+   "early": 32112,
+   "first_trigger": 0,
+   "hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "median_ms": 150.0,
+   "n": 1728,
+   "pred_ms": 38.814,
+   "skipped": 0
+  },
+  "other": {
+   "acted": 286,
+   "active_extra": 0,
+   "calls": 9671,
+   "diverged_150": 168,
+   "early": 5352,
+   "first_trigger": 0,
+   "hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "median_ms": 150.0,
+   "n": 288,
+   "pred_ms": 24.386,
+   "skipped": 0
+  },
+  "quiet": {
+   "acted": 0,
+   "active_extra": 0,
+   "calls": 9721,
+   "diverged_150": 0,
+   "early": 5352,
+   "first_trigger": 0,
+   "hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "median_ms": null,
+   "n": 288,
+   "pred_ms": 35.81,
+   "skipped": 0
+  },
+  "target": {
+   "acted": 1152,
+   "active_extra": 0,
+   "calls": 42644,
+   "diverged_150": 700,
+   "early": 21408,
+   "first_trigger": 0,
+   "hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "median_ms": 150.0,
+   "n": 1152,
+   "pred_ms": 43.172,
+   "skipped": 0
+  }
+ },
+ "gap": {
+  "all": {
+   "acted": 1434,
+   "active_extra": 3441,
+   "calls": 39545,
+   "diverged_150": 475,
+   "early": 20247,
+   "first_trigger": 245,
+   "hist": [
+    68,
+    247,
+    151,
+    381,
+    308,
+    155,
+    2131
+   ],
+   "median_ms": 250.0,
+   "n": 1728,
+   "pred_ms": 45.539,
+   "skipped": 0
+  },
+  "other": {
+   "acted": 286,
+   "active_extra": 456,
+   "calls": 6121,
+   "diverged_150": 67,
+   "early": 3302,
+   "first_trigger": 9,
+   "hist": [
+    9,
+    9,
+    13,
+    59,
+    38,
+    16,
+    312
+   ],
+   "median_ms": 250.0,
+   "n": 288,
+   "pred_ms": 47.959,
+   "skipped": 0
+  },
+  "quiet": {
+   "acted": 0,
+   "active_extra": 449,
+   "calls": 6063,
+   "diverged_150": 0,
+   "early": 3296,
+   "first_trigger": 8,
+   "hist": [
+    9,
+    8,
+    10,
+    53,
+    42,
+    16,
+    311
+   ],
+   "median_ms": null,
+   "n": 288,
+   "pred_ms": 37.327,
+   "skipped": 0
+  },
+  "target": {
+   "acted": 1148,
+   "active_extra": 2536,
+   "calls": 27361,
+   "diverged_150": 408,
+   "early": 13649,
+   "first_trigger": 228,
+   "hist": [
+    50,
+    230,
+    128,
+    269,
+    228,
+    123,
+    1508
+   ],
+   "median_ms": 250.0,
+   "n": 1152,
+   "pred_ms": 46.987,
+   "skipped": 0
+  }
+ },
+ "six": {
+  "all": {
+   "acted": 1438,
+   "active_extra": 0,
+   "calls": 41830,
+   "diverged_150": 537,
+   "early": 21744,
+   "first_trigger": 0,
+   "hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "median_ms": 200.0,
+   "n": 1728,
+   "pred_ms": 25.089,
+   "skipped": 0
+  },
+  "other": {
+   "acted": 286,
+   "active_extra": 0,
+   "calls": 6561,
+   "diverged_150": 101,
+   "early": 3624,
+   "first_trigger": 0,
+   "hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "median_ms": 225.0,
+   "n": 288,
+   "pred_ms": 26.955,
+   "skipped": 0
+  },
+  "quiet": {
+   "acted": 0,
+   "active_extra": 0,
+   "calls": 6504,
+   "diverged_150": 0,
+   "early": 3624,
+   "first_trigger": 0,
+   "hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "median_ms": null,
+   "n": 288,
+   "pred_ms": 17.528,
+   "skipped": 0
+  },
+  "target": {
+   "acted": 1152,
+   "active_extra": 0,
+   "calls": 28765,
+   "diverged_150": 436,
+   "early": 14496,
+   "first_trigger": 0,
+   "hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "median_ms": 200.0,
+   "n": 1152,
+   "pred_ms": 26.513,
+   "skipped": 0
+  }
+ },
+ "sparse": {
+  "all": {
+   "acted": 1434,
+   "active_extra": 0,
+   "calls": 36522,
+   "diverged_150": 307,
+   "early": 19008,
+   "first_trigger": 0,
+   "hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "median_ms": 300.0,
+   "n": 1728,
+   "pred_ms": 22.727,
+   "skipped": 0
+  },
+  "other": {
+   "acted": 286,
+   "active_extra": 0,
+   "calls": 5661,
+   "diverged_150": 61,
+   "early": 3168,
+   "first_trigger": 0,
+   "hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "median_ms": 250.0,
+   "n": 288,
+   "pred_ms": 25.892,
+   "skipped": 0
+  },
+  "quiet": {
+   "acted": 0,
+   "active_extra": 0,
+   "calls": 5628,
+   "diverged_150": 0,
+   "early": 3168,
+   "first_trigger": 0,
+   "hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "median_ms": null,
+   "n": 288,
+   "pred_ms": 25.554,
+   "skipped": 0
+  },
+  "target": {
+   "acted": 1148,
+   "active_extra": 0,
+   "calls": 25233,
+   "diverged_150": 246,
+   "early": 12672,
+   "first_trigger": 0,
+   "hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "median_ms": 300.0,
+   "n": 1152,
+   "pred_ms": 21.229,
+   "skipped": 0
+  }
+ },
+ "value": {
+  "all": {
+   "acted": 1434,
+   "active_extra": 12082,
+   "calls": 48149,
+   "diverged_150": 500,
+   "early": 23553,
+   "first_trigger": 268,
+   "hist": [
+    1344,
+    268,
+    312,
+    757,
+    1332,
+    946,
+    7123
+   ],
+   "median_ms": 200.0,
+   "n": 1728,
+   "pred_ms": 43.447,
+   "skipped": 0
+  },
+  "other": {
+   "acted": 286,
+   "active_extra": 1831,
+   "calls": 7462,
+   "diverged_150": 96,
+   "early": 3866,
+   "first_trigger": 40,
+   "hist": [
+    216,
+    40,
+    54,
+    130,
+    188,
+    155,
+    1048
+   ],
+   "median_ms": 200.0,
+   "n": 288,
+   "pred_ms": 37.219,
+   "skipped": 0
+  },
+  "quiet": {
+   "acted": 0,
+   "active_extra": 1883,
+   "calls": 7496,
+   "diverged_150": 0,
+   "early": 3890,
+   "first_trigger": 39,
+   "hist": [
+    216,
+    39,
+    49,
+    137,
+    204,
+    172,
+    1066
+   ],
+   "median_ms": null,
+   "n": 288,
+   "pred_ms": 37.096,
+   "skipped": 0
+  },
+  "target": {
+   "acted": 1148,
+   "active_extra": 8368,
+   "calls": 33191,
+   "diverged_150": 404,
+   "early": 15797,
+   "first_trigger": 189,
+   "hist": [
+    912,
+    189,
+    209,
+    490,
+    940,
+    619,
+    5009
+   ],
+   "median_ms": 225.0,
+   "n": 1152,
+   "pred_ms": 46.591,
+   "skipped": 0
+  }
+ },
+ "yoke": {
+  "all": {
+   "acted": 0,
+   "active_extra": 10928,
+   "calls": 47207,
+   "diverged_150": 0,
+   "early": 23553,
+   "first_trigger": 228,
+   "hist": [
+    1347,
+    228,
+    295,
+    792,
+    1323,
+    1014,
+    5929
+   ],
+   "median_ms": null,
+   "n": 1728,
+   "pred_ms": 22.085,
+   "skipped": 1154
+  },
+  "other": {
+   "acted": 0,
+   "active_extra": 1774,
+   "calls": 7406,
+   "diverged_150": 0,
+   "early": 3940,
+   "first_trigger": 41,
+   "hist": [
+    222,
+    41,
+    49,
+    129,
+    230,
+    173,
+    930
+   ],
+   "median_ms": null,
+   "n": 288,
+   "pred_ms": 18.916,
+   "skipped": 289
+  },
+  "quiet": {
+   "acted": 0,
+   "active_extra": 1782,
+   "calls": 7463,
+   "diverged_150": 0,
+   "early": 3953,
+   "first_trigger": 42,
+   "hist": [
+    220,
+    42,
+    53,
+    123,
+    248,
+    152,
+    944
+   ],
+   "median_ms": null,
+   "n": 288,
+   "pred_ms": 19.145,
+   "skipped": 304
+  },
+  "target": {
+   "acted": 0,
+   "active_extra": 7372,
+   "calls": 32338,
+   "diverged_150": 0,
+   "early": 15660,
+   "first_trigger": 145,
+   "hist": [
+    905,
+    145,
+    193,
+    540,
+    845,
+    689,
+    4055
+   ],
+   "median_ms": null,
+   "n": 1152,
+   "pred_ms": 23.613,
+   "skipped": 561
+  }
+ }
+}

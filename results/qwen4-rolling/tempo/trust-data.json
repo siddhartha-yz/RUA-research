@@ -1,0 +1,136 @@
+{
+  "train": {
+    "all": {
+      "blocked": 190,
+      "first_time": 3257,
+      "grip": 69,
+      "hurt": 246,
+      "improve": 353,
+      "mean_gain": 0.01674,
+      "n": 3584,
+      "original": 3183,
+      "possible_gains": 224,
+      "possible_losses": 208,
+      "second_time": 3216
+    },
+    "moved": {
+      "blocked": 168,
+      "first_time": 1785,
+      "grip": 59,
+      "hurt": 171,
+      "improve": 289,
+      "mean_gain": 0.03199,
+      "n": 2048,
+      "original": 1704,
+      "possible_gains": 183,
+      "possible_losses": 147,
+      "second_time": 1741
+    },
+    "no_contact": {
+      "blocked": 0,
+      "first_time": 3150,
+      "grip": 49,
+      "hurt": 236,
+      "improve": 331,
+      "mean_gain": 0.01576,
+      "n": 3394,
+      "original": 3083,
+      "possible_gains": 210,
+      "possible_losses": 201,
+      "second_time": 3111
+    },
+    "other": {
+      "blocked": 14,
+      "first_time": 485,
+      "grip": 5,
+      "hurt": 24,
+      "improve": 21,
+      "mean_gain": -0.00305,
+      "n": 512,
+      "original": 490,
+      "possible_gains": 13,
+      "possible_losses": 18,
+      "second_time": 492
+    },
+    "still": {
+      "blocked": 8,
+      "first_time": 987,
+      "grip": 5,
+      "hurt": 51,
+      "improve": 43,
+      "mean_gain": -0.00384,
+      "n": 1024,
+      "original": 989,
+      "possible_gains": 28,
+      "possible_losses": 43,
+      "second_time": 983
+    }
+  },
+  "tune": {
+    "all": {
+      "blocked": 19,
+      "first_time": 413,
+      "grip": 17,
+      "hurt": 31,
+      "improve": 47,
+      "mean_gain": 0.02002,
+      "n": 448,
+      "original": 402,
+      "possible_gains": 31,
+      "possible_losses": 26,
+      "second_time": 407
+    },
+    "moved": {
+      "blocked": 17,
+      "first_time": 230,
+      "grip": 12,
+      "hurt": 24,
+      "improve": 38,
+      "mean_gain": 0.03139,
+      "n": 256,
+      "original": 217,
+      "possible_gains": 25,
+      "possible_losses": 20,
+      "second_time": 218
+    },
+    "no_contact": {
+      "blocked": 0,
+      "first_time": 402,
+      "grip": 14,
+      "hurt": 30,
+      "improve": 44,
+      "mean_gain": 0.0184,
+      "n": 429,
+      "original": 393,
+      "possible_gains": 29,
+      "possible_losses": 25,
+      "second_time": 398
+    },
+    "other": {
+      "blocked": 1,
+      "first_time": 59,
+      "grip": 3,
+      "hurt": 4,
+      "improve": 3,
+      "mean_gain": -0.00917,
+      "n": 64,
+      "original": 61,
+      "possible_gains": 2,
+      "possible_losses": 3,
+      "second_time": 62
+    },
+    "still": {
+      "blocked": 1,
+      "first_time": 124,
+      "grip": 2,
+      "hurt": 3,
+      "improve": 6,
+      "mean_gain": 0.01187,
+      "n": 128,
+      "original": 124,
+      "possible_gains": 4,
+      "possible_losses": 3,
+      "second_time": 127
+    }
+  }
+}
