@@ -1,0 +1,34 @@
+{
+ "pilot": {
+  "ora-moved": {
+   "all_done": 5.67508,
+   "answer": 2.3508,
+   "by8": 2,
+   "chosen_item": 2,
+   "chosen_site": 2,
+   "complete": 2,
+   "decisions": 2,
+   "early": 2,
+   "finished_words": 139.5,
+   "first": 2,
+   "first_median": 4.9501,
+   "first_move": 0.4504,
+   "first_wrong": 0,
+   "handoff": 2,
+   "lift": 2,
+   "mean_paid": 5.67508,
+   "mean_raw": 5.67508,
+   "median": 5.6751,
+   "move_before_answer": 2,
+   "n": 2,
+   "overruns": 0,
+   "right": 2,
+   "right_failed": 0,
+   "said_site": 1,
+   "slowest_ms": 5.7023,
+   "stable_again": 1,
+   "ticks": 227,
+   "wrong_done": 0
+  }
+ }
+}

@@ -1,0 +1,307 @@
+{
+  "rows": 300,
+  "cases": [
+    48700,
+    48701,
+    48702,
+    48703
+  ],
+  "goals": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "normal": {
+    "aligned": {
+      "n": 20,
+      "close": 20,
+      "lift": 20,
+      "carry": 20,
+      "early_transfer": 0,
+      "success": 18,
+      "held": 15,
+      "success_steps": 108.0,
+      "pickup_error_mm": null,
+      "pickup_error_p90_mm": null,
+      "by_goal": [
+        3,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    "local": {
+      "n": 20,
+      "close": 20,
+      "lift": 18,
+      "carry": 18,
+      "early_transfer": 0,
+      "success": 17,
+      "held": 16,
+      "success_steps": 105.0,
+      "pickup_error_mm": 0.279,
+      "pickup_error_p90_mm": 0.668,
+      "by_goal": [
+        4,
+        4,
+        3,
+        3,
+        3
+      ]
+    },
+    "moved": {
+      "n": 20,
+      "close": 20,
+      "lift": 20,
+      "carry": 20,
+      "early_transfer": 0,
+      "success": 20,
+      "held": 18,
+      "success_steps": 106.0,
+      "pickup_error_mm": 0.279,
+      "pickup_error_p90_mm": 0.668,
+      "by_goal": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "world": {
+      "n": 20,
+      "close": 20,
+      "lift": 20,
+      "carry": 20,
+      "early_transfer": 0,
+      "success": 14,
+      "held": 11,
+      "success_steps": 109.5,
+      "pickup_error_mm": 0.279,
+      "pickup_error_p90_mm": 0.668,
+      "by_goal": [
+        2,
+        3,
+        2,
+        3,
+        4
+      ]
+    },
+    "world_moved": {
+      "n": 20,
+      "close": 20,
+      "lift": 18,
+      "carry": 20,
+      "early_transfer": 2,
+      "success": 16,
+      "held": 15,
+      "success_steps": 108.5,
+      "pickup_error_mm": 0.279,
+      "pickup_error_p90_mm": 0.668,
+      "by_goal": [
+        2,
+        4,
+        4,
+        3,
+        3
+      ]
+    }
+  },
+  "offset": {
+    "aligned": {
+      "n": 20,
+      "close": 20,
+      "lift": 0,
+      "carry": 20,
+      "early_transfer": 20,
+      "success": 0,
+      "held": 0,
+      "success_steps": null,
+      "pickup_error_mm": null,
+      "pickup_error_p90_mm": null,
+      "by_goal": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "local": {
+      "n": 20,
+      "close": 20,
+      "lift": 20,
+      "carry": 20,
+      "early_transfer": 0,
+      "success": 16,
+      "held": 16,
+      "success_steps": 108.0,
+      "pickup_error_mm": 0.601,
+      "pickup_error_p90_mm": 0.73,
+      "by_goal": [
+        4,
+        3,
+        4,
+        1,
+        4
+      ]
+    },
+    "moved": {
+      "n": 20,
+      "close": 20,
+      "lift": 20,
+      "carry": 20,
+      "early_transfer": 0,
+      "success": 17,
+      "held": 16,
+      "success_steps": 111.0,
+      "pickup_error_mm": 0.601,
+      "pickup_error_p90_mm": 0.73,
+      "by_goal": [
+        4,
+        4,
+        4,
+        1,
+        4
+      ]
+    },
+    "world": {
+      "n": 20,
+      "close": 20,
+      "lift": 18,
+      "carry": 20,
+      "early_transfer": 2,
+      "success": 17,
+      "held": 17,
+      "success_steps": 110.0,
+      "pickup_error_mm": 0.601,
+      "pickup_error_p90_mm": 0.73,
+      "by_goal": [
+        4,
+        4,
+        4,
+        2,
+        3
+      ]
+    },
+    "world_moved": {
+      "n": 20,
+      "close": 20,
+      "lift": 20,
+      "carry": 20,
+      "early_transfer": 0,
+      "success": 13,
+      "held": 12,
+      "success_steps": 118.0,
+      "pickup_error_mm": 0.601,
+      "pickup_error_p90_mm": 0.73,
+      "by_goal": [
+        2,
+        3,
+        3,
+        1,
+        4
+      ]
+    }
+  },
+  "swap": {
+    "aligned": {
+      "n": 20,
+      "close": 20,
+      "lift": 0,
+      "carry": 20,
+      "early_transfer": 20,
+      "success": 0,
+      "held": 0,
+      "success_steps": null,
+      "pickup_error_mm": null,
+      "pickup_error_p90_mm": null,
+      "by_goal": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "local": {
+      "n": 20,
+      "close": 20,
+      "lift": 16,
+      "carry": 20,
+      "early_transfer": 4,
+      "success": 13,
+      "held": 13,
+      "success_steps": 102.0,
+      "pickup_error_mm": 0.645,
+      "pickup_error_p90_mm": 1.439,
+      "by_goal": [
+        4,
+        4,
+        3,
+        0,
+        2
+      ]
+    },
+    "moved": {
+      "n": 20,
+      "close": 20,
+      "lift": 20,
+      "carry": 20,
+      "early_transfer": 0,
+      "success": 16,
+      "held": 16,
+      "success_steps": 113.0,
+      "pickup_error_mm": 0.645,
+      "pickup_error_p90_mm": 1.439,
+      "by_goal": [
+        4,
+        4,
+        4,
+        0,
+        4
+      ]
+    },
+    "world": {
+      "n": 20,
+      "close": 20,
+      "lift": 16,
+      "carry": 17,
+      "early_transfer": 4,
+      "success": 9,
+      "held": 9,
+      "success_steps": 160.0,
+      "pickup_error_mm": 0.645,
+      "pickup_error_p90_mm": 1.439,
+      "by_goal": [
+        3,
+        3,
+        3,
+        0,
+        0
+      ]
+    },
+    "world_moved": {
+      "n": 20,
+      "close": 20,
+      "lift": 18,
+      "carry": 20,
+      "early_transfer": 2,
+      "success": 15,
+      "held": 15,
+      "success_steps": 113.0,
+      "pickup_error_mm": 0.645,
+      "pickup_error_p90_mm": 1.439,
+      "by_goal": [
+        4,
+        4,
+        4,
+        0,
+        3
+      ]
+    }
+  }
+}

@@ -81,7 +81,7 @@ def jobs(groups, choices, b, e):
                 yield suite, key, work
 
 
-def run(a):
+def run(a, extra=None):
     motor = None
     worker = None
     use = a.who != "pi"
@@ -92,16 +92,21 @@ def run(a):
     book = records()
     try:
         if use:
-            assert set(choices) <= set(CARDS)
+            assert extra is not None or set(choices) <= set(CARDS)
             assert os.getenv("TEMPO_SAVE_INPUTS") == "1"
             assert (a.who == "ora") == (os.getenv("TEMPO_ORA") == "1")
-            assert digest(a.weights) == ENC and digest(a.readout) == LM[a.who]
+            assert (extra is not None or digest(a.weights) == ENC) and digest(
+                a.readout
+            ) == LM[a.who]
             reader = Axis(a.readout)
             worker = Stream(reader.cut, reader.style, reader.history)
-            for m in choices:
-                model = a.model / (m + "-3107")
-                assert digest(model / "final.pt") == CARDS[m]
-            motor = remote(a.weights, [a.model / (m + "-3107") for m in choices])
+            if extra is None:
+                for m in choices:
+                    model = a.model / (m + "-3107")
+                    assert digest(model / "final.pt") == CARDS[m]
+                motor = remote(a.weights, [a.model / (m + "-3107") for m in choices])
+            else:
+                motor = extra(choices)
             assert set(motor.meta["catalog"]) == set(choices)
         else:
             assert choices == ["pi"] and not os.getenv("OPENPI_ADAPTER")

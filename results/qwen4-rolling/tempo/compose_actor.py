@@ -131,13 +131,14 @@ def remote(weights, model, threshold=0.0):
     )
 
 
-def serve(a):
+def serve(a, catalog=None):
     conn = Connection(a.sock)
     try:
-        grab = Grab(a.weights)
-        policies = [Deliver(model, grab, a.threshold) for model in a.model]
-        catalog = {p.card["variant"]: p for p in policies}
-        assert len(catalog) == len(a.model)
+        if catalog is None:
+            grab = Grab(a.weights)
+            policies = [Deliver(model, grab, a.threshold) for model in a.model]
+            catalog = {p.card["variant"]: p for p in policies}
+            assert len(catalog) == len(a.model)
         policy = None
         conn.send({"ready": True, "catalog": {k: v.card for k, v in catalog.items()}})
         while True:

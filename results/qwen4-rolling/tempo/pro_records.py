@@ -14,8 +14,17 @@ from scene import frozen
 
 
 def signals(row, z, r, head):
-    assert row["readout"] == LM[row["who"]] and row["device"]["encoder"] == ENC
-    assert row["device"]["digest"] == CARDS[r["mode"]]
+    assert row["readout"] == LM[row["who"]]
+    if r["mode"] in CARDS:
+        assert (
+            row["device"]["encoder"] == ENC
+            and row["device"]["digest"] == CARDS[r["mode"]]
+        )
+    else:
+        from reach_link import check
+
+        check(r["mode"], row["device"])
+        r["device"] = row["device"]
     assert row["device"]["variant"] == r["mode"]
     assert z["motor_rgb"].shape == (r["calls"], 2, 128, 128, 3)
     active = np.full(row["steps"], -1)
