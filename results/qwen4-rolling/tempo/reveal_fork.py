@@ -23,12 +23,16 @@ from scene import frozen
 MODES = ("same", "other", "shuffle", "counter")
 
 
-def group(base, i):
+def group(base, i, modes=MODES):
     path = base / f"{i:03d}.json.gz"
     data = json.loads(gzip.decompress(path.read_bytes()))
     items = {(x["pair"], x["mode"]): x for x in data}
-    assert len(items) == len(data) == 8 * len(MODES)
-    assert len({x["common"] for x in data}) == 1
+    assert len(items) == len(data) == 8 * len(modes)
+    if modes == MODES:
+        assert len({x["common"] for x in data}) == 1
+    else:
+        for bit in (0, 2):
+            assert len({x["common"] for x in data if x["pair"] & 2 == bit}) == 1
     with np.load(base / f"{i:03d}.npz") as blob:
         assert set(blob.files) == {
             f"{m}_{k}" for (k, m), x in items.items() if x["pred"] is not None
@@ -48,7 +52,7 @@ def target(head, f, x):
     return v
 
 
-def run(a):
+def run(a, modes=MODES):
     assert (
         digest(a.weights) == "896f035a2affad73" and digest(a.head) == "9d550e9ea045f58b"
     )
@@ -58,7 +62,7 @@ def run(a):
     table = Display()
     try:
         for i in range(a.start, a.start + a.count):
-            d, features = group(a.probe, i)
+            d, features = group(a.probe, i, modes)
             for k in range(8):
                 if (8 * i + k) % a.workers != a.rank:
                     continue
@@ -90,7 +94,7 @@ def run(a):
                     used[ev["pick"][0]] = ev["pick"][2]
                 actual = ev["dest"][0] if "dest" in ev else r["steps"]
                 assert actual >= 40
-                for mode in ("identical", *MODES):
+                for mode in ("identical", *modes):
                     f = a.out / ref["family"] / f"{i:03d}" / str(k) / mode
                     if f.with_suffix(".json").exists():
                         continue
@@ -157,4 +161,11 @@ if __name__ == "__main__":
     p.add_argument("--weights", type=Path, default=Path("join_partial_1/5200.pt"))
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--rank", type=int, default=0)
-    run(p.parse_args())
+    p.add_argument("--amount", action="store_true")
+    args = p.parse_args()
+    if args.amount:
+        from amount_tasks import TREATMENTS
+
+        run(args, TREATMENTS)
+    else:
+        run(args)

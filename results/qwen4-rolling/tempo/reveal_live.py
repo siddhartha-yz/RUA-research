@@ -74,7 +74,7 @@ class Raw(Baseline):
         return super().action(t, obs, order, previous, clock)
 
 
-def run(a):
+def run(a, generator=make):
     modes = a.modes.split(",")
     using = bool(a.weights)
     assert a.split == "dev" or a.locked
@@ -109,7 +109,7 @@ def run(a):
             assert ora or a.fixed or metadata["gate_tag"] == "cd0d88afe5acf5c4"
     jobs = [
         (m, q)
-        for q in make(a.split)
+        for q in generator(a.split)
         if a.start <= q["case"] < a.start + a.count
         for m in modes
     ]
@@ -195,4 +195,11 @@ if __name__ == "__main__":
         action="store_true",
         help="release the learned mean-16 pickup on an explicit first instruction",
     )
-    run(p.parse_args())
+    p.add_argument("--amount", action="store_true")
+    args = p.parse_args()
+    if args.amount:
+        from amount_tasks import make as invoices
+
+        run(args, invoices)
+    else:
+        run(args)

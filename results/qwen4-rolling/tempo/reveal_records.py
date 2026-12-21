@@ -254,8 +254,13 @@ if __name__ == "__main__":
     p.add_argument("--split", choices=("dev", "test"), default="test")
     p.add_argument("--start", type=int, default=0)
     p.add_argument("--count", type=int, default=24)
+    p.add_argument("--amount", action="store_true")
     a = p.parse_args()
-    trial = [q for q in make(a.split) if a.start <= q["case"] < a.start + a.count]
+    if a.amount:
+        from amount_tasks import make as generator
+    else:
+        generator = make
+    trial = [q for q in generator(a.split) if a.start <= q["case"] < a.start + a.count]
     out = {}
     for arg in a.jobs:
         label, *parts = arg.split(":")

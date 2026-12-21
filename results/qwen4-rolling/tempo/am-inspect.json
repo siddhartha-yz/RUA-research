@@ -1,0 +1,146 @@
+[
+ {
+  "eligible": true,
+  "layout": 39500,
+  "prefix": 97,
+  "token_index": 96,
+  "totals": 3,
+  "variant": 0,
+  "written_before_answer": 159
+ },
+ {
+  "eligible": true,
+  "layout": 39500,
+  "prefix": 109,
+  "token_index": 108,
+  "totals": 3,
+  "variant": 2,
+  "written_before_answer": 132
+ },
+ {
+  "eligible": true,
+  "layout": 39501,
+  "prefix": 152,
+  "token_index": 151,
+  "totals": 3,
+  "variant": 0,
+  "written_before_answer": 240
+ },
+ {
+  "eligible": true,
+  "layout": 39501,
+  "prefix": 77,
+  "token_index": 76,
+  "totals": 3,
+  "variant": 2,
+  "written_before_answer": 106
+ },
+ {
+  "eligible": true,
+  "layout": 39502,
+  "prefix": 69,
+  "token_index": 47,
+  "totals": 3,
+  "variant": 0,
+  "written_before_answer": 137
+ },
+ {
+  "eligible": true,
+  "layout": 39502,
+  "prefix": 71,
+  "token_index": 47,
+  "totals": 3,
+  "variant": 2,
+  "written_before_answer": 134
+ },
+ {
+  "eligible": true,
+  "layout": 39503,
+  "prefix": 76,
+  "token_index": 53,
+  "totals": 3,
+  "variant": 0,
+  "written_before_answer": 143
+ },
+ {
+  "eligible": true,
+  "layout": 39503,
+  "prefix": 109,
+  "token_index": 85,
+  "totals": 3,
+  "variant": 2,
+  "written_before_answer": 240
+ },
+ {
+  "eligible": true,
+  "layout": 39504,
+  "prefix": 118,
+  "token_index": 117,
+  "totals": 3,
+  "variant": 0,
+  "written_before_answer": 199
+ },
+ {
+  "eligible": true,
+  "layout": 39504,
+  "prefix": 102,
+  "token_index": 101,
+  "totals": 3,
+  "variant": 2,
+  "written_before_answer": 240
+ },
+ {
+  "eligible": true,
+  "layout": 39505,
+  "prefix": 102,
+  "token_index": 101,
+  "totals": 3,
+  "variant": 0,
+  "written_before_answer": 240
+ },
+ {
+  "eligible": true,
+  "layout": 39505,
+  "prefix": 76,
+  "token_index": 75,
+  "totals": 3,
+  "variant": 2,
+  "written_before_answer": 106
+ },
+ {
+  "eligible": true,
+  "layout": 39506,
+  "prefix": 146,
+  "token_index": 145,
+  "totals": 3,
+  "variant": 0,
+  "written_before_answer": 160
+ },
+ {
+  "eligible": true,
+  "layout": 39506,
+  "prefix": 132,
+  "token_index": 131,
+  "totals": 3,
+  "variant": 2,
+  "written_before_answer": 160
+ },
+ {
+  "eligible": true,
+  "layout": 39507,
+  "prefix": 78,
+  "token_index": 77,
+  "totals": 3,
+  "variant": 0,
+  "written_before_answer": 99
+ },
+ {
+  "eligible": true,
+  "layout": 39507,
+  "prefix": 79,
+  "token_index": 78,
+  "totals": 3,
+  "variant": 2,
+  "written_before_answer": 110
+ }
+]

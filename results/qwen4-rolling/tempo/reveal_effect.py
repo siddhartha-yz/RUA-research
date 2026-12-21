@@ -14,11 +14,11 @@ from extract import checked, read, save
 LEVELS = ("same", "other", "shuffle", "counter")
 
 
-def collect(folder, src, physical, probes, tick):
+def collect(folder, src, physical, probes, tick, levels=LEVELS):
     rows = get(physical)["carry"]
     by_case = indexed(rows)
     d = {(v["layout"], v["pair"], v["mode"]): v for v in get(probes)}
-    assert len(d) == 4 * len(rows)
+    assert len(d) == len(levels) * len(rows)
     pack = []
     for r in rows:
         i, k, n = r["case"], r["pair"], r["steps"]
@@ -33,7 +33,7 @@ def collect(folder, src, physical, probes, tick):
             u, s = f["actions"], f["states"]
         assert len(u) == n and r["actions"] == frozen(u)[:16]
         physical_cut = None
-        for label in ("identical", *LEVELS):
+        for label in ("identical", *levels):
             loc = folder / path / label
             trial = read(loc.with_suffix(".json"))
             audit = read(Path("audit") / loc.with_suffix(".json"))

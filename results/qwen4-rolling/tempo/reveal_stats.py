@@ -87,7 +87,7 @@ def live(runs, refs):
         rows.sort(key=lambda x: (x["layout"], x["pair"]))
         matching(rows)
         out[label] = {"all": describe(rows)}
-        for k in ("race", "fee"):
+        for k in ("race", "fee", "discount"):
             g = [r for r in rows if r["family"] == k]
             if g:
                 out[label][k] = describe(g)
