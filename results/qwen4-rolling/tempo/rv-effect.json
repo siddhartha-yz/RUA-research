@@ -1,0 +1,1297 @@
+{
+ "all": {
+  "at": 80,
+  "complete": {
+   "contrast": {
+    "ci": [
+     -1.82292,
+     12.23958
+    ],
+    "pp": 4.94792
+   },
+   "own": {
+    "ci": [
+     -4.16667,
+     15.625
+    ],
+    "pp": 5.20833
+   },
+   "placebo": {
+    "ci": [
+     -7.29167,
+     10.9375
+    ],
+    "pp": 1.5625
+   },
+   "reordered": {
+    "ci": [
+     -2.08333,
+     11.97917
+    ],
+    "pp": 4.6875
+   }
+  },
+  "goal": {
+   "contrast": {
+    "ci": [
+     33.59375,
+     49.47917
+    ],
+    "pp": 41.66667
+   },
+   "own": {
+    "ci": [
+     34.375,
+     52.08333
+    ],
+    "pp": 43.22917
+   },
+   "placebo": {
+    "ci": [
+     -8.33333,
+     10.9375
+    ],
+    "pp": 1.04167
+   },
+   "reordered": {
+    "ci": [
+     29.16667,
+     50.52083
+    ],
+    "pp": 40.10417
+   }
+  },
+  "layouts": 24,
+  "modes": {
+   "counter": {
+    "answers": 153,
+    "held": 32,
+    "ok": 34,
+    "other": 97,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "other": {
+    "answers": 155,
+    "held": 29,
+    "ok": 30,
+    "other": 103,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "same": {
+    "answers": 165,
+    "held": 100,
+    "ok": 113,
+    "other": 24,
+    "restored": 0,
+    "same_prefix": 192,
+    "site_words": 0
+   },
+   "shuffle": {
+    "answers": 162,
+    "held": 94,
+    "ok": 111,
+    "other": 26,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   }
+  },
+  "n": 192,
+  "opposite": {
+   "contrast": {
+    "ci": [
+     -47.39583,
+     -30.46875
+    ],
+    "pp": -39.0625
+   },
+   "own": {
+    "ci": [
+     -50.0,
+     -31.77083
+    ],
+    "pp": -41.14583
+   },
+   "placebo": {
+    "ci": [
+     -9.89583,
+     6.77083
+    ],
+    "pp": -1.04167
+   },
+   "reordered": {
+    "ci": [
+     -47.91667,
+     -25.52083
+    ],
+    "pp": -36.97917
+   }
+  },
+  "other_counter": {
+   "back": 13,
+   "both": 127,
+   "changed_readout": 98,
+   "lost": 24,
+   "new": 20,
+   "switched": 15,
+   "unchanged_actions": 32
+  },
+  "right": {
+   "contrast": {
+    "ci": [
+     34.375,
+     51.82292
+    ],
+    "pp": 43.22917
+   },
+   "own": {
+    "ci": [
+     36.44531,
+     55.72917
+    ],
+    "pp": 45.83333
+   },
+   "placebo": {
+    "ci": [
+     -8.33333,
+     11.97917
+    ],
+    "pp": 1.5625
+   },
+   "reordered": {
+    "ci": [
+     28.64583,
+     51.5625
+    ],
+    "pp": 40.625
+   }
+  },
+  "same_other": {
+   "back": 2,
+   "both": 132,
+   "changed_readout": 142,
+   "lost": 7,
+   "new": 90,
+   "switched": 64,
+   "unchanged_actions": 14
+  },
+  "same_shuffle": {
+   "back": 12,
+   "both": 139,
+   "changed_readout": 93,
+   "lost": 30,
+   "new": 32,
+   "switched": 12,
+   "unchanged_actions": 29
+  },
+  "shuffle_counter": {
+   "back": 3,
+   "both": 131,
+   "changed_readout": 134,
+   "lost": 7,
+   "new": 84,
+   "switched": 63,
+   "unchanged_actions": 15
+  },
+  "strict": {
+   "contrast": {
+    "ci": [
+     26.30208,
+     43.48958
+    ],
+    "pp": 34.63542
+   },
+   "own": {
+    "ci": [
+     28.64583,
+     45.83333
+    ],
+    "pp": 36.97917
+   },
+   "placebo": {
+    "ci": [
+     -5.20833,
+     11.97917
+    ],
+    "pp": 3.125
+   },
+   "reordered": {
+    "ci": [
+     21.35417,
+     43.75
+    ],
+    "pp": 32.29167
+   }
+  },
+  "word": {
+   "contrast": {
+    "ci": [
+     18.22917,
+     30.46875
+    ],
+    "pp": 24.47917
+   },
+   "own": {
+    "ci": [
+     22.91667,
+     38.54167
+    ],
+    "pp": 30.72917
+   },
+   "placebo": {
+    "ci": [
+     -1.5625,
+     15.10417
+    ],
+    "pp": 6.77083
+   },
+   "reordered": {
+    "ci": [
+     10.41667,
+     26.5625
+    ],
+    "pp": 18.22917
+   }
+  }
+ },
+ "bottle": {
+  "at": 80,
+  "complete": {
+   "contrast": {
+    "ci": [
+     -1.04167,
+     11.97917
+    ],
+    "pp": 5.20833
+   },
+   "own": {
+    "ci": [
+     -4.16667,
+     17.73437
+    ],
+    "pp": 6.25
+   },
+   "placebo": {
+    "ci": [
+     -7.29167,
+     18.75
+    ],
+    "pp": 5.20833
+   },
+   "reordered": {
+    "ci": [
+     -2.08333,
+     10.41667
+    ],
+    "pp": 4.16667
+   }
+  },
+  "goal": {
+   "contrast": {
+    "ci": [
+     34.89583,
+     52.60417
+    ],
+    "pp": 44.79167
+   },
+   "own": {
+    "ci": [
+     33.33333,
+     55.20833
+    ],
+    "pp": 44.79167
+   },
+   "placebo": {
+    "ci": [
+     -13.54167,
+     10.41667
+    ],
+    "pp": -1.04167
+   },
+   "reordered": {
+    "ci": [
+     32.29167,
+     56.25
+    ],
+    "pp": 44.79167
+   }
+  },
+  "layouts": 12,
+  "modes": {
+   "counter": {
+    "answers": 80,
+    "held": 13,
+    "ok": 15,
+    "other": 50,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "other": {
+    "answers": 83,
+    "held": 13,
+    "ok": 14,
+    "other": 50,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "same": {
+    "answers": 89,
+    "held": 44,
+    "ok": 57,
+    "other": 12,
+    "restored": 0,
+    "same_prefix": 96,
+    "site_words": 0
+   },
+   "shuffle": {
+    "answers": 84,
+    "held": 41,
+    "ok": 58,
+    "other": 8,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   }
+  },
+  "n": 96,
+  "opposite": {
+   "contrast": {
+    "ci": [
+     -50.0,
+     -31.77083
+    ],
+    "pp": -41.66667
+   },
+   "own": {
+    "ci": [
+     -48.95833,
+     -29.16667
+    ],
+    "pp": -39.58333
+   },
+   "placebo": {
+    "ci": [
+     -2.08333,
+     9.375
+    ],
+    "pp": 4.16667
+   },
+   "reordered": {
+    "ci": [
+     -53.125,
+     -33.33333
+    ],
+    "pp": -43.75
+   }
+  },
+  "other_counter": {
+   "back": 5,
+   "both": 70,
+   "changed_readout": 44,
+   "lost": 11,
+   "new": 10,
+   "switched": 9,
+   "unchanged_actions": 18
+  },
+  "right": {
+   "contrast": {
+    "ci": [
+     45.83333,
+     60.41667
+    ],
+    "pp": 52.60417
+   },
+   "own": {
+    "ci": [
+     41.66667,
+     62.5
+    ],
+    "pp": 52.08333
+   },
+   "placebo": {
+    "ci": [
+     -17.70833,
+     12.5
+    ],
+    "pp": -3.125
+   },
+   "reordered": {
+    "ci": [
+     42.70833,
+     63.54167
+    ],
+    "pp": 53.125
+   }
+  },
+  "same_other": {
+   "back": 1,
+   "both": 76,
+   "changed_readout": 64,
+   "lost": 2,
+   "new": 45,
+   "switched": 36,
+   "unchanged_actions": 8
+  },
+  "same_shuffle": {
+   "back": 7,
+   "both": 78,
+   "changed_readout": 38,
+   "lost": 12,
+   "new": 11,
+   "switched": 5,
+   "unchanged_actions": 18
+  },
+  "shuffle_counter": {
+   "back": 1,
+   "both": 71,
+   "changed_readout": 66,
+   "lost": 1,
+   "new": 44,
+   "switched": 36,
+   "unchanged_actions": 9
+  },
+  "strict": {
+   "contrast": {
+    "ci": [
+     19.79167,
+     42.1875
+    ],
+    "pp": 30.72917
+   },
+   "own": {
+    "ci": [
+     22.91667,
+     42.70833
+    ],
+    "pp": 32.29167
+   },
+   "placebo": {
+    "ci": [
+     -5.20833,
+     11.45833
+    ],
+    "pp": 3.125
+   },
+   "reordered": {
+    "ci": [
+     15.625,
+     43.75
+    ],
+    "pp": 29.16667
+   }
+  },
+  "word": {
+   "contrast": {
+    "ci": [
+     22.91667,
+     34.89583
+    ],
+    "pp": 28.64583
+   },
+   "own": {
+    "ci": [
+     30.20833,
+     44.79167
+    ],
+    "pp": 37.5
+   },
+   "placebo": {
+    "ci": [
+     2.08333,
+     25.0
+    ],
+    "pp": 13.54167
+   },
+   "reordered": {
+    "ci": [
+     10.41667,
+     30.20833
+    ],
+    "pp": 19.79167
+   }
+  }
+ },
+ "bowl": {
+  "at": 80,
+  "complete": {
+   "contrast": {
+    "ci": [
+     -7.29167,
+     18.22917
+    ],
+    "pp": 4.6875
+   },
+   "own": {
+    "ci": [
+     -10.41667,
+     21.875
+    ],
+    "pp": 4.16667
+   },
+   "placebo": {
+    "ci": [
+     -14.58333,
+     10.41667
+    ],
+    "pp": -2.08333
+   },
+   "reordered": {
+    "ci": [
+     -7.29167,
+     17.70833
+    ],
+    "pp": 5.20833
+   }
+  },
+  "goal": {
+   "contrast": {
+    "ci": [
+     26.04167,
+     51.5625
+    ],
+    "pp": 38.54167
+   },
+   "own": {
+    "ci": [
+     29.16667,
+     55.20833
+    ],
+    "pp": 41.66667
+   },
+   "placebo": {
+    "ci": [
+     -11.45833,
+     17.70833
+    ],
+    "pp": 3.125
+   },
+   "reordered": {
+    "ci": [
+     17.70833,
+     52.10937
+    ],
+    "pp": 35.41667
+   }
+  },
+  "layouts": 12,
+  "modes": {
+   "counter": {
+    "answers": 73,
+    "held": 19,
+    "ok": 19,
+    "other": 47,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "other": {
+    "answers": 72,
+    "held": 16,
+    "ok": 16,
+    "other": 53,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "same": {
+    "answers": 76,
+    "held": 56,
+    "ok": 56,
+    "other": 12,
+    "restored": 0,
+    "same_prefix": 96,
+    "site_words": 0
+   },
+   "shuffle": {
+    "answers": 78,
+    "held": 53,
+    "ok": 53,
+    "other": 18,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   }
+  },
+  "n": 96,
+  "opposite": {
+   "contrast": {
+    "ci": [
+     -50.52083,
+     -22.91667
+    ],
+    "pp": -36.45833
+   },
+   "own": {
+    "ci": [
+     -57.29167,
+     -27.08333
+    ],
+    "pp": -42.70833
+   },
+   "placebo": {
+    "ci": [
+     -21.875,
+     8.33333
+    ],
+    "pp": -6.25
+   },
+   "reordered": {
+    "ci": [
+     -47.91667,
+     -11.45833
+    ],
+    "pp": -30.20833
+   }
+  },
+  "other_counter": {
+   "back": 8,
+   "both": 57,
+   "changed_readout": 54,
+   "lost": 13,
+   "new": 10,
+   "switched": 6,
+   "unchanged_actions": 14
+  },
+  "right": {
+   "contrast": {
+    "ci": [
+     19.79167,
+     47.91667
+    ],
+    "pp": 33.85417
+   },
+   "own": {
+    "ci": [
+     25.0,
+     56.25
+    ],
+    "pp": 39.58333
+   },
+   "placebo": {
+    "ci": [
+     -6.25,
+     19.79167
+    ],
+    "pp": 6.25
+   },
+   "reordered": {
+    "ci": [
+     9.375,
+     44.79167
+    ],
+    "pp": 28.125
+   }
+  },
+  "same_other": {
+   "back": 1,
+   "both": 56,
+   "changed_readout": 78,
+   "lost": 5,
+   "new": 45,
+   "switched": 28,
+   "unchanged_actions": 6
+  },
+  "same_shuffle": {
+   "back": 5,
+   "both": 61,
+   "changed_readout": 55,
+   "lost": 18,
+   "new": 21,
+   "switched": 7,
+   "unchanged_actions": 11
+  },
+  "shuffle_counter": {
+   "back": 2,
+   "both": 60,
+   "changed_readout": 68,
+   "lost": 6,
+   "new": 40,
+   "switched": 27,
+   "unchanged_actions": 6
+  },
+  "strict": {
+   "contrast": {
+    "ci": [
+     26.04167,
+     51.5625
+    ],
+    "pp": 38.54167
+   },
+   "own": {
+    "ci": [
+     29.16667,
+     55.20833
+    ],
+    "pp": 41.66667
+   },
+   "placebo": {
+    "ci": [
+     -11.45833,
+     17.70833
+    ],
+    "pp": 3.125
+   },
+   "reordered": {
+    "ci": [
+     17.70833,
+     52.10937
+    ],
+    "pp": 35.41667
+   }
+  },
+  "word": {
+   "contrast": {
+    "ci": [
+     10.41667,
+     30.20833
+    ],
+    "pp": 20.3125
+   },
+   "own": {
+    "ci": [
+     12.5,
+     37.5
+    ],
+    "pp": 23.95833
+   },
+   "placebo": {
+    "ci": [
+     -11.45833,
+     11.45833
+    ],
+    "pp": 0.0
+   },
+   "reordered": {
+    "ci": [
+     4.16667,
+     30.20833
+    ],
+    "pp": 16.66667
+   }
+  }
+ },
+ "fee": {
+  "at": 80,
+  "complete": {
+   "contrast": {
+    "ci": [
+     -10.41667,
+     3.125
+    ],
+    "pp": -3.64583
+   },
+   "own": {
+    "ci": [
+     -13.54167,
+     5.20833
+    ],
+    "pp": -4.16667
+   },
+   "placebo": {
+    "ci": [
+     -12.5,
+     6.25
+    ],
+    "pp": -3.125
+   },
+   "reordered": {
+    "ci": [
+     -11.45833,
+     5.20833
+    ],
+    "pp": -3.125
+   }
+  },
+  "goal": {
+   "contrast": {
+    "ci": [
+     33.85417,
+     53.64583
+    ],
+    "pp": 43.22917
+   },
+   "own": {
+    "ci": [
+     34.375,
+     58.33333
+    ],
+    "pp": 45.83333
+   },
+   "placebo": {
+    "ci": [
+     -13.54167,
+     17.70833
+    ],
+    "pp": 2.08333
+   },
+   "reordered": {
+    "ci": [
+     29.16667,
+     53.125
+    ],
+    "pp": 40.625
+   }
+  },
+  "layouts": 12,
+  "modes": {
+   "counter": {
+    "answers": 87,
+    "held": 15,
+    "ok": 16,
+    "other": 55,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "other": {
+    "answers": 85,
+    "held": 12,
+    "ok": 13,
+    "other": 60,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "same": {
+    "answers": 81,
+    "held": 50,
+    "ok": 57,
+    "other": 10,
+    "restored": 0,
+    "same_prefix": 96,
+    "site_words": 0
+   },
+   "shuffle": {
+    "answers": 84,
+    "held": 43,
+    "ok": 55,
+    "other": 16,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   }
+  },
+  "n": 96,
+  "opposite": {
+   "contrast": {
+    "ci": [
+     -55.20833,
+     -36.97917
+    ],
+    "pp": -46.35417
+   },
+   "own": {
+    "ci": [
+     -60.41667,
+     -44.79167
+    ],
+    "pp": -52.08333
+   },
+   "placebo": {
+    "ci": [
+     -20.83333,
+     5.20833
+    ],
+    "pp": -6.25
+   },
+   "reordered": {
+    "ci": [
+     -54.16667,
+     -25.0
+    ],
+    "pp": -40.625
+   }
+  },
+  "other_counter": {
+   "back": 9,
+   "both": 76,
+   "changed_readout": 48,
+   "lost": 13,
+   "new": 10,
+   "switched": 8,
+   "unchanged_actions": 10
+  },
+  "right": {
+   "contrast": {
+    "ci": [
+     34.375,
+     58.33333
+    ],
+    "pp": 46.35417
+   },
+   "own": {
+    "ci": [
+     34.375,
+     64.58333
+    ],
+    "pp": 48.95833
+   },
+   "placebo": {
+    "ci": [
+     -17.70833,
+     15.625
+    ],
+    "pp": -1.04167
+   },
+   "reordered": {
+    "ci": [
+     30.20833,
+     56.25
+    ],
+    "pp": 43.75
+   }
+  },
+  "same_other": {
+   "back": 1,
+   "both": 72,
+   "changed_readout": 72,
+   "lost": 4,
+   "new": 48,
+   "switched": 40,
+   "unchanged_actions": 6
+  },
+  "same_shuffle": {
+   "back": 5,
+   "both": 71,
+   "changed_readout": 46,
+   "lost": 14,
+   "new": 16,
+   "switched": 8,
+   "unchanged_actions": 14
+  },
+  "shuffle_counter": {
+   "back": 2,
+   "both": 77,
+   "changed_readout": 65,
+   "lost": 3,
+   "new": 42,
+   "switched": 36,
+   "unchanged_actions": 4
+  },
+  "strict": {
+   "contrast": {
+    "ci": [
+     23.95833,
+     46.35417
+    ],
+    "pp": 34.375
+   },
+   "own": {
+    "ci": [
+     28.125,
+     53.125
+    ],
+    "pp": 39.58333
+   },
+   "placebo": {
+    "ci": [
+     -5.20833,
+     20.83333
+    ],
+    "pp": 7.29167
+   },
+   "reordered": {
+    "ci": [
+     18.75,
+     41.66667
+    ],
+    "pp": 29.16667
+   }
+  },
+  "word": {
+   "contrast": {
+    "ci": [
+     18.75,
+     31.77083
+    ],
+    "pp": 25.0
+   },
+   "own": {
+    "ci": [
+     20.83333,
+     43.75
+    ],
+    "pp": 31.25
+   },
+   "placebo": {
+    "ci": [
+     -6.25,
+     16.66667
+    ],
+    "pp": 5.20833
+   },
+   "reordered": {
+    "ci": [
+     9.375,
+     28.125
+    ],
+    "pp": 18.75
+   }
+  }
+ },
+ "race": {
+  "at": 80,
+  "complete": {
+   "contrast": {
+    "ci": [
+     3.64583,
+     23.95833
+    ],
+    "pp": 13.54167
+   },
+   "own": {
+    "ci": [
+     0.0,
+     30.20833
+    ],
+    "pp": 14.58333
+   },
+   "placebo": {
+    "ci": [
+     -8.33333,
+     21.875
+    ],
+    "pp": 6.25
+   },
+   "reordered": {
+    "ci": [
+     3.125,
+     21.875
+    ],
+    "pp": 12.5
+   }
+  },
+  "goal": {
+   "contrast": {
+    "ci": [
+     27.08333,
+     51.5625
+    ],
+    "pp": 40.10417
+   },
+   "own": {
+    "ci": [
+     28.125,
+     53.125
+    ],
+    "pp": 40.625
+   },
+   "placebo": {
+    "ci": [
+     -10.41667,
+     10.41667
+    ],
+    "pp": 0.0
+   },
+   "reordered": {
+    "ci": [
+     21.875,
+     56.25
+    ],
+    "pp": 39.58333
+   }
+  },
+  "layouts": 12,
+  "modes": {
+   "counter": {
+    "answers": 66,
+    "held": 17,
+    "ok": 18,
+    "other": 42,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "other": {
+    "answers": 70,
+    "held": 17,
+    "ok": 17,
+    "other": 43,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   },
+   "same": {
+    "answers": 84,
+    "held": 50,
+    "ok": 56,
+    "other": 14,
+    "restored": 0,
+    "same_prefix": 96,
+    "site_words": 0
+   },
+   "shuffle": {
+    "answers": 78,
+    "held": 51,
+    "ok": 56,
+    "other": 10,
+    "restored": 0,
+    "same_prefix": 0,
+    "site_words": 0
+   }
+  },
+  "n": 96,
+  "opposite": {
+   "contrast": {
+    "ci": [
+     -44.27083,
+     -19.79167
+    ],
+    "pp": -31.77083
+   },
+   "own": {
+    "ci": [
+     -43.75,
+     -16.66667
+    ],
+    "pp": -30.20833
+   },
+   "placebo": {
+    "ci": [
+     -6.25,
+     14.58333
+    ],
+    "pp": 4.16667
+   },
+   "reordered": {
+    "ci": [
+     -48.95833,
+     -16.66667
+    ],
+    "pp": -33.33333
+   }
+  },
+  "other_counter": {
+   "back": 4,
+   "both": 51,
+   "changed_readout": 50,
+   "lost": 11,
+   "new": 10,
+   "switched": 7,
+   "unchanged_actions": 22
+  },
+  "right": {
+   "contrast": {
+    "ci": [
+     27.08333,
+     51.5625
+    ],
+    "pp": 40.10417
+   },
+   "own": {
+    "ci": [
+     30.20833,
+     54.16667
+    ],
+    "pp": 42.70833
+   },
+   "placebo": {
+    "ci": [
+     -6.25,
+     14.58333
+    ],
+    "pp": 4.16667
+   },
+   "reordered": {
+    "ci": [
+     17.70833,
+     54.16667
+    ],
+    "pp": 37.5
+   }
+  },
+  "same_other": {
+   "back": 1,
+   "both": 60,
+   "changed_readout": 70,
+   "lost": 3,
+   "new": 42,
+   "switched": 24,
+   "unchanged_actions": 8
+  },
+  "same_shuffle": {
+   "back": 7,
+   "both": 68,
+   "changed_readout": 47,
+   "lost": 16,
+   "new": 16,
+   "switched": 4,
+   "unchanged_actions": 15
+  },
+  "shuffle_counter": {
+   "back": 1,
+   "both": 54,
+   "changed_readout": 69,
+   "lost": 4,
+   "new": 42,
+   "switched": 27,
+   "unchanged_actions": 11
+  },
+  "strict": {
+   "contrast": {
+    "ci": [
+     21.875,
+     47.91667
+    ],
+    "pp": 34.89583
+   },
+   "own": {
+    "ci": [
+     22.91667,
+     45.83333
+    ],
+    "pp": 34.375
+   },
+   "placebo": {
+    "ci": [
+     -11.45833,
+     8.33333
+    ],
+    "pp": -1.04167
+   },
+   "reordered": {
+    "ci": [
+     16.66667,
+     54.16667
+    ],
+    "pp": 35.41667
+   }
+  },
+  "word": {
+   "contrast": {
+    "ci": [
+     13.54167,
+     33.33333
+    ],
+    "pp": 23.95833
+   },
+   "own": {
+    "ci": [
+     19.79167,
+     39.58333
+    ],
+    "pp": 30.20833
+   },
+   "placebo": {
+    "ci": [
+     -3.125,
+     19.79167
+    ],
+    "pp": 8.33333
+   },
+   "reordered": {
+    "ci": [
+     5.20833,
+     31.25
+    ],
+    "pp": 17.70833
+   }
+  }
+ }
+}
