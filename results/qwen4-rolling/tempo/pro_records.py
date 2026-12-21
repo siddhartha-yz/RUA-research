@@ -20,6 +20,11 @@ def signals(row, z, r, head):
             row["device"]["encoder"] == ENC
             and row["device"]["digest"] == CARDS[r["mode"]]
         )
+    elif row["device"].get("method") == "site":
+        from site_live import check
+
+        check(r["mode"], row["device"])
+        r["device"] = row["device"]
     else:
         from reach_link import check
 

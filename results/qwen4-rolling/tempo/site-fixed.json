@@ -1,0 +1,186 @@
+{
+ "actual_shift_mm": 290.6888,
+ "estimated_error_mm": 1.0071,
+ "furniture": 40,
+ "original": {
+  "by": {
+   "swap/1": 0,
+   "swap/2": 0,
+   "swap/4": 0,
+   "swap/8": 10,
+   "swap/9": 0
+  },
+  "correct": 41,
+  "first": 10,
+  "held": 10,
+  "lift": 50,
+  "n": 50,
+  "success": 10
+ },
+ "original_world": {
+  "by": {
+   "swap/1": 0,
+   "swap/2": 0,
+   "swap/4": 0,
+   "swap/8": 0,
+   "swap/9": 0
+  },
+  "correct": 41,
+  "first": 1,
+  "held": 0,
+  "lift": 50,
+  "n": 50,
+  "success": 0
+ },
+ "p95_mm": 1.2615,
+ "tracked": {
+  "by": {
+   "swap/1": 0,
+   "swap/2": 6,
+   "swap/4": 5,
+   "swap/8": 10,
+   "swap/9": 1
+  },
+  "correct": 41,
+  "first": 24,
+  "held": 21,
+  "lift": 50,
+  "n": 50,
+  "success": 22
+ },
+ "tracked vs original": {
+  "all": {
+   "both": 10,
+   "charged": [
+    -1.134,
+    -1.57603,
+    -0.685
+   ],
+   "images_agree": 50,
+   "lost": 0,
+   "n": 50,
+   "success": [
+    0.24,
+    0.14,
+    0.34
+   ],
+   "success_delta": 0.0,
+   "success_ratio": 1.0,
+   "won": 12
+  },
+  "fixtures": {
+   "both": 0,
+   "charged": [
+    -1.4175,
+    -1.97,
+    -0.85747
+   ],
+   "images_agree": 40,
+   "lost": 0,
+   "n": 40,
+   "success": [
+    0.3,
+    0.175,
+    0.425
+   ],
+   "success_delta": null,
+   "success_ratio": null,
+   "won": 12
+  }
+ },
+ "tracked vs world": {
+  "all": {
+   "both": 7,
+   "charged": [
+    -1.299,
+    -1.72005,
+    -0.85598
+   ],
+   "images_agree": 50,
+   "lost": 5,
+   "n": 50,
+   "success": [
+    0.2,
+    0.1,
+    0.3
+   ],
+   "success_delta": -0.4,
+   "success_ratio": 0.9448,
+   "won": 15
+  },
+  "fixtures": {
+   "both": 7,
+   "charged": [
+    -0.02375,
+    -0.55253,
+    0.5375
+   ],
+   "images_agree": 40,
+   "lost": 5,
+   "n": 40,
+   "success": [
+    0.0,
+    -0.125,
+    0.125
+   ],
+   "success_delta": -0.4,
+   "success_ratio": 0.9448,
+   "won": 5
+  }
+ },
+ "world": {
+  "by": {
+   "swap/1": 0,
+   "swap/2": 7,
+   "swap/4": 0,
+   "swap/8": 0,
+   "swap/9": 5
+  },
+  "correct": 41,
+  "first": 18,
+  "held": 12,
+  "lift": 50,
+  "n": 50,
+  "success": 12
+ },
+ "world vs original_world": {
+  "all": {
+   "both": 0,
+   "charged": [
+    -1.115,
+    -1.488,
+    -0.736
+   ],
+   "images_agree": 50,
+   "lost": 0,
+   "n": 50,
+   "success": [
+    0.24,
+    0.16,
+    0.32
+   ],
+   "success_delta": null,
+   "success_ratio": null,
+   "won": 12
+  },
+  "fixtures": {
+   "both": 0,
+   "charged": [
+    -1.39375,
+    -1.86375,
+    -0.9175
+   ],
+   "images_agree": 40,
+   "lost": 0,
+   "n": 40,
+   "success": [
+    0.3,
+    0.2,
+    0.4
+   ],
+   "success_delta": null,
+   "success_ratio": null,
+   "won": 12
+  }
+ }
+}

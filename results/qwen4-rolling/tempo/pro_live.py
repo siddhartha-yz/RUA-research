@@ -72,16 +72,16 @@ def cases(suite):
     return [(f"{suite}/{i}", 0, 10) for i in (1, 2, 4, 8, 9)]
 
 
-def jobs(groups, choices, b, e):
+def jobs(groups, choices, b, e, source=cases):
     for suite in groups:
-        for key, offset, count in cases(suite):
+        for key, offset, count in source(suite):
             work = [(i + offset, m) for i in range(b, min(e, count)) for m in choices]
             random.Random(344649 + offset + int(key[-1])).shuffle(work)
             if work:
                 yield suite, key, work
 
 
-def run(a, extra=None):
+def run(a, extra=None, source=cases):
     motor = None
     worker = None
     use = a.who != "pi"
@@ -112,7 +112,9 @@ def run(a, extra=None):
             assert choices == ["pi"] and not os.getenv("OPENPI_ADAPTER")
             worker = pi(10, 10)
         n = 0
-        for suite, key, items in jobs(groups, choices, a.start, a.start + a.count):
+        for suite, key, items in jobs(
+            groups, choices, a.start, a.start + a.count, source
+        ):
             table = Pro(book[key])
             try:
                 for i, m in items:
