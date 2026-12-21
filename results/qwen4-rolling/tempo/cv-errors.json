@@ -1,0 +1,262 @@
+{
+ "groups": {
+  "all": {
+   "after": 142,
+   "after_only": 136,
+   "any_wrong_lift": 35,
+   "correct_then_success": 91,
+   "corrected_s": 2.1502,
+   "early_used": 178,
+   "n": 192,
+   "recognized_4": 102,
+   "rescued": 16,
+   "spoken_4": 97,
+   "wrong": 49,
+   "wrong_after": 43,
+   "wrong_after_only": 42,
+   "wrong_then_correct": 42,
+   "wrong_then_correct_and_wrong_lift": 23,
+   "wrong_then_success": 16,
+   "wrong_then_wrong_lift": 28,
+   "wrong_wait_ms": 766.0121,
+   "wrong_wait_token": 65.0
+  },
+  "image_pick": {
+   "after": 83,
+   "after_only": 83,
+   "any_wrong_lift": 21,
+   "correct_then_success": 43,
+   "corrected_s": 1.9501,
+   "early_used": 88,
+   "n": 96,
+   "recognized_4": 49,
+   "rescued": 12,
+   "spoken_4": 47,
+   "wrong": 32,
+   "wrong_after": 29,
+   "wrong_after_only": 29,
+   "wrong_then_correct": 29,
+   "wrong_then_correct_and_wrong_lift": 14,
+   "wrong_then_success": 12,
+   "wrong_then_wrong_lift": 16,
+   "wrong_wait_ms": 889.7978,
+   "wrong_wait_token": 84.0
+  },
+  "text_pick": {
+   "after": 59,
+   "after_only": 53,
+   "any_wrong_lift": 14,
+   "correct_then_success": 48,
+   "corrected_s": 2.7501,
+   "early_used": 90,
+   "n": 96,
+   "recognized_4": 53,
+   "rescued": 4,
+   "spoken_4": 50,
+   "wrong": 17,
+   "wrong_after": 14,
+   "wrong_after_only": 13,
+   "wrong_then_correct": 13,
+   "wrong_then_correct_and_wrong_lift": 9,
+   "wrong_then_success": 4,
+   "wrong_then_wrong_lift": 12,
+   "wrong_wait_ms": 607.1984,
+   "wrong_wait_token": 49.0
+  }
+ },
+ "paired": {
+  "all": {
+   "by_10s": {
+    "ci": [
+     0.13021,
+     0.3125
+    ],
+    "totals": [
+     95.0,
+     53.0
+    ]
+   },
+   "complete": {
+    "ci": [
+     -0.10938,
+     0.07812
+    ],
+    "totals": [
+     111.0,
+     114.0
+    ]
+   },
+   "n": 192,
+   "paid": {
+    "ci": [
+     -1.03074,
+     -0.44634
+    ],
+    "totals": [
+     1940.059,
+     2082.3593
+    ]
+   },
+   "wrong_lift": {
+    "ci": [
+     0.07292,
+     0.19271
+    ],
+    "totals": [
+     35.0,
+     10.0
+    ]
+   }
+  },
+  "exclude_stalls": {
+   "by_10s": {
+    "ci": [
+     0.13613,
+     0.32065
+    ],
+    "totals": [
+     95.0,
+     53.0
+    ]
+   },
+   "complete": {
+    "ci": [
+     -0.10638,
+     0.08197
+    ],
+    "totals": [
+     111.0,
+     113.0
+    ]
+   },
+   "n": 186,
+   "paid": {
+    "ci": [
+     -1.06776,
+     -0.47459
+    ],
+    "totals": [
+     1868.059,
+     2012.0092
+    ]
+   },
+   "wrong_lift": {
+    "ci": [
+     0.06667,
+     0.19355
+    ],
+    "totals": [
+     34.0,
+     10.0
+    ]
+   }
+  }
+ },
+ "second_view_tokens": {
+  "0-16": {
+   "after": 6,
+   "after_only": 0,
+   "any_wrong_lift": 1,
+   "correct_then_success": 4,
+   "corrected_s": 3.2003,
+   "early_used": 6,
+   "n": 6,
+   "recognized_4": 3,
+   "rescued": 0,
+   "spoken_4": 3,
+   "wrong": 1,
+   "wrong_after": 1,
+   "wrong_after_only": 0,
+   "wrong_then_correct": 1,
+   "wrong_then_correct_and_wrong_lift": 1,
+   "wrong_then_success": 0,
+   "wrong_then_wrong_lift": 1,
+   "wrong_wait_ms": 299.6857,
+   "wrong_wait_token": 13.0
+  },
+  "128-256": {
+   "after": 23,
+   "after_only": 23,
+   "any_wrong_lift": 3,
+   "correct_then_success": 11,
+   "corrected_s": 5.0752,
+   "early_used": 23,
+   "n": 23,
+   "recognized_4": 9,
+   "rescued": 0,
+   "spoken_4": 9,
+   "wrong": 4,
+   "wrong_after": 4,
+   "wrong_after_only": 4,
+   "wrong_then_correct": 4,
+   "wrong_then_correct_and_wrong_lift": 3,
+   "wrong_then_success": 0,
+   "wrong_then_wrong_lift": 3,
+   "wrong_wait_ms": 1693.6073,
+   "wrong_wait_token": 174.5
+  },
+  "16-64": {
+   "after": 65,
+   "after_only": 65,
+   "any_wrong_lift": 8,
+   "correct_then_success": 41,
+   "corrected_s": 1.9001,
+   "early_used": 65,
+   "n": 65,
+   "recognized_4": 38,
+   "rescued": 9,
+   "spoken_4": 38,
+   "wrong": 18,
+   "wrong_after": 18,
+   "wrong_after_only": 18,
+   "wrong_then_correct": 15,
+   "wrong_then_correct_and_wrong_lift": 5,
+   "wrong_then_success": 9,
+   "wrong_then_wrong_lift": 6,
+   "wrong_wait_ms": 551.0519,
+   "wrong_wait_token": 39.5
+  },
+  "256-1000000": {
+   "after": 14,
+   "after_only": 14,
+   "any_wrong_lift": 5,
+   "correct_then_success": 1,
+   "corrected_s": 3.4001,
+   "early_used": 14,
+   "n": 14,
+   "recognized_4": 8,
+   "rescued": 0,
+   "spoken_4": 8,
+   "wrong": 6,
+   "wrong_after": 6,
+   "wrong_after_only": 6,
+   "wrong_then_correct": 5,
+   "wrong_then_correct_and_wrong_lift": 4,
+   "wrong_then_success": 0,
+   "wrong_then_wrong_lift": 5,
+   "wrong_wait_ms": 2676.8404,
+   "wrong_wait_token": 290.5
+  },
+  "64-128": {
+   "after": 34,
+   "after_only": 34,
+   "any_wrong_lift": 8,
+   "correct_then_success": 18,
+   "corrected_s": 2.0502,
+   "early_used": 34,
+   "n": 34,
+   "recognized_4": 18,
+   "rescued": 6,
+   "spoken_4": 18,
+   "wrong": 14,
+   "wrong_after": 14,
+   "wrong_after_only": 14,
+   "wrong_then_correct": 12,
+   "wrong_then_correct_and_wrong_lift": 6,
+   "wrong_then_success": 6,
+   "wrong_then_wrong_lift": 8,
+   "wrong_wait_ms": 1107.9558,
+   "wrong_wait_token": 96.5
+  }
+ }
+}
