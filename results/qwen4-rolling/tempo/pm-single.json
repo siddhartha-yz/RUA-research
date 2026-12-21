@@ -1,0 +1,194 @@
+{
+ "39125": {
+  "dev": {
+   "direct": {
+    "lead": 81.0,
+    "mean_good_lead": 107.0,
+    "n": 5,
+    "sent": 5,
+    "wrong": 0
+   },
+   "dispatch": {
+    "lead": 116.0,
+    "mean_good_lead": 133.45,
+    "n": 40,
+    "sent": 40,
+    "wrong": 1
+   },
+   "distance": {
+    "lead": 180.0,
+    "mean_good_lead": 164.99,
+    "n": 96,
+    "sent": 86,
+    "wrong": 0
+   },
+   "quote": {
+    "lead": 185.0,
+    "mean_good_lead": 191.75,
+    "n": 40,
+    "sent": 40,
+    "wrong": 1
+   },
+   "roster": {
+    "lead": 297.0,
+    "mean_good_lead": 299.867,
+    "n": 30,
+    "sent": 30,
+    "wrong": 0
+   },
+   "transfer": {
+    "lead": 331.0,
+    "mean_good_lead": 339.633,
+    "n": 30,
+    "sent": 30,
+    "wrong": 0
+   }
+  },
+  "hash": "52bc6032a7e1b4f9",
+  "history": [
+   [
+    1,
+    0.16575640439987183
+   ],
+   [
+    100,
+    -0.17121760547161102
+   ],
+   [
+    200,
+    -0.1725955754518509
+   ],
+   [
+    300,
+    -0.14890056848526
+   ],
+   [
+    400,
+    -0.18090707063674927
+   ],
+   [
+    500,
+    -0.15405230224132538
+   ]
+  ],
+  "train": {
+   "cards": {
+    "lead": 229.0,
+    "mean_good_lead": 231.641,
+    "n": 320,
+    "sent": 320,
+    "wrong": 0
+   },
+   "exchange": {
+    "lead": 164.0,
+    "mean_good_lead": 134.467,
+    "n": 480,
+    "sent": 431,
+    "wrong": 3
+   },
+   "lookup": {
+    "lead": 112.0,
+    "mean_good_lead": 150.907,
+    "n": 400,
+    "sent": 400,
+    "wrong": 0
+   }
+  }
+ },
+ "82723": {
+  "dev": {
+   "direct": {
+    "lead": 81.0,
+    "mean_good_lead": 107.0,
+    "n": 5,
+    "sent": 5,
+    "wrong": 0
+   },
+   "dispatch": {
+    "lead": 113.5,
+    "mean_good_lead": 135.225,
+    "n": 40,
+    "sent": 40,
+    "wrong": 0
+   },
+   "distance": {
+    "lead": 172.0,
+    "mean_good_lead": 158.219,
+    "n": 96,
+    "sent": 86,
+    "wrong": 1
+   },
+   "quote": {
+    "lead": 185.0,
+    "mean_good_lead": 199.05,
+    "n": 40,
+    "sent": 40,
+    "wrong": 0
+   },
+   "roster": {
+    "lead": 306.5,
+    "mean_good_lead": 303.6,
+    "n": 30,
+    "sent": 30,
+    "wrong": 0
+   },
+   "transfer": {
+    "lead": 362.5,
+    "mean_good_lead": 359.9,
+    "n": 30,
+    "sent": 30,
+    "wrong": 0
+   }
+  },
+  "hash": "e4049b370b0af5e7",
+  "history": [
+   [
+    1,
+    0.15668386220932007
+   ],
+   [
+    100,
+    -0.1860937774181366
+   ],
+   [
+    200,
+    -0.16909310221672058
+   ],
+   [
+    300,
+    -0.1531199812889099
+   ],
+   [
+    400,
+    -0.15868961811065674
+   ],
+   [
+    500,
+    -0.18514107167720795
+   ]
+  ],
+  "train": {
+   "cards": {
+    "lead": 230.5,
+    "mean_good_lead": 232.941,
+    "n": 320,
+    "sent": 320,
+    "wrong": 0
+   },
+   "exchange": {
+    "lead": 158.0,
+    "mean_good_lead": 130.29,
+    "n": 480,
+    "sent": 434,
+    "wrong": 2
+   },
+   "lookup": {
+    "lead": 112.0,
+    "mean_good_lead": 150.827,
+    "n": 400,
+    "sent": 400,
+    "wrong": 0
+   }
+  }
+ }
+}

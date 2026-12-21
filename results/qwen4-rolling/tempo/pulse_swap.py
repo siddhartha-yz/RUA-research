@@ -94,7 +94,7 @@ def play(t, net, head, f, info, other, mode):
     return execute(t, net, f, r, alt, mode, used, sent, cut, same, end)
 
 
-def execute(t, net, f, r, alt, mode, used, sent, cut, same, end):
+def execute(t, net, f, r, alt, mode, used, sent, cut, same, end, veto=None):
     """Replay one fixed delivery schedule. After the cut new motor requests
     use live images; a previously unobserved request takes one tick.
     """
@@ -148,6 +148,12 @@ def execute(t, net, f, r, alt, mode, used, sent, cut, same, end):
                 [(j, h, a[h]) for h in range(offset, offset + 4)],
             )
             j += 1
+        if queue and veto is not None and veto(i, queue[0][2]):
+            # Mirror Arm.action after sending any new request on this tick.
+            # The in-flight result will be ignored even if the stream resumes.
+            queue.clear()
+            generation += 1
+            x = None
         if queue:
             ref, offset, u = queue.pop(0)
         else:

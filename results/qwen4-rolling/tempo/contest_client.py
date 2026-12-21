@@ -104,6 +104,9 @@ def perform(c, pipe, job, gate, uniform):
         nonlocal offered, alive
         if offered or not alive or gate is None:
             return
+        if hasattr(gate, "publish"):
+            gate.publish(phase, n, stamp, h, pipe, entries)
+            return
         result = gate.observe(h)
         if gate.n == 16:
             mean = np.mean(np.stack(gate.h), 0, dtype="f")

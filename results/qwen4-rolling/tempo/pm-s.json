@@ -1,0 +1,205 @@
+{
+ "firm": {
+  "changes": 12,
+  "complete": 13,
+  "cost_s": 9.19688,
+  "held": 12,
+  "median_s": 8.8,
+  "n": 16,
+  "original_minus_this": {
+   "both": 13,
+   "ci_pp": [
+    12.5,
+    12.5
+   ],
+   "ci_ratio": [
+    0.94438,
+    0.99206
+   ],
+   "ci_s": [
+    -0.98125,
+    -0.80625
+   ],
+   "gain": 2,
+   "loss": 0,
+   "pp": 12.5,
+   "ratio": 0.9888,
+   "sec": -0.89375,
+   "undefined": 0
+  },
+  "paused": 0,
+  "restored": 0,
+  "wrong_lift": 0
+ },
+ "free": {
+  "changes": 0,
+  "complete": 15,
+  "cost_s": 8.30312,
+  "held": 12,
+  "median_s": 8.05,
+  "n": 16,
+  "original_minus_this": {
+   "both": 15,
+   "ci_pp": [
+    0.0,
+    0.0
+   ],
+   "ci_ratio": [
+    1.0,
+    1.0
+   ],
+   "ci_s": [
+    0.0,
+    0.0
+   ],
+   "gain": 0,
+   "loss": 0,
+   "pp": 0.0,
+   "ratio": 1.0,
+   "sec": 0.0,
+   "undefined": 0
+  },
+  "paused": 0,
+  "restored": 0,
+  "wrong_lift": 0
+ },
+ "identical": {
+  "changes": 0,
+  "complete": 15,
+  "cost_s": 8.30312,
+  "held": 12,
+  "median_s": 8.05,
+  "n": 16,
+  "paused": 0,
+  "restored": 0,
+  "wrong_lift": 0
+ },
+ "invert": {
+  "changes": 12,
+  "complete": 13,
+  "cost_s": 9.14687,
+  "held": 12,
+  "median_s": 8.85,
+  "n": 16,
+  "original_minus_this": {
+   "both": 13,
+   "ci_pp": [
+    0.0,
+    25.0
+   ],
+   "ci_ratio": [
+    0.96,
+    0.9845
+   ],
+   "ci_s": [
+    -1.38125,
+    -0.30625
+   ],
+   "gain": 2,
+   "loss": 0,
+   "pp": 12.5,
+   "ratio": 0.969,
+   "sec": -0.84375,
+   "undefined": 0
+  },
+  "paused": 1,
+  "restored": 0,
+  "wrong_lift": 0
+ },
+ "no_final": {
+  "changes": 16,
+  "complete": 8,
+  "cost_s": 9.94688,
+  "held": 6,
+  "median_s": 7.95,
+  "n": 16,
+  "original_minus_this": {
+   "both": 7,
+   "ci_pp": [
+    25.0,
+    62.5
+   ],
+   "ci_ratio": [
+    1.01481,
+    1.02997
+   ],
+   "ci_s": [
+    -2.50625,
+    -0.78125
+   ],
+   "gain": 8,
+   "loss": 1,
+   "pp": 43.75,
+   "ratio": 1.0148,
+   "sec": -1.64375,
+   "undefined": 0
+  },
+  "paused": 0,
+  "restored": 0,
+  "wrong_lift": 0
+ },
+ "no_place": {
+  "changes": 8,
+  "complete": 15,
+  "cost_s": 8.28125,
+  "held": 11,
+  "median_s": 8.0,
+  "n": 16,
+  "original_minus_this": {
+   "both": 15,
+   "ci_pp": [
+    0.0,
+    0.0
+   ],
+   "ci_ratio": [
+    1.0,
+    1.0
+   ],
+   "ci_s": [
+    -0.09375,
+    0.1375
+   ],
+   "gain": 0,
+   "loss": 0,
+   "pp": 0.0,
+   "ratio": 1.0,
+   "sec": 0.02188,
+   "undefined": 0
+  },
+  "paused": 0,
+  "restored": 0,
+  "wrong_lift": 0
+ },
+ "wait": {
+  "changes": 15,
+  "complete": 15,
+  "cost_s": 10.05,
+  "held": 13,
+  "median_s": 10.2,
+  "n": 16,
+  "original_minus_this": {
+   "both": 15,
+   "ci_pp": [
+    0.0,
+    0.0
+   ],
+   "ci_ratio": [
+    0.79386,
+    0.81684
+   ],
+   "ci_s": [
+    -1.84375,
+    -1.65
+   ],
+   "gain": 0,
+   "loss": 0,
+   "pp": 0.0,
+   "ratio": 0.8057,
+   "sec": -1.74688,
+   "undefined": 0
+  },
+  "paused": 0,
+  "restored": 0,
+  "wrong_lift": 0
+ }
+}

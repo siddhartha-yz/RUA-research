@@ -1,0 +1,1506 @@
+{
+ "defer_place-39125-0.15": {
+  "all": {
+   "approach": 218,
+   "early_approach_unseen": 48,
+   "early_good": 240,
+   "early_grasp_unseen": 0,
+   "error": 1,
+   "grasp": 231,
+   "late": 48,
+   "n": 241,
+   "place": 0,
+   "reversed": 68,
+   "seconds_on_good": 1.6565,
+   "wrong_approach": 75,
+   "wrong_grasp": 1,
+   "wrong_place": 0
+  },
+  "distance": {
+   "approach": 96,
+   "early_approach_unseen": 48,
+   "early_good": 96,
+   "early_grasp_unseen": 0,
+   "error": 0,
+   "grasp": 86,
+   "late": 48,
+   "n": 96,
+   "place": 0,
+   "reversed": 42,
+   "seconds_on_good": 1.5843,
+   "wrong_approach": 48,
+   "wrong_grasp": 0,
+   "wrong_place": 0
+  },
+  "hash": "e6797d7d7c44ec0e",
+  "points": {
+   "approach": 76,
+   "early_approach_unseen": 0,
+   "early_good": 79,
+   "early_grasp_unseen": 0,
+   "error": 1,
+   "grasp": 80,
+   "late": 0,
+   "n": 80,
+   "place": 0,
+   "reversed": 23,
+   "seconds_on_good": 1.3396,
+   "wrong_approach": 24,
+   "wrong_grasp": 1,
+   "wrong_place": 0
+  },
+  "seconds": 1.8899,
+  "steps": [
+   [
+    1,
+    0.142558
+   ],
+   [
+    100,
+    -0.221061
+   ],
+   [
+    200,
+    -0.22481
+   ],
+   [
+    300,
+    -0.210962
+   ],
+   [
+    400,
+    -0.225169
+   ],
+   [
+    500,
+    -0.217313
+   ]
+  ],
+  "train": {
+   "approach": 831,
+   "early_approach_unseen": 240,
+   "early_good": 1198,
+   "early_grasp_unseen": 0,
+   "error": 2,
+   "grasp": 1151,
+   "late": 240,
+   "n": 1200,
+   "place": 0,
+   "reversed": 220,
+   "seconds_on_good": 1.5196,
+   "wrong_approach": 241,
+   "wrong_grasp": 2,
+   "wrong_place": 0
+  }
+ },
+ "defer_place-39125-0.3": {
+  "all": {
+   "approach": 198,
+   "early_approach_unseen": 46,
+   "early_good": 238,
+   "early_grasp_unseen": 0,
+   "error": 3,
+   "grasp": 232,
+   "late": 48,
+   "n": 241,
+   "place": 0,
+   "reversed": 66,
+   "seconds_on_good": 1.6527,
+   "wrong_approach": 75,
+   "wrong_grasp": 3,
+   "wrong_place": 0
+  },
+  "distance": {
+   "approach": 96,
+   "early_approach_unseen": 46,
+   "early_good": 94,
+   "early_grasp_unseen": 0,
+   "error": 2,
+   "grasp": 87,
+   "late": 48,
+   "n": 96,
+   "place": 0,
+   "reversed": 41,
+   "seconds_on_good": 1.6128,
+   "wrong_approach": 50,
+   "wrong_grasp": 2,
+   "wrong_place": 0
+  },
+  "hash": "3c7a7a34db2a6992",
+  "points": {
+   "approach": 65,
+   "early_approach_unseen": 0,
+   "early_good": 79,
+   "early_grasp_unseen": 0,
+   "error": 1,
+   "grasp": 80,
+   "late": 0,
+   "n": 80,
+   "place": 0,
+   "reversed": 25,
+   "seconds_on_good": 1.2755,
+   "wrong_approach": 25,
+   "wrong_grasp": 1,
+   "wrong_place": 0
+  },
+  "seconds": 1.9607,
+  "steps": [
+   [
+    1,
+    0.011518
+   ],
+   [
+    100,
+    -0.473895
+   ],
+   [
+    200,
+    -0.50207
+   ],
+   [
+    300,
+    -0.45505
+   ],
+   [
+    400,
+    -0.477756
+   ],
+   [
+    500,
+    -0.457407
+   ]
+  ],
+  "train": {
+   "approach": 856,
+   "early_approach_unseen": 240,
+   "early_good": 1197,
+   "early_grasp_unseen": 0,
+   "error": 3,
+   "grasp": 1159,
+   "late": 240,
+   "n": 1200,
+   "place": 0,
+   "reversed": 234,
+   "seconds_on_good": 1.5507,
+   "wrong_approach": 247,
+   "wrong_grasp": 3,
+   "wrong_place": 0
+  }
+ },
+ "defer_place-82723-0.15": {
+  "all": {
+   "approach": 220,
+   "early_approach_unseen": 46,
+   "early_good": 240,
+   "early_grasp_unseen": 0,
+   "error": 1,
+   "grasp": 231,
+   "late": 48,
+   "n": 241,
+   "place": 0,
+   "reversed": 76,
+   "seconds_on_good": 1.6085,
+   "wrong_approach": 83,
+   "wrong_grasp": 1,
+   "wrong_place": 0
+  },
+  "distance": {
+   "approach": 96,
+   "early_approach_unseen": 46,
+   "early_good": 95,
+   "early_grasp_unseen": 0,
+   "error": 1,
+   "grasp": 86,
+   "late": 48,
+   "n": 96,
+   "place": 0,
+   "reversed": 40,
+   "seconds_on_good": 1.5179,
+   "wrong_approach": 47,
+   "wrong_grasp": 1,
+   "wrong_place": 0
+  },
+  "hash": "64c78193072d66cf",
+  "points": {
+   "approach": 79,
+   "early_approach_unseen": 0,
+   "early_good": 80,
+   "early_grasp_unseen": 0,
+   "error": 0,
+   "grasp": 80,
+   "late": 0,
+   "n": 80,
+   "place": 0,
+   "reversed": 34,
+   "seconds_on_good": 1.2885,
+   "wrong_approach": 34,
+   "wrong_grasp": 0,
+   "wrong_place": 0
+  },
+  "seconds": 1.9594,
+  "steps": [
+   [
+    1,
+    0.136037
+   ],
+   [
+    100,
+    -0.206258
+   ],
+   [
+    200,
+    -0.196243
+   ],
+   [
+    300,
+    -0.207344
+   ],
+   [
+    400,
+    -0.202398
+   ],
+   [
+    500,
+    -0.23715
+   ]
+  ],
+  "train": {
+   "approach": 832,
+   "early_approach_unseen": 240,
+   "early_good": 1199,
+   "early_grasp_unseen": 0,
+   "error": 1,
+   "grasp": 1149,
+   "late": 240,
+   "n": 1200,
+   "place": 0,
+   "reversed": 230,
+   "seconds_on_good": 1.4819,
+   "wrong_approach": 249,
+   "wrong_grasp": 1,
+   "wrong_place": 0
+  }
+ },
+ "defer_place-82723-0.3": {
+  "all": {
+   "approach": 216,
+   "early_approach_unseen": 46,
+   "early_good": 238,
+   "early_grasp_unseen": 0,
+   "error": 3,
+   "grasp": 232,
+   "late": 48,
+   "n": 241,
+   "place": 0,
+   "reversed": 63,
+   "seconds_on_good": 1.7276,
+   "wrong_approach": 70,
+   "wrong_grasp": 3,
+   "wrong_place": 0
+  },
+  "distance": {
+   "approach": 94,
+   "early_approach_unseen": 46,
+   "early_good": 94,
+   "early_grasp_unseen": 0,
+   "error": 2,
+   "grasp": 87,
+   "late": 48,
+   "n": 96,
+   "place": 0,
+   "reversed": 41,
+   "seconds_on_good": 1.6361,
+   "wrong_approach": 48,
+   "wrong_grasp": 2,
+   "wrong_place": 0
+  },
+  "hash": "20ec2e33fc0015e5",
+  "points": {
+   "approach": 77,
+   "early_approach_unseen": 0,
+   "early_good": 79,
+   "early_grasp_unseen": 0,
+   "error": 1,
+   "grasp": 80,
+   "late": 0,
+   "n": 80,
+   "place": 0,
+   "reversed": 19,
+   "seconds_on_good": 1.5031,
+   "wrong_approach": 19,
+   "wrong_grasp": 1,
+   "wrong_place": 0
+  },
+  "seconds": 2.1214,
+  "steps": [
+   [
+    1,
+    0.025455
+   ],
+   [
+    100,
+    -0.461529
+   ],
+   [
+    200,
+    -0.51202
+   ],
+   [
+    300,
+    -0.491126
+   ],
+   [
+    400,
+    -0.423877
+   ],
+   [
+    500,
+    -0.497118
+   ]
+  ],
+  "train": {
+   "approach": 887,
+   "early_approach_unseen": 240,
+   "early_good": 1196,
+   "early_grasp_unseen": 0,
+   "error": 4,
+   "grasp": 1159,
+   "late": 240,
+   "n": 1200,
+   "place": 0,
+   "reversed": 242,
+   "seconds_on_good": 1.5274,
+   "wrong_approach": 254,
+   "wrong_grasp": 4,
+   "wrong_place": 0
+  }
+ },
+ "locked-39125-0.15": {
+  "all": {
+   "approach": 0,
+   "early_approach_unseen": 0,
+   "early_good": 229,
+   "early_grasp_unseen": 0,
+   "error": 3,
+   "grasp": 232,
+   "late": 48,
+   "n": 241,
+   "place": 65,
+   "reversed": 0,
+   "seconds_on_good": 1.3937,
+   "wrong_approach": 0,
+   "wrong_grasp": 1,
+   "wrong_place": 2
+  },
+  "distance": {
+   "approach": 0,
+   "early_approach_unseen": 0,
+   "early_good": 87,
+   "early_grasp_unseen": 0,
+   "error": 0,
+   "grasp": 87,
+   "late": 48,
+   "n": 96,
+   "place": 35,
+   "reversed": 0,
+   "seconds_on_good": 1.3334,
+   "wrong_approach": 0,
+   "wrong_grasp": 0,
+   "wrong_place": 0
+  },
+  "hash": "65de5d63fbfd347b",
+  "points": {
+   "approach": 0,
+   "early_approach_unseen": 0,
+   "early_good": 78,
+   "early_grasp_unseen": 0,
+   "error": 2,
+   "grasp": 80,
+   "late": 0,
+   "n": 80,
+   "place": 6,
+   "reversed": 0,
+   "seconds_on_good": 1.0774,
+   "wrong_approach": 0,
+   "wrong_grasp": 1,
+   "wrong_place": 1
+  },
+  "seconds": 1.4188,
+  "steps": [
+   [
+    1,
+    0.585846
+   ],
+   [
+    100,
+    -0.166436
+   ],
+   [
+    200,
+    -0.196823
+   ],
+   [
+    300,
+    -0.177468
+   ],
+   [
+    400,
+    -0.201774
+   ],
+   [
+    500,
+    -0.169042
+   ]
+  ],
+  "train": {
+   "approach": 0,
+   "early_approach_unseen": 0,
+   "early_good": 1151,
+   "early_grasp_unseen": 0,
+   "error": 4,
+   "grasp": 1155,
+   "late": 240,
+   "n": 1200,
+   "place": 517,
+   "reversed": 0,
+   "seconds_on_good": 1.241,
+   "wrong_approach": 0,
+   "wrong_grasp": 2,
+   "wrong_place": 2
+  }
+ },
+ "locked-39125-0.3": {
+  "all": {
+   "approach": 0,
+   "early_approach_unseen": 0,
+   "early_good": 160,
+   "early_grasp_unseen": 34,
+   "error": 72,
+   "grasp": 232,
+   "late": 48,
+   "n": 241,
+   "place": 223,
+   "reversed": 0,
+   "seconds_on_good": 1.9892,
+   "wrong_approach": 0,
+   "wrong_grasp": 61,
+   "wrong_place": 14
+  },
+  "distance": {
+   "approach": 0,
+   "early_approach_unseen": 0,
+   "early_good": 43,
+   "early_grasp_unseen": 34,
+   "error": 46,
+   "grasp": 89,
+   "late": 48,
+   "n": 96,
+   "place": 83,
+   "reversed": 0,
+   "seconds_on_good": 2.0827,
+   "wrong_approach": 0,
+   "wrong_grasp": 45,
+   "wrong_place": 3
+  },
+  "hash": "5b1d1e4c0d3ce2bc",
+  "points": {
+   "approach": 0,
+   "early_approach_unseen": 0,
+   "early_good": 54,
+   "early_grasp_unseen": 0,
+   "error": 24,
+   "grasp": 78,
+   "late": 0,
+   "n": 80,
+   "place": 76,
+   "reversed": 0,
+   "seconds_on_good": 1.3683,
+   "wrong_approach": 0,
+   "wrong_grasp": 16,
+   "wrong_place": 9
+  },
+  "seconds": 1.6042,
+  "steps": [
+   [
+    1,
+    0.442544
+   ],
+   [
+    100,
+    -0.324588
+   ],
+   [
+    200,
+    -0.501728
+   ],
+   [
+    300,
+    -0.375827
+   ],
+   [
+    400,
+    -0.339014
+   ],
+   [
+    500,
+    -0.323019
+   ]
+  ],
+  "train": {
+   "approach": 0,
+   "early_approach_unseen": 0,
+   "early_good": 994,
+   "early_grasp_unseen": 240,
+   "error": 205,
+   "grasp": 1199,
+   "late": 240,
+   "n": 1200,
+   "place": 1119,
+   "reversed": 0,
+   "seconds_on_good": 2.0602,
+   "wrong_approach": 0,
+   "wrong_grasp": 199,
+   "wrong_place": 6
+  }
+ },
+ "locked-82723-0.15": {
+  "all": {
+   "approach": 0,
+   "early_approach_unseen": 0,
+   "early_good": 229,
+   "early_grasp_unseen": 0,
+   "error": 2,
+   "grasp": 231,
+   "late": 48,
+   "n": 241,
+   "place": 72,
+   "reversed": 0,
+   "seconds_on_good": 1.3917,
+   "wrong_approach": 0,
+   "wrong_grasp": 0,
+   "wrong_place": 2
+  },
+  "distance": {
+   "approach": 0,
+   "early_approach_unseen": 0,
+   "early_good": 86,
+   "early_grasp_unseen": 0,
+   "error": 0,
+   "grasp": 86,
+   "late": 48,
+   "n": 96,
+   "place": 38,
+   "reversed": 0,
+   "seconds_on_good": 1.286,
+   "wrong_approach": 0,
+   "wrong_grasp": 0,
+   "wrong_place": 0
+  },
+  "hash": "696d50804813e352",
+  "points": {
+   "approach": 0,
+   "early_approach_unseen": 0,
+   "early_good": 79,
+   "early_grasp_unseen": 0,
+   "error": 1,
+   "grasp": 80,
+   "late": 0,
+   "n": 80,
+   "place": 9,
+   "reversed": 0,
+   "seconds_on_good": 1.082,
+   "wrong_approach": 0,
+   "wrong_grasp": 0,
+   "wrong_place": 1
+  },
+  "seconds": 1.4496,
+  "steps": [
+   [
+    1,
+    0.535267
+   ],
+   [
+    100,
+    -0.192654
+   ],
+   [
+    200,
+    -0.181776
+   ],
+   [
+    300,
+    -0.170777
+   ],
+   [
+    400,
+    -0.175982
+   ],
+   [
+    500,
+    -0.222304
+   ]
+  ],
+  "train": {
+   "approach": 0,
+   "early_approach_unseen": 0,
+   "early_good": 1154,
+   "early_grasp_unseen": 0,
+   "error": 2,
+   "grasp": 1156,
+   "late": 240,
+   "n": 1200,
+   "place": 534,
+   "reversed": 0,
+   "seconds_on_good": 1.2295,
+   "wrong_approach": 0,
+   "wrong_grasp": 1,
+   "wrong_place": 1
+  }
+ },
+ "locked-82723-0.3": {
+  "all": {
+   "approach": 0,
+   "early_approach_unseen": 0,
+   "early_good": 211,
+   "early_grasp_unseen": 6,
+   "error": 20,
+   "grasp": 231,
+   "late": 48,
+   "n": 241,
+   "place": 205,
+   "reversed": 0,
+   "seconds_on_good": 1.6684,
+   "wrong_approach": 0,
+   "wrong_grasp": 12,
+   "wrong_place": 8
+  },
+  "distance": {
+   "approach": 0,
+   "early_approach_unseen": 0,
+   "early_good": 76,
+   "early_grasp_unseen": 6,
+   "error": 10,
+   "grasp": 86,
+   "late": 48,
+   "n": 96,
+   "place": 83,
+   "reversed": 0,
+   "seconds_on_good": 1.3222,
+   "wrong_approach": 0,
+   "wrong_grasp": 9,
+   "wrong_place": 1
+  },
+  "hash": "e7d357ea5c9b597b",
+  "points": {
+   "approach": 0,
+   "early_approach_unseen": 0,
+   "early_good": 71,
+   "early_grasp_unseen": 0,
+   "error": 9,
+   "grasp": 80,
+   "late": 0,
+   "n": 80,
+   "place": 64,
+   "reversed": 0,
+   "seconds_on_good": 1.3776,
+   "wrong_approach": 0,
+   "wrong_grasp": 3,
+   "wrong_place": 6
+  },
+  "seconds": 1.8717,
+  "steps": [
+   [
+    1,
+    0.414317
+   ],
+   [
+    100,
+    -0.429691
+   ],
+   [
+    200,
+    -0.470311
+   ],
+   [
+    300,
+    -0.487737
+   ],
+   [
+    400,
+    -0.397423
+   ],
+   [
+    500,
+    -0.536174
+   ]
+  ],
+  "train": {
+   "approach": 0,
+   "early_approach_unseen": 0,
+   "early_good": 1007,
+   "early_grasp_unseen": 146,
+   "error": 176,
+   "grasp": 1183,
+   "late": 240,
+   "n": 1200,
+   "place": 1080,
+   "reversed": 0,
+   "seconds_on_good": 1.8077,
+   "wrong_approach": 0,
+   "wrong_grasp": 176,
+   "wrong_place": 0
+  }
+ },
+ "permit-39125-0.15": {
+  "all": {
+   "approach": 222,
+   "early_approach_unseen": 48,
+   "early_good": 235,
+   "early_grasp_unseen": 0,
+   "error": 6,
+   "grasp": 232,
+   "late": 48,
+   "n": 241,
+   "place": 128,
+   "reversed": 65,
+   "seconds_on_good": 1.8188,
+   "wrong_approach": 72,
+   "wrong_grasp": 2,
+   "wrong_place": 4
+  },
+  "distance": {
+   "approach": 96,
+   "early_approach_unseen": 48,
+   "early_good": 94,
+   "early_grasp_unseen": 0,
+   "error": 2,
+   "grasp": 87,
+   "late": 48,
+   "n": 96,
+   "place": 56,
+   "reversed": 44,
+   "seconds_on_good": 1.77,
+   "wrong_approach": 50,
+   "wrong_grasp": 1,
+   "wrong_place": 1
+  },
+  "hash": "d3381b7fb83f2916",
+  "points": {
+   "approach": 79,
+   "early_approach_unseen": 0,
+   "early_good": 77,
+   "early_grasp_unseen": 0,
+   "error": 3,
+   "grasp": 80,
+   "late": 0,
+   "n": 80,
+   "place": 29,
+   "reversed": 17,
+   "seconds_on_good": 1.4763,
+   "wrong_approach": 18,
+   "wrong_grasp": 1,
+   "wrong_place": 2
+  },
+  "seconds": 2.6056,
+  "steps": [
+   [
+    1,
+    0.563352
+   ],
+   [
+    100,
+    -0.21079
+   ],
+   [
+    200,
+    -0.238683
+   ],
+   [
+    300,
+    -0.235033
+   ],
+   [
+    400,
+    -0.243913
+   ],
+   [
+    500,
+    -0.223065
+   ]
+  ],
+  "train": {
+   "approach": 855,
+   "early_approach_unseen": 240,
+   "early_good": 1199,
+   "early_grasp_unseen": 0,
+   "error": 1,
+   "grasp": 1154,
+   "late": 240,
+   "n": 1200,
+   "place": 723,
+   "reversed": 232,
+   "seconds_on_good": 1.6375,
+   "wrong_approach": 253,
+   "wrong_grasp": 1,
+   "wrong_place": 0
+  }
+ },
+ "permit-39125-0.3": {
+  "all": {
+   "approach": 228,
+   "early_approach_unseen": 48,
+   "early_good": 232,
+   "early_grasp_unseen": 0,
+   "error": 9,
+   "grasp": 233,
+   "late": 48,
+   "n": 241,
+   "place": 194,
+   "reversed": 62,
+   "seconds_on_good": 1.9417,
+   "wrong_approach": 68,
+   "wrong_grasp": 4,
+   "wrong_place": 5
+  },
+  "distance": {
+   "approach": 96,
+   "early_approach_unseen": 48,
+   "early_good": 91,
+   "early_grasp_unseen": 0,
+   "error": 5,
+   "grasp": 88,
+   "late": 48,
+   "n": 96,
+   "place": 80,
+   "reversed": 44,
+   "seconds_on_good": 1.955,
+   "wrong_approach": 50,
+   "wrong_grasp": 4,
+   "wrong_place": 1
+  },
+  "hash": "c4bc462e0e24e348",
+  "points": {
+   "approach": 78,
+   "early_approach_unseen": 0,
+   "early_good": 77,
+   "early_grasp_unseen": 0,
+   "error": 3,
+   "grasp": 80,
+   "late": 0,
+   "n": 80,
+   "place": 58,
+   "reversed": 18,
+   "seconds_on_good": 1.512,
+   "wrong_approach": 18,
+   "wrong_grasp": 0,
+   "wrong_place": 3
+  },
+  "seconds": 2.2095,
+  "steps": [
+   [
+    1,
+    0.398432
+   ],
+   [
+    100,
+    -0.505305
+   ],
+   [
+    200,
+    -0.581288
+   ],
+   [
+    300,
+    -0.542577
+   ],
+   [
+    400,
+    -0.543421
+   ],
+   [
+    500,
+    -0.518323
+   ]
+  ],
+  "train": {
+   "approach": 994,
+   "early_approach_unseen": 240,
+   "early_good": 1186,
+   "early_grasp_unseen": 0,
+   "error": 14,
+   "grasp": 1162,
+   "late": 240,
+   "n": 1200,
+   "place": 1011,
+   "reversed": 220,
+   "seconds_on_good": 1.7594,
+   "wrong_approach": 234,
+   "wrong_grasp": 12,
+   "wrong_place": 2
+  }
+ },
+ "permit-82723-0.15": {
+  "all": {
+   "approach": 222,
+   "early_approach_unseen": 46,
+   "early_good": 237,
+   "early_grasp_unseen": 0,
+   "error": 4,
+   "grasp": 231,
+   "late": 48,
+   "n": 241,
+   "place": 139,
+   "reversed": 67,
+   "seconds_on_good": 1.8078,
+   "wrong_approach": 76,
+   "wrong_grasp": 1,
+   "wrong_place": 3
+  },
+  "distance": {
+   "approach": 96,
+   "early_approach_unseen": 46,
+   "early_good": 96,
+   "early_grasp_unseen": 0,
+   "error": 0,
+   "grasp": 86,
+   "late": 48,
+   "n": 96,
+   "place": 62,
+   "reversed": 42,
+   "seconds_on_good": 1.7527,
+   "wrong_approach": 50,
+   "wrong_grasp": 0,
+   "wrong_place": 0
+  },
+  "hash": "64ca6992fdcf2571",
+  "points": {
+   "approach": 80,
+   "early_approach_unseen": 0,
+   "early_good": 77,
+   "early_grasp_unseen": 0,
+   "error": 3,
+   "grasp": 80,
+   "late": 0,
+   "n": 80,
+   "place": 33,
+   "reversed": 22,
+   "seconds_on_good": 1.4567,
+   "wrong_approach": 23,
+   "wrong_grasp": 1,
+   "wrong_place": 2
+  },
+  "seconds": 2.8981,
+  "steps": [
+   [
+    1,
+    0.515139
+   ],
+   [
+    100,
+    -0.210649
+   ],
+   [
+    200,
+    -0.228302
+   ],
+   [
+    300,
+    -0.230125
+   ],
+   [
+    400,
+    -0.219443
+   ],
+   [
+    500,
+    -0.276582
+   ]
+  ],
+  "train": {
+   "approach": 857,
+   "early_approach_unseen": 240,
+   "early_good": 1199,
+   "early_grasp_unseen": 0,
+   "error": 1,
+   "grasp": 1154,
+   "late": 240,
+   "n": 1200,
+   "place": 792,
+   "reversed": 218,
+   "seconds_on_good": 1.6439,
+   "wrong_approach": 233,
+   "wrong_grasp": 1,
+   "wrong_place": 0
+  }
+ },
+ "permit-82723-0.3": {
+  "all": {
+   "approach": 232,
+   "early_approach_unseen": 48,
+   "early_good": 231,
+   "early_grasp_unseen": 0,
+   "error": 10,
+   "grasp": 233,
+   "late": 48,
+   "n": 241,
+   "place": 185,
+   "reversed": 61,
+   "seconds_on_good": 1.9757,
+   "wrong_approach": 71,
+   "wrong_grasp": 6,
+   "wrong_place": 4
+  },
+  "distance": {
+   "approach": 96,
+   "early_approach_unseen": 48,
+   "early_good": 91,
+   "early_grasp_unseen": 0,
+   "error": 5,
+   "grasp": 88,
+   "late": 48,
+   "n": 96,
+   "place": 78,
+   "reversed": 39,
+   "seconds_on_good": 2.0434,
+   "wrong_approach": 50,
+   "wrong_grasp": 5,
+   "wrong_place": 0
+  },
+  "hash": "e31596de83def1ab",
+  "points": {
+   "approach": 80,
+   "early_approach_unseen": 0,
+   "early_good": 76,
+   "early_grasp_unseen": 0,
+   "error": 4,
+   "grasp": 80,
+   "late": 0,
+   "n": 80,
+   "place": 53,
+   "reversed": 18,
+   "seconds_on_good": 1.5556,
+   "wrong_approach": 17,
+   "wrong_grasp": 1,
+   "wrong_place": 3
+  },
+  "seconds": 2.3787,
+  "steps": [
+   [
+    1,
+    0.374425
+   ],
+   [
+    100,
+    -0.567993
+   ],
+   [
+    200,
+    -0.578357
+   ],
+   [
+    300,
+    -0.576382
+   ],
+   [
+    400,
+    -0.503351
+   ],
+   [
+    500,
+    -0.673179
+   ]
+  ],
+  "train": {
+   "approach": 985,
+   "early_approach_unseen": 240,
+   "early_good": 1191,
+   "early_grasp_unseen": 0,
+   "error": 9,
+   "grasp": 1162,
+   "late": 240,
+   "n": 1200,
+   "place": 996,
+   "reversed": 211,
+   "seconds_on_good": 1.7787,
+   "wrong_approach": 228,
+   "wrong_grasp": 7,
+   "wrong_place": 2
+  }
+ },
+ "strict-39125-0.15": {
+  "all": {
+   "approach": 141,
+   "early_approach_unseen": 0,
+   "early_good": 228,
+   "early_grasp_unseen": 0,
+   "error": 4,
+   "grasp": 228,
+   "late": 48,
+   "n": 241,
+   "place": 60,
+   "reversed": 0,
+   "seconds_on_good": 1.3912,
+   "wrong_approach": 1,
+   "wrong_grasp": 2,
+   "wrong_place": 2
+  },
+  "distance": {
+   "approach": 40,
+   "early_approach_unseen": 0,
+   "early_good": 86,
+   "early_grasp_unseen": 0,
+   "error": 1,
+   "grasp": 84,
+   "late": 48,
+   "n": 96,
+   "place": 34,
+   "reversed": 0,
+   "seconds_on_good": 1.277,
+   "wrong_approach": 0,
+   "wrong_grasp": 1,
+   "wrong_place": 0
+  },
+  "hash": "f83f700bbdb76ed8",
+  "points": {
+   "approach": 60,
+   "early_approach_unseen": 0,
+   "early_good": 78,
+   "early_grasp_unseen": 0,
+   "error": 2,
+   "grasp": 79,
+   "late": 0,
+   "n": 80,
+   "place": 5,
+   "reversed": 0,
+   "seconds_on_good": 1.0813,
+   "wrong_approach": 1,
+   "wrong_grasp": 1,
+   "wrong_place": 1
+  },
+  "seconds": 2.6172,
+  "steps": [
+   [
+    1,
+    0.735125
+   ],
+   [
+    100,
+    -0.160483
+   ],
+   [
+    200,
+    -0.18188
+   ],
+   [
+    300,
+    -0.184294
+   ],
+   [
+    400,
+    -0.191592
+   ],
+   [
+    500,
+    -0.163058
+   ]
+  ],
+  "train": {
+   "approach": 600,
+   "early_approach_unseen": 0,
+   "early_good": 1157,
+   "early_grasp_unseen": 0,
+   "error": 3,
+   "grasp": 1143,
+   "late": 240,
+   "n": 1200,
+   "place": 482,
+   "reversed": 2,
+   "seconds_on_good": 1.2368,
+   "wrong_approach": 0,
+   "wrong_grasp": 2,
+   "wrong_place": 1
+  }
+ },
+ "strict-39125-0.3": {
+  "all": {
+   "approach": 156,
+   "early_approach_unseen": 8,
+   "early_good": 195,
+   "early_grasp_unseen": 6,
+   "error": 37,
+   "grasp": 188,
+   "late": 48,
+   "n": 241,
+   "place": 201,
+   "reversed": 17,
+   "seconds_on_good": 1.7185,
+   "wrong_approach": 12,
+   "wrong_grasp": 28,
+   "wrong_place": 9
+  },
+  "distance": {
+   "approach": 43,
+   "early_approach_unseen": 8,
+   "early_good": 59,
+   "early_grasp_unseen": 6,
+   "error": 28,
+   "grasp": 81,
+   "late": 48,
+   "n": 96,
+   "place": 83,
+   "reversed": 15,
+   "seconds_on_good": 1.5943,
+   "wrong_approach": 11,
+   "wrong_grasp": 26,
+   "wrong_place": 2
+  },
+  "hash": "7ffd1e3ab4226b2f",
+  "points": {
+   "approach": 80,
+   "early_approach_unseen": 0,
+   "early_good": 74,
+   "early_grasp_unseen": 0,
+   "error": 6,
+   "grasp": 44,
+   "late": 0,
+   "n": 80,
+   "place": 64,
+   "reversed": 2,
+   "seconds_on_good": 1.2536,
+   "wrong_approach": 1,
+   "wrong_grasp": 2,
+   "wrong_place": 4
+  },
+  "seconds": 2.1883,
+  "steps": [
+   [
+    1,
+    0.54632
+   ],
+   [
+    100,
+    -0.324014
+   ],
+   [
+    200,
+    -0.504155
+   ],
+   [
+    300,
+    -0.375739
+   ],
+   [
+    400,
+    -0.394496
+   ],
+   [
+    500,
+    -0.380001
+   ]
+  ],
+  "train": {
+   "approach": 611,
+   "early_approach_unseen": 0,
+   "early_good": 1031,
+   "early_grasp_unseen": 240,
+   "error": 169,
+   "grasp": 1060,
+   "late": 240,
+   "n": 1200,
+   "place": 1052,
+   "reversed": 3,
+   "seconds_on_good": 1.871,
+   "wrong_approach": 0,
+   "wrong_grasp": 162,
+   "wrong_place": 7
+  }
+ },
+ "strict-82723-0.15": {
+  "all": {
+   "approach": 173,
+   "early_approach_unseen": 0,
+   "early_good": 229,
+   "early_grasp_unseen": 0,
+   "error": 3,
+   "grasp": 229,
+   "late": 48,
+   "n": 241,
+   "place": 72,
+   "reversed": 0,
+   "seconds_on_good": 1.4062,
+   "wrong_approach": 1,
+   "wrong_grasp": 1,
+   "wrong_place": 2
+  },
+  "distance": {
+   "approach": 58,
+   "early_approach_unseen": 0,
+   "early_good": 87,
+   "early_grasp_unseen": 0,
+   "error": 0,
+   "grasp": 85,
+   "late": 48,
+   "n": 96,
+   "place": 40,
+   "reversed": 0,
+   "seconds_on_good": 1.2867,
+   "wrong_approach": 0,
+   "wrong_grasp": 0,
+   "wrong_place": 0
+  },
+  "hash": "1d506c5a50767ff7",
+  "points": {
+   "approach": 65,
+   "early_approach_unseen": 0,
+   "early_good": 78,
+   "early_grasp_unseen": 0,
+   "error": 2,
+   "grasp": 79,
+   "late": 0,
+   "n": 80,
+   "place": 8,
+   "reversed": 0,
+   "seconds_on_good": 1.0662,
+   "wrong_approach": 1,
+   "wrong_grasp": 1,
+   "wrong_place": 1
+  },
+  "seconds": 2.3612,
+  "steps": [
+   [
+    1,
+    0.675548
+   ],
+   [
+    100,
+    -0.18155
+   ],
+   [
+    200,
+    -0.180915
+   ],
+   [
+    300,
+    -0.176662
+   ],
+   [
+    400,
+    -0.174539
+   ],
+   [
+    500,
+    -0.216986
+   ]
+  ],
+  "train": {
+   "approach": 725,
+   "early_approach_unseen": 0,
+   "early_good": 1153,
+   "early_grasp_unseen": 0,
+   "error": 6,
+   "grasp": 1148,
+   "late": 240,
+   "n": 1200,
+   "place": 512,
+   "reversed": 2,
+   "seconds_on_good": 1.2344,
+   "wrong_approach": 0,
+   "wrong_grasp": 4,
+   "wrong_place": 2
+  }
+ },
+ "strict-82723-0.3": {
+  "all": {
+   "approach": 201,
+   "early_approach_unseen": 0,
+   "early_good": 219,
+   "early_grasp_unseen": 4,
+   "error": 13,
+   "grasp": 209,
+   "late": 48,
+   "n": 241,
+   "place": 192,
+   "reversed": 1,
+   "seconds_on_good": 1.5593,
+   "wrong_approach": 1,
+   "wrong_grasp": 8,
+   "wrong_place": 5
+  },
+  "distance": {
+   "approach": 69,
+   "early_approach_unseen": 0,
+   "early_good": 77,
+   "early_grasp_unseen": 4,
+   "error": 10,
+   "grasp": 77,
+   "late": 48,
+   "n": 96,
+   "place": 83,
+   "reversed": 1,
+   "seconds_on_good": 1.2814,
+   "wrong_approach": 0,
+   "wrong_grasp": 8,
+   "wrong_place": 2
+  },
+  "hash": "2f23e79341d45eb6",
+  "points": {
+   "approach": 79,
+   "early_approach_unseen": 0,
+   "early_good": 78,
+   "early_grasp_unseen": 0,
+   "error": 2,
+   "grasp": 67,
+   "late": 0,
+   "n": 80,
+   "place": 56,
+   "reversed": 0,
+   "seconds_on_good": 1.2371,
+   "wrong_approach": 1,
+   "wrong_grasp": 0,
+   "wrong_place": 2
+  },
+  "seconds": 2.6199,
+  "steps": [
+   [
+    1,
+    0.514146
+   ],
+   [
+    100,
+    -0.399205
+   ],
+   [
+    200,
+    -0.462633
+   ],
+   [
+    300,
+    -0.491665
+   ],
+   [
+    400,
+    -0.398863
+   ],
+   [
+    500,
+    -0.517967
+   ]
+  ],
+  "train": {
+   "approach": 736,
+   "early_approach_unseen": 0,
+   "early_good": 1050,
+   "early_grasp_unseen": 100,
+   "error": 131,
+   "grasp": 1145,
+   "late": 240,
+   "n": 1200,
+   "place": 1026,
+   "reversed": 6,
+   "seconds_on_good": 1.6251,
+   "wrong_approach": 1,
+   "wrong_grasp": 124,
+   "wrong_place": 8
+  }
+ }
+}
