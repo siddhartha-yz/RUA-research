@@ -135,6 +135,11 @@ def inputs(root, files, scores=False):
         "credit": CREDIT,
     }
     if scores:
+        result["credit"] = (
+            "Adapted from Agent as Policy, Simulation Episodes, CC BY 4.0. "
+            "Selected numeric results and episode identifiers. Times rounded to six decimals."
+        )
+        result["license"] = "https://creativecommons.org/licenses/by/4.0/"
         result.update(rows=sorted(timings, key=lambda r: (r["task"], r["case"])))
     else:
         result.update(cases=tasks)
