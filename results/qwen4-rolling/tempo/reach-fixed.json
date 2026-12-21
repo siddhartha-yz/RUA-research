@@ -1,0 +1,178 @@
+{
+ "aligned": {
+  "correct": 41,
+  "error_mm": null,
+  "handoff": 44,
+  "held": 0,
+  "lift": 9,
+  "n": 50,
+  "p90_mm": null,
+  "per_task": {
+   "swap/1": 0,
+   "swap/2": 0,
+   "swap/4": 0,
+   "swap/8": 0,
+   "swap/9": 0
+  },
+  "restored": 2,
+  "right_and_failed": 41,
+  "success": 0,
+  "ticks_success": null
+ },
+ "local": {
+  "correct": 41,
+  "error_mm": 1.6218,
+  "handoff": 49,
+  "held": 4,
+  "lift": 37,
+  "n": 50,
+  "p90_mm": 8.8892,
+  "per_task": {
+   "swap/1": 0,
+   "swap/2": 0,
+   "swap/4": 0,
+   "swap/8": 4,
+   "swap/9": 0
+  },
+  "restored": 0,
+  "right_and_failed": 37,
+  "success": 4,
+  "ticks_success": 160.0
+ },
+ "moved": {
+  "correct": 41,
+  "error_mm": 1.6218,
+  "handoff": 49,
+  "held": 10,
+  "lift": 50,
+  "n": 50,
+  "p90_mm": 8.8892,
+  "per_task": {
+   "swap/1": 0,
+   "swap/2": 0,
+   "swap/4": 0,
+   "swap/8": 10,
+   "swap/9": 0
+  },
+  "restored": 0,
+  "right_and_failed": 31,
+  "success": 10,
+  "ticks_success": 111.0
+ },
+ "moved_minus_aligned": {
+  "both": 0,
+  "charged": [
+   -1.284,
+   -1.30303,
+   -1.265
+  ],
+  "images_agree": 50,
+  "lost": 0,
+  "n": 50,
+  "success": [
+   0.2,
+   0.2,
+   0.2
+  ],
+  "success_delta": null,
+  "success_ratio": null,
+  "won": 10
+ },
+ "moved_minus_local": {
+  "both": 4,
+  "charged": [
+   -0.963,
+   -1.19,
+   -0.731
+  ],
+  "images_agree": 50,
+  "lost": 0,
+  "n": 50,
+  "success": [
+   0.12,
+   0.06,
+   0.18
+  ],
+  "success_delta": -2.525,
+  "success_ratio": 0.6854,
+  "won": 6
+ },
+ "moved_minus_world_moved": {
+  "both": 9,
+  "charged": [
+   -0.128,
+   -0.401,
+   0.014
+  ],
+  "images_agree": 50,
+  "lost": 0,
+  "n": 50,
+  "success": [
+   0.02,
+   0.0,
+   0.06
+  ],
+  "success_delta": 0.0,
+  "success_ratio": 1.0,
+  "won": 1
+ },
+ "world": {
+  "correct": 41,
+  "error_mm": 1.6218,
+  "handoff": 42,
+  "held": 0,
+  "lift": 50,
+  "n": 50,
+  "p90_mm": 8.8892,
+  "per_task": {
+   "swap/1": 0,
+   "swap/2": 0,
+   "swap/4": 0,
+   "swap/8": 0,
+   "swap/9": 0
+  },
+  "restored": 0,
+  "right_and_failed": 41,
+  "success": 0,
+  "ticks_success": null
+ },
+ "world_moved": {
+  "correct": 41,
+  "error_mm": 1.6218,
+  "handoff": 49,
+  "held": 9,
+  "lift": 50,
+  "n": 50,
+  "p90_mm": 8.8892,
+  "per_task": {
+   "swap/1": 0,
+   "swap/2": 0,
+   "swap/4": 0,
+   "swap/8": 9,
+   "swap/9": 0
+  },
+  "restored": 0,
+  "right_and_failed": 32,
+  "success": 9,
+  "ticks_success": 111.0
+ },
+ "world_moved_minus_world": {
+  "both": 0,
+  "charged": [
+   -1.156,
+   -1.3,
+   -0.891
+  ],
+  "images_agree": 50,
+  "lost": 0,
+  "n": 50,
+  "success": [
+   0.18,
+   0.14,
+   0.2
+  ],
+  "success_delta": null,
+  "success_ratio": null,
+  "won": 9
+ }
+}

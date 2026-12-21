@@ -1,0 +1,166 @@
+{
+ "tracked": {
+  "1": {
+   "center_range_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "closest_planar_mm": 110.1,
+   "complete": 0,
+   "contact_rack": 9,
+   "first_rack_before_release": 9,
+   "handoff": 9,
+   "height_mm": 1046.7,
+   "n": 10,
+   "opened": 2,
+   "right": 9
+  },
+  "2": {
+   "center_range_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "closest_planar_mm": 29.2,
+   "complete": 6,
+   "contact_rack": 0,
+   "first_rack_before_release": 0,
+   "handoff": 7,
+   "height_mm": 1262.7,
+   "n": 10,
+   "opened": 7,
+   "right": 7
+  },
+  "4": {
+   "center_range_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "closest_planar_mm": 100.2,
+   "complete": 5,
+   "contact_rack": 0,
+   "first_rack_before_release": 0,
+   "handoff": 5,
+   "height_mm": 1299.7,
+   "n": 10,
+   "opened": 5,
+   "right": 5
+  },
+  "8": {
+   "center_range_mm": [
+    27.8,
+    24.6,
+    5.1
+   ],
+   "closest_planar_mm": 16.2,
+   "complete": 10,
+   "contact_rack": 0,
+   "first_rack_before_release": 0,
+   "handoff": 10,
+   "height_mm": 1036.9,
+   "n": 10,
+   "opened": 10,
+   "right": 10
+  },
+  "9": {
+   "center_range_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "closest_planar_mm": 119.85,
+   "complete": 1,
+   "contact_rack": 4,
+   "first_rack_before_release": 0,
+   "handoff": 10,
+   "height_mm": 1406.4,
+   "n": 10,
+   "opened": 10,
+   "right": 10
+  }
+ },
+ "world": {
+  "1": {
+   "center_range_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "closest_planar_mm": 177.8,
+   "complete": 0,
+   "contact_rack": 0,
+   "first_rack_before_release": 0,
+   "handoff": 9,
+   "height_mm": 946.9,
+   "n": 10,
+   "opened": 9,
+   "right": 9
+  },
+  "2": {
+   "center_range_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "closest_planar_mm": 61.4,
+   "complete": 7,
+   "contact_rack": 0,
+   "first_rack_before_release": 0,
+   "handoff": 7,
+   "height_mm": 1274.1,
+   "n": 10,
+   "opened": 7,
+   "right": 7
+  },
+  "4": {
+   "center_range_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "closest_planar_mm": 100.6,
+   "complete": 0,
+   "contact_rack": 0,
+   "first_rack_before_release": 0,
+   "handoff": 5,
+   "height_mm": 1260.5,
+   "n": 10,
+   "opened": 5,
+   "right": 5
+  },
+  "8": {
+   "center_range_mm": [
+    27.8,
+    24.6,
+    5.1
+   ],
+   "closest_planar_mm": 37.2,
+   "complete": 0,
+   "contact_rack": 10,
+   "first_rack_before_release": 1,
+   "handoff": 10,
+   "height_mm": 987.25,
+   "n": 10,
+   "opened": 10,
+   "right": 10
+  },
+  "9": {
+   "center_range_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "closest_planar_mm": 32.0,
+   "complete": 5,
+   "contact_rack": 10,
+   "first_rack_before_release": 1,
+   "handoff": 10,
+   "height_mm": 1230.15,
+   "n": 10,
+   "opened": 10,
+   "right": 10
+  }
+ }
+}
