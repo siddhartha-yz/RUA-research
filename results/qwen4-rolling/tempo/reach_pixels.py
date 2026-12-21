@@ -25,8 +25,9 @@ def conv(a, b, k=3, step=1):
 
 
 class Center(nn.Module):
-    def __init__(self):
+    def __init__(self, count=3):
         super().__init__()
+        self.count = count
         self.local = nn.Sequential(
             conv(3, 24, 5, 2),
             conv(24, 32),
@@ -35,7 +36,7 @@ class Center(nn.Module):
             conv(64, 64),
             conv(64, 64),
         )
-        self.head = nn.Sequential(conv(66, 48, 1), nn.Conv2d(48, 9, 1))
+        self.head = nn.Sequential(conv(66, 48, 1), nn.Conv2d(48, self.count * 3, 1))
         row, col = torch.meshgrid(
             torch.arange(32) * 4.0, torch.arange(32) * 4.0, indexing="ij"
         )
@@ -48,8 +49,8 @@ class Center(nn.Module):
         z = self.local(x)
         n = len(x)
         h = self.head(torch.cat((z, self.grid.expand(n, -1, -1, -1) * 3.0), dim=1))
-        score = h[:, :3].flatten(2)
-        offset = h[:, 3:].reshape(n, 3, 2, -1)
+        score = h[:, : self.count].flatten(2)
+        offset = h[:, self.count :].reshape(n, self.count, 2, -1)
         maps = score.float().softmax(-1)
         values = self.grid.unsqueeze(1).flatten(3) + offset * 0.025
         result = (maps.unsqueeze(2) * values).sum(-1)
@@ -92,7 +93,9 @@ def metric(guess, truth):
     values = {}
     xy = (guess - truth) * 1000.0
     e = np.linalg.norm(xy, axis=-1)
-    for i, key in enumerate(["bowl", "bottle", "plate"]):
+    for i, key in enumerate(
+        ["bowl", "bottle", "plate", "stove", "cabinet", "rack"][: e.shape[1]]
+    ):
         values[key] = {
             "p": np.percentile(e[:, i], [25, 50, 90, 95, 99, 100]).round(4).tolist(),
             "within5": int((e[:, i] < 5).sum()),
@@ -101,13 +104,13 @@ def metric(guess, truth):
     return values
 
 
-def fit(a):
+def fit(a, prepare=batches):
     torch.set_num_threads(1)
     torch.manual_seed(a.seed)
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
-    x, y, stats = batches(a.folder)
-    model = Center().cuda().to(memory_format=torch.channels_last)
+    x, y, stats = prepare(a.folder)
+    model = Center(y.shape[1]).cuda().to(memory_format=torch.channels_last)
     opt = torch.optim.AdamW(
         model.parameters(), lr=0.0015, weight_decay=0.002, betas=(0.9, 0.98), fused=True
     )

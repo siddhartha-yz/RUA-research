@@ -20,7 +20,7 @@ class Pixels:
         self.config = json.loads((path / "fit.json").read_bytes())
         model = path / "model.pt"
         assert digest(model) == self.config["digest"]
-        self.net = Center()
+        self.net = Center(self.config.get("count", 3))
         self.net.load_state_dict(
             torch.load(model, weights_only=True, map_location="cpu")
         )
