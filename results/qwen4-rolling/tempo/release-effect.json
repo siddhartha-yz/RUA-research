@@ -1,0 +1,554 @@
+{
+  "all": {
+    "methods": {
+      "always": {
+        "changed": 81,
+        "extra": 45,
+        "mean_s": 23.0901,
+        "n": 96,
+        "restored": 0,
+        "select_minus": {
+          "ci_pp": [
+            14.5833,
+            33.3333
+          ],
+          "ci_ratio": [
+            1.0,
+            1.219
+          ],
+          "ci_s": [
+            -1.8047,
+            -0.2843
+          ],
+          "cost_s": -1.0516,
+          "joint": 23,
+          "layouts": 24,
+          "loss": 3,
+          "n": 96,
+          "pp": 23.958,
+          "ratio": 1.108,
+          "undefined_draws": 0,
+          "win": 26
+        },
+        "still": 25,
+        "success": 26,
+        "wrong_start": 49
+      },
+      "freeze": {
+        "changed": 8,
+        "extra": 7,
+        "mean_s": 22.03385,
+        "n": 96,
+        "restored": 0,
+        "select_minus": {
+          "ci_pp": [
+            0.0,
+            0.0
+          ],
+          "ci_ratio": [
+            1.0,
+            1.0
+          ],
+          "ci_s": [
+            0.0,
+            0.0135
+          ],
+          "cost_s": 0.0047,
+          "joint": 49,
+          "layouts": 24,
+          "loss": 0,
+          "n": 96,
+          "pp": 0.0,
+          "ratio": 1.0,
+          "undefined_draws": 0,
+          "win": 0
+        },
+        "still": 47,
+        "success": 49,
+        "wrong_start": 1
+      },
+      "margin": {
+        "changed": 29,
+        "extra": 17,
+        "mean_s": 22.29948,
+        "n": 96,
+        "restored": 0,
+        "select_minus": {
+          "ci_pp": [
+            1.0417,
+            14.5833
+          ],
+          "ci_ratio": [
+            1.0,
+            1.0
+          ],
+          "ci_s": [
+            -0.8349,
+            0.2938
+          ],
+          "cost_s": -0.2609,
+          "joint": 40,
+          "layouts": 24,
+          "loss": 2,
+          "n": 96,
+          "pp": 7.292,
+          "ratio": 1.0,
+          "undefined_draws": 0,
+          "win": 9
+        },
+        "still": 39,
+        "success": 42,
+        "wrong_start": 11
+      },
+      "select": {
+        "changed": 0,
+        "extra": 7,
+        "mean_s": 22.03854,
+        "n": 96,
+        "restored": 0,
+        "still": 47,
+        "success": 49,
+        "wrong_start": 1
+      },
+      "swap": {
+        "changed": 74,
+        "extra": 72,
+        "mean_s": 26.0,
+        "n": 76,
+        "own_before": 44,
+        "peer_after": 47,
+        "peer_before": 1,
+        "restored": 0,
+        "still": 0,
+        "success": 0,
+        "transfer": 29,
+        "wrong_start": 1
+      },
+      "wait": {
+        "changed": 15,
+        "extra": 6,
+        "mean_s": 21.92969,
+        "n": 96,
+        "restored": 0,
+        "select_minus": {
+          "ci_pp": [
+            -7.2917,
+            1.0417
+          ],
+          "ci_ratio": [
+            1.0,
+            1.0
+          ],
+          "ci_s": [
+            -0.3339,
+            0.5344
+          ],
+          "cost_s": 0.1089,
+          "joint": 48,
+          "layouts": 24,
+          "loss": 4,
+          "n": 96,
+          "pp": -3.125,
+          "ratio": 1.0,
+          "undefined_draws": 0,
+          "win": 1
+        },
+        "still": 50,
+        "success": 52,
+        "wrong_start": 0
+      }
+    },
+    "uniform": {
+      "cost_s": {
+        "delta": -0.0725,
+        "interval": [
+          -0.4758,
+          0.2903
+        ],
+        "learned": 22.0385,
+        "random": 22.111
+      },
+      "early": 15,
+      "early_error": 1,
+      "initial_error": 49,
+      "n": 96,
+      "rate_pp": {
+        "delta": 1.1068,
+        "interval": [
+          -2.7995,
+          5.2091
+        ],
+        "learned": 51.0417,
+        "random": 49.9349
+      }
+    }
+  },
+  "compute_first": {
+    "methods": {
+      "always": {
+        "changed": 48,
+        "extra": 32,
+        "mean_s": 25.41042,
+        "n": 48,
+        "restored": 0,
+        "select_minus": {
+          "ci_pp": [
+            18.75,
+            47.9167
+          ],
+          "ci_ratio": [
+            1.3651,
+            1.3651
+          ],
+          "ci_s": [
+            -2.9011,
+            -0.9865
+          ],
+          "cost_s": -1.9406,
+          "joint": 1,
+          "layouts": 24,
+          "loss": 2,
+          "n": 48,
+          "pp": 33.333,
+          "ratio": 1.3651,
+          "undefined_draws": 3548,
+          "win": 18
+        },
+        "still": 3,
+        "success": 3,
+        "wrong_start": 38
+      },
+      "freeze": {
+        "changed": 0,
+        "extra": 2,
+        "mean_s": 23.46979,
+        "n": 48,
+        "restored": 0,
+        "select_minus": {
+          "ci_pp": [
+            0.0,
+            0.0
+          ],
+          "ci_ratio": [
+            1.0,
+            1.0
+          ],
+          "ci_s": [
+            0.0,
+            0.0
+          ],
+          "cost_s": 0.0,
+          "joint": 19,
+          "layouts": 24,
+          "loss": 0,
+          "n": 48,
+          "pp": 0.0,
+          "ratio": 1.0,
+          "undefined_draws": 0,
+          "win": 0
+        },
+        "still": 19,
+        "success": 19,
+        "wrong_start": 0
+      },
+      "margin": {
+        "changed": 12,
+        "extra": 9,
+        "mean_s": 23.86875,
+        "n": 48,
+        "restored": 0,
+        "select_minus": {
+          "ci_pp": [
+            0.0,
+            20.8333
+          ],
+          "ci_ratio": [
+            1.0,
+            1.0
+          ],
+          "ci_s": [
+            -0.9896,
+            0.2188
+          ],
+          "cost_s": -0.399,
+          "joint": 13,
+          "layouts": 24,
+          "loss": 1,
+          "n": 48,
+          "pp": 10.417,
+          "ratio": 1.0,
+          "undefined_draws": 0,
+          "win": 6
+        },
+        "still": 14,
+        "success": 14,
+        "wrong_start": 8
+      },
+      "select": {
+        "changed": 0,
+        "extra": 2,
+        "mean_s": 23.46979,
+        "n": 48,
+        "restored": 0,
+        "still": 19,
+        "success": 19,
+        "wrong_start": 0
+      },
+      "swap": {
+        "changed": 30,
+        "extra": 28,
+        "mean_s": 26.0,
+        "n": 30,
+        "own_before": 15,
+        "peer_after": 16,
+        "peer_before": 0,
+        "restored": 0,
+        "still": 0,
+        "success": 0,
+        "transfer": 8,
+        "wrong_start": 0
+      },
+      "wait": {
+        "changed": 0,
+        "extra": 2,
+        "mean_s": 23.46979,
+        "n": 48,
+        "restored": 0,
+        "select_minus": {
+          "ci_pp": [
+            0.0,
+            0.0
+          ],
+          "ci_ratio": [
+            1.0,
+            1.0
+          ],
+          "ci_s": [
+            0.0,
+            0.0
+          ],
+          "cost_s": 0.0,
+          "joint": 19,
+          "layouts": 24,
+          "loss": 0,
+          "n": 48,
+          "pp": 0.0,
+          "ratio": 1.0,
+          "undefined_draws": 0,
+          "win": 0
+        },
+        "still": 19,
+        "success": 19,
+        "wrong_start": 0
+      }
+    },
+    "uniform": {
+      "cost_s": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "learned": 23.4698,
+        "random": 23.4698
+      },
+      "early": 0,
+      "early_error": 0,
+      "initial_error": 38,
+      "n": 48,
+      "rate_pp": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "learned": 39.5833,
+        "random": 39.5833
+      }
+    }
+  },
+  "given_first": {
+    "methods": {
+      "always": {
+        "changed": 33,
+        "extra": 13,
+        "mean_s": 20.76979,
+        "n": 48,
+        "restored": 0,
+        "select_minus": {
+          "ci_pp": [
+            2.0833,
+            27.0833
+          ],
+          "ci_ratio": [
+            1.0,
+            1.2114
+          ],
+          "ci_s": [
+            -1.3,
+            0.973
+          ],
+          "cost_s": -0.1625,
+          "joint": 22,
+          "layouts": 24,
+          "loss": 1,
+          "n": 48,
+          "pp": 14.583,
+          "ratio": 1.1059,
+          "undefined_draws": 0,
+          "win": 8
+        },
+        "still": 22,
+        "success": 23,
+        "wrong_start": 11
+      },
+      "freeze": {
+        "changed": 8,
+        "extra": 5,
+        "mean_s": 20.59792,
+        "n": 48,
+        "restored": 0,
+        "select_minus": {
+          "ci_pp": [
+            0.0,
+            0.0
+          ],
+          "ci_ratio": [
+            1.0,
+            1.0
+          ],
+          "ci_s": [
+            0.0,
+            0.0271
+          ],
+          "cost_s": 0.0094,
+          "joint": 30,
+          "layouts": 24,
+          "loss": 0,
+          "n": 48,
+          "pp": 0.0,
+          "ratio": 1.0,
+          "undefined_draws": 0,
+          "win": 0
+        },
+        "still": 28,
+        "success": 30,
+        "wrong_start": 1
+      },
+      "margin": {
+        "changed": 17,
+        "extra": 8,
+        "mean_s": 20.73021,
+        "n": 48,
+        "restored": 0,
+        "select_minus": {
+          "ci_pp": [
+            -4.1667,
+            12.5
+          ],
+          "ci_ratio": [
+            1.0,
+            1.0
+          ],
+          "ci_s": [
+            -1.0771,
+            0.7854
+          ],
+          "cost_s": -0.1229,
+          "joint": 27,
+          "layouts": 24,
+          "loss": 1,
+          "n": 48,
+          "pp": 4.167,
+          "ratio": 1.0,
+          "undefined_draws": 0,
+          "win": 3
+        },
+        "still": 25,
+        "success": 28,
+        "wrong_start": 3
+      },
+      "select": {
+        "changed": 0,
+        "extra": 5,
+        "mean_s": 20.60729,
+        "n": 48,
+        "restored": 0,
+        "still": 28,
+        "success": 30,
+        "wrong_start": 1
+      },
+      "swap": {
+        "changed": 44,
+        "extra": 44,
+        "mean_s": 26.0,
+        "n": 46,
+        "own_before": 29,
+        "peer_after": 31,
+        "peer_before": 1,
+        "restored": 0,
+        "still": 0,
+        "success": 0,
+        "transfer": 21,
+        "wrong_start": 1
+      },
+      "wait": {
+        "changed": 15,
+        "extra": 4,
+        "mean_s": 20.38958,
+        "n": 48,
+        "restored": 0,
+        "select_minus": {
+          "ci_pp": [
+            -14.5833,
+            2.0833
+          ],
+          "ci_ratio": [
+            1.0,
+            1.0
+          ],
+          "ci_s": [
+            -0.6677,
+            1.0688
+          ],
+          "cost_s": 0.2177,
+          "joint": 29,
+          "layouts": 24,
+          "loss": 4,
+          "n": 48,
+          "pp": -6.25,
+          "ratio": 1.0,
+          "undefined_draws": 0,
+          "win": 1
+        },
+        "still": 31,
+        "success": 33,
+        "wrong_start": 0
+      }
+    },
+    "uniform": {
+      "cost_s": {
+        "delta": 0.0989,
+        "interval": [
+          -0.6077,
+          0.8344
+        ],
+        "learned": 20.6073,
+        "random": 20.5084
+      },
+      "early": 15,
+      "early_error": 1,
+      "initial_error": 11,
+      "n": 48,
+      "rate_pp": {
+        "delta": 0.2604,
+        "interval": [
+          -7.2483,
+          7.6389
+        ],
+        "learned": 62.5,
+        "random": 62.2396
+      }
+    }
+  }
+}

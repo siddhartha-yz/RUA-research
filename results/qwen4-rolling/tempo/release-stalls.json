@@ -1,0 +1,159 @@
+{
+  "comparisons": {
+    "always": {
+      "ci_pp": [
+        14.4737,
+        35.5263
+      ],
+      "ci_ratio": [
+        1.0861,
+        1.2367
+      ],
+      "ci_s": [
+        -1.6947,
+        -0.0947
+      ],
+      "cost_s": -0.8677,
+      "joint": 17,
+      "layouts": 19,
+      "loss": 5,
+      "n": 76,
+      "pp": 25.0,
+      "ratio": 1.1397,
+      "undefined_draws": 0,
+      "win": 24
+    },
+    "margin": {
+      "ci_pp": [
+        -6.5789,
+        17.1053
+      ],
+      "ci_ratio": [
+        1.0,
+        1.0552
+      ],
+      "ci_s": [
+        -1.0928,
+        0.6751
+      ],
+      "cost_s": -0.2039,
+      "joint": 29,
+      "layouts": 19,
+      "loss": 8,
+      "n": 76,
+      "pp": 5.263,
+      "ratio": 1.0083,
+      "undefined_draws": 0,
+      "win": 12
+    },
+    "wait": {
+      "ci_pp": [
+        -6.5789,
+        14.4737
+      ],
+      "ci_ratio": [
+        0.9617,
+        1.0324
+      ],
+      "ci_s": [
+        -1.1118,
+        0.4428
+      ],
+      "cost_s": -0.3204,
+      "joint": 29,
+      "layouts": 19,
+      "loss": 9,
+      "n": 76,
+      "pp": 3.947,
+      "ratio": 1.0031,
+      "undefined_draws": 0,
+      "win": 12
+    }
+  },
+  "description": {
+    "always": {
+      "charged_s": 22.6606,
+      "choices": 65,
+      "complete": 22,
+      "early": 76,
+      "early_errors": 39,
+      "n": 76
+    },
+    "margin": {
+      "charged_s": 21.9968,
+      "choices": 60,
+      "complete": 37,
+      "early": 29,
+      "early_errors": 9,
+      "n": 76
+    },
+    "select": {
+      "charged_s": 21.7928,
+      "choices": 64,
+      "complete": 41,
+      "early": 9,
+      "early_errors": 1,
+      "n": 76
+    },
+    "wait": {
+      "charged_s": 22.1132,
+      "choices": 61,
+      "complete": 38,
+      "early": 0,
+      "early_errors": 0,
+      "n": 76
+    }
+  },
+  "exclude": [
+    [
+      32401,
+      2,
+      [
+        [
+          "select",
+          1240.1609
+        ]
+      ]
+    ],
+    [
+      32404,
+      0,
+      [
+        [
+          "margin",
+          23474.58231
+        ]
+      ]
+    ],
+    [
+      32405,
+      0,
+      [
+        [
+          "margin",
+          17695.51915
+        ]
+      ]
+    ],
+    [
+      32410,
+      3,
+      [
+        [
+          "select",
+          1000.25951
+        ]
+      ]
+    ],
+    [
+      32415,
+      3,
+      [
+        [
+          "wait",
+          7967.8993
+        ]
+      ]
+    ]
+  ]
+}
