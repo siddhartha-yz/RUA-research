@@ -1,0 +1,132 @@
+{
+ "attempts": 2688,
+ "batches": {
+  "am-dev": {
+   "archive_sha256_prefix": "2c88a307bc0ab85d51cebe9c",
+   "layouts": 4,
+   "results": {
+    "carry": {
+     "n": 32,
+     "stable_extra_50": 15,
+     "success": 16
+    }
+   },
+   "trials": 32
+  },
+  "cv-B": {
+   "archive_sha256_prefix": "f607e6df1bc210873a93945b",
+   "layouts": 24,
+   "results": {
+    "cold": {
+     "n": 192,
+     "stable_extra_50": 104,
+     "success": 120
+    },
+    "movie": {
+     "n": 192,
+     "stable_extra_50": 79,
+     "success": 89
+    },
+    "off": {
+     "n": 192,
+     "stable_extra_50": 51,
+     "success": 53
+    },
+    "stale": {
+     "n": 192,
+     "stable_extra_50": 50,
+     "success": 62
+    }
+   },
+   "trials": 768
+  },
+  "pm-main": {
+   "archive_sha256_prefix": "e1575fdea1e0f04a099d5906",
+   "layouts": 32,
+   "results": {
+    "locked": {
+     "n": 256,
+     "stable_extra_50": 147,
+     "success": 171
+    },
+    "old": {
+     "n": 256,
+     "stable_extra_50": 119,
+     "success": 139
+    },
+    "wait": {
+     "n": 256,
+     "stable_extra_50": 90,
+     "success": 105
+    }
+   },
+   "trials": 768
+  },
+  "pm-ora": {
+   "archive_sha256_prefix": "b92252c9307eda3cfac3be73",
+   "layouts": 32,
+   "results": {
+    "ora": {
+     "n": 256,
+     "stable_extra_50": 6,
+     "success": 6
+    }
+   },
+   "trials": 256
+  },
+  "pm-pi": {
+   "archive_sha256_prefix": "64d52a9f8c78fbbd0bf46038",
+   "layouts": 6,
+   "results": {
+    "direct": {
+     "n": 48,
+     "stable_extra_50": 40,
+     "success": 42
+    },
+    "raw": {
+     "n": 48,
+     "stable_extra_50": 10,
+     "success": 12
+    }
+   },
+   "trials": 96
+  },
+  "rv-Pi": {
+   "archive_sha256_prefix": "451ed5e88bcb7fb7ae429664",
+   "layouts": 24,
+   "results": {
+    "direct": {
+     "n": 192,
+     "stable_extra_50": 184,
+     "success": 188
+    },
+    "raw": {
+     "n": 192,
+     "stable_extra_50": 57,
+     "success": 64
+    }
+   },
+   "trials": 384
+  },
+  "rv-long": {
+   "archive_sha256_prefix": "bf80b3b48896aca637c282a4",
+   "layouts": 24,
+   "results": {
+    "carry": {
+     "n": 192,
+     "stable_extra_50": 102,
+     "success": 115
+    },
+    "erase": {
+     "n": 192,
+     "stable_extra_50": 107,
+     "success": 122
+    }
+   },
+   "trials": 384
+  }
+ },
+ "development_attempts": 32,
+ "layout_variant_keys": 672,
+ "layouts": 84
+}
