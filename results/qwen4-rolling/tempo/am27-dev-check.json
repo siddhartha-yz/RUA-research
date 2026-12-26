@@ -1,0 +1,77 @@
+{
+ "matching_first_80_steps": 32,
+ "n": 32,
+ "placebo-flip": {
+  "both_returned": 27,
+  "changed_top_choice_with_both": 18,
+  "to_original": {
+   "hand": 0,
+   "hand_and_readout": 0,
+   "hand_and_word": 0,
+   "hand_readout_word": 0,
+   "readout": 0,
+   "word": 1
+  },
+  "to_other": {
+   "hand": 16,
+   "hand_and_readout": 16,
+   "hand_and_word": 6,
+   "hand_readout_word": 6,
+   "readout": 17,
+   "word": 6
+  }
+ },
+ "requests": 120,
+ "restored_frames_by_arm": {
+  "flip": 1,
+  "placebo": 1,
+  "repeat": 1,
+  "same": 1
+ },
+ "same-placebo": {
+  "both_returned": 25,
+  "changed_top_choice_with_both": 5,
+  "to_original": {
+   "hand": 2,
+   "hand_and_readout": 2,
+   "hand_and_word": 0,
+   "hand_readout_word": 0,
+   "readout": 3,
+   "word": 0
+  },
+  "to_other": {
+   "hand": 0,
+   "hand_and_readout": 0,
+   "hand_and_word": 0,
+   "hand_readout_word": 0,
+   "readout": 0,
+   "word": 1
+  }
+ },
+ "same-repeat": {
+  "both_returned": 25,
+  "changed_top_choice_with_both": 4,
+  "to_original": {
+   "hand": 1,
+   "hand_and_readout": 1,
+   "hand_and_word": 0,
+   "hand_readout_word": 0,
+   "readout": 1,
+   "word": 0
+  },
+  "to_other": {
+   "hand": 2,
+   "hand_and_readout": 2,
+   "hand_and_word": 0,
+   "hand_readout_word": 0,
+   "readout": 2,
+   "word": 0
+  }
+ },
+ "top_other_target": {
+  "flip": 21,
+  "placebo": 1,
+  "repeat": 6,
+  "same": 5
+ }
+}

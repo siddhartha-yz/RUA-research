@@ -8,14 +8,14 @@ import argparse
 from pathlib import Path
 
 import numpy as np
+
 from act import Infer
 from contest_live import digest
 from demos import store
+from extract import read
 from permit_live import Translator
 from pulse_swap import execute
 from pulse_task import Display
-
-from extract import read
 
 MODES = ("identical", "free", "firm", "no_place", "no_final", "wait", "invert")
 
@@ -131,6 +131,10 @@ def run(a):
                     / f"{i:03d}"
                     / str(k)
                 )
+                # demos.store publishes JSON atomically after the arrays. This
+                # only overlaps jobs. The final sweep requires every source.
+                if a.only_finished and not f.with_suffix(".json").is_file():
+                    continue
                 r, signals = events(f, translator, a.kind)
                 assert (r["weights"], r["readout"], r["gate_tag"]) == tags
                 assert (r["case"], r["pair"]) == (i, k)
@@ -166,4 +170,9 @@ if __name__ == "__main__":
     p.add_argument("--methods", choices=MODES, nargs="+", default=MODES)
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--rank", type=int, default=0)
+    p.add_argument(
+        "--only-finished",
+        action="store_true",
+        help="Start available trials while the live batch runs. Omit on the final sweep.",
+    )
     run(p.parse_args())

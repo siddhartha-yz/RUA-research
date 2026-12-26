@@ -1,0 +1,178 @@
+{
+ "at_deadline_only": 1,
+ "identical": {
+  "both_original_faster": 0,
+  "both_original_slower": 0,
+  "both_same_steps": 172,
+  "both_success": 172,
+  "branch_only": 0,
+  "by10": 122,
+  "by8": 34,
+  "different_actions": 0,
+  "held": 148,
+  "mean_sim_seconds": 10.15723,
+  "original_minus_branch": {
+   "by8_pp": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "safe_success_pp": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "sim_seconds": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success_pp": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "wrong_lift_pp": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "original_only": 0,
+  "safe_success": 171,
+  "success": 172,
+  "wrong_lift": 30
+ },
+ "identical_motion_trials": 256,
+ "motor_rgb_frames_restored": 1,
+ "no_final": {
+  "both_original_faster": 8,
+  "both_original_slower": 48,
+  "both_same_steps": 48,
+  "both_success": 104,
+  "branch_only": 11,
+  "by10": 84,
+  "by8": 29,
+  "different_actions": 195,
+  "held": 87,
+  "mean_sim_seconds": 10.68906,
+  "original_minus_branch": {
+   "by8_pp": [
+    1.95312,
+    -1.17188,
+    5.07812
+   ],
+   "safe_success_pp": [
+    21.875,
+    15.625,
+    28.51562
+   ],
+   "sim_seconds": [
+    -0.53184,
+    -0.7586,
+    -0.31582
+   ],
+   "success_pp": [
+    22.26562,
+    16.01562,
+    28.90625
+   ],
+   "wrong_lift_pp": [
+    2.73438,
+    -0.39062,
+    5.85938
+   ]
+  },
+  "original_only": 68,
+  "safe_success": 115,
+  "success": 115,
+  "wrong_lift": 23
+ },
+ "no_place": {
+  "both_original_faster": 44,
+  "both_original_slower": 20,
+  "both_same_steps": 70,
+  "both_success": 134,
+  "branch_only": 2,
+  "by10": 100,
+  "by8": 23,
+  "different_actions": 141,
+  "held": 115,
+  "mean_sim_seconds": 10.55059,
+  "original_minus_branch": {
+   "by8_pp": [
+    4.29688,
+    1.5625,
+    7.03125
+   ],
+   "safe_success_pp": [
+    14.0625,
+    9.375,
+    19.53125
+   ],
+   "sim_seconds": [
+    -0.39336,
+    -0.54649,
+    -0.26308
+   ],
+   "success_pp": [
+    14.0625,
+    9.375,
+    19.53125
+   ],
+   "wrong_lift_pp": [
+    0.78125,
+    0.0,
+    1.95312
+   ]
+  },
+  "original_only": 38,
+  "safe_success": 135,
+  "success": 136,
+  "wrong_lift": 28
+ },
+ "trials_using_saved_motor_rgb": 1,
+ "wait": {
+  "both_original_faster": 86,
+  "both_original_slower": 2,
+  "both_same_steps": 4,
+  "both_success": 92,
+  "branch_only": 8,
+  "by10": 46,
+  "by8": 1,
+  "different_actions": 237,
+  "held": 83,
+  "mean_sim_seconds": 11.2793,
+  "original_minus_branch": {
+   "by8_pp": [
+    12.89062,
+    9.76562,
+    16.40625
+   ],
+   "safe_success_pp": [
+    27.73438,
+    22.26562,
+    33.20312
+   ],
+   "sim_seconds": [
+    -1.12207,
+    -1.27207,
+    -0.98652
+   ],
+   "success_pp": [
+    28.125,
+    23.04688,
+    33.59375
+   ],
+   "wrong_lift_pp": [
+    5.85938,
+    2.73438,
+    9.375
+   ]
+  },
+  "original_only": 80,
+  "safe_success": 100,
+  "success": 100,
+  "wrong_lift": 15
+ }
+}

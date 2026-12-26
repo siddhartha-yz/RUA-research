@@ -1,0 +1,5271 @@
+{
+ "contact": {
+  "all": {
+   "action_only": 145,
+   "actual_used": 256,
+   "age_ms": 100.1335,
+   "all_tokens": 864.5,
+   "answer_s": 5.5721,
+   "by10": 136,
+   "by8": 73,
+   "commit_s": 5.4005,
+   "complete": 167,
+   "correct_item": 179,
+   "cost_s": 9.68346,
+   "decision_lag_ms": 75.7512,
+   "decisions": 166,
+   "earliest_s": 0.5007,
+   "ever": 172,
+   "fallback": 0,
+   "first_motion_s": 0.5504,
+   "first_wrong_but_success": 76,
+   "held": 136,
+   "idle_ticks": 36.0,
+   "interrupt_ms": 42.3128,
+   "layouts": 32,
+   "lead_s": 4.9741,
+   "median_s": 8.2501,
+   "missed_ticks": 3,
+   "monitor": 27,
+   "motor_ms": 2.1014,
+   "moved_before": 219,
+   "moved_success": 154,
+   "n": 256,
+   "no_choice": 54,
+   "perfect": 1,
+   "perfect_decisions": 0,
+   "pickup": 256,
+   "pre_camera": 253,
+   "pre_lift": 0,
+   "pre_sent": 253,
+   "pre_wrong": 118,
+   "prefix_tokens": 284.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 27,
+   "start_s": 0.5504,
+   "streamed": 256,
+   "text_after_deadline": 43,
+   "ticks": 49579,
+   "total_worker_s": 10.3251,
+   "updated_ms": 256.9377,
+   "used_wrong": 120,
+   "word_only": 6,
+   "worst_ms": 37.1271,
+   "wrong_lift": 35,
+   "wrong_pickup": 120,
+   "wrong_stable": 29
+  },
+  "authorization": {
+   "all": {
+    "approach": {
+     "active": 256,
+     "correct": 136,
+     "first_view": 253,
+     "issued": 256,
+     "median_s": 0.4622,
+     "step": 32.0,
+     "wrong_active": 120,
+     "wrong_first": 118
+    },
+    "before_text_or_missing": 256,
+    "complete": 167,
+    "complete_no_choice": 22,
+    "early_goal": 182,
+    "early_goal_right": 164,
+    "early_goal_success": 135,
+    "first_same_as_final": 121,
+    "grasp": {
+     "active": 231,
+     "correct": 204,
+     "first_view": 21,
+     "issued": 233,
+     "median_s": 3.4488,
+     "step": 432.0,
+     "wrong_active": 28,
+     "wrong_first": 2
+    },
+    "grip_before_answer": 198,
+    "grip_command_s": 4.2253,
+    "hold_s": 1.25,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 120,
+    "moved_wrong_lift": 20,
+    "moved_wrong_success": 76,
+    "n": 256,
+    "other_success": 6,
+    "paused": 225,
+    "paused_to_end": 10,
+    "place": {
+     "active": 122,
+     "correct": 191,
+     "first_view": 36,
+     "issued": 201,
+     "median_s": 4.1631,
+     "step": 544.0,
+     "wrong_active": 6,
+     "wrong_first": 0
+    },
+    "switched_right": 92,
+    "switched_success": 70,
+    "task_and_lm_s": 10.21934,
+    "tentative_closed": 0,
+    "tentative_moved": 256,
+    "wrong_approach": 120,
+    "wrong_lift": 35
+   },
+   "current": {
+    "approach": {
+     "active": 128,
+     "correct": 67,
+     "first_view": 126,
+     "issued": 128,
+     "median_s": 0.4581,
+     "step": 32.0,
+     "wrong_active": 61,
+     "wrong_first": 60
+    },
+    "before_text_or_missing": 128,
+    "complete": 74,
+    "complete_no_choice": 14,
+    "early_goal": 84,
+    "early_goal_right": 72,
+    "early_goal_success": 59,
+    "first_same_as_final": 48,
+    "grasp": {
+     "active": 111,
+     "correct": 97,
+     "first_view": 19,
+     "issued": 112,
+     "median_s": 3.5953,
+     "step": 460.0,
+     "wrong_active": 15,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 100,
+    "grip_command_s": 4.2003,
+    "hold_s": 1.775,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 61,
+    "moved_wrong_lift": 11,
+    "moved_wrong_success": 33,
+    "n": 128,
+    "other_success": 5,
+    "paused": 104,
+    "paused_to_end": 7,
+    "place": {
+     "active": 68,
+     "correct": 88,
+     "first_view": 0,
+     "issued": 96,
+     "median_s": 4.7256,
+     "step": 656.0,
+     "wrong_active": 5,
+     "wrong_first": 0
+    },
+    "switched_right": 44,
+    "switched_success": 32,
+    "task_and_lm_s": 10.80803,
+    "tentative_closed": 0,
+    "tentative_moved": 128,
+    "wrong_approach": 61,
+    "wrong_lift": 20
+   },
+   "future": {
+    "approach": {
+     "active": 128,
+     "correct": 69,
+     "first_view": 127,
+     "issued": 128,
+     "median_s": 0.4831,
+     "step": 36.0,
+     "wrong_active": 59,
+     "wrong_first": 58
+    },
+    "before_text_or_missing": 128,
+    "complete": 93,
+    "complete_no_choice": 8,
+    "early_goal": 98,
+    "early_goal_right": 92,
+    "early_goal_success": 76,
+    "first_same_as_final": 73,
+    "grasp": {
+     "active": 120,
+     "correct": 107,
+     "first_view": 2,
+     "issued": 121,
+     "median_s": 3.2747,
+     "step": 408.0,
+     "wrong_active": 13,
+     "wrong_first": 2
+    },
+    "grip_before_answer": 98,
+    "grip_command_s": 4.2501,
+    "hold_s": 1.05,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 59,
+    "moved_wrong_lift": 9,
+    "moved_wrong_success": 43,
+    "n": 128,
+    "other_success": 1,
+    "paused": 121,
+    "paused_to_end": 3,
+    "place": {
+     "active": 54,
+     "correct": 103,
+     "first_view": 36,
+     "issued": 105,
+     "median_s": 3.2869,
+     "step": 424.0,
+     "wrong_active": 1,
+     "wrong_first": 0
+    },
+    "switched_right": 48,
+    "switched_success": 38,
+    "task_and_lm_s": 9.63064,
+    "tentative_closed": 0,
+    "tentative_moved": 128,
+    "wrong_approach": 59,
+    "wrong_lift": 15
+   }
+  },
+  "inventory": {
+   "action_only": 74,
+   "actual_used": 128,
+   "age_ms": 100.1309,
+   "all_tokens": 825.5,
+   "answer_s": 5.1824,
+   "by10": 70,
+   "by8": 42,
+   "commit_s": 5.0504,
+   "complete": 80,
+   "correct_item": 87,
+   "cost_s": 9.59068,
+   "decision_lag_ms": 76.8723,
+   "decisions": 82,
+   "earliest_s": 0.5007,
+   "ever": 83,
+   "fallback": 0,
+   "first_motion_s": 0.5504,
+   "first_wrong_but_success": 36,
+   "held": 65,
+   "idle_ticks": 32.0,
+   "interrupt_ms": 41.3711,
+   "layouts": 16,
+   "lead_s": 4.5945,
+   "median_s": 7.9001,
+   "missed_ticks": 3,
+   "monitor": 11,
+   "motor_ms": 1.8981,
+   "moved_before": 111,
+   "moved_success": 73,
+   "n": 128,
+   "no_choice": 27,
+   "perfect": 1,
+   "perfect_decisions": 0,
+   "pickup": 128,
+   "pre_camera": 125,
+   "pre_lift": 0,
+   "pre_sent": 125,
+   "pre_wrong": 58,
+   "prefix_tokens": 283.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 14,
+   "start_s": 0.5504,
+   "streamed": 128,
+   "text_after_deadline": 24,
+   "ticks": 24552,
+   "total_worker_s": 10.0501,
+   "updated_ms": 263.1451,
+   "used_wrong": 60,
+   "word_only": 3,
+   "worst_ms": 37.1271,
+   "wrong_lift": 17,
+   "wrong_pickup": 60,
+   "wrong_stable": 18
+  },
+  "pairs": {
+   "comparison": {
+    "both": 54,
+    "changed": 71,
+    "choices": 56,
+    "monitor": 1,
+    "n": 128,
+    "same_prefix": 17,
+    "valid": 81
+   },
+   "flash": {
+    "both": 57,
+    "changed": 71,
+    "choices": 57,
+    "monitor": 3,
+    "n": 128,
+    "same_prefix": 2,
+    "valid": 84
+   },
+   "swap_changed": {
+    "both": 20,
+    "changed": 39,
+    "choices": 23,
+    "monitor": 0,
+    "n": 64,
+    "same_prefix": 7,
+    "valid": 42
+   },
+   "swap_fixed": {
+    "both": 33,
+    "changed": 9,
+    "choices": 30,
+    "monitor": 0,
+    "n": 64,
+    "same_prefix": 6,
+    "valid": 39
+   }
+  },
+  "route": {
+   "action_only": 71,
+   "actual_used": 128,
+   "age_ms": 100.1354,
+   "all_tokens": 923.5,
+   "answer_s": 5.8629,
+   "by10": 66,
+   "by8": 31,
+   "commit_s": 5.7503,
+   "complete": 87,
+   "correct_item": 92,
+   "cost_s": 9.77623,
+   "decision_lag_ms": 74.8656,
+   "decisions": 84,
+   "earliest_s": 0.5007,
+   "ever": 89,
+   "fallback": 0,
+   "first_motion_s": 0.5504,
+   "first_wrong_but_success": 40,
+   "held": 71,
+   "idle_ticks": 44.0,
+   "interrupt_ms": 43.6422,
+   "layouts": 16,
+   "lead_s": 5.3706,
+   "median_s": 8.6001,
+   "missed_ticks": 0,
+   "monitor": 16,
+   "motor_ms": 2.144,
+   "moved_before": 108,
+   "moved_success": 81,
+   "n": 128,
+   "no_choice": 27,
+   "perfect": 0,
+   "perfect_decisions": 0,
+   "pickup": 128,
+   "pre_camera": 128,
+   "pre_lift": 0,
+   "pre_sent": 128,
+   "pre_wrong": 60,
+   "prefix_tokens": 284.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 13,
+   "start_s": 0.5504,
+   "streamed": 128,
+   "text_after_deadline": 19,
+   "ticks": 25027,
+   "total_worker_s": 10.3751,
+   "updated_ms": 252.9515,
+   "used_wrong": 60,
+   "word_only": 3,
+   "worst_ms": 7.718,
+   "wrong_lift": 18,
+   "wrong_pickup": 60,
+   "wrong_stable": 11
+  }
+ },
+ "contact:free": {
+  "all": {
+   "both": 98,
+   "ci_pp": [
+    6.64062,
+    23.4375
+   ],
+   "ci_ratio": [
+    1.02113,
+    1.12096
+   ],
+   "ci_s": [
+    -0.58982,
+    0.08634
+   ],
+   "decisions": {
+    "ci_pp": [
+     -7.8125,
+     6.64062
+    ],
+    "pp": -0.3906
+   },
+   "gain": 69,
+   "loss": 31,
+   "monitor": {
+    "ci_pp": [
+     -8.59375,
+     1.17188
+    ],
+    "pp": -3.9062
+   },
+   "pp": 14.8438,
+   "ratio": 1.0636,
+   "sec": -0.25116,
+   "undefined": 0
+  },
+  "current": {
+   "both": 43,
+   "ci_pp": [
+    -0.78125,
+    20.3125
+   ],
+   "ci_ratio": [
+    0.9847,
+    1.12605
+   ],
+   "ci_s": [
+    -0.57342,
+    0.29574
+   ],
+   "decisions": {
+    "ci_pp": [
+     -9.375,
+     15.625
+    ],
+    "pp": 3.125
+   },
+   "gain": 31,
+   "loss": 19,
+   "monitor": {
+    "ci_pp": [
+     -13.28125,
+     -0.78125
+    ],
+    "pp": -7.0312
+   },
+   "pp": 9.375,
+   "ratio": 1.0621,
+   "sec": -0.14921,
+   "undefined": 0
+  },
+  "future": {
+   "both": 55,
+   "ci_pp": [
+    10.9375,
+    29.6875
+   ],
+   "ci_ratio": [
+    1.0146,
+    1.13636
+   ],
+   "ci_s": [
+    -0.7504,
+    0.03284
+   ],
+   "decisions": {
+    "ci_pp": [
+     -14.0625,
+     6.25
+    ],
+    "pp": -3.9062
+   },
+   "gain": 38,
+   "loss": 12,
+   "monitor": {
+    "ci_pp": [
+     -7.8125,
+     6.25
+    ],
+    "pp": -0.7812
+   },
+   "pp": 20.3125,
+   "ratio": 1.065,
+   "sec": -0.35311,
+   "undefined": 0
+  }
+ },
+ "direct": {
+  "all": {
+   "age_ms": 200.0086,
+   "by10": 244,
+   "by8": 222,
+   "complete": 244,
+   "cost_s": 6.09188,
+   "ever": 246,
+   "first_motion_s": 0.1004,
+   "held": 227,
+   "idle_ticks": 2.0,
+   "layouts": 32,
+   "median_s": 5.2001,
+   "missed_ticks": 6,
+   "motor_ms": 86.744,
+   "n": 256,
+   "perfect": 27,
+   "pre_camera": 256,
+   "pre_lift": 0,
+   "ticks": 31190,
+   "worst_ms": 10.5366,
+   "wrong_lift": 0,
+   "wrong_stable": 0
+  },
+  "inventory": {
+   "age_ms": 200.0088,
+   "by10": 125,
+   "by8": 115,
+   "complete": 125,
+   "cost_s": 5.90946,
+   "ever": 125,
+   "first_motion_s": 0.1004,
+   "held": 119,
+   "idle_ticks": 2.0,
+   "layouts": 16,
+   "median_s": 5.2001,
+   "missed_ticks": 1,
+   "motor_ms": 86.7268,
+   "n": 128,
+   "perfect": 14,
+   "pre_camera": 128,
+   "pre_lift": 0,
+   "ticks": 15128,
+   "worst_ms": 8.3148,
+   "wrong_lift": 0,
+   "wrong_stable": 0
+  },
+  "pairs": {
+   "comparison": {
+    "both": 117,
+    "n": 128,
+    "same_prefix": 0
+   },
+   "flash": {
+    "both": 117,
+    "n": 128,
+    "same_prefix": 0
+   },
+   "swap_changed": {
+    "both": 55,
+    "n": 64,
+    "same_prefix": 0
+   },
+   "swap_fixed": {
+    "both": 63,
+    "n": 64,
+    "same_prefix": 60
+   }
+  },
+  "route": {
+   "age_ms": 200.0085,
+   "by10": 119,
+   "by8": 107,
+   "complete": 119,
+   "cost_s": 6.2743,
+   "ever": 121,
+   "first_motion_s": 0.1004,
+   "held": 108,
+   "idle_ticks": 2.0,
+   "layouts": 16,
+   "median_s": 5.1501,
+   "missed_ticks": 5,
+   "motor_ms": 86.7621,
+   "n": 128,
+   "perfect": 13,
+   "pre_camera": 128,
+   "pre_lift": 0,
+   "ticks": 16062,
+   "worst_ms": 10.5366,
+   "wrong_lift": 0,
+   "wrong_stable": 0
+  }
+ },
+ "free": {
+  "all": {
+   "action_only": 141,
+   "actual_used": 256,
+   "age_ms": 100.1225,
+   "all_tokens": 865.5,
+   "answer_s": 5.4379,
+   "by10": 113,
+   "by8": 74,
+   "commit_s": 5.1504,
+   "complete": 129,
+   "correct_item": 181,
+   "cost_s": 9.93461,
+   "decision_lag_ms": 75.9884,
+   "decisions": 167,
+   "earliest_s": 0.5006,
+   "ever": 134,
+   "fallback": 0,
+   "first_motion_s": 0.5504,
+   "first_wrong_but_success": 37,
+   "held": 104,
+   "idle_ticks": 13.0,
+   "interrupt_ms": 41.5323,
+   "layouts": 32,
+   "lead_s": 4.9079,
+   "median_s": 7.7001,
+   "missed_ticks": 6,
+   "monitor": 37,
+   "motor_ms": 2.532,
+   "moved_before": 221,
+   "moved_success": 118,
+   "n": 256,
+   "no_choice": 58,
+   "perfect": 0,
+   "perfect_decisions": 0,
+   "pickup": 256,
+   "pre_camera": 256,
+   "pre_lift": 0,
+   "pre_sent": 256,
+   "pre_wrong": 130,
+   "prefix_tokens": 284.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 67,
+   "start_s": 0.5504,
+   "streamed": 256,
+   "text_after_deadline": 49,
+   "ticks": 50865,
+   "total_worker_s": 12.0001,
+   "updated_ms": 267.7884,
+   "used_wrong": 130,
+   "word_only": 11,
+   "worst_ms": 13.8387,
+   "wrong_lift": 105,
+   "wrong_pickup": 130,
+   "wrong_stable": 48
+  },
+  "authorization": {
+   "all": {
+    "approach": {
+     "active": 256,
+     "correct": 126,
+     "first_view": 256,
+     "issued": 256,
+     "median_s": 0.4607,
+     "step": 32.0,
+     "wrong_active": 130,
+     "wrong_first": 130
+    },
+    "before_text_or_missing": 256,
+    "complete": 129,
+    "complete_no_choice": 25,
+    "early_goal": 182,
+    "early_goal_right": 162,
+    "early_goal_success": 102,
+    "first_same_as_final": 121,
+    "grasp": {
+     "active": 227,
+     "correct": 206,
+     "first_view": 29,
+     "issued": 227,
+     "median_s": 3.3996,
+     "step": 416.0,
+     "wrong_active": 21,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 242,
+    "grip_command_s": 2.3002,
+    "hold_s": null,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 130,
+    "moved_wrong_lift": 96,
+    "moved_wrong_success": 37,
+    "n": 256,
+    "other_success": 4,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 121,
+     "correct": 183,
+     "first_view": 31,
+     "issued": 197,
+     "median_s": 4.1162,
+     "step": 528.0,
+     "wrong_active": 9,
+     "wrong_first": 0
+    },
+    "switched_right": 103,
+    "switched_success": 31,
+    "task_and_lm_s": 10.48147,
+    "tentative_closed": 207,
+    "tentative_moved": 256,
+    "wrong_approach": 130,
+    "wrong_lift": 105
+   },
+   "current": {
+    "approach": {
+     "active": 128,
+     "correct": 65,
+     "first_view": 128,
+     "issued": 128,
+     "median_s": 0.4447,
+     "step": 32.0,
+     "wrong_active": 63,
+     "wrong_first": 63
+    },
+    "before_text_or_missing": 128,
+    "complete": 62,
+    "complete_no_choice": 18,
+    "early_goal": 85,
+    "early_goal_right": 69,
+    "early_goal_success": 45,
+    "first_same_as_final": 43,
+    "grasp": {
+     "active": 110,
+     "correct": 95,
+     "first_view": 27,
+     "issued": 110,
+     "median_s": 3.4184,
+     "step": 420.0,
+     "wrong_active": 15,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 121,
+    "grip_command_s": 2.3038,
+    "hold_s": null,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 63,
+    "moved_wrong_lift": 39,
+    "moved_wrong_success": 21,
+    "n": 128,
+    "other_success": 2,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 69,
+     "correct": 81,
+     "first_view": 0,
+     "issued": 93,
+     "median_s": 4.8761,
+     "step": 632.0,
+     "wrong_active": 8,
+     "wrong_first": 0
+    },
+    "switched_right": 45,
+    "switched_success": 15,
+    "task_and_lm_s": 11.06685,
+    "tentative_closed": 92,
+    "tentative_moved": 128,
+    "wrong_approach": 63,
+    "wrong_lift": 45
+   },
+   "future": {
+    "approach": {
+     "active": 128,
+     "correct": 61,
+     "first_view": 128,
+     "issued": 128,
+     "median_s": 0.4764,
+     "step": 32.0,
+     "wrong_active": 67,
+     "wrong_first": 67
+    },
+    "before_text_or_missing": 128,
+    "complete": 67,
+    "complete_no_choice": 7,
+    "early_goal": 97,
+    "early_goal_right": 93,
+    "early_goal_success": 57,
+    "first_same_as_final": 78,
+    "grasp": {
+     "active": 117,
+     "correct": 111,
+     "first_view": 2,
+     "issued": 117,
+     "median_s": 3.3942,
+     "step": 416.0,
+     "wrong_active": 6,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 121,
+    "grip_command_s": 2.2543,
+    "hold_s": null,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 67,
+    "moved_wrong_lift": 57,
+    "moved_wrong_success": 16,
+    "n": 128,
+    "other_success": 2,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 52,
+     "correct": 102,
+     "first_view": 31,
+     "issued": 104,
+     "median_s": 3.234,
+     "step": 408.0,
+     "wrong_active": 1,
+     "wrong_first": 0
+    },
+    "switched_right": 58,
+    "switched_success": 16,
+    "task_and_lm_s": 9.8961,
+    "tentative_closed": 115,
+    "tentative_moved": 128,
+    "wrong_approach": 67,
+    "wrong_lift": 60
+   }
+  },
+  "inventory": {
+   "action_only": 68,
+   "actual_used": 128,
+   "age_ms": 100.1164,
+   "all_tokens": 808.5,
+   "answer_s": 4.8863,
+   "by10": 58,
+   "by8": 40,
+   "commit_s": 4.9004,
+   "complete": 64,
+   "correct_item": 93,
+   "cost_s": 9.91801,
+   "decision_lag_ms": 73.9464,
+   "decisions": 83,
+   "earliest_s": 0.4508,
+   "ever": 66,
+   "fallback": 0,
+   "first_motion_s": 0.5004,
+   "first_wrong_but_success": 20,
+   "held": 51,
+   "idle_ticks": 13.0,
+   "interrupt_ms": 42.0177,
+   "layouts": 16,
+   "lead_s": 4.3117,
+   "median_s": 7.7001,
+   "missed_ticks": 1,
+   "monitor": 17,
+   "motor_ms": 2.3518,
+   "moved_before": 109,
+   "moved_success": 56,
+   "n": 128,
+   "no_choice": 23,
+   "perfect": 0,
+   "perfect_decisions": 0,
+   "pickup": 128,
+   "pre_camera": 128,
+   "pre_lift": 0,
+   "pre_sent": 128,
+   "pre_wrong": 64,
+   "prefix_tokens": 289.5,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 31,
+   "start_s": 0.5004,
+   "streamed": 128,
+   "text_after_deadline": 22,
+   "ticks": 25390,
+   "total_worker_s": 12.0001,
+   "updated_ms": 267.7884,
+   "used_wrong": 64,
+   "word_only": 2,
+   "worst_ms": 9.5713,
+   "wrong_lift": 49,
+   "wrong_pickup": 64,
+   "wrong_stable": 28
+  },
+  "pairs": {
+   "comparison": {
+    "both": 30,
+    "changed": 73,
+    "choices": 59,
+    "monitor": 1,
+    "n": 128,
+    "same_prefix": 9,
+    "valid": 81
+   },
+   "flash": {
+    "both": 31,
+    "changed": 69,
+    "choices": 57,
+    "monitor": 0,
+    "n": 128,
+    "same_prefix": 3,
+    "valid": 80
+   },
+   "swap_changed": {
+    "both": 13,
+    "changed": 35,
+    "choices": 27,
+    "monitor": 1,
+    "n": 64,
+    "same_prefix": 7,
+    "valid": 39
+   },
+   "swap_fixed": {
+    "both": 20,
+    "changed": 9,
+    "choices": 27,
+    "monitor": 4,
+    "n": 64,
+    "same_prefix": 6,
+    "valid": 36
+   }
+  },
+  "route": {
+   "action_only": 73,
+   "actual_used": 128,
+   "age_ms": 100.1266,
+   "all_tokens": 928.5,
+   "answer_s": 5.9381,
+   "by10": 55,
+   "by8": 34,
+   "commit_s": 5.7504,
+   "complete": 65,
+   "correct_item": 88,
+   "cost_s": 9.95122,
+   "decision_lag_ms": 76.3988,
+   "decisions": 84,
+   "earliest_s": 0.5007,
+   "ever": 68,
+   "fallback": 0,
+   "first_motion_s": 0.5504,
+   "first_wrong_but_success": 17,
+   "held": 53,
+   "idle_ticks": 13.0,
+   "interrupt_ms": 41.398,
+   "layouts": 16,
+   "lead_s": 5.3966,
+   "median_s": 7.7001,
+   "missed_ticks": 5,
+   "monitor": 20,
+   "motor_ms": 2.9806,
+   "moved_before": 112,
+   "moved_success": 62,
+   "n": 128,
+   "no_choice": 35,
+   "perfect": 0,
+   "perfect_decisions": 0,
+   "pickup": 128,
+   "pre_camera": 128,
+   "pre_lift": 0,
+   "pre_sent": 128,
+   "pre_wrong": 66,
+   "prefix_tokens": 276.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 36,
+   "start_s": 0.5504,
+   "streamed": 128,
+   "text_after_deadline": 27,
+   "ticks": 25475,
+   "total_worker_s": 12.0001,
+   "updated_ms": 266.2011,
+   "used_wrong": 66,
+   "word_only": 9,
+   "worst_ms": 13.8387,
+   "wrong_lift": 56,
+   "wrong_pickup": 66,
+   "wrong_stable": 20
+  }
+ },
+ "locked": {
+  "all": {
+   "action_only": 147,
+   "actual_used": 237,
+   "age_ms": 100.0951,
+   "all_tokens": 979.5,
+   "answer_s": 5.6643,
+   "by10": 120,
+   "by8": 29,
+   "commit_s": 5.4504,
+   "complete": 171,
+   "correct_item": 179,
+   "cost_s": 10.15729,
+   "decision_lag_ms": 75.6207,
+   "decisions": 169,
+   "earliest_s": 3.2507,
+   "ever": 176,
+   "fallback": 0,
+   "first_motion_s": 3.2004,
+   "first_wrong_but_success": 5,
+   "held": 147,
+   "idle_ticks": 67.0,
+   "interrupt_ms": 40.7681,
+   "layouts": 32,
+   "lead_s": 2.0611,
+   "median_s": 8.9501,
+   "missed_ticks": 0,
+   "monitor": 30,
+   "motor_ms": 0.815,
+   "moved_before": 199,
+   "moved_success": 155,
+   "n": 256,
+   "no_choice": 61,
+   "perfect": 2,
+   "perfect_decisions": 3,
+   "pickup": 237,
+   "pre_camera": 23,
+   "pre_lift": 0,
+   "pre_sent": 26,
+   "pre_wrong": 1,
+   "prefix_tokens": 300.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 29,
+   "start_s": 3.3004,
+   "streamed": 256,
+   "text_after_deadline": 38,
+   "ticks": 52005,
+   "total_worker_s": 10.7751,
+   "updated_ms": 226.9538,
+   "used_wrong": 23,
+   "word_only": 8,
+   "worst_ms": 7.448,
+   "wrong_lift": 30,
+   "wrong_pickup": 23,
+   "wrong_stable": 25
+  },
+  "authorization": {
+   "all": {
+    "approach": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "before_text_or_missing": 237,
+    "complete": 171,
+    "complete_no_choice": 29,
+    "early_goal": 141,
+    "early_goal_right": 128,
+    "early_goal_success": 108,
+    "first_same_as_final": 87,
+    "grasp": {
+     "active": 237,
+     "correct": 214,
+     "first_view": 26,
+     "issued": 237,
+     "median_s": 3.2138,
+     "step": 440.0,
+     "wrong_active": 23,
+     "wrong_first": 1
+    },
+    "grip_before_answer": 158,
+    "grip_command_s": 5.1502,
+    "hold_s": null,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 0,
+    "moved_wrong_lift": 0,
+    "moved_wrong_success": 0,
+    "n": 256,
+    "other_success": 2,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 116,
+     "correct": 145,
+     "first_view": 15,
+     "issued": 148,
+     "median_s": 4.633,
+     "step": 656.0,
+     "wrong_active": 2,
+     "wrong_first": 0
+    },
+    "switched_right": 0,
+    "switched_success": 0,
+    "task_and_lm_s": 10.43525,
+    "tentative_closed": 0,
+    "tentative_moved": 0,
+    "wrong_approach": 0,
+    "wrong_lift": 30
+   },
+   "current": {
+    "approach": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "before_text_or_missing": 120,
+    "complete": 83,
+    "complete_no_choice": 21,
+    "early_goal": 69,
+    "early_goal_right": 63,
+    "early_goal_success": 54,
+    "first_same_as_final": 34,
+    "grasp": {
+     "active": 120,
+     "correct": 109,
+     "first_view": 25,
+     "issued": 120,
+     "median_s": 3.3955,
+     "step": 464.0,
+     "wrong_active": 11,
+     "wrong_first": 1
+    },
+    "grip_before_answer": 96,
+    "grip_command_s": 5.2504,
+    "hold_s": null,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 0,
+    "moved_wrong_lift": 0,
+    "moved_wrong_success": 0,
+    "n": 128,
+    "other_success": 1,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 68,
+     "correct": 71,
+     "first_view": 0,
+     "issued": 74,
+     "median_s": 5.7707,
+     "step": 836.0,
+     "wrong_active": 2,
+     "wrong_first": 0
+    },
+    "switched_right": 0,
+    "switched_success": 0,
+    "task_and_lm_s": 10.77909,
+    "tentative_closed": 0,
+    "tentative_moved": 0,
+    "wrong_approach": 0,
+    "wrong_lift": 13
+   },
+   "future": {
+    "approach": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "before_text_or_missing": 117,
+    "complete": 88,
+    "complete_no_choice": 8,
+    "early_goal": 72,
+    "early_goal_right": 65,
+    "early_goal_success": 54,
+    "first_same_as_final": 53,
+    "grasp": {
+     "active": 117,
+     "correct": 105,
+     "first_view": 1,
+     "issued": 117,
+     "median_s": 3.1306,
+     "step": 432.0,
+     "wrong_active": 12,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 62,
+    "grip_command_s": 4.9524,
+    "hold_s": null,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 0,
+    "moved_wrong_lift": 0,
+    "moved_wrong_success": 0,
+    "n": 128,
+    "other_success": 1,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 48,
+     "correct": 74,
+     "first_view": 15,
+     "issued": 74,
+     "median_s": 3.0984,
+     "step": 420.0,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "switched_right": 0,
+    "switched_success": 0,
+    "task_and_lm_s": 10.09142,
+    "tentative_closed": 0,
+    "tentative_moved": 0,
+    "wrong_approach": 0,
+    "wrong_lift": 17
+   }
+  },
+  "inventory": {
+   "action_only": 80,
+   "actual_used": 122,
+   "age_ms": 100.0943,
+   "all_tokens": 928.0,
+   "answer_s": 5.2324,
+   "by10": 64,
+   "by8": 19,
+   "commit_s": 5.0504,
+   "complete": 91,
+   "correct_item": 91,
+   "cost_s": 9.98718,
+   "decision_lag_ms": 76.3635,
+   "decisions": 88,
+   "earliest_s": 3.1007,
+   "ever": 94,
+   "fallback": 0,
+   "first_motion_s": 3.1504,
+   "first_wrong_but_success": 3,
+   "held": 79,
+   "idle_ticks": 64.0,
+   "interrupt_ms": 39.2835,
+   "layouts": 16,
+   "lead_s": 1.7774,
+   "median_s": 8.9001,
+   "missed_ticks": 0,
+   "monitor": 12,
+   "motor_ms": 0.7434,
+   "moved_before": 102,
+   "moved_success": 81,
+   "n": 128,
+   "no_choice": 30,
+   "perfect": 2,
+   "perfect_decisions": 3,
+   "pickup": 122,
+   "pre_camera": 15,
+   "pre_lift": 0,
+   "pre_sent": 17,
+   "pre_wrong": 1,
+   "prefix_tokens": 304.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 15,
+   "start_s": 3.1504,
+   "streamed": 128,
+   "text_after_deadline": 18,
+   "ticks": 25567,
+   "total_worker_s": 10.2751,
+   "updated_ms": 224.9626,
+   "used_wrong": 12,
+   "word_only": 4,
+   "worst_ms": 7.448,
+   "wrong_lift": 14,
+   "wrong_pickup": 12,
+   "wrong_stable": 12
+  },
+  "pairs": {
+   "comparison": {
+    "both": 60,
+    "changed": 72,
+    "choices": 58,
+    "monitor": 1,
+    "n": 128,
+    "same_prefix": 107,
+    "valid": 76
+   },
+   "flash": {
+    "both": 56,
+    "changed": 72,
+    "choices": 64,
+    "monitor": 1,
+    "n": 128,
+    "same_prefix": 107,
+    "valid": 83
+   },
+   "swap_changed": {
+    "both": 27,
+    "changed": 35,
+    "choices": 28,
+    "monitor": 0,
+    "n": 64,
+    "same_prefix": 56,
+    "valid": 37
+   },
+   "swap_fixed": {
+    "both": 29,
+    "changed": 7,
+    "choices": 27,
+    "monitor": 1,
+    "n": 64,
+    "same_prefix": 49,
+    "valid": 35
+   }
+  },
+  "route": {
+   "action_only": 67,
+   "actual_used": 115,
+   "age_ms": 100.0952,
+   "all_tokens": 999.0,
+   "answer_s": 6.1158,
+   "by10": 56,
+   "by8": 10,
+   "commit_s": 5.9504,
+   "complete": 80,
+   "correct_item": 88,
+   "cost_s": 10.3274,
+   "decision_lag_ms": 74.5821,
+   "decisions": 81,
+   "earliest_s": 3.451,
+   "ever": 82,
+   "fallback": 0,
+   "first_motion_s": 3.4504,
+   "first_wrong_but_success": 2,
+   "held": 68,
+   "idle_ticks": 71.5,
+   "interrupt_ms": 42.9794,
+   "layouts": 16,
+   "lead_s": 2.6855,
+   "median_s": 8.9751,
+   "missed_ticks": 0,
+   "monitor": 18,
+   "motor_ms": 1.6743,
+   "moved_before": 97,
+   "moved_success": 74,
+   "n": 128,
+   "no_choice": 31,
+   "perfect": 0,
+   "perfect_decisions": 0,
+   "pickup": 115,
+   "pre_camera": 8,
+   "pre_lift": 0,
+   "pre_sent": 9,
+   "pre_wrong": 0,
+   "prefix_tokens": 296.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 14,
+   "start_s": 3.5004,
+   "streamed": 128,
+   "text_after_deadline": 20,
+   "ticks": 26438,
+   "total_worker_s": 11.2001,
+   "updated_ms": 230.7698,
+   "used_wrong": 11,
+   "word_only": 4,
+   "worst_ms": 6.3777,
+   "wrong_lift": 16,
+   "wrong_pickup": 11,
+   "wrong_stable": 13
+  }
+ },
+ "locked:contact": {
+  "all": {
+   "both": 113,
+   "ci_pp": [
+    -6.64062,
+    10.15625
+   ],
+   "ci_ratio": [
+    1.08176,
+    1.16062
+   ],
+   "ci_s": [
+    0.175,
+    0.75332
+   ],
+   "decisions": {
+    "ci_pp": [
+     -5.85938,
+     8.59375
+    ],
+    "pp": 1.1719
+   },
+   "gain": 58,
+   "loss": 54,
+   "monitor": {
+    "ci_pp": [
+     -4.29688,
+     6.25
+    ],
+    "pp": 1.1719
+   },
+   "pp": 1.5625,
+   "ratio": 1.1169,
+   "sec": 0.47383,
+   "undefined": 0
+  },
+  "current": {
+   "both": 47,
+   "ci_pp": [
+    -3.90625,
+    18.75
+   ],
+   "ci_ratio": [
+    1.07183,
+    1.21731
+   ],
+   "ci_s": [
+    -0.09256,
+    0.68126
+   ],
+   "decisions": {
+    "ci_pp": [
+     -9.375,
+     13.28125
+    ],
+    "pp": 1.5625
+   },
+   "gain": 36,
+   "loss": 27,
+   "monitor": {
+    "ci_pp": [
+     -6.25,
+     5.46875
+    ],
+    "pp": 0.0
+   },
+   "pp": 7.0312,
+   "ratio": 1.1419,
+   "sec": 0.31485,
+   "undefined": 0
+  },
+  "future": {
+   "both": 66,
+   "ci_pp": [
+    -16.40625,
+    8.59375
+   ],
+   "ci_ratio": [
+    1.02941,
+    1.15101
+   ],
+   "ci_s": [
+    0.22383,
+    1.03593
+   ],
+   "decisions": {
+    "ci_pp": [
+     -9.375,
+     11.71875
+    ],
+    "pp": 0.7812
+   },
+   "gain": 22,
+   "loss": 27,
+   "monitor": {
+    "ci_pp": [
+     -6.25,
+     10.9375
+    ],
+    "pp": 2.3438
+   },
+   "pp": -3.9062,
+   "ratio": 1.0997,
+   "sec": 0.63281,
+   "undefined": 0
+  }
+ },
+ "locked:direct": {
+  "all": {
+   "both": 164,
+   "ci_pp": [
+    -34.375,
+    -22.65625
+   ],
+   "ci_ratio": [
+    1.5909,
+    1.67646
+   ],
+   "ci_s": [
+    3.79977,
+    4.31053
+   ],
+   "gain": 7,
+   "loss": 80,
+   "pp": -28.5156,
+   "ratio": 1.6281,
+   "sec": 4.06541,
+   "undefined": 0
+  },
+  "current": {
+   "both": 79,
+   "ci_pp": [
+    -38.28125,
+    -20.3125
+   ],
+   "ci_ratio": [
+    1.64822,
+    1.75256
+   ],
+   "ci_s": [
+    3.87889,
+    4.56716
+   ],
+   "gain": 4,
+   "loss": 42,
+   "pp": -29.6875,
+   "ratio": 1.6847,
+   "sec": 4.2281,
+   "undefined": 0
+  },
+  "future": {
+   "both": 85,
+   "ci_pp": [
+    -35.9375,
+    -18.75
+   ],
+   "ci_ratio": [
+    1.56372,
+    1.63312
+   ],
+   "ci_s": [
+    3.51013,
+    4.28319
+   ],
+   "gain": 3,
+   "loss": 38,
+   "pp": -27.3438,
+   "ratio": 1.5909,
+   "sec": 3.90271,
+   "undefined": 0
+  }
+ },
+ "locked:free": {
+  "all": {
+   "both": 92,
+   "ci_pp": [
+    7.03125,
+    25.39062
+   ],
+   "ci_ratio": [
+    1.15068,
+    1.31967
+   ],
+   "ci_s": [
+    -0.14177,
+    0.59279
+   ],
+   "decisions": {
+    "ci_pp": [
+     -5.46875,
+     7.03125
+    ],
+    "pp": 0.7812
+   },
+   "gain": 79,
+   "loss": 37,
+   "monitor": {
+    "ci_pp": [
+     -7.03125,
+     1.5625
+    ],
+    "pp": -2.7344
+   },
+   "pp": 16.4062,
+   "ratio": 1.2605,
+   "sec": 0.22267,
+   "undefined": 0
+  },
+  "current": {
+   "both": 41,
+   "ci_pp": [
+    3.90625,
+    28.125
+   ],
+   "ci_ratio": [
+    1.10219,
+    1.31515
+   ],
+   "ci_s": [
+    -0.33943,
+    0.71408
+   ],
+   "decisions": {
+    "ci_pp": [
+     -5.46875,
+     14.0625
+    ],
+    "pp": 4.6875
+   },
+   "gain": 42,
+   "loss": 21,
+   "monitor": {
+    "ci_pp": [
+     -12.5,
+     -0.78125
+    ],
+    "pp": -7.0312
+   },
+   "pp": 16.4062,
+   "ratio": 1.2348,
+   "sec": 0.16564,
+   "undefined": 0
+  },
+  "future": {
+   "both": 51,
+   "ci_pp": [
+    4.6875,
+    28.125
+   ],
+   "ci_ratio": [
+    1.16466,
+    1.35897
+   ],
+   "ci_s": [
+    -0.21599,
+    0.78947
+   ],
+   "decisions": {
+    "ci_pp": [
+     -12.5,
+     6.25
+    ],
+    "pp": -3.125
+   },
+   "gain": 37,
+   "loss": 16,
+   "monitor": {
+    "ci_pp": [
+     -6.25,
+     9.375
+    ],
+    "pp": 1.5625
+   },
+   "pp": 16.4062,
+   "ratio": 1.2764,
+   "sec": 0.27971,
+   "undefined": 0
+  }
+ },
+ "locked:movie": {
+  "all": {
+   "both": 61,
+   "ci_pp": [
+    25.39062,
+    39.45312
+   ],
+   "ci_ratio": [
+    0.76168,
+    0.82643
+   ],
+   "ci_s": [
+    -1.67106,
+    -1.28728
+   ],
+   "decisions": {
+    "ci_pp": [
+     -30.07812,
+     -13.67188
+    ],
+    "pp": -21.875
+   },
+   "gain": 110,
+   "loss": 27,
+   "monitor": {
+    "ci_pp": [
+     -35.54688,
+     -21.875
+    ],
+    "pp": -28.5156
+   },
+   "pp": 32.4219,
+   "ratio": 0.783,
+   "sec": -1.47731,
+   "undefined": 0
+  },
+  "current": {
+   "both": 22,
+   "ci_pp": [
+    29.6875,
+    50.78125
+   ],
+   "ci_ratio": [
+    0.71348,
+    0.89452
+   ],
+   "ci_s": [
+    -1.72613,
+    -1.1613
+   ],
+   "decisions": {
+    "ci_pp": [
+     -38.28125,
+     -12.5
+    ],
+    "pp": -25.7812
+   },
+   "gain": 61,
+   "loss": 9,
+   "monitor": {
+    "ci_pp": [
+     -35.9375,
+     -17.96875
+    ],
+    "pp": -26.5625
+   },
+   "pp": 40.625,
+   "ratio": 0.7891,
+   "sec": -1.44605,
+   "undefined": 0
+  },
+  "future": {
+   "both": 39,
+   "ci_pp": [
+    14.0625,
+    33.59375
+   ],
+   "ci_ratio": [
+    0.76107,
+    0.83334
+   ],
+   "ci_s": [
+    -1.84335,
+    -1.17264
+   ],
+   "decisions": {
+    "ci_pp": [
+     -27.34375,
+     -8.59375
+    ],
+    "pp": -17.9688
+   },
+   "gain": 49,
+   "loss": 18,
+   "monitor": {
+    "ci_pp": [
+     -40.625,
+     -21.09375
+    ],
+    "pp": -30.4688
+   },
+   "pp": 24.2188,
+   "ratio": 0.783,
+   "sec": -1.50857,
+   "undefined": 0
+  }
+ },
+ "locked:off": {
+  "all": {
+   "both": 35,
+   "ci_pp": [
+    37.10938,
+    52.34375
+   ],
+   "ci_ratio": [
+    1.10846,
+    1.29341
+   ],
+   "ci_s": [
+    -1.22769,
+    -0.65543
+   ],
+   "decisions": {
+    "ci_pp": [
+     34.375,
+     48.04688
+    ],
+    "pp": 41.0156
+   },
+   "gain": 136,
+   "loss": 22,
+   "monitor": {
+    "ci_pp": [
+     -12.89062,
+     0.39062
+    ],
+    "pp": -6.25
+   },
+   "pp": 44.5312,
+   "ratio": 1.1778,
+   "sec": -0.9355,
+   "undefined": 0
+  },
+  "current": {
+   "both": 18,
+   "ci_pp": [
+    32.03125,
+    51.5625
+   ],
+   "ci_ratio": [
+    1.09259,
+    1.41463
+   ],
+   "ci_s": [
+    -1.06481,
+    -0.31441
+   ],
+   "decisions": {
+    "ci_pp": [
+     19.53125,
+     39.84375
+    ],
+    "pp": 29.6875
+   },
+   "gain": 65,
+   "loss": 12,
+   "monitor": {
+    "ci_pp": [
+     -17.96875,
+     -3.90625
+    ],
+    "pp": -10.9375
+   },
+   "pp": 41.4062,
+   "ratio": 1.2281,
+   "sec": -0.69098,
+   "undefined": 0
+  },
+  "future": {
+   "both": 17,
+   "ci_pp": [
+    36.71875,
+    57.8125
+   ],
+   "ci_ratio": [
+    1.07879,
+    1.29341
+   ],
+   "ci_s": [
+    -1.6023,
+    -0.75113
+   ],
+   "decisions": {
+    "ci_pp": [
+     42.96875,
+     61.71875
+    ],
+    "pp": 52.3438
+   },
+   "gain": 71,
+   "loss": 10,
+   "monitor": {
+    "ci_pp": [
+     -10.9375,
+     7.03125
+    ],
+    "pp": -1.5625
+   },
+   "pp": 47.6562,
+   "ratio": 1.1216,
+   "sec": -1.18003,
+   "undefined": 0
+  }
+ },
+ "locked:old": {
+  "all": {
+   "both": 103,
+   "ci_pp": [
+    5.46875,
+    19.92188
+   ],
+   "ci_ratio": [
+    0.96933,
+    1.02564
+   ],
+   "ci_s": [
+    -0.57538,
+    -0.12148
+   ],
+   "decisions": {
+    "ci_pp": [
+     -11.32812,
+     2.34375
+    ],
+    "pp": -4.6875
+   },
+   "gain": 68,
+   "loss": 36,
+   "monitor": {
+    "ci_pp": [
+     -4.29688,
+     4.6875
+    ],
+    "pp": 0.0
+   },
+   "pp": 12.5,
+   "ratio": 0.9899,
+   "sec": -0.34804,
+   "undefined": 0
+  },
+  "current": {
+   "both": 37,
+   "ci_pp": [
+    12.5,
+    32.03125
+   ],
+   "ci_ratio": [
+    0.95745,
+    1.07429
+   ],
+   "ci_s": [
+    -0.87577,
+    -0.216
+   ],
+   "decisions": {
+    "ci_pp": [
+     -13.28125,
+     6.25
+    ],
+    "pp": -3.9062
+   },
+   "gain": 46,
+   "loss": 18,
+   "monitor": {
+    "ci_pp": [
+     -12.5,
+     0.0
+    ],
+    "pp": -6.25
+   },
+   "pp": 21.875,
+   "ratio": 0.9886,
+   "sec": -0.55506,
+   "undefined": 0
+  },
+  "future": {
+   "both": 66,
+   "ci_pp": [
+    -7.8125,
+    14.0625
+   ],
+   "ci_ratio": [
+    0.93264,
+    1.0289
+   ],
+   "ci_s": [
+    -0.54882,
+    0.25936
+   ],
+   "decisions": {
+    "ci_pp": [
+     -14.0625,
+     3.125
+    ],
+    "pp": -5.4688
+   },
+   "gain": 22,
+   "loss": 18,
+   "monitor": {
+    "ci_pp": [
+     0.0,
+     12.5
+    ],
+    "pp": 6.25
+   },
+   "pp": 3.125,
+   "ratio": 0.9921,
+   "sec": -0.14101,
+   "undefined": 0
+  }
+ },
+ "locked:ora": {
+  "all": {
+   "both": 5,
+   "ci_pp": [
+    58.59375,
+    70.3125
+   ],
+   "ci_ratio": [
+    0.67713,
+    0.95154
+   ],
+   "ci_s": [
+    -2.02514,
+    -1.61556
+   ],
+   "decisions": {
+    "ci_pp": [
+     45.3125,
+     61.32812
+    ],
+    "pp": 53.125
+   },
+   "gain": 166,
+   "loss": 1,
+   "monitor": {
+    "ci_pp": [
+     -18.75,
+     -5.85938
+    ],
+    "pp": -12.1094
+   },
+   "pp": 64.4531,
+   "ratio": 0.7963,
+   "sec": -1.82221,
+   "undefined": 131
+  },
+  "current": {
+   "both": 0,
+   "ci_pp": [
+    55.46875,
+    72.65625
+   ],
+   "ci_ratio": null,
+   "ci_s": [
+    -1.9136,
+    -1.35814
+   ],
+   "decisions": {
+    "ci_pp": [
+     32.8125,
+     58.59375
+    ],
+    "pp": 45.3125
+   },
+   "gain": 83,
+   "loss": 1,
+   "monitor": {
+    "ci_pp": [
+     -17.1875,
+     -3.125
+    ],
+    "pp": -10.1562
+   },
+   "pp": 64.0625,
+   "ratio": null,
+   "sec": -1.63275,
+   "undefined": 10000
+  },
+  "future": {
+   "both": 5,
+   "ci_pp": [
+    55.46875,
+    73.4375
+   ],
+   "ci_ratio": [
+    0.67713,
+    0.95154
+   ],
+   "ci_s": [
+    -2.36557,
+    -1.65659
+   ],
+   "decisions": {
+    "ci_pp": [
+     49.21875,
+     71.09375
+    ],
+    "pp": 60.9375
+   },
+   "gain": 83,
+   "loss": 0,
+   "monitor": {
+    "ci_pp": [
+     -25.0,
+     -3.90625
+    ],
+    "pp": -14.0625
+   },
+   "pp": 64.8438,
+   "ratio": 0.7963,
+   "sec": -2.01166,
+   "undefined": 131
+  }
+ },
+ "locked:raw": {
+  "all": {
+   "both": 37,
+   "ci_pp": [
+    40.23438,
+    52.34375
+   ],
+   "ci_ratio": [
+    1.35433,
+    1.55694
+   ],
+   "ci_s": [
+    -0.8644,
+    -0.40522
+   ],
+   "gain": 134,
+   "loss": 16,
+   "pp": 46.0938,
+   "ratio": 1.4685,
+   "sec": -0.63668,
+   "undefined": 0
+  },
+  "current": {
+   "both": 17,
+   "ci_pp": [
+    34.375,
+    54.6875
+   ],
+   "ci_ratio": [
+    1.19148,
+    1.84614
+   ],
+   "ci_s": [
+    -0.84643,
+    -0.12185
+   ],
+   "gain": 66,
+   "loss": 9,
+   "pp": 44.5312,
+   "ratio": 1.5175,
+   "sec": -0.4816,
+   "undefined": 0
+  },
+  "future": {
+   "both": 20,
+   "ci_pp": [
+    39.0625,
+    56.25
+   ],
+   "ci_ratio": [
+    1.35632,
+    1.49564
+   ],
+   "ci_s": [
+    -1.16246,
+    -0.42848
+   ],
+   "gain": 68,
+   "loss": 7,
+   "pp": 47.6562,
+   "ratio": 1.4402,
+   "sec": -0.79175,
+   "undefined": 0
+  }
+ },
+ "locked:strict": {
+  "all": {
+   "both": 115,
+   "ci_pp": [
+    -7.03125,
+    8.20312
+   ],
+   "ci_ratio": [
+    0.98171,
+    1.04046
+   ],
+   "ci_s": [
+    -0.25939,
+    0.28516
+   ],
+   "decisions": {
+    "ci_pp": [
+     -7.8125,
+     7.03125
+    ],
+    "pp": -0.3906
+   },
+   "gain": 56,
+   "loss": 55,
+   "monitor": {
+    "ci_pp": [
+     -5.07812,
+     5.07812
+    ],
+    "pp": 0.0
+   },
+   "pp": 0.3906,
+   "ratio": 1.0141,
+   "sec": 0.01817,
+   "undefined": 0
+  },
+  "current": {
+   "both": 49,
+   "ci_pp": [
+    -6.25,
+    14.0625
+   ],
+   "ci_ratio": [
+    0.9485,
+    1.06667
+   ],
+   "ci_s": [
+    -0.38827,
+    0.24805
+   ],
+   "decisions": {
+    "ci_pp": [
+     -10.15625,
+     7.03125
+    ],
+    "pp": -1.5625
+   },
+   "gain": 34,
+   "loss": 29,
+   "monitor": {
+    "ci_pp": [
+     -7.8125,
+     3.90625
+    ],
+    "pp": -1.5625
+   },
+   "pp": 3.9062,
+   "ratio": 1.0313,
+   "sec": -0.07304,
+   "undefined": 0
+  },
+  "future": {
+   "both": 66,
+   "ci_pp": [
+    -14.0625,
+    8.59375
+   ],
+   "ci_ratio": [
+    0.98113,
+    1.04908
+   ],
+   "ci_s": [
+    -0.31252,
+    0.52344
+   ],
+   "decisions": {
+    "ci_pp": [
+     -10.15625,
+     12.5
+    ],
+    "pp": 0.7812
+   },
+   "gain": 22,
+   "loss": 26,
+   "monitor": {
+    "ci_pp": [
+     -5.46875,
+     9.375
+    ],
+    "pp": 1.5625
+   },
+   "pp": -3.125,
+   "ratio": 0.9942,
+   "sec": 0.10938,
+   "undefined": 0
+  }
+ },
+ "locked:wait": {
+  "all": {
+   "both": 77,
+   "ci_pp": [
+    18.35938,
+    33.20312
+   ],
+   "ci_ratio": [
+    0.86,
+    0.91594
+   ],
+   "ci_s": [
+    -1.26677,
+    -0.9029
+   ],
+   "decisions": {
+    "ci_pp": [
+     -9.38477,
+     1.95312
+    ],
+    "pp": -3.9062
+   },
+   "gain": 94,
+   "loss": 28,
+   "monitor": {
+    "ci_pp": [
+     -5.46875,
+     3.90625
+    ],
+    "pp": -0.7812
+   },
+   "pp": 25.7812,
+   "ratio": 0.8889,
+   "sec": -1.08591,
+   "undefined": 0
+  },
+  "current": {
+   "both": 25,
+   "ci_pp": [
+    28.90625,
+    46.09375
+   ],
+   "ci_ratio": [
+    0.80319,
+    0.96203
+   ],
+   "ci_s": [
+    -1.4652,
+    -0.88043
+   ],
+   "decisions": {
+    "ci_pp": [
+     -11.71875,
+     7.03125
+    ],
+    "pp": -2.3438
+   },
+   "gain": 58,
+   "loss": 10,
+   "monitor": {
+    "ci_pp": [
+     -7.8125,
+     1.5625
+    ],
+    "pp": -3.125
+   },
+   "pp": 37.5,
+   "ratio": 0.8317,
+   "sec": -1.17887,
+   "undefined": 0
+  },
+  "future": {
+   "both": 52,
+   "ci_pp": [
+    2.34375,
+    25.0
+   ],
+   "ci_ratio": [
+    0.87198,
+    0.91781
+   ],
+   "ci_s": [
+    -1.32459,
+    -0.65585
+   ],
+   "decisions": {
+    "ci_pp": [
+     -13.28125,
+     2.34375
+    ],
+    "pp": -5.4688
+   },
+   "gain": 36,
+   "loss": 18,
+   "monitor": {
+    "ci_pp": [
+     -5.46875,
+     9.375
+    ],
+    "pp": 1.5625
+   },
+   "pp": 14.0625,
+   "ratio": 0.9006,
+   "sec": -0.99296,
+   "undefined": 0
+  }
+ },
+ "movie": {
+  "all": {
+   "action_only": 131,
+   "actual_used": 0,
+   "age_ms": 100.0973,
+   "all_tokens": 830.5,
+   "answer_s": 7.1279,
+   "by10": 8,
+   "by8": 0,
+   "commit_s": 7.1004,
+   "complete": 88,
+   "correct_item": 228,
+   "cost_s": 11.6346,
+   "decision_lag_ms": 74.9498,
+   "decisions": 225,
+   "earliest_s": null,
+   "ever": 118,
+   "fallback": 0,
+   "first_motion_s": 7.1004,
+   "first_wrong_but_success": 0,
+   "held": 74,
+   "idle_ticks": 148.0,
+   "interrupt_ms": null,
+   "layouts": 32,
+   "lead_s": null,
+   "median_s": 11.1001,
+   "missed_ticks": 0,
+   "monitor": 103,
+   "motor_ms": 0.7429,
+   "moved_before": 0,
+   "moved_success": 0,
+   "n": 256,
+   "no_choice": 24,
+   "perfect": 0,
+   "perfect_decisions": 12,
+   "pickup": 0,
+   "pre_camera": 0,
+   "pre_lift": 0,
+   "pre_sent": 0,
+   "pre_wrong": 0,
+   "prefix_tokens": 0.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 137,
+   "start_s": null,
+   "streamed": 0,
+   "text_after_deadline": 24,
+   "ticks": 59569,
+   "total_worker_s": 12.0001,
+   "updated_ms": 210.3379,
+   "used_wrong": 0,
+   "word_only": 9,
+   "worst_ms": 10.2416,
+   "wrong_lift": 3,
+   "wrong_pickup": 0,
+   "wrong_stable": 3
+  },
+  "authorization": {
+   "all": {
+    "approach": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "before_text_or_missing": 0,
+    "complete": 88,
+    "complete_no_choice": 0,
+    "early_goal": 0,
+    "early_goal_right": 0,
+    "early_goal_success": 0,
+    "first_same_as_final": 0,
+    "grasp": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 0,
+    "grip_command_s": 8.4501,
+    "hold_s": null,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 0,
+    "moved_wrong_lift": 0,
+    "moved_wrong_success": 0,
+    "n": 256,
+    "other_success": 0,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "switched_right": 0,
+    "switched_success": 0,
+    "task_and_lm_s": 11.72641,
+    "tentative_closed": 0,
+    "tentative_moved": 0,
+    "wrong_approach": 0,
+    "wrong_lift": 3
+   },
+   "current": {
+    "approach": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "before_text_or_missing": 0,
+    "complete": 31,
+    "complete_no_choice": 0,
+    "early_goal": 0,
+    "early_goal_right": 0,
+    "early_goal_success": 0,
+    "first_same_as_final": 0,
+    "grasp": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 0,
+    "grip_command_s": 8.8299,
+    "hold_s": null,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 0,
+    "moved_wrong_lift": 0,
+    "moved_wrong_success": 0,
+    "n": 128,
+    "other_success": 0,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "switched_right": 0,
+    "switched_success": 0,
+    "task_and_lm_s": 11.94476,
+    "tentative_closed": 0,
+    "tentative_moved": 0,
+    "wrong_approach": 0,
+    "wrong_lift": 1
+   },
+   "future": {
+    "approach": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "before_text_or_missing": 0,
+    "complete": 57,
+    "complete_no_choice": 0,
+    "early_goal": 0,
+    "early_goal_right": 0,
+    "early_goal_success": 0,
+    "first_same_as_final": 0,
+    "grasp": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 0,
+    "grip_command_s": 8.0769,
+    "hold_s": null,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 0,
+    "moved_wrong_lift": 0,
+    "moved_wrong_success": 0,
+    "n": 128,
+    "other_success": 0,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "switched_right": 0,
+    "switched_success": 0,
+    "task_and_lm_s": 11.50806,
+    "tentative_closed": 0,
+    "tentative_moved": 0,
+    "wrong_approach": 0,
+    "wrong_lift": 2
+   }
+  },
+  "inventory": {
+   "action_only": 59,
+   "actual_used": 0,
+   "age_ms": 100.0947,
+   "all_tokens": 748.5,
+   "answer_s": 6.7177,
+   "by10": 6,
+   "by8": 0,
+   "commit_s": 6.7503,
+   "complete": 51,
+   "correct_item": 117,
+   "cost_s": 11.53167,
+   "decision_lag_ms": 75.555,
+   "decisions": 116,
+   "earliest_s": null,
+   "ever": 72,
+   "fallback": 0,
+   "first_motion_s": 6.7503,
+   "first_wrong_but_success": 0,
+   "held": 46,
+   "idle_ticks": 138.5,
+   "interrupt_ms": null,
+   "layouts": 16,
+   "lead_s": null,
+   "median_s": 11.1001,
+   "missed_ticks": 0,
+   "monitor": 61,
+   "motor_ms": 0.7576,
+   "moved_before": 0,
+   "moved_success": 0,
+   "n": 128,
+   "no_choice": 9,
+   "perfect": 0,
+   "perfect_decisions": 8,
+   "pickup": 0,
+   "pre_camera": 0,
+   "pre_lift": 0,
+   "pre_sent": 0,
+   "pre_wrong": 0,
+   "prefix_tokens": 0.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 65,
+   "start_s": null,
+   "streamed": 0,
+   "text_after_deadline": 8,
+   "ticks": 29521,
+   "total_worker_s": 12.0001,
+   "updated_ms": 210.2741,
+   "used_wrong": 0,
+   "word_only": 4,
+   "worst_ms": 10.2416,
+   "wrong_lift": 1,
+   "wrong_pickup": 0,
+   "wrong_stable": 1
+  },
+  "pairs": {
+   "comparison": {
+    "both": 13,
+    "changed": 102,
+    "choices": 99,
+    "monitor": 23,
+    "n": 128,
+    "same_prefix": 128,
+    "valid": 105
+   },
+   "flash": {
+    "both": 24,
+    "changed": 104,
+    "choices": 100,
+    "monitor": 16,
+    "n": 128,
+    "same_prefix": 128,
+    "valid": 106
+   },
+   "swap_changed": {
+    "both": 8,
+    "changed": 57,
+    "choices": 54,
+    "monitor": 10,
+    "n": 64,
+    "same_prefix": 64,
+    "valid": 57
+   },
+   "swap_fixed": {
+    "both": 5,
+    "changed": 3,
+    "choices": 46,
+    "monitor": 12,
+    "n": 64,
+    "same_prefix": 64,
+    "valid": 49
+   }
+  },
+  "route": {
+   "action_only": 72,
+   "actual_used": 0,
+   "age_ms": 100.1036,
+   "all_tokens": 897.0,
+   "answer_s": 7.6803,
+   "by10": 2,
+   "by8": 0,
+   "commit_s": 7.6504,
+   "complete": 37,
+   "correct_item": 111,
+   "cost_s": 11.73753,
+   "decision_lag_ms": 73.1717,
+   "decisions": 109,
+   "earliest_s": null,
+   "ever": 46,
+   "fallback": 0,
+   "first_motion_s": 7.6504,
+   "first_wrong_but_success": 0,
+   "held": 28,
+   "idle_ticks": 164.0,
+   "interrupt_ms": null,
+   "layouts": 16,
+   "lead_s": null,
+   "median_s": 11.2001,
+   "missed_ticks": 0,
+   "monitor": 42,
+   "motor_ms": 0.7307,
+   "moved_before": 0,
+   "moved_success": 0,
+   "n": 128,
+   "no_choice": 15,
+   "perfect": 0,
+   "perfect_decisions": 4,
+   "pickup": 0,
+   "pre_camera": 0,
+   "pre_lift": 0,
+   "pre_sent": 0,
+   "pre_wrong": 0,
+   "prefix_tokens": 0.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 72,
+   "start_s": null,
+   "streamed": 0,
+   "text_after_deadline": 16,
+   "ticks": 30048,
+   "total_worker_s": 12.0001,
+   "updated_ms": 210.8132,
+   "used_wrong": 0,
+   "word_only": 5,
+   "worst_ms": 6.912,
+   "wrong_lift": 2,
+   "wrong_pickup": 0,
+   "wrong_stable": 2
+  }
+ },
+ "movie:off": {
+  "all": {
+   "both": 13,
+   "ci_pp": [
+    5.46875,
+    18.75
+   ],
+   "ci_ratio": [
+    1.39041,
+    1.50133
+   ],
+   "ci_s": [
+    0.35509,
+    0.73029
+   ],
+   "decisions": {
+    "ci_pp": [
+     57.03125,
+     68.75
+    ],
+    "pp": 62.8906
+   },
+   "gain": 75,
+   "loss": 44,
+   "monitor": {
+    "ci_pp": [
+     16.01562,
+     28.51562
+    ],
+    "pp": 22.2656
+   },
+   "pp": 12.1094,
+   "ratio": 1.461,
+   "sec": 0.54181,
+   "undefined": 3
+  },
+  "current": {
+   "both": 4,
+   "ci_pp": [
+    -7.8125,
+    9.375
+   ],
+   "ci_ratio": [
+    1.45945,
+    1.5
+   ],
+   "ci_s": [
+    0.52774,
+    0.99062
+   ],
+   "decisions": {
+    "ci_pp": [
+     47.65625,
+     63.28125
+    ],
+    "pp": 55.4688
+   },
+   "gain": 27,
+   "loss": 26,
+   "monitor": {
+    "ci_pp": [
+     5.46875,
+     25.0
+    ],
+    "pp": 15.625
+   },
+   "pp": 0.7812,
+   "ratio": 1.4964,
+   "sec": 0.75508,
+   "undefined": 460
+  },
+  "future": {
+   "both": 9,
+   "ci_pp": [
+    14.0625,
+    32.8125
+   ],
+   "ci_ratio": [
+    1.36074,
+    1.56249
+   ],
+   "ci_s": [
+    0.0426,
+    0.62543
+   ],
+   "decisions": {
+    "ci_pp": [
+     61.71875,
+     78.125
+    ],
+    "pp": 70.3125
+   },
+   "gain": 48,
+   "loss": 18,
+   "monitor": {
+    "ci_pp": [
+     19.53125,
+     39.0625
+    ],
+    "pp": 28.9062
+   },
+   "pp": 23.4375,
+   "ratio": 1.4345,
+   "sec": 0.32854,
+   "undefined": 18
+  }
+ },
+ "off": {
+  "all": {
+   "action_only": 47,
+   "actual_used": 0,
+   "age_ms": 100.0901,
+   "all_tokens": 7.0,
+   "answer_s": 2.2071,
+   "by10": 56,
+   "by8": 26,
+   "commit_s": 2.3004,
+   "complete": 57,
+   "correct_item": 130,
+   "cost_s": 11.09279,
+   "decision_lag_ms": 69.0625,
+   "decisions": 64,
+   "earliest_s": null,
+   "ever": 57,
+   "fallback": 0,
+   "first_motion_s": 2.3004,
+   "first_wrong_but_success": 0,
+   "held": 55,
+   "idle_ticks": 46.0,
+   "interrupt_ms": null,
+   "layouts": 32,
+   "lead_s": null,
+   "median_s": 8.0501,
+   "missed_ticks": 2,
+   "monitor": 46,
+   "motor_ms": 0.7462,
+   "moved_before": 0,
+   "moved_success": 0,
+   "n": 256,
+   "no_choice": 0,
+   "perfect": 0,
+   "perfect_decisions": 0,
+   "pickup": 0,
+   "pre_camera": 0,
+   "pre_lift": 0,
+   "pre_sent": 0,
+   "pre_wrong": 0,
+   "prefix_tokens": 0.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 9,
+   "start_s": null,
+   "streamed": 0,
+   "text_after_deadline": 0,
+   "ticks": 56795,
+   "total_worker_s": 12.0001,
+   "updated_ms": 206.9962,
+   "used_wrong": 0,
+   "word_only": 29,
+   "worst_ms": 38.8172,
+   "wrong_lift": 119,
+   "wrong_pickup": 0,
+   "wrong_stable": 170
+  },
+  "authorization": {
+   "all": {
+    "approach": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "before_text_or_missing": 0,
+    "complete": 57,
+    "complete_no_choice": 0,
+    "early_goal": 0,
+    "early_goal_right": 0,
+    "early_goal_success": 0,
+    "first_same_as_final": 0,
+    "grasp": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 0,
+    "grip_command_s": 4.0001,
+    "hold_s": null,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 0,
+    "moved_wrong_lift": 0,
+    "moved_wrong_success": 0,
+    "n": 256,
+    "other_success": 2,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "switched_right": 0,
+    "switched_success": 0,
+    "task_and_lm_s": 11.09286,
+    "tentative_closed": 0,
+    "tentative_moved": 0,
+    "wrong_approach": 0,
+    "wrong_lift": 119
+   },
+   "current": {
+    "approach": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "before_text_or_missing": 0,
+    "complete": 30,
+    "complete_no_choice": 0,
+    "early_goal": 0,
+    "early_goal_right": 0,
+    "early_goal_success": 0,
+    "first_same_as_final": 0,
+    "grasp": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 0,
+    "grip_command_s": 3.9752,
+    "hold_s": null,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 0,
+    "moved_wrong_lift": 0,
+    "moved_wrong_success": 0,
+    "n": 128,
+    "other_success": 1,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "switched_right": 0,
+    "switched_success": 0,
+    "task_and_lm_s": 11.05439,
+    "tentative_closed": 0,
+    "tentative_moved": 0,
+    "wrong_approach": 0,
+    "wrong_lift": 60
+   },
+   "future": {
+    "approach": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "before_text_or_missing": 0,
+    "complete": 27,
+    "complete_no_choice": 0,
+    "early_goal": 0,
+    "early_goal_right": 0,
+    "early_goal_success": 0,
+    "first_same_as_final": 0,
+    "grasp": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 0,
+    "grip_command_s": 4.0001,
+    "hold_s": null,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 0,
+    "moved_wrong_lift": 0,
+    "moved_wrong_success": 0,
+    "n": 128,
+    "other_success": 1,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "switched_right": 0,
+    "switched_success": 0,
+    "task_and_lm_s": 11.13134,
+    "tentative_closed": 0,
+    "tentative_moved": 0,
+    "wrong_approach": 0,
+    "wrong_lift": 59
+   }
+  },
+  "inventory": {
+   "action_only": 16,
+   "actual_used": 0,
+   "age_ms": 100.0773,
+   "all_tokens": 6.0,
+   "answer_s": 2.2064,
+   "by10": 26,
+   "by8": 14,
+   "commit_s": 2.3004,
+   "complete": 26,
+   "correct_item": 59,
+   "cost_s": 11.14494,
+   "decision_lag_ms": 68.607,
+   "decisions": 28,
+   "earliest_s": null,
+   "ever": 26,
+   "fallback": 0,
+   "first_motion_s": 2.3004,
+   "first_wrong_but_success": 0,
+   "held": 24,
+   "idle_ticks": 46.0,
+   "interrupt_ms": null,
+   "layouts": 16,
+   "lead_s": null,
+   "median_s": 7.8251,
+   "missed_ticks": 0,
+   "monitor": 37,
+   "motor_ms": 0.7479,
+   "moved_before": 0,
+   "moved_success": 0,
+   "n": 128,
+   "no_choice": 0,
+   "perfect": 0,
+   "perfect_decisions": 0,
+   "pickup": 0,
+   "pre_camera": 0,
+   "pre_lift": 0,
+   "pre_sent": 0,
+   "pre_wrong": 0,
+   "prefix_tokens": 0.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 3,
+   "start_s": null,
+   "streamed": 0,
+   "text_after_deadline": 0,
+   "ticks": 28531,
+   "total_worker_s": 12.0001,
+   "updated_ms": 206.2901,
+   "used_wrong": 0,
+   "word_only": 25,
+   "worst_ms": 10.5551,
+   "wrong_lift": 64,
+   "wrong_pickup": 0,
+   "wrong_stable": 92
+  },
+  "pairs": {
+   "comparison": {
+    "both": 7,
+    "changed": 63,
+    "choices": 7,
+    "monitor": 5,
+    "n": 128,
+    "same_prefix": 128,
+    "valid": 128
+   },
+   "flash": {
+    "both": 3,
+    "changed": 70,
+    "choices": 5,
+    "monitor": 5,
+    "n": 128,
+    "same_prefix": 128,
+    "valid": 128
+   },
+   "swap_changed": {
+    "both": 2,
+    "changed": 32,
+    "choices": 2,
+    "monitor": 1,
+    "n": 64,
+    "same_prefix": 64,
+    "valid": 64
+   },
+   "swap_fixed": {
+    "both": 6,
+    "changed": 37,
+    "choices": 8,
+    "monitor": 1,
+    "n": 64,
+    "same_prefix": 64,
+    "valid": 64
+   }
+  },
+  "route": {
+   "action_only": 31,
+   "actual_used": 0,
+   "age_ms": 100.0969,
+   "all_tokens": 66.0,
+   "answer_s": 2.2114,
+   "by10": 30,
+   "by8": 12,
+   "commit_s": 2.3004,
+   "complete": 31,
+   "correct_item": 71,
+   "cost_s": 11.04065,
+   "decision_lag_ms": 70.1119,
+   "decisions": 36,
+   "earliest_s": null,
+   "ever": 31,
+   "fallback": 0,
+   "first_motion_s": 2.3004,
+   "first_wrong_but_success": 0,
+   "held": 31,
+   "idle_ticks": 46.0,
+   "interrupt_ms": null,
+   "layouts": 16,
+   "lead_s": null,
+   "median_s": 8.1001,
+   "missed_ticks": 2,
+   "monitor": 9,
+   "motor_ms": 0.7453,
+   "moved_before": 0,
+   "moved_success": 0,
+   "n": 128,
+   "no_choice": 0,
+   "perfect": 0,
+   "perfect_decisions": 0,
+   "pickup": 0,
+   "pre_camera": 0,
+   "pre_lift": 0,
+   "pre_sent": 0,
+   "pre_wrong": 0,
+   "prefix_tokens": 0.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 6,
+   "start_s": null,
+   "streamed": 0,
+   "text_after_deadline": 0,
+   "ticks": 28264,
+   "total_worker_s": 12.0001,
+   "updated_ms": 211.2539,
+   "used_wrong": 0,
+   "word_only": 4,
+   "worst_ms": 38.8172,
+   "wrong_lift": 55,
+   "wrong_pickup": 0,
+   "wrong_stable": 78
+  }
+ },
+ "old": {
+  "all": {
+   "action_only": 155,
+   "actual_used": 239,
+   "age_ms": 100.0976,
+   "all_tokens": 954.5,
+   "answer_s": 5.4891,
+   "by10": 101,
+   "by8": 16,
+   "commit_s": 5.4504,
+   "complete": 139,
+   "correct_item": 190,
+   "cost_s": 10.50532,
+   "decision_lag_ms": 77.2407,
+   "decisions": 181,
+   "earliest_s": 3.5506,
+   "ever": 152,
+   "fallback": 0,
+   "first_motion_s": 3.5504,
+   "first_wrong_but_success": 9,
+   "held": 119,
+   "idle_ticks": 73.0,
+   "interrupt_ms": 44.9979,
+   "layouts": 32,
+   "lead_s": 1.9186,
+   "median_s": 9.1001,
+   "missed_ticks": 3,
+   "monitor": 30,
+   "motor_ms": 0.744,
+   "moved_before": 205,
+   "moved_success": 134,
+   "n": 256,
+   "no_choice": 43,
+   "perfect": 0,
+   "perfect_decisions": 2,
+   "pickup": 239,
+   "pre_camera": 9,
+   "pre_lift": 0,
+   "pre_sent": 13,
+   "pre_wrong": 3,
+   "prefix_tokens": 303.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 45,
+   "start_s": 3.6004,
+   "streamed": 256,
+   "text_after_deadline": 38,
+   "ticks": 53787,
+   "total_worker_s": 10.9751,
+   "updated_ms": 228.2032,
+   "used_wrong": 33,
+   "word_only": 4,
+   "worst_ms": 13.2545,
+   "wrong_lift": 30,
+   "wrong_pickup": 33,
+   "wrong_stable": 23
+  },
+  "authorization": {
+   "all": {
+    "approach": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "before_text_or_missing": 239,
+    "complete": 139,
+    "complete_no_choice": 0,
+    "early_goal": 0,
+    "early_goal_right": 0,
+    "early_goal_success": 0,
+    "first_same_as_final": 0,
+    "grasp": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 146,
+    "grip_command_s": 5.4021,
+    "hold_s": null,
+    "latent": {
+     "active": 239,
+     "correct": 206,
+     "first_view": 13,
+     "issued": 239,
+     "median_s": 3.5283,
+     "step": 488.0,
+     "wrong_active": 33,
+     "wrong_first": 3
+    },
+    "moved_wrong": 0,
+    "moved_wrong_lift": 0,
+    "moved_wrong_success": 0,
+    "n": 256,
+    "other_success": 3,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "switched_right": 0,
+    "switched_success": 0,
+    "task_and_lm_s": 10.59274,
+    "tentative_closed": 146,
+    "tentative_moved": 239,
+    "wrong_approach": 0,
+    "wrong_lift": 30
+   },
+   "current": {
+    "approach": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "before_text_or_missing": 116,
+    "complete": 55,
+    "complete_no_choice": 0,
+    "early_goal": 0,
+    "early_goal_right": 0,
+    "early_goal_success": 0,
+    "first_same_as_final": 0,
+    "grasp": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 88,
+    "grip_command_s": 5.5536,
+    "hold_s": null,
+    "latent": {
+     "active": 116,
+     "correct": 101,
+     "first_view": 11,
+     "issued": 116,
+     "median_s": 3.7278,
+     "step": 528.0,
+     "wrong_active": 15,
+     "wrong_first": 2
+    },
+    "moved_wrong": 0,
+    "moved_wrong_lift": 0,
+    "moved_wrong_success": 0,
+    "n": 128,
+    "other_success": 3,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "switched_right": 0,
+    "switched_success": 0,
+    "task_and_lm_s": 11.03008,
+    "tentative_closed": 88,
+    "tentative_moved": 116,
+    "wrong_approach": 0,
+    "wrong_lift": 14
+   },
+   "future": {
+    "approach": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "before_text_or_missing": 123,
+    "complete": 84,
+    "complete_no_choice": 0,
+    "early_goal": 0,
+    "early_goal_right": 0,
+    "early_goal_success": 0,
+    "first_same_as_final": 0,
+    "grasp": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 58,
+    "grip_command_s": 5.2502,
+    "hold_s": null,
+    "latent": {
+     "active": 123,
+     "correct": 105,
+     "first_view": 2,
+     "issued": 123,
+     "median_s": 3.2987,
+     "step": 448.0,
+     "wrong_active": 18,
+     "wrong_first": 1
+    },
+    "moved_wrong": 0,
+    "moved_wrong_lift": 0,
+    "moved_wrong_success": 0,
+    "n": 128,
+    "other_success": 0,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "switched_right": 0,
+    "switched_success": 0,
+    "task_and_lm_s": 10.1554,
+    "tentative_closed": 58,
+    "tentative_moved": 123,
+    "wrong_approach": 0,
+    "wrong_lift": 16
+   }
+  },
+  "inventory": {
+   "action_only": 79,
+   "actual_used": 122,
+   "age_ms": 100.0975,
+   "all_tokens": 915.0,
+   "answer_s": 5.3052,
+   "by10": 57,
+   "by8": 6,
+   "commit_s": 5.3005,
+   "complete": 72,
+   "correct_item": 93,
+   "cost_s": 10.37154,
+   "decision_lag_ms": 77.4083,
+   "decisions": 89,
+   "earliest_s": 3.4005,
+   "ever": 76,
+   "fallback": 0,
+   "first_motion_s": 3.4004,
+   "first_wrong_but_success": 6,
+   "held": 64,
+   "idle_ticks": 69.0,
+   "interrupt_ms": 45.7697,
+   "layouts": 16,
+   "lead_s": 1.7767,
+   "median_s": 8.9251,
+   "missed_ticks": 2,
+   "monitor": 14,
+   "motor_ms": 0.7543,
+   "moved_before": 102,
+   "moved_success": 71,
+   "n": 128,
+   "no_choice": 24,
+   "perfect": 0,
+   "perfect_decisions": 1,
+   "pickup": 122,
+   "pre_camera": 8,
+   "pre_lift": 0,
+   "pre_sent": 10,
+   "pre_wrong": 1,
+   "prefix_tokens": 306.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 20,
+   "start_s": 3.4504,
+   "streamed": 128,
+   "text_after_deadline": 20,
+   "ticks": 26551,
+   "total_worker_s": 10.5251,
+   "updated_ms": 228.3013,
+   "used_wrong": 16,
+   "word_only": 4,
+   "worst_ms": 6.6034,
+   "wrong_lift": 12,
+   "wrong_pickup": 16,
+   "wrong_stable": 9
+  },
+  "pairs": {
+   "comparison": {
+    "both": 45,
+    "changed": 84,
+    "choices": 66,
+    "monitor": 2,
+    "n": 128,
+    "same_prefix": 120,
+    "valid": 91
+   },
+   "flash": {
+    "both": 41,
+    "changed": 75,
+    "choices": 63,
+    "monitor": 1,
+    "n": 128,
+    "same_prefix": 120,
+    "valid": 89
+   },
+   "swap_changed": {
+    "both": 13,
+    "changed": 40,
+    "choices": 27,
+    "monitor": 0,
+    "n": 64,
+    "same_prefix": 62,
+    "valid": 42
+   },
+   "swap_fixed": {
+    "both": 25,
+    "changed": 13,
+    "choices": 33,
+    "monitor": 1,
+    "n": 64,
+    "same_prefix": 57,
+    "valid": 46
+   }
+  },
+  "route": {
+   "action_only": 76,
+   "actual_used": 117,
+   "age_ms": 100.0977,
+   "all_tokens": 1027.5,
+   "answer_s": 5.8741,
+   "by10": 44,
+   "by8": 10,
+   "commit_s": 5.8004,
+   "complete": 67,
+   "correct_item": 97,
+   "cost_s": 10.63911,
+   "decision_lag_ms": 76.4684,
+   "decisions": 92,
+   "earliest_s": 3.8005,
+   "ever": 76,
+   "fallback": 0,
+   "first_motion_s": 3.7504,
+   "first_wrong_but_success": 3,
+   "held": 55,
+   "idle_ticks": 76.0,
+   "interrupt_ms": 44.6108,
+   "layouts": 16,
+   "lead_s": 2.1285,
+   "median_s": 9.2001,
+   "missed_ticks": 1,
+   "monitor": 16,
+   "motor_ms": 0.7126,
+   "moved_before": 103,
+   "moved_success": 63,
+   "n": 128,
+   "no_choice": 19,
+   "perfect": 0,
+   "perfect_decisions": 1,
+   "pickup": 117,
+   "pre_camera": 1,
+   "pre_lift": 0,
+   "pre_sent": 3,
+   "pre_wrong": 2,
+   "prefix_tokens": 296.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 25,
+   "start_s": 3.8504,
+   "streamed": 128,
+   "text_after_deadline": 18,
+   "ticks": 27236,
+   "total_worker_s": 11.6001,
+   "updated_ms": 228.2032,
+   "used_wrong": 17,
+   "word_only": 0,
+   "worst_ms": 13.2545,
+   "wrong_lift": 18,
+   "wrong_pickup": 17,
+   "wrong_stable": 14
+  }
+ },
+ "ora": {
+  "all": {
+   "action_only": 9,
+   "actual_used": 0,
+   "age_ms": 100.1912,
+   "all_tokens": 523.5,
+   "answer_s": 10.3973,
+   "by10": 0,
+   "by8": 0,
+   "commit_s": 7.6504,
+   "complete": 6,
+   "correct_item": 76,
+   "cost_s": 11.97949,
+   "decision_lag_ms": 71.2226,
+   "decisions": 33,
+   "earliest_s": null,
+   "ever": 9,
+   "fallback": 0,
+   "first_motion_s": 7.6504,
+   "first_wrong_but_success": 0,
+   "held": 6,
+   "idle_ticks": 240.0,
+   "interrupt_ms": null,
+   "layouts": 32,
+   "lead_s": null,
+   "median_s": 11.2501,
+   "missed_ticks": 5,
+   "monitor": 61,
+   "motor_ms": 0.6325,
+   "moved_before": 0,
+   "moved_success": 0,
+   "n": 256,
+   "no_choice": 130,
+   "perfect": 0,
+   "perfect_decisions": 0,
+   "pickup": 0,
+   "pre_camera": 0,
+   "pre_lift": 0,
+   "pre_sent": 0,
+   "pre_wrong": 0,
+   "prefix_tokens": 0.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 27,
+   "start_s": null,
+   "streamed": 0,
+   "text_after_deadline": 120,
+   "ticks": 61335,
+   "total_worker_s": 12.0001,
+   "updated_ms": 110.427,
+   "used_wrong": 0,
+   "word_only": 37,
+   "worst_ms": 12.4455,
+   "wrong_lift": 34,
+   "wrong_pickup": 0,
+   "wrong_stable": 22
+  },
+  "authorization": {
+   "all": {
+    "approach": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "before_text_or_missing": 0,
+    "complete": 6,
+    "complete_no_choice": 0,
+    "early_goal": 0,
+    "early_goal_right": 0,
+    "early_goal_success": 0,
+    "first_same_as_final": 0,
+    "grasp": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 0,
+    "grip_command_s": 9.0269,
+    "hold_s": null,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 0,
+    "moved_wrong_lift": 0,
+    "moved_wrong_success": 0,
+    "n": 256,
+    "other_success": 0,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "switched_right": 0,
+    "switched_success": 0,
+    "task_and_lm_s": 15.48165,
+    "tentative_closed": 0,
+    "tentative_moved": 0,
+    "wrong_approach": 0,
+    "wrong_lift": 34
+   },
+   "current": {
+    "approach": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "before_text_or_missing": 0,
+    "complete": 1,
+    "complete_no_choice": 0,
+    "early_goal": 0,
+    "early_goal_right": 0,
+    "early_goal_success": 0,
+    "first_same_as_final": 0,
+    "grasp": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 0,
+    "grip_command_s": 9.5001,
+    "hold_s": null,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 0,
+    "moved_wrong_lift": 0,
+    "moved_wrong_success": 0,
+    "n": 128,
+    "other_success": 0,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "switched_right": 0,
+    "switched_success": 0,
+    "task_and_lm_s": 15.29045,
+    "tentative_closed": 0,
+    "tentative_moved": 0,
+    "wrong_approach": 0,
+    "wrong_lift": 21
+   },
+   "future": {
+    "approach": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "before_text_or_missing": 0,
+    "complete": 5,
+    "complete_no_choice": 0,
+    "early_goal": 0,
+    "early_goal_right": 0,
+    "early_goal_success": 0,
+    "first_same_as_final": 0,
+    "grasp": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 0,
+    "grip_command_s": 8.8548,
+    "hold_s": null,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 0,
+    "moved_wrong_lift": 0,
+    "moved_wrong_success": 0,
+    "n": 128,
+    "other_success": 0,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "switched_right": 0,
+    "switched_success": 0,
+    "task_and_lm_s": 15.67284,
+    "tentative_closed": 0,
+    "tentative_moved": 0,
+    "wrong_approach": 0,
+    "wrong_lift": 13
+   }
+  },
+  "inventory": {
+   "action_only": 5,
+   "actual_used": 0,
+   "age_ms": 100.1913,
+   "all_tokens": 439.5,
+   "answer_s": 9.446,
+   "by10": 0,
+   "by8": 0,
+   "commit_s": 7.2504,
+   "complete": 3,
+   "correct_item": 41,
+   "cost_s": 11.98672,
+   "decision_lag_ms": 67.5623,
+   "decisions": 15,
+   "earliest_s": null,
+   "ever": 5,
+   "fallback": 0,
+   "first_motion_s": 7.2504,
+   "first_wrong_but_success": 0,
+   "held": 3,
+   "idle_ticks": 207.5,
+   "interrupt_ms": null,
+   "layouts": 16,
+   "lead_s": null,
+   "median_s": 11.4501,
+   "missed_ticks": 3,
+   "monitor": 30,
+   "motor_ms": 0.6371,
+   "moved_before": 0,
+   "moved_success": 0,
+   "n": 128,
+   "no_choice": 57,
+   "perfect": 0,
+   "perfect_decisions": 0,
+   "pickup": 0,
+   "pre_camera": 0,
+   "pre_lift": 0,
+   "pre_sent": 0,
+   "pre_wrong": 0,
+   "prefix_tokens": 0.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 12,
+   "start_s": null,
+   "streamed": 0,
+   "text_after_deadline": 51,
+   "ticks": 30686,
+   "total_worker_s": 12.0001,
+   "updated_ms": 110.5432,
+   "used_wrong": 0,
+   "word_only": 20,
+   "worst_ms": 5.6733,
+   "wrong_lift": 23,
+   "wrong_pickup": 0,
+   "wrong_stable": 14
+  },
+  "pairs": {
+   "comparison": {
+    "both": 0,
+    "changed": 28,
+    "choices": 2,
+    "monitor": 9,
+    "n": 128,
+    "same_prefix": 128,
+    "valid": 45
+   },
+   "flash": {
+    "both": 0,
+    "changed": 22,
+    "choices": 3,
+    "monitor": 7,
+    "n": 128,
+    "same_prefix": 128,
+    "valid": 39
+   },
+   "swap_changed": {
+    "both": 0,
+    "changed": 13,
+    "choices": 2,
+    "monitor": 5,
+    "n": 64,
+    "same_prefix": 64,
+    "valid": 20
+   },
+   "swap_fixed": {
+    "both": 0,
+    "changed": 11,
+    "choices": 1,
+    "monitor": 1,
+    "n": 64,
+    "same_prefix": 64,
+    "valid": 16
+   }
+  },
+  "route": {
+   "action_only": 4,
+   "actual_used": 0,
+   "age_ms": 100.1912,
+   "all_tokens": 623.5,
+   "answer_s": 11.1388,
+   "by10": 0,
+   "by8": 0,
+   "commit_s": 8.3504,
+   "complete": 3,
+   "correct_item": 35,
+   "cost_s": 11.97227,
+   "decision_lag_ms": 75.3883,
+   "decisions": 18,
+   "earliest_s": null,
+   "ever": 4,
+   "fallback": 0,
+   "first_motion_s": 8.3504,
+   "first_wrong_but_success": 0,
+   "held": 3,
+   "idle_ticks": 240.0,
+   "interrupt_ms": null,
+   "layouts": 16,
+   "lead_s": null,
+   "median_s": 10.8001,
+   "missed_ticks": 2,
+   "monitor": 31,
+   "motor_ms": 0.6297,
+   "moved_before": 0,
+   "moved_success": 0,
+   "n": 128,
+   "no_choice": 73,
+   "perfect": 0,
+   "perfect_decisions": 0,
+   "pickup": 0,
+   "pre_camera": 0,
+   "pre_lift": 0,
+   "pre_sent": 0,
+   "pre_wrong": 0,
+   "prefix_tokens": 0.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 15,
+   "start_s": null,
+   "streamed": 0,
+   "text_after_deadline": 69,
+   "ticks": 30649,
+   "total_worker_s": 12.909,
+   "updated_ms": 110.3432,
+   "used_wrong": 0,
+   "word_only": 17,
+   "worst_ms": 12.4455,
+   "wrong_lift": 11,
+   "wrong_pickup": 0,
+   "wrong_stable": 8
+  }
+ },
+ "raw": {
+  "all": {
+   "age_ms": 200.0087,
+   "by10": 52,
+   "by8": 49,
+   "complete": 53,
+   "cost_s": 10.79396,
+   "ever": 53,
+   "first_motion_s": 0.1004,
+   "held": 47,
+   "idle_ticks": 2.0,
+   "layouts": 32,
+   "median_s": 5.8501,
+   "missed_ticks": 0,
+   "motor_ms": 86.9761,
+   "n": 256,
+   "perfect": 0,
+   "pre_camera": 256,
+   "pre_lift": 0,
+   "ticks": 55265,
+   "worst_ms": 8.5169,
+   "wrong_lift": 128,
+   "wrong_stable": 186
+  },
+  "inventory": {
+   "age_ms": 200.0088,
+   "by10": 25,
+   "by8": 24,
+   "complete": 26,
+   "cost_s": 10.83947,
+   "ever": 26,
+   "first_motion_s": 0.1004,
+   "held": 22,
+   "idle_ticks": 2.0,
+   "layouts": 16,
+   "median_s": 5.8501,
+   "missed_ticks": 0,
+   "motor_ms": 87.0696,
+   "n": 128,
+   "perfect": 0,
+   "pre_camera": 128,
+   "pre_lift": 0,
+   "ticks": 27749,
+   "worst_ms": 3.4215,
+   "wrong_lift": 64,
+   "wrong_stable": 97
+  },
+  "pairs": {
+   "comparison": {
+    "both": 0,
+    "n": 128,
+    "same_prefix": 0
+   },
+   "flash": {
+    "both": 0,
+    "n": 128,
+    "same_prefix": 37
+   },
+   "swap_changed": {
+    "both": 0,
+    "n": 64,
+    "same_prefix": 0
+   },
+   "swap_fixed": {
+    "both": 15,
+    "n": 64,
+    "same_prefix": 0
+   }
+  },
+  "route": {
+   "age_ms": 200.0087,
+   "by10": 27,
+   "by8": 25,
+   "complete": 27,
+   "cost_s": 10.74846,
+   "ever": 27,
+   "first_motion_s": 0.1003,
+   "held": 25,
+   "idle_ticks": 2.0,
+   "layouts": 16,
+   "median_s": 5.7501,
+   "missed_ticks": 0,
+   "motor_ms": 86.8822,
+   "n": 128,
+   "perfect": 0,
+   "pre_camera": 128,
+   "pre_lift": 0,
+   "ticks": 27516,
+   "worst_ms": 8.5169,
+   "wrong_lift": 64,
+   "wrong_stable": 89
+  }
+ },
+ "strict": {
+  "all": {
+   "action_only": 148,
+   "actual_used": 235,
+   "age_ms": 100.1157,
+   "all_tokens": 929.5,
+   "answer_s": 5.8077,
+   "by10": 133,
+   "by8": 26,
+   "commit_s": 5.6004,
+   "complete": 170,
+   "correct_item": 180,
+   "cost_s": 10.13912,
+   "decision_lag_ms": 79.2318,
+   "decisions": 170,
+   "earliest_s": 3.4004,
+   "ever": 179,
+   "fallback": 1,
+   "first_motion_s": 3.3504,
+   "first_wrong_but_success": 10,
+   "held": 145,
+   "idle_ticks": 71.0,
+   "interrupt_ms": 43.5965,
+   "layouts": 32,
+   "lead_s": 2.1772,
+   "median_s": 8.9501,
+   "missed_ticks": 5,
+   "monitor": 30,
+   "motor_ms": 0.9367,
+   "moved_before": 196,
+   "moved_success": 154,
+   "n": 256,
+   "no_choice": 62,
+   "perfect": 0,
+   "perfect_decisions": 1,
+   "pickup": 235,
+   "pre_camera": 13,
+   "pre_lift": 0,
+   "pre_sent": 18,
+   "pre_wrong": 1,
+   "prefix_tokens": 287.5,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 25,
+   "start_s": 3.4502,
+   "streamed": 255,
+   "text_after_deadline": 46,
+   "ticks": 51912,
+   "total_worker_s": 10.5751,
+   "updated_ms": 259.1037,
+   "used_wrong": 20,
+   "word_only": 8,
+   "worst_ms": 27.1658,
+   "wrong_lift": 20,
+   "wrong_pickup": 20,
+   "wrong_stable": 23
+  },
+  "authorization": {
+   "all": {
+    "approach": {
+     "active": 215,
+     "correct": 215,
+     "first_view": 16,
+     "issued": 235,
+     "median_s": 3.5346,
+     "step": 448.0,
+     "wrong_active": 14,
+     "wrong_first": 1
+    },
+    "before_text_or_missing": 235,
+    "complete": 170,
+    "complete_no_choice": 23,
+    "early_goal": 132,
+    "early_goal_right": 123,
+    "early_goal_success": 106,
+    "first_same_as_final": 87,
+    "grasp": {
+     "active": 233,
+     "correct": 220,
+     "first_view": 10,
+     "issued": 234,
+     "median_s": 4.0738,
+     "step": 536.0,
+     "wrong_active": 14,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 154,
+    "grip_command_s": 5.2504,
+    "hold_s": 0.85,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 14,
+    "moved_wrong_lift": 2,
+    "moved_wrong_success": 10,
+    "n": 256,
+    "other_success": 2,
+    "paused": 26,
+    "paused_to_end": 0,
+    "place": {
+     "active": 77,
+     "correct": 134,
+     "first_view": 18,
+     "issued": 141,
+     "median_s": 4.4812,
+     "step": 608.0,
+     "wrong_active": 2,
+     "wrong_first": 0
+    },
+    "switched_right": 12,
+    "switched_success": 10,
+    "task_and_lm_s": 10.61512,
+    "tentative_closed": 0,
+    "tentative_moved": 140,
+    "wrong_approach": 14,
+    "wrong_lift": 20
+   },
+   "current": {
+    "approach": {
+     "active": 106,
+     "correct": 105,
+     "first_view": 15,
+     "issued": 118,
+     "median_s": 3.5801,
+     "step": 460.0,
+     "wrong_active": 9,
+     "wrong_first": 0
+    },
+    "before_text_or_missing": 118,
+    "complete": 78,
+    "complete_no_choice": 15,
+    "early_goal": 61,
+    "early_goal_right": 56,
+    "early_goal_success": 47,
+    "first_same_as_final": 33,
+    "grasp": {
+     "active": 117,
+     "correct": 111,
+     "first_view": 10,
+     "issued": 117,
+     "median_s": 4.6013,
+     "step": 608.0,
+     "wrong_active": 6,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 94,
+    "grip_command_s": 5.5752,
+    "hold_s": 0.925,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 9,
+    "moved_wrong_lift": 0,
+    "moved_wrong_success": 8,
+    "n": 128,
+    "other_success": 1,
+    "paused": 24,
+    "paused_to_end": 0,
+    "place": {
+     "active": 48,
+     "correct": 61,
+     "first_view": 0,
+     "issued": 67,
+     "median_s": 6.1236,
+     "step": 800.0,
+     "wrong_active": 2,
+     "wrong_first": 0
+    },
+    "switched_right": 9,
+    "switched_success": 8,
+    "task_and_lm_s": 10.93107,
+    "tentative_closed": 0,
+    "tentative_moved": 80,
+    "wrong_approach": 9,
+    "wrong_lift": 10
+   },
+   "future": {
+    "approach": {
+     "active": 109,
+     "correct": 110,
+     "first_view": 1,
+     "issued": 117,
+     "median_s": 3.4487,
+     "step": 440.0,
+     "wrong_active": 5,
+     "wrong_first": 1
+    },
+    "before_text_or_missing": 117,
+    "complete": 92,
+    "complete_no_choice": 8,
+    "early_goal": 71,
+    "early_goal_right": 67,
+    "early_goal_success": 59,
+    "first_same_as_final": 54,
+    "grasp": {
+     "active": 116,
+     "correct": 109,
+     "first_view": 0,
+     "issued": 117,
+     "median_s": 3.6181,
+     "step": 456.0,
+     "wrong_active": 8,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 60,
+    "grip_command_s": 5.2002,
+    "hold_s": 0.55,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 5,
+    "moved_wrong_lift": 2,
+    "moved_wrong_success": 2,
+    "n": 128,
+    "other_success": 1,
+    "paused": 2,
+    "paused_to_end": 0,
+    "place": {
+     "active": 29,
+     "correct": 73,
+     "first_view": 18,
+     "issued": 74,
+     "median_s": 3.2402,
+     "step": 432.0,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "switched_right": 3,
+    "switched_success": 2,
+    "task_and_lm_s": 10.29916,
+    "tentative_closed": 0,
+    "tentative_moved": 60,
+    "wrong_approach": 5,
+    "wrong_lift": 10
+   }
+  },
+  "inventory": {
+   "action_only": 71,
+   "actual_used": 118,
+   "age_ms": 100.1195,
+   "all_tokens": 886.0,
+   "answer_s": 5.1337,
+   "by10": 71,
+   "by8": 18,
+   "commit_s": 5.1005,
+   "complete": 86,
+   "correct_item": 89,
+   "cost_s": 9.95123,
+   "decision_lag_ms": 80.1016,
+   "decisions": 84,
+   "earliest_s": 3.2506,
+   "ever": 89,
+   "fallback": 1,
+   "first_motion_s": 3.2504,
+   "first_wrong_but_success": 2,
+   "held": 72,
+   "idle_ticks": 67.0,
+   "interrupt_ms": 43.6207,
+   "layouts": 16,
+   "lead_s": 1.8629,
+   "median_s": 8.6501,
+   "missed_ticks": 4,
+   "monitor": 18,
+   "motor_ms": 0.9164,
+   "moved_before": 99,
+   "moved_success": 79,
+   "n": 128,
+   "no_choice": 30,
+   "perfect": 0,
+   "perfect_decisions": 1,
+   "pickup": 118,
+   "pre_camera": 9,
+   "pre_lift": 0,
+   "pre_sent": 12,
+   "pre_wrong": 1,
+   "prefix_tokens": 292.5,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 11,
+   "start_s": 3.3003,
+   "streamed": 127,
+   "text_after_deadline": 25,
+   "ticks": 25475,
+   "total_worker_s": 10.3751,
+   "updated_ms": 260.9252,
+   "used_wrong": 7,
+   "word_only": 5,
+   "worst_ms": 8.6273,
+   "wrong_lift": 11,
+   "wrong_pickup": 7,
+   "wrong_stable": 13
+  },
+  "pairs": {
+   "comparison": {
+    "both": 54,
+    "changed": 72,
+    "choices": 59,
+    "monitor": 2,
+    "n": 128,
+    "same_prefix": 115,
+    "valid": 75
+   },
+   "flash": {
+    "both": 61,
+    "changed": 71,
+    "choices": 61,
+    "monitor": 1,
+    "n": 128,
+    "same_prefix": 117,
+    "valid": 78
+   },
+   "swap_changed": {
+    "both": 31,
+    "changed": 36,
+    "choices": 29,
+    "monitor": 0,
+    "n": 64,
+    "same_prefix": 58,
+    "valid": 38
+   },
+   "swap_fixed": {
+    "both": 27,
+    "changed": 9,
+    "choices": 26,
+    "monitor": 2,
+    "n": 64,
+    "same_prefix": 57,
+    "valid": 36
+   }
+  },
+  "route": {
+   "action_only": 77,
+   "actual_used": 117,
+   "age_ms": 100.1145,
+   "all_tokens": 965.5,
+   "answer_s": 6.3022,
+   "by10": 62,
+   "by8": 8,
+   "commit_s": 6.2504,
+   "complete": 84,
+   "correct_item": 91,
+   "cost_s": 10.32701,
+   "decision_lag_ms": 78.194,
+   "decisions": 86,
+   "earliest_s": 3.6007,
+   "ever": 90,
+   "fallback": 0,
+   "first_motion_s": 3.6004,
+   "first_wrong_but_success": 8,
+   "held": 73,
+   "idle_ticks": 77.0,
+   "interrupt_ms": 43.3362,
+   "layouts": 16,
+   "lead_s": 2.491,
+   "median_s": 9.5501,
+   "missed_ticks": 1,
+   "monitor": 12,
+   "motor_ms": 1.34,
+   "moved_before": 97,
+   "moved_success": 75,
+   "n": 128,
+   "no_choice": 32,
+   "perfect": 0,
+   "perfect_decisions": 0,
+   "pickup": 117,
+   "pre_camera": 4,
+   "pre_lift": 0,
+   "pre_sent": 6,
+   "pre_wrong": 0,
+   "prefix_tokens": 280.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 14,
+   "start_s": 3.6504,
+   "streamed": 128,
+   "text_after_deadline": 21,
+   "ticks": 26437,
+   "total_worker_s": 10.6501,
+   "updated_ms": 257.873,
+   "used_wrong": 13,
+   "word_only": 3,
+   "worst_ms": 27.1658,
+   "wrong_lift": 9,
+   "wrong_pickup": 13,
+   "wrong_stable": 10
+  }
+ },
+ "strict:contact": {
+  "all": {
+   "both": 120,
+   "ci_pp": [
+    -6.25,
+    8.59375
+   ],
+   "ci_ratio": [
+    1.11302,
+    1.17482
+   ],
+   "ci_s": [
+    0.15371,
+    0.74668
+   ],
+   "decisions": {
+    "ci_pp": [
+     -4.29688,
+     7.42188
+    ],
+    "pp": 1.5625
+   },
+   "gain": 50,
+   "loss": 47,
+   "monitor": {
+    "ci_pp": [
+     -3.125,
+     5.46875
+    ],
+    "pp": 1.1719
+   },
+   "pp": 1.1719,
+   "ratio": 1.1403,
+   "sec": 0.45567,
+   "undefined": 0
+  },
+  "current": {
+   "both": 52,
+   "ci_pp": [
+    -6.25,
+    12.5
+   ],
+   "ci_ratio": [
+    1.09333,
+    1.22754
+   ],
+   "ci_s": [
+    0.05234,
+    0.7207
+   ],
+   "decisions": {
+    "ci_pp": [
+     -6.25,
+     12.5
+    ],
+    "pp": 3.125
+   },
+   "gain": 26,
+   "loss": 22,
+   "monitor": {
+    "ci_pp": [
+     -3.125,
+     6.25
+    ],
+    "pp": 1.5625
+   },
+   "pp": 3.125,
+   "ratio": 1.1481,
+   "sec": 0.38789,
+   "undefined": 0
+  },
+  "future": {
+   "both": 68,
+   "ci_pp": [
+    -12.5,
+    10.9375
+   ],
+   "ci_ratio": [
+    1.06849,
+    1.17482
+   ],
+   "ci_s": [
+    0.14141,
+    0.89452
+   ],
+   "decisions": {
+    "ci_pp": [
+     -10.9375,
+     10.17578
+    ],
+    "pp": 0.0
+   },
+   "gain": 24,
+   "loss": 25,
+   "monitor": {
+    "ci_pp": [
+     -7.03125,
+     8.59375
+    ],
+    "pp": 0.7812
+   },
+   "pp": -0.7812,
+   "ratio": 1.119,
+   "sec": 0.52344,
+   "undefined": 0
+  }
+ },
+ "strict:free": {
+  "all": {
+   "both": 91,
+   "ci_pp": [
+    8.20312,
+    23.82812
+   ],
+   "ci_ratio": [
+    1.14035,
+    1.24589
+   ],
+   "ci_s": [
+    -0.10701,
+    0.51429
+   ],
+   "decisions": {
+    "ci_pp": [
+     -4.6875,
+     7.03125
+    ],
+    "pp": 1.1719
+   },
+   "gain": 79,
+   "loss": 38,
+   "monitor": {
+    "ci_pp": [
+     -7.8125,
+     2.34375
+    ],
+    "pp": -2.7344
+   },
+   "pp": 16.0156,
+   "ratio": 1.2025,
+   "sec": 0.20451,
+   "undefined": 0
+  },
+  "current": {
+   "both": 40,
+   "ci_pp": [
+    2.34375,
+    22.65625
+   ],
+   "ci_ratio": [
+    1.04278,
+    1.20996
+   ],
+   "ci_s": [
+    -0.19021,
+    0.69531
+   ],
+   "decisions": {
+    "ci_pp": [
+     -3.90625,
+     15.625
+    ],
+    "pp": 6.25
+   },
+   "gain": 38,
+   "loss": 22,
+   "monitor": {
+    "ci_pp": [
+     -10.9375,
+     0.0
+    ],
+    "pp": -5.4688
+   },
+   "pp": 12.5,
+   "ratio": 1.1441,
+   "sec": 0.23868,
+   "undefined": 0
+  },
+  "future": {
+   "both": 51,
+   "ci_pp": [
+    7.8125,
+    29.6875
+   ],
+   "ci_ratio": [
+    1.20139,
+    1.2951
+   ],
+   "ci_s": [
+    -0.23435,
+    0.6047
+   ],
+   "decisions": {
+    "ci_pp": [
+     -14.84375,
+     6.25
+    ],
+    "pp": -3.9062
+   },
+   "gain": 41,
+   "loss": 16,
+   "monitor": {
+    "ci_pp": [
+     -7.8125,
+     7.8125
+    ],
+    "pp": 0.0
+   },
+   "pp": 19.5312,
+   "ratio": 1.25,
+   "sec": 0.17033,
+   "undefined": 0
+  }
+ },
+ "wait": {
+  "all": {
+   "action_only": 155,
+   "actual_used": 0,
+   "age_ms": 100.0938,
+   "all_tokens": 976.0,
+   "answer_s": 5.6088,
+   "by10": 46,
+   "by8": 2,
+   "commit_s": 5.6504,
+   "complete": 105,
+   "correct_item": 190,
+   "cost_s": 11.2432,
+   "decision_lag_ms": 76.9229,
+   "decisions": 179,
+   "earliest_s": null,
+   "ever": 115,
+   "fallback": 1,
+   "first_motion_s": 5.6504,
+   "first_wrong_but_success": 0,
+   "held": 90,
+   "idle_ticks": 127.5,
+   "interrupt_ms": 39.6561,
+   "layouts": 32,
+   "lead_s": null,
+   "median_s": 10.1001,
+   "missed_ticks": 1,
+   "monitor": 32,
+   "motor_ms": 0.6435,
+   "moved_before": 0,
+   "moved_success": 0,
+   "n": 256,
+   "no_choice": 43,
+   "perfect": 0,
+   "perfect_decisions": 2,
+   "pickup": 0,
+   "pre_camera": 0,
+   "pre_lift": 0,
+   "pre_sent": 0,
+   "pre_wrong": 0,
+   "prefix_tokens": 300.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 74,
+   "start_s": null,
+   "streamed": 255,
+   "text_after_deadline": 42,
+   "ticks": 57565,
+   "total_worker_s": 12.0001,
+   "updated_ms": 225.0369,
+   "used_wrong": 0,
+   "word_only": 8,
+   "worst_ms": 9.8288,
+   "wrong_lift": 18,
+   "wrong_pickup": 0,
+   "wrong_stable": 22
+  },
+  "authorization": {
+   "all": {
+    "approach": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "before_text_or_missing": 0,
+    "complete": 105,
+    "complete_no_choice": 0,
+    "early_goal": 0,
+    "early_goal_right": 0,
+    "early_goal_success": 0,
+    "first_same_as_final": 0,
+    "grasp": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 0,
+    "grip_command_s": 7.3001,
+    "hold_s": null,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 0,
+    "moved_wrong_lift": 0,
+    "moved_wrong_success": 0,
+    "n": 256,
+    "other_success": 0,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "switched_right": 0,
+    "switched_success": 0,
+    "task_and_lm_s": 11.34816,
+    "tentative_closed": 0,
+    "tentative_moved": 0,
+    "wrong_approach": 0,
+    "wrong_lift": 18
+   },
+   "current": {
+    "approach": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "before_text_or_missing": 0,
+    "complete": 35,
+    "complete_no_choice": 0,
+    "early_goal": 0,
+    "early_goal_right": 0,
+    "early_goal_success": 0,
+    "first_same_as_final": 0,
+    "grasp": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 0,
+    "grip_command_s": 7.7001,
+    "hold_s": null,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 0,
+    "moved_wrong_lift": 0,
+    "moved_wrong_success": 0,
+    "n": 128,
+    "other_success": 0,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "switched_right": 0,
+    "switched_success": 0,
+    "task_and_lm_s": 11.7286,
+    "tentative_closed": 0,
+    "tentative_moved": 0,
+    "wrong_approach": 0,
+    "wrong_lift": 5
+   },
+   "future": {
+    "approach": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "before_text_or_missing": 0,
+    "complete": 70,
+    "complete_no_choice": 0,
+    "early_goal": 0,
+    "early_goal_right": 0,
+    "early_goal_success": 0,
+    "first_same_as_final": 0,
+    "grasp": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "grip_before_answer": 0,
+    "grip_command_s": 6.8501,
+    "hold_s": null,
+    "latent": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "moved_wrong": 0,
+    "moved_wrong_lift": 0,
+    "moved_wrong_success": 0,
+    "n": 128,
+    "other_success": 0,
+    "paused": 0,
+    "paused_to_end": 0,
+    "place": {
+     "active": 0,
+     "correct": 0,
+     "first_view": 0,
+     "issued": 0,
+     "median_s": null,
+     "step": null,
+     "wrong_active": 0,
+     "wrong_first": 0
+    },
+    "switched_right": 0,
+    "switched_success": 0,
+    "task_and_lm_s": 10.96772,
+    "tentative_closed": 0,
+    "tentative_moved": 0,
+    "wrong_approach": 0,
+    "wrong_lift": 13
+   }
+  },
+  "inventory": {
+   "action_only": 82,
+   "actual_used": 0,
+   "age_ms": 100.0921,
+   "all_tokens": 913.5,
+   "answer_s": 5.0081,
+   "by10": 31,
+   "by8": 1,
+   "commit_s": 5.1003,
+   "complete": 58,
+   "correct_item": 102,
+   "cost_s": 11.0645,
+   "decision_lag_ms": 78.0584,
+   "decisions": 95,
+   "earliest_s": null,
+   "ever": 65,
+   "fallback": 1,
+   "first_motion_s": 5.1003,
+   "first_wrong_but_success": 0,
+   "held": 52,
+   "idle_ticks": 115.0,
+   "interrupt_ms": 36.1281,
+   "layouts": 16,
+   "lead_s": null,
+   "median_s": 9.8251,
+   "missed_ticks": 1,
+   "monitor": 15,
+   "motor_ms": 0.653,
+   "moved_before": 0,
+   "moved_success": 0,
+   "n": 128,
+   "no_choice": 17,
+   "perfect": 0,
+   "perfect_decisions": 2,
+   "pickup": 0,
+   "pre_camera": 0,
+   "pre_lift": 0,
+   "pre_sent": 0,
+   "pre_wrong": 0,
+   "prefix_tokens": 303.5,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 37,
+   "start_s": null,
+   "streamed": 127,
+   "text_after_deadline": 19,
+   "ticks": 28325,
+   "total_worker_s": 12.0001,
+   "updated_ms": 223.9803,
+   "used_wrong": 0,
+   "word_only": 2,
+   "worst_ms": 9.8288,
+   "wrong_lift": 6,
+   "wrong_pickup": 0,
+   "wrong_stable": 11
+  },
+  "pairs": {
+   "comparison": {
+    "both": 24,
+    "changed": 87,
+    "choices": 65,
+    "monitor": 1,
+    "n": 128,
+    "same_prefix": 128,
+    "valid": 93
+   },
+   "flash": {
+    "both": 28,
+    "changed": 77,
+    "choices": 64,
+    "monitor": 1,
+    "n": 128,
+    "same_prefix": 128,
+    "valid": 91
+   },
+   "swap_changed": {
+    "both": 14,
+    "changed": 43,
+    "choices": 32,
+    "monitor": 1,
+    "n": 64,
+    "same_prefix": 64,
+    "valid": 47
+   },
+   "swap_fixed": {
+    "both": 10,
+    "changed": 10,
+    "choices": 31,
+    "monitor": 3,
+    "n": 64,
+    "same_prefix": 64,
+    "valid": 41
+   }
+  },
+  "route": {
+   "action_only": 73,
+   "actual_used": 0,
+   "age_ms": 100.0968,
+   "all_tokens": 1034.0,
+   "answer_s": 6.1829,
+   "by10": 15,
+   "by8": 1,
+   "commit_s": 6.1004,
+   "complete": 47,
+   "correct_item": 88,
+   "cost_s": 11.42191,
+   "decision_lag_ms": 75.1051,
+   "decisions": 84,
+   "earliest_s": null,
+   "ever": 50,
+   "fallback": 0,
+   "first_motion_s": 6.1004,
+   "first_wrong_but_success": 0,
+   "held": 38,
+   "idle_ticks": 137.0,
+   "interrupt_ms": 44.72,
+   "layouts": 16,
+   "lead_s": null,
+   "median_s": 10.6501,
+   "missed_ticks": 0,
+   "monitor": 17,
+   "motor_ms": 0.6373,
+   "moved_before": 0,
+   "moved_success": 0,
+   "n": 128,
+   "no_choice": 26,
+   "perfect": 0,
+   "perfect_decisions": 0,
+   "pickup": 0,
+   "pre_camera": 0,
+   "pre_lift": 0,
+   "pre_sent": 0,
+   "pre_wrong": 0,
+   "prefix_tokens": 300.0,
+   "proposed": 0,
+   "proposed_wrong": 0,
+   "right_failed": 37,
+   "start_s": null,
+   "streamed": 128,
+   "text_after_deadline": 23,
+   "ticks": 29240,
+   "total_worker_s": 12.0001,
+   "updated_ms": 226.2511,
+   "used_wrong": 0,
+   "word_only": 6,
+   "worst_ms": 5.7011,
+   "wrong_lift": 12,
+   "wrong_pickup": 0,
+   "wrong_stable": 11
+  }
+ }
+}

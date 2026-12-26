@@ -8,11 +8,13 @@ import numpy as np
 from amount_stats import check
 from amount_tasks import make
 from film import BLUE, LIGHT, MUTED, ORANGE, PLACES, TEAL, Clip, assemble
+from film import get as read_movie_record
 from mix_film import lines
 from report import get as read
+from scene import frozen
 
 
-def segment(root, rows, tasks, i, k, episode, dev):
+def segment(root, rows, tasks, i, k, episode, dev, both_colors=False):
     row = tasks[8 * i + k]
     layout = row["layout"]
     info = row["audit"]
@@ -30,19 +32,34 @@ def segment(root, rows, tasks, i, k, episode, dev):
     actual = row["goal"]
     alternative = records[1]["physical"]["other"]
     high, low = (actual, alternative) if bill > comparison else (alternative, actual)
+    less = " less than " in row["late"]
+    assert less != (" more than " in row["late"])
+    plate = ("红", "蓝")[row["colors"][0]]
+    direction, condition, yes, no = (
+        ("少", "低于", low, high) if less else ("多", "超过", high, low)
+    )
+    title = f"{subject} 比 {other} 付得{direction}吗"
+    caption = "Qwen4    /    只改中间算式的个位数    /    每题三栏从同一状态开始"
+    if both_colors:
+        title = f"{plate}盘　" + title
+        caption = (
+            f"Qwen4    /    原数 {bill}    /    只改中间算式的个位数"
+            if episode <= 2
+            else "Qwen4    /    重看前两题    /    盘子变蓝，两个地点对调"
+        )
+        assert row["colors"] == [int(episode > 2)]
     c.title(
-        f"第 {episode} 题　{subject} 比 {other} 付得多吗",
-        "Qwen4    /    只改中间算式的个位数    /    每题三栏从同一状态开始",
+        f"第 {episode} 题　" + title,
+        caption,
         ("开发集" if dev else "测试集") + "    /    固定时刻回放",
     )
     a, b, d = info["entries"][subject]
     op = "＋" if row["family"] == "fee" else "−"
-    plate = ("红", "蓝")[row["colors"][0]]
     c.label(
         960,
         158,
         32,
-        f"{subject} 实付 {a} × {b} {op} {d} = {bill}，{other} 实付 {comparison}。结合{plate}盘提示，超过 {comparison} 放{PLACES[high]}，否则放{PLACES[low]}。",
+        f"{subject} 实付 {a} × {b} {op} {d} = {bill}，{other} 实付 {comparison}。结合{plate}盘提示，{condition} {comparison} 放{PLACES[yes]}，否则放{PLACES[no]}。",
         LIGHT,
         bold=0,
     )
@@ -58,7 +75,11 @@ def segment(root, rows, tasks, i, k, episode, dev):
         assert rec["choice"] == destination
         assert m["stable"][destination] == m["steps"]
         assert rec["ok"] == (destination == actual)
+        audit = read_movie_record(root / "cinema" / (p + ".json"))
+        assert audit["verified"] and audit["steps"] == rec["steps"]
+        assert audit["still"] == rec["held"]
         with np.load((root / p).with_suffix(".npz")) as z:
+            assert frozen(z["actions"])[:16] == rec["actions"]
             if not j:
                 states, actions = z["states"][:81], z["actions"][:80]
             np.testing.assert_array_equal(z["states"][:81], states)
@@ -118,12 +139,25 @@ def movie(a):
             rows[x["layout"], k, sign]["work_id"]
             == rows[y["layout"], k + 4, sign]["work_id"]
         )
+    pairs = [k, k + 4]
+    if a.both_colors:
+        assert k % 2 == 0
+        pairs += [k ^ 1, (k + 4) ^ 1]
+        for pair in pairs[:2]:
+            left, right = (tasks[a.case * 8 + j] for j in (pair, pair ^ 1))
+            assert left["late"] == right["late"] and left["early"] == right["early"]
+            assert left["colors"] == [0] and right["colors"] == [1]
+            assert left["goal"] != right["goal"]
+        for sign in (-1, 0, 1):
+            assert len({rows[x["layout"], j, sign]["work_id"] for j in pairs}) == 1
     assemble(
         a.root,
         a.output,
         [
-            lambda root: segment(root, rows, tasks, a.case, k, 1, a.dev),
-            lambda root: segment(root, rows, tasks, a.case, k + 4, 2, a.dev),
+            lambda root, j=j, n=n: segment(
+                root, rows, tasks, a.case, j, n, a.dev, a.both_colors
+            )
+            for n, j in enumerate(pairs, 1)
         ],
     )
 
@@ -134,6 +168,7 @@ if __name__ == "__main__":
     p.add_argument("output", type=Path)
     p.add_argument("--records", type=Path)
     p.add_argument("--dev", action="store_true")
+    p.add_argument("--both-colors", action="store_true")
     p.add_argument("--case", type=int, required=True)
     p.add_argument("--pair", type=int, required=True)
     movie(p.parse_args())

@@ -1,0 +1,121 @@
+{
+ "folders": {
+  "amDev/carry": {
+   "different_channel_values": 0,
+   "different_frames": 0,
+   "fixed_language": 0,
+   "new_timed": 0,
+   "restored_motor_queries": 0,
+   "trials": 32,
+   "two_camera_frames_checked": 64
+  },
+  "amFork27": {
+   "different_channel_values": 0,
+   "different_frames": 0,
+   "fixed_language": 1280,
+   "new_timed": 0,
+   "restored_motor_queries": 10,
+   "trials": 1280,
+   "two_camera_frames_checked": 0
+  },
+  "amLive27": {
+   "different_channel_values": 0,
+   "different_frames": 0,
+   "fixed_language": 0,
+   "new_timed": 256,
+   "restored_motor_queries": 0,
+   "trials": 256,
+   "two_camera_frames_checked": 512
+  },
+  "amdFork27": {
+   "different_channel_values": 0,
+   "different_frames": 0,
+   "fixed_language": 160,
+   "new_timed": 0,
+   "restored_motor_queries": 5,
+   "trials": 160,
+   "two_camera_frames_checked": 0
+  },
+  "forkContact27": {
+   "different_channel_values": 0,
+   "different_frames": 0,
+   "fixed_language": 1792,
+   "new_timed": 0,
+   "restored_motor_queries": 2,
+   "trials": 1792,
+   "two_camera_frames_checked": 0
+  },
+  "forkLocked27": {
+   "different_channel_values": 0,
+   "different_frames": 0,
+   "fixed_language": 1024,
+   "new_timed": 0,
+   "restored_motor_queries": 3,
+   "trials": 1024,
+   "two_camera_frames_checked": 0
+  },
+  "forkStrict27": {
+   "different_channel_values": 0,
+   "different_frames": 0,
+   "fixed_language": 1792,
+   "new_timed": 0,
+   "restored_motor_queries": 16,
+   "trials": 1792,
+   "two_camera_frames_checked": 0
+  },
+  "permitMain/locked": {
+   "different_channel_values": 0,
+   "different_frames": 0,
+   "fixed_language": 0,
+   "new_timed": 0,
+   "restored_motor_queries": 0,
+   "trials": 256,
+   "two_camera_frames_checked": 512
+  },
+  "permitPi": {
+   "different_channel_values": 0,
+   "different_frames": 0,
+   "fixed_language": 0,
+   "new_timed": 416,
+   "restored_motor_queries": 0,
+   "trials": 512,
+   "two_camera_frames_checked": 0
+  },
+  "pmAdded27": {
+   "different_channel_values": 0,
+   "different_frames": 0,
+   "fixed_language": 0,
+   "new_timed": 1280,
+   "restored_motor_queries": 0,
+   "trials": 1280,
+   "two_camera_frames_checked": 2560
+  },
+  "rvExtra27": {
+   "different_channel_values": 0,
+   "different_frames": 0,
+   "fixed_language": 0,
+   "new_timed": 768,
+   "restored_motor_queries": 0,
+   "trials": 768,
+   "two_camera_frames_checked": 1536
+  },
+  "rvFast27": {
+   "different_channel_values": 0,
+   "different_frames": 0,
+   "fixed_language": 0,
+   "new_timed": 192,
+   "restored_motor_queries": 0,
+   "trials": 192,
+   "two_camera_frames_checked": 384
+  }
+ },
+ "total": {
+  "different_channel_values": 0,
+  "different_frames": 0,
+  "fixed_language": 6048,
+  "new_timed": 2912,
+  "restored_motor_queries": 36,
+  "trials": 9344,
+  "two_camera_frames_checked": 5568
+ }
+}

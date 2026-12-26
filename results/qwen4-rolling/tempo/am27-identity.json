@@ -1,0 +1,77 @@
+{
+ "copied_records": 32,
+ "different_action_digests": [
+  {
+   "case": 24,
+   "mode": "flip",
+   "observed_digest": "4b4c41c02cc3d79e",
+   "pair": 6,
+   "reference_digest": "ff848fb015b09e44"
+  },
+  {
+   "case": 24,
+   "mode": "placebo",
+   "observed_digest": "4b4c41c02cc3d79e",
+   "pair": 6,
+   "reference_digest": "ff848fb015b09e44"
+  }
+ ],
+ "equal_primary_result": true,
+ "ineligible_questions": 16,
+ "statistics_differing_between_raw_and_reuse": [
+  {
+   "path": [
+    "all",
+    "same-flip",
+    "identical"
+   ],
+   "raw": 35,
+   "reuse": 36
+  },
+  {
+   "path": [
+    "all",
+    "same-placebo",
+    "identical"
+   ],
+   "raw": 55,
+   "reuse": 56
+  },
+  {
+   "path": [
+    "fee",
+    "same-flip",
+    "identical"
+   ],
+   "raw": 27,
+   "reuse": 28
+  },
+  {
+   "path": [
+    "fee",
+    "same-placebo",
+    "identical"
+   ],
+   "raw": 30,
+   "reuse": 31
+  },
+  {
+   "path": [
+    "bowl",
+    "same-flip",
+    "identical"
+   ],
+   "raw": 19,
+   "reuse": 20
+  },
+  {
+   "path": [
+    "bowl",
+    "same-placebo",
+    "identical"
+   ],
+   "raw": 27,
+   "reuse": 28
+  }
+ ]
+}
