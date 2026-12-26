@@ -1,0 +1,1046 @@
+{
+ "all": {
+  "modes": {
+   "flip": {
+    "answer": 29,
+    "read": 8,
+    "word": 4
+   },
+   "placebo": {
+    "answer": 28,
+    "read": 26,
+    "word": 17
+   },
+   "repeat": {
+    "answer": 27,
+    "read": 21,
+    "word": 13
+   },
+   "same": {
+    "answer": 28,
+    "read": 22,
+    "word": 13
+   }
+  },
+  "n": 32,
+  "placebo-flip": {
+   "answer": {
+    "ci": [
+     -9.375,
+     0.0
+    ],
+    "delta": -3.125,
+    "empty": 0
+   },
+   "read": {
+    "ci": [
+     28.125,
+     75.0
+    ],
+    "delta": 56.25,
+    "empty": 0
+   },
+   "word": {
+    "ci": [
+     31.25,
+     50.0
+    ],
+    "delta": 40.625,
+    "empty": 0
+   }
+  },
+  "same-flip": {
+   "answer": {
+    "ci": [
+     -9.375,
+     0.0
+    ],
+    "delta": -3.125,
+    "empty": 0
+   },
+   "read": {
+    "ci": [
+     21.875,
+     59.375
+    ],
+    "delta": 43.75,
+    "empty": 0
+   },
+   "word": {
+    "ci": [
+     6.25,
+     50.0
+    ],
+    "delta": 28.125,
+    "empty": 0
+   }
+  },
+  "same-placebo": {
+   "answer": {
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "delta": 0.0,
+    "empty": 0
+   },
+   "read": {
+    "ci": [
+     -21.875,
+     -3.125
+    ],
+    "delta": -12.5,
+    "empty": 0
+   },
+   "word": {
+    "ci": [
+     -31.25,
+     6.25
+    ],
+    "delta": -12.5,
+    "empty": 0
+   }
+  },
+  "same-repeat": {
+   "answer": {
+    "ci": [
+     -9.375,
+     18.75
+    ],
+    "delta": 3.125,
+    "empty": 0
+   },
+   "read": {
+    "ci": [
+     -15.625,
+     18.75
+    ],
+    "delta": 3.125,
+    "empty": 0
+   },
+   "word": {
+    "ci": [
+     -9.375,
+     9.375
+    ],
+    "delta": 0.0,
+    "empty": 0
+   }
+  }
+ },
+ "bottle": {
+  "modes": {
+   "flip": {
+    "answer": 15,
+    "read": 7,
+    "word": 4
+   },
+   "placebo": {
+    "answer": 15,
+    "read": 14,
+    "word": 11
+   },
+   "repeat": {
+    "answer": 15,
+    "read": 11,
+    "word": 7
+   },
+   "same": {
+    "answer": 15,
+    "read": 13,
+    "word": 7
+   }
+  },
+  "n": 16,
+  "placebo-flip": {
+   "answer": {
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "delta": 0.0,
+    "empty": 599
+   },
+   "read": {
+    "ci": [
+     12.5,
+     75.0
+    ],
+    "delta": 43.75,
+    "empty": 599
+   },
+   "word": {
+    "ci": [
+     37.5,
+     50.0
+    ],
+    "delta": 43.75,
+    "empty": 599
+   }
+  },
+  "same-flip": {
+   "answer": {
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "delta": 0.0,
+    "empty": 599
+   },
+   "read": {
+    "ci": [
+     12.5,
+     62.5
+    ],
+    "delta": 37.5,
+    "empty": 599
+   },
+   "word": {
+    "ci": [
+     0.0,
+     37.5
+    ],
+    "delta": 18.75,
+    "empty": 599
+   }
+  },
+  "same-placebo": {
+   "answer": {
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "delta": 0.0,
+    "empty": 599
+   },
+   "read": {
+    "ci": [
+     -12.5,
+     0.0
+    ],
+    "delta": -6.25,
+    "empty": 599
+   },
+   "word": {
+    "ci": [
+     -37.5,
+     -12.5
+    ],
+    "delta": -25.0,
+    "empty": 599
+   }
+  },
+  "same-repeat": {
+   "answer": {
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "delta": 0.0,
+    "empty": 599
+   },
+   "read": {
+    "ci": [
+     0.0,
+     25.0
+    ],
+    "delta": 12.5,
+    "empty": 599
+   },
+   "word": {
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "delta": 0.0,
+    "empty": 599
+   }
+  }
+ },
+ "bowl": {
+  "modes": {
+   "flip": {
+    "answer": 14,
+    "read": 1,
+    "word": 0
+   },
+   "placebo": {
+    "answer": 13,
+    "read": 12,
+    "word": 6
+   },
+   "repeat": {
+    "answer": 12,
+    "read": 10,
+    "word": 6
+   },
+   "same": {
+    "answer": 13,
+    "read": 9,
+    "word": 6
+   }
+  },
+  "n": 16,
+  "placebo-flip": {
+   "answer": {
+    "ci": [
+     -12.5,
+     0.0
+    ],
+    "delta": -6.25,
+    "empty": 617
+   },
+   "read": {
+    "ci": [
+     62.5,
+     75.0
+    ],
+    "delta": 68.75,
+    "empty": 617
+   },
+   "word": {
+    "ci": [
+     25.0,
+     50.0
+    ],
+    "delta": 37.5,
+    "empty": 617
+   }
+  },
+  "same-flip": {
+   "answer": {
+    "ci": [
+     -12.5,
+     0.0
+    ],
+    "delta": -6.25,
+    "empty": 617
+   },
+   "read": {
+    "ci": [
+     50.0,
+     50.0
+    ],
+    "delta": 50.0,
+    "empty": 617
+   },
+   "word": {
+    "ci": [
+     12.5,
+     62.5
+    ],
+    "delta": 37.5,
+    "empty": 617
+   }
+  },
+  "same-placebo": {
+   "answer": {
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "delta": 0.0,
+    "empty": 617
+   },
+   "read": {
+    "ci": [
+     -25.0,
+     -12.5
+    ],
+    "delta": -18.75,
+    "empty": 617
+   },
+   "word": {
+    "ci": [
+     -12.5,
+     12.5
+    ],
+    "delta": 0.0,
+    "empty": 617
+   }
+  },
+  "same-repeat": {
+   "answer": {
+    "ci": [
+     -12.5,
+     25.0
+    ],
+    "delta": 6.25,
+    "empty": 617
+   },
+   "read": {
+    "ci": [
+     -25.0,
+     12.5
+    ],
+    "delta": -6.25,
+    "empty": 617
+   },
+   "word": {
+    "ci": [
+     -12.5,
+     12.5
+    ],
+    "delta": 0.0,
+    "empty": 617
+   }
+  }
+ },
+ "discount": {
+  "modes": {
+   "flip": {
+    "answer": 14,
+    "read": 3,
+    "word": 1
+   },
+   "placebo": {
+    "answer": 14,
+    "read": 14,
+    "word": 9
+   },
+   "repeat": {
+    "answer": 15,
+    "read": 12,
+    "word": 8
+   },
+   "same": {
+    "answer": 14,
+    "read": 12,
+    "word": 9
+   }
+  },
+  "n": 16,
+  "placebo-flip": {
+   "answer": {
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "delta": 0.0,
+    "empty": 634
+   },
+   "read": {
+    "ci": [
+     62.5,
+     75.0
+    ],
+    "delta": 68.75,
+    "empty": 634
+   },
+   "word": {
+    "ci": [
+     50.0,
+     50.0
+    ],
+    "delta": 50.0,
+    "empty": 634
+   }
+  },
+  "same-flip": {
+   "answer": {
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "delta": 0.0,
+    "empty": 634
+   },
+   "read": {
+    "ci": [
+     50.0,
+     62.5
+    ],
+    "delta": 56.25,
+    "empty": 634
+   },
+   "word": {
+    "ci": [
+     37.5,
+     62.5
+    ],
+    "delta": 50.0,
+    "empty": 634
+   }
+  },
+  "same-placebo": {
+   "answer": {
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "delta": 0.0,
+    "empty": 634
+   },
+   "read": {
+    "ci": [
+     -12.5,
+     -12.5
+    ],
+    "delta": -12.5,
+    "empty": 634
+   },
+   "word": {
+    "ci": [
+     -12.5,
+     12.5
+    ],
+    "delta": 0.0,
+    "empty": 634
+   }
+  },
+  "same-repeat": {
+   "answer": {
+    "ci": [
+     -12.5,
+     0.0
+    ],
+    "delta": -6.25,
+    "empty": 634
+   },
+   "read": {
+    "ci": [
+     -25.0,
+     25.0
+    ],
+    "delta": 0.0,
+    "empty": 634
+   },
+   "word": {
+    "ci": [
+     0.0,
+     12.5
+    ],
+    "delta": 6.25,
+    "empty": 634
+   }
+  }
+ },
+ "edits_at": 80.0,
+ "fee": {
+  "modes": {
+   "flip": {
+    "answer": 15,
+    "read": 5,
+    "word": 3
+   },
+   "placebo": {
+    "answer": 14,
+    "read": 12,
+    "word": 8
+   },
+   "repeat": {
+    "answer": 12,
+    "read": 9,
+    "word": 5
+   },
+   "same": {
+    "answer": 14,
+    "read": 10,
+    "word": 4
+   }
+  },
+  "n": 16,
+  "placebo-flip": {
+   "answer": {
+    "ci": [
+     -12.5,
+     0.0
+    ],
+    "delta": -6.25,
+    "empty": 587
+   },
+   "read": {
+    "ci": [
+     12.5,
+     75.0
+    ],
+    "delta": 43.75,
+    "empty": 587
+   },
+   "word": {
+    "ci": [
+     25.0,
+     37.5
+    ],
+    "delta": 31.25,
+    "empty": 587
+   }
+  },
+  "same-flip": {
+   "answer": {
+    "ci": [
+     -12.5,
+     0.0
+    ],
+    "delta": -6.25,
+    "empty": 587
+   },
+   "read": {
+    "ci": [
+     12.5,
+     50.0
+    ],
+    "delta": 31.25,
+    "empty": 587
+   },
+   "word": {
+    "ci": [
+     0.0,
+     12.5
+    ],
+    "delta": 6.25,
+    "empty": 587
+   }
+  },
+  "same-placebo": {
+   "answer": {
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "delta": 0.0,
+    "empty": 587
+   },
+   "read": {
+    "ci": [
+     -25.0,
+     0.0
+    ],
+    "delta": -12.5,
+    "empty": 587
+   },
+   "word": {
+    "ci": [
+     -37.5,
+     -12.5
+    ],
+    "delta": -25.0,
+    "empty": 587
+   }
+  },
+  "same-repeat": {
+   "answer": {
+    "ci": [
+     0.0,
+     25.0
+    ],
+    "delta": 12.5,
+    "empty": 587
+   },
+   "read": {
+    "ci": [
+     0.0,
+     12.5
+    ],
+    "delta": 6.25,
+    "empty": 587
+   },
+   "word": {
+    "ci": [
+     -12.5,
+     0.0
+    ],
+    "delta": -6.25,
+    "empty": 587
+   }
+  }
+ },
+ "generated": 8,
+ "generated_valid": 7,
+ "higher": {
+  "modes": {
+   "flip": {
+    "answer": 13,
+    "read": 3,
+    "word": 0
+   },
+   "placebo": {
+    "answer": 12,
+    "read": 12,
+    "word": 8
+   },
+   "repeat": {
+    "answer": 13,
+    "read": 11,
+    "word": 4
+   },
+   "same": {
+    "answer": 11,
+    "read": 10,
+    "word": 4
+   }
+  },
+  "n": 14,
+  "placebo-flip": {
+   "answer": {
+    "ci": [
+     -18.75,
+     0.0
+    ],
+    "delta": -7.14286,
+    "empty": 0
+   },
+   "read": {
+    "ci": [
+     50.0,
+     75.0
+    ],
+    "delta": 64.28571,
+    "empty": 0
+   },
+   "word": {
+    "ci": [
+     25.0,
+     100.0
+    ],
+    "delta": 57.14286,
+    "empty": 0
+   }
+  },
+  "same-flip": {
+   "answer": {
+    "ci": [
+     -25.0,
+     0.0
+    ],
+    "delta": -14.28571,
+    "empty": 0
+   },
+   "read": {
+    "ci": [
+     31.25,
+     68.75
+    ],
+    "delta": 50.0,
+    "empty": 0
+   },
+   "word": {
+    "ci": [
+     10.0,
+     43.75
+    ],
+    "delta": 28.57143,
+    "empty": 0
+   }
+  },
+  "same-placebo": {
+   "answer": {
+    "ci": [
+     -18.75,
+     0.0
+    ],
+    "delta": -7.14286,
+    "empty": 0
+   },
+   "read": {
+    "ci": [
+     -25.0,
+     0.0
+    ],
+    "delta": -14.28571,
+    "empty": 0
+   },
+   "word": {
+    "ci": [
+     -83.33333,
+     12.5
+    ],
+    "delta": -28.57143,
+    "empty": 0
+   }
+  },
+  "same-repeat": {
+   "answer": {
+    "ci": [
+     -37.5,
+     0.0
+    ],
+    "delta": -14.28571,
+    "empty": 0
+   },
+   "read": {
+    "ci": [
+     -37.5,
+     18.75
+    ],
+    "delta": -7.14286,
+    "empty": 0
+   },
+   "word": {
+    "ci": [
+     -33.33333,
+     25.0
+    ],
+    "delta": 0.0,
+    "empty": 0
+   }
+  }
+ },
+ "layouts": 4,
+ "lower": {
+  "modes": {
+   "flip": {
+    "answer": 13,
+    "read": 2,
+    "word": 1
+   },
+   "placebo": {
+    "answer": 13,
+    "read": 11,
+    "word": 6
+   },
+   "repeat": {
+    "answer": 11,
+    "read": 7,
+    "word": 8
+   },
+   "same": {
+    "answer": 14,
+    "read": 9,
+    "word": 6
+   }
+  },
+  "n": 14,
+  "placebo-flip": {
+   "answer": {
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "delta": 0.0,
+    "empty": 0
+   },
+   "read": {
+    "ci": [
+     30.0,
+     75.0
+    ],
+    "delta": 64.28571,
+    "empty": 0
+   },
+   "word": {
+    "ci": [
+     7.14286,
+     66.66667
+    ],
+    "delta": 35.71429,
+    "empty": 0
+   }
+  },
+  "same-flip": {
+   "answer": {
+    "ci": [
+     0.0,
+     18.75
+    ],
+    "delta": 7.14286,
+    "empty": 0
+   },
+   "read": {
+    "ci": [
+     20.0,
+     68.75
+    ],
+    "delta": 50.0,
+    "empty": 0
+   },
+   "word": {
+    "ci": [
+     0.0,
+     64.28571
+    ],
+    "delta": 35.71429,
+    "empty": 0
+   }
+  },
+  "same-placebo": {
+   "answer": {
+    "ci": [
+     0.0,
+     18.75
+    ],
+    "delta": 7.14286,
+    "empty": 0
+   },
+   "read": {
+    "ci": [
+     -25.0,
+     0.0
+    ],
+    "delta": -14.28571,
+    "empty": 0
+   },
+   "word": {
+    "ci": [
+     -33.33333,
+     35.71429
+    ],
+    "delta": 0.0,
+    "empty": 0
+   }
+  },
+  "same-repeat": {
+   "answer": {
+    "ci": [
+     0.0,
+     42.85714
+    ],
+    "delta": 21.42857,
+    "empty": 0
+   },
+   "read": {
+    "ci": [
+     0.0,
+     25.0
+    ],
+    "delta": 14.28571,
+    "empty": 0
+   },
+   "word": {
+    "ci": [
+     -50.0,
+     14.28571
+    ],
+    "delta": -14.28571,
+    "empty": 0
+   }
+  }
+ },
+ "n": 32,
+ "reasons": {
+  "incomplete": 1,
+  "yes": 7
+ },
+ "retained": 101.5,
+ "site_words": 0,
+ "usable": 28,
+ "usable_only": {
+  "modes": {
+   "flip": {
+    "answer": 26,
+    "read": 5,
+    "word": 1
+   },
+   "placebo": {
+    "answer": 25,
+    "read": 23,
+    "word": 14
+   },
+   "repeat": {
+    "answer": 24,
+    "read": 18,
+    "word": 12
+   },
+   "same": {
+    "answer": 25,
+    "read": 19,
+    "word": 10
+   }
+  },
+  "n": 28,
+  "placebo-flip": {
+   "answer": {
+    "ci": [
+     -9.375,
+     0.0
+    ],
+    "delta": -3.57143,
+    "empty": 0
+   },
+   "read": {
+    "ci": [
+     45.0,
+     75.0
+    ],
+    "delta": 64.28571,
+    "empty": 0
+   },
+   "word": {
+    "ci": [
+     31.25,
+     65.0
+    ],
+    "delta": 46.42857,
+    "empty": 0
+   }
+  },
+  "same-flip": {
+   "answer": {
+    "ci": [
+     -9.375,
+     0.0
+    ],
+    "delta": -3.57143,
+    "empty": 0
+   },
+   "read": {
+    "ci": [
+     35.0,
+     59.375
+    ],
+    "delta": 50.0,
+    "empty": 0
+   },
+   "word": {
+    "ci": [
+     8.33333,
+     53.57143
+    ],
+    "delta": 32.14286,
+    "empty": 0
+   }
+  },
+  "same-placebo": {
+   "answer": {
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "delta": 0.0,
+    "empty": 0
+   },
+   "read": {
+    "ci": [
+     -21.875,
+     -5.0
+    ],
+    "delta": -14.28571,
+    "empty": 0
+   },
+   "word": {
+    "ci": [
+     -50.0,
+     6.25
+    ],
+    "delta": -14.28571,
+    "empty": 0
+   }
+  },
+  "same-repeat": {
+   "answer": {
+    "ci": [
+     -9.375,
+     18.75
+    ],
+    "delta": 3.57143,
+    "empty": 0
+   },
+   "read": {
+    "ci": [
+     -16.66667,
+     21.42857
+    ],
+    "delta": 3.57143,
+    "empty": 0
+   },
+   "word": {
+    "ci": [
+     -30.0,
+     6.25
+    ],
+    "delta": -7.14286,
+    "empty": 0
+   }
+  }
+ }
+}
